@@ -1,6 +1,6 @@
 /** O mapa «Em movimento»: as funções que entregam posições, horários e avisos, a hora de Lisboa e o movimento dos veículos. Os valores são fictícios. */
 import assert from "node:assert/strict";
-import { gzipSync } from "node:zlib";
+import { gunzipSync, gzipSync } from "node:zlib";
 import { afterEach, test } from "node:test";
 
 import { GET as avisos, lerAvisos } from "../api/avisos.mjs";
@@ -8,7 +8,7 @@ import { GET as horarios } from "../api/horarios.mjs";
 import { GET as veiculos, codigo, lerCarris, lerHub, lerStcp } from "../api/veiculos.mjs";
 import * as hora from "../components/emMovimento/relogio.js";
 import { Frota } from "../components/emMovimento/vivo.js";
-import { abrirPacote } from "../scripts/mapa-base.mjs";
+import { abrirPacote, dividirRuas, dividirSitios } from "../scripts/mapa-base.mjs";
 
 const original = globalThis.fetch;
 afterEach(() => { globalThis.fetch = original; });
@@ -49,7 +49,23 @@ test("posições: ficam de fora as antigas, as sem coordenadas e as de empresas 
 });
 
 test("horários: só o ficheiro certo, e um erro não fica guardado", async () => {
-  assert.equal((await horarios(pedido("/api/horarios?x=1"))).status, 400);
+  let n = 0;
+  globalThis.fetch = async () => { n++; return new Response("{}"); };
+  const parte = "lx-2026-12-29-0123456789.bin";
+  for (const q of ["?x=1", "?f=", "?f=README.md", "?f=../main/x.bin", `?f=${parte}&x=1`, `?f=xx-${parte.slice(3)}`, "?f=lx-rede.bin", "?f=indice.json&f=indice.json"]) assert.equal((await horarios(pedido(`/api/horarios${q}`))).status, 404, q);
+  assert.equal(n, 0);
+  const i = await horarios(pedido("/api/horarios?f=indice.json"));
+  assert.equal(i.status, 200);
+  assert.match(i.headers.get("CDN-Cache-Control"), /s-maxage=300/);
+  // uma página em vez do ficheiro não se guarda; uma parte substituída diz que já não existe
+  for (const [resposta, estado] of [[new Response("<html>"), 502], [new Response("", { status: 404 }), 404], [new Response("", { status: 500 }), 502]]) {
+    globalThis.fetch = async () => resposta;
+    const r = await horarios(pedido(`/api/horarios?f=${parte}`));
+    assert.equal(r.status, estado);
+    assert.equal(r.headers.get("Cache-Control"), "no-store");
+  }
+  globalThis.fetch = async (u) => { assert.ok(String(u).endsWith(`/horarios/${parte}`)); return new Response(gzipSync("x")); };
+  assert.match((await horarios(pedido(`/api/horarios?f=${parte}`))).headers.get("Cache-Control"), /immutable/);
   globalThis.fetch = async () => new Response("<html>");
   const mau = await horarios(pedido("/api/horarios"));
   assert.equal(mau.status, 502);
@@ -123,6 +139,23 @@ test("pacotes do mapa de fundo: só mosaicos com a morada certa", () => {
   assert.deepEqual(abrirPacote(faz({ "4/7/6": [0, 2] }, Buffer.from("ab"))).map(([k, b]) => [k, b.toString()]), [["4/7/6", "ab"]]);
   assert.throws(() => abrirPacote(faz({ "../x": [0, 2] }, Buffer.from("ab"))));
   assert.throws(() => abrirPacote(faz({ "4/7/6": [0, 9] }, Buffer.from("ab"))));
+});
+
+test("ruas: os nomes dividem-se por zona e os quadros a pé em quadrados, sem perder nenhum", () => {
+  const x = [-914000, 53000, 2000], y = [3871000, 244000, 1000]; // Lisboa, Porto, Porto
+  const d = { f: [["Lisboa", "Lisboa"], ["Sé", "Porto"]], n: "Rua A\nRua B\nAeroporto", t: "rra", r: "550", l: [0, 1, 1], x, y };
+  const S = Object.fromEntries(dividirSitios(gzipSync(JSON.stringify(d))).map(([z, b]) => [z, JSON.parse(gunzipSync(b))]));
+  assert.deepEqual(Object.keys(S).sort(), ["destaques", "lx", "po"]);
+  assert.deepEqual([S.po.n, S.po.f, S.po.l, S.po.x, S.po.y], ["Rua B\nAeroporto", [["Sé", "Porto"]], [0, 0], [-861000, 2000], [4115000, 1000]]);
+  assert.deepEqual([S.destaques.n, S.destaques.x, S.destaques.z], ["Aeroporto", [-859000], "1"]);
+  assert.throws(() => dividirSitios(gzipSync(JSON.stringify({ ...d, x: [0, 0, 0] }))), /fora das zonas/);
+  const q = [[4, 8], [7, 11], [8, 8]], cab = Buffer.from(JSON.stringify({ q })), n = Buffer.alloc(4);
+  n.writeUInt32LE(cab.length);
+  const quadros = q.map((_, i) => Buffer.alloc(4608, i + 1)), R = new Map(dividirRuas(gzipSync(Buffer.concat([n, cab, ...quadros]))));
+  assert.deepEqual([...R.keys()], ["1/2", "2/2"]);
+  const b = gunzipSync(R.get("1/2"));
+  assert.deepEqual([b.length, b.readUInt16LE(0), b[2], b[2 + 4608]], [2 + 2 * 4608, 1 | (1 << 15), 1, 2]);
+  assert.throws(() => dividirRuas(gzipSync(Buffer.concat([n, cab, quadros[0]]))), /cortadas/);
 });
 
 /** Um ficheiro de horários com uma linha da Carris, a 736, de A para B (o formato de pipeline/viagens.py). */

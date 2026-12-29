@@ -74,6 +74,10 @@
       "destination": "/api/horarios"
     },
     {
+      "source": "/fonte/horarios/:f",
+      "destination": "/api/horarios?f=:f"
+    },
+    {
       "source": "/fonte/avisos.json",
       "destination": "/api/avisos"
     }

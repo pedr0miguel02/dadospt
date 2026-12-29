@@ -1,12 +1,13 @@
-# Os horários do mapa «Em movimento» e dos itinerários: junta os horários oficiais dos próximos oito dias num só ficheiro
-# (pipeline/pipeline/viagens.py).
+# Os horários do mapa «Em movimento» e dos itinerários: junta os horários oficiais dos próximos oito dias, em partes por zona e por
+# dia (pipeline/pipeline/viagens.py).
 #
-# O ficheiro muda por completo todos os dias e não tem interesse histórico: fica no ramo "horarios", que tem sempre um só
-# commit (é substituído), para o repositório não crescer. O site lê-o por /fonte/horarios.bin (web/api/horarios.mjs). Como
-# traz oito dias, o mapa continua certo mesmo que a recolha falhe durante uma semana.
+# As partes mudam por completo todos os dias e não têm interesse histórico: ficam no ramo "horarios", que tem sempre um só commit
+# (é substituído), para o repositório não crescer. O site lê-as por /fonte/horarios/ (web/api/horarios.mjs). Como trazem oito dias,
+# o mapa continua certo mesmo que a recolha falhe durante uma semana. As partes da publicação anterior ficam até à seguinte, para
+# quem tiver a página aberta.
 #
 # Como nos campos do tempo, são dois trabalhos: "ler" instala dependências e não pode escrever no repositório; "gravar" não
-# instala nada, confirma o ficheiro e envia-o. Nenhuma das fontes pede chave.
+# instala nada, confirma os ficheiros e envia-os. Nenhuma das fontes pede chave.
 
 name: Horários dos transportes
 
@@ -40,8 +41,16 @@ jobs:
           sparse-checkout: |
             data/transportes
             pipeline
-            web/public/em-movimento
+            web/mapa-base/ape-*.bin
           sparse-checkout-cone-mode: false
+
+      - name: Ler o que está publicado
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        continue-on-error: true
+        with:
+          ref: horarios
+          path: anterior
+          persist-credentials: false
 
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
@@ -58,11 +67,7 @@ jobs:
 
       - name: Juntar os horários
         working-directory: pipeline
-        env:
-          REPOSITORIO: ${{ github.repository }}
-        run: |
-          curl -fsS --max-time 60 -o ../anterior.bin "https://raw.githubusercontent.com/$REPOSITORIO/horarios/viagens.bin" || echo "Sem ficheiro anterior"
-          python -m pipeline.viagens --saida ../horarios/viagens.bin --anterior ../anterior.bin
+        run: python -m pipeline.viagens --saida ../horarios/viagens.bin --partes ../horarios --anterior ../anterior
 
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
@@ -83,26 +88,40 @@ jobs:
           name: horarios-${{ github.run_id }}
           path: ${{ runner.temp }}/horarios
 
-      - name: Confirmar o ficheiro e substituir o ramo
+      - name: Confirmar os ficheiros e substituir o ramo
         env:
           NOVOS: ${{ runner.temp }}/horarios
           GH_TOKEN: ${{ github.token }}
           REPOSITORIO: ${{ github.repository }}
         run: |
           cd "$NOVOS"
-          estranhos=$(find . -mindepth 1 ! -path ./viagens.bin)
-          if [ -n "$estranhos" ]; then echo "::error::Ficheiros inesperados: $estranhos"; exit 1; fi
-          # A função que o entrega (web/api/horarios.mjs) não pode responder com mais de 4,5 MB
           dia=$(python3 -I - <<'FIM'
-          import gzip, json, pathlib, sys
-          b = pathlib.Path("viagens.bin").read_bytes()
-          if not 1_500_000 < len(b) < 4_300_000:
-              sys.exit(f"tamanho inesperado: {len(b)} bytes")
-          d = gzip.decompress(b)
-          c = json.loads(d[4:4 + int.from_bytes(d[:4], "little")])
-          if c["v"] != 2 or c["dias"] != 9 or c["ns"] < 15_000 or c["np"] < 2_000 or len(c["rotas"]) < 60:
-              sys.exit("conteúdo inesperado")
-          print(c["de"])
+          import gzip, json, pathlib, re, sys
+          PARTE = re.compile(r"(base|lx|po|ma|at)-(rede|pe|\d{4}-\d{2}-\d{2})-[0-9a-f]{10}\.bin")
+          L = list(pathlib.Path(".").rglob("*"))
+          if estranhos := [str(f) for f in L if not f.is_file() or f.is_symlink() or not (str(f) in ("indice.json", "viagens.bin") or PARTE.fullmatch(str(f)))]:
+              sys.exit(f"ficheiros inesperados: {estranhos[:5]}")
+          # A função que os entrega (web/api/horarios.mjs) não pode responder com mais de 4,5 MB
+          if len(L) > 110 or any(f.stat().st_size > 4_300_000 for f in L):
+              sys.exit("ficheiros a mais ou demasiado grandes")
+          def cabecalho(f):
+              d = gzip.decompress(pathlib.Path(f).read_bytes())
+              return json.loads(d[4:4 + int.from_bytes(d[:4], "little")])
+          i = json.loads(pathlib.Path("indice.json").read_text(encoding="utf-8"))
+          P = i["partes"]
+          if i["v"] != 3 or i["dias"] != 8 or not {"base", "lx"} <= set(P) or any(len(p["dias"]) != 8 for p in P.values()):
+              sys.exit("índice inesperado")
+          redes = [cabecalho(p["rede"]) for p in P.values()]
+          if sum(r["ns"] for r in redes) < 10_000 or sum(r["np"] for r in redes) < 1_500 or len(cabecalho(P["lx"]["rede"])["rotas"]) < 60:
+              sys.exit("redes incompletas")
+          for p in P.values():
+              for f in (p["pe"], *p["dias"].values()):
+                  if cabecalho(f)["rede"] != p["rede"]:
+                      sys.exit(f"{f} é de outra rede")
+          c = cabecalho("viagens.bin")
+          if c["v"] != 2 or c["dias"] != 9:
+              sys.exit("ficheiro único inesperado")
+          print(i["de"])
           FIM
           )
           # A Vercel não publica este ramo

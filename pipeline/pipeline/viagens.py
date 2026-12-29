@@ -1,13 +1,15 @@
-"""Horários de todas as empresas para o mapa «Em movimento» e para os itinerários, num só ficheiro para o browser.
+"""Horários de todas as empresas para o mapa «Em movimento» e para os itinerários, em ficheiros pequenos para o browser.
 
 Junta os horários oficiais em GTFS dos próximos dias (Carris Metropolitana, Metro de Lisboa, Fertagus, Transtejo Soflusa, MobiCascais,
 TCB, UNIR, empresas da Madeira e do Alto Tâmega, publicados pela TML na plataforma GO; Carris; STCP) com os que o site já recolhe em
 data/transportes (CP e Metro do Porto), encosta cada percurso ao mapa e calcula os transbordos a pé pelas ruas.
 
-O resultado, viagens.bin, tem cerca de três megabytes e muda todos os dias: fica no ramo «horarios», que tem sempre um só commit
-(.github/workflows/horarios-transportes.yml), e o site lê-o por /fonte/horarios.bin (web/api/horarios.mjs).
+O resultado divide-se em partes, para cada visita só descarregar o que usa: a «base» (metro, comboios e barcos de todo o país) e uma
+parte por zona (autocarros e elétricos). Cada parte tem a rede, as viagens de cada um dos oito dias e os transbordos a pé. O índice
+(indice.json) diz que ficheiros são. Ficam no ramo «horarios», que tem sempre um só commit (.github/workflows/horarios-transportes.yml),
+e o site lê-os por /fonte/horarios/ (web/api/horarios.mjs).
 
-Corre com:  python -m pipeline.viagens --saida ../horarios/viagens.bin
+Corre com:  python -m pipeline.viagens --saida ../horarios/viagens.bin --partes ../horarios
 """
 from __future__ import annotations
 
@@ -15,9 +17,11 @@ import argparse
 import collections
 import datetime as dt
 import gzip
+import hashlib
 import json
 import math
 import re
+import shutil
 import sys
 import time
 import urllib.request
@@ -32,7 +36,7 @@ from scipy.spatial import cKDTree
 from shapely import LineString
 
 RAIZ = Path(__file__).resolve().parents[2]
-TRANSPORTES, BASE = RAIZ / "data" / "transportes", RAIZ / "web" / "public" / "em-movimento"
+TRANSPORTES, BASE = RAIZ / "data" / "transportes", RAIZ / "web" / "mapa-base"
 AGENTE = {"User-Agent": "LusometroBot/1.0 (+https://www.lusometro.pt; dados abertos)"}
 HUB = "https://go.tmlmobilidade.pt/hub/api/v1/Y4FLB/plans/gtfs"
 CARRIS = "https://gateway.carris.pt/gateway/gtfs/api/v2.8/GTFS"
@@ -383,7 +387,7 @@ def andar(livre, x0, y0, raio, dist):
 
 
 class Ruas:
-    """As quadrículas de cerca de dez metros por onde se anda a pé (web/public/em-movimento/ape-*.bin)."""
+    """As quadrículas de cerca de dez metros por onde se anda a pé (web/mapa-base/ape-*.bin)."""
 
     def __init__(self, r: str):
         b = gzip.decompress((BASE / f"ape-{r}.bin").read_bytes())
@@ -583,6 +587,8 @@ def preparar(pasta: Path, hoje: dt.date):
     viagens = [v for v in viagens if v.mascara]
     antigas, p, f = desenhos_antigos(bd, fontes, viagens, reais)
     viagens += antigas
+    # Sempre pela mesma ordem: com os mesmos horários saem ficheiros iguais, e quem já os tem não volta a descarregá-los
+    viagens.sort(key=lambda v: (INDICE[v.emp], v.linha, v.sentido, [str(p) for p in v.paragens], v.parte[0], v.codigo, v.destino, v.mascara, str(v.forma)))
     brutas = {**p, **brutas}
     formas.update(f)
     # paragens: as do metro juntam-se à estação
@@ -650,9 +656,13 @@ def preparar(pasta: Path, hoje: dt.date):
 
 
 def ler_cabecalho(ficheiro: Path) -> dict | None:
-    """O cabeçalho de um ficheiro já publicado (que dias traz e quantas viagens de cada empresa)."""
+    """O que se publicou da última vez (que dias traz e quantas viagens de cada empresa): o índice das partes ou o ficheiro único."""
     try:
-        d = gzip.decompress(ficheiro.read_bytes())
+        d = ficheiro.read_bytes()
+        if ficheiro.suffix == ".json":
+            c = json.loads(d)
+            return c if c["v"] == 3 else None
+        d = gzip.decompress(d)
         c = json.loads(d[4:4 + int.from_bytes(d[:4], "little")])
         return c if c["v"] == 2 else None
     except (OSError, ValueError, KeyError, EOFError):
@@ -682,6 +692,15 @@ def conferir(percursos, dias, anterior: dict | None = None) -> dict[str, list[in
     if len(faltam) > 3:
         raise SystemExit(f"Empresas a mais sem horário: {', '.join(faltam)}")
     return conta
+
+
+def desenhar(fino: bool, q) -> list:
+    """O desenho entre duas paragens, simplificado, em milionésimos de grau (carris) ou cem milésimos (ruas)."""
+    if q is None or len(q) < 2:
+        return []
+    x, y = plano(q[:, 0], q[:, 1])
+    w = np.array(LineString(np.c_[x, y]).simplify(.4 if fino else 2.0, preserve_topology=False).coords)
+    return np.round(np.c_[w[:, 0] / KX, w[:, 1] / 110950.0] * (1e6 if fino else 1e5)).astype(int).tolist()
 
 
 def escrever(saida: Path, dias, paragens, percursos, trocos, ape, agora: dt.datetime, anterior: dict | None = None) -> dict:
@@ -742,13 +761,7 @@ def escrever(saida: Path, dias, paragens, percursos, trocos, ape, agora: dt.date
             z(j - i), u(round(d))
     for (i, j), (fino, q) in trocos.items():
         u(i), z(j - i)
-        k = 1e6 if fino else 1e5
-        if q is None or len(q) < 2:
-            q = []
-        else:
-            x, y = plano(q[:, 0], q[:, 1])
-            w = np.array(LineString(np.c_[x, y]).simplify(.4 if fino else 2.0, preserve_topology=False).coords)
-            q = np.round(np.c_[w[:, 0] / KX, w[:, 1] / 110950.0] * k).astype(int).tolist()
+        q = desenhar(fino, q)
         u(len(q) * 2 + fino)
         a, b = round(paragens[i][1] * 1e5) * (10 if fino else 1), round(paragens[i][2] * 1e5) * (10 if fino else 1)
         for x, y in q:
@@ -762,18 +775,198 @@ def escrever(saida: Path, dias, paragens, percursos, trocos, ape, agora: dt.date
     return {"paragens": len(paragens), "percursos": len(percursos), "viagens": total, "bytes": saida.stat().st_size, "conta": cab["conta"]}
 
 
+#: O ficheiro de cada empresa. O metro, os comboios e os barcos são leves e vão à parte, para todo o país; os autocarros e os elétricos, por zona.
+PARTES = {"base": ("ML", "MP", "CP", "FT", "TT"), "lx": ("CA", "CM", "MC", "TB"), "po": ("ST", "UN"), "ma": ("HF", "CAM", "SI"), "at": ("FL",)}
+
+
+class Escritor:
+    """Números de tamanho variável: sete bits por byte."""
+
+    def __init__(self):
+        self.o = bytearray()
+
+    def u(self, v):
+        v = int(v)
+        if v < 0:
+            raise ValueError(v)
+        while v > 127:
+            self.o.append(v & 127 | 128)
+            v >>= 7
+        self.o.append(v)
+
+    def z(self, v):
+        v = int(v)
+        self.u(v * 2 if v >= 0 else -v * 2 - 1)
+
+    def fecha(self, cabecalho: dict, resto: bytes = b"") -> bytes:
+        j = json.dumps(cabecalho, ensure_ascii=False, separators=(",", ":")).encode()
+        return gzip.compress(len(j).to_bytes(4, "little") + j + len(self.o).to_bytes(4, "little") + bytes(self.o) + resto, 9, mtime=0)
+
+
+def viagens_do_dia(L, i: int) -> dict:
+    """As viagens que interessam num dia: as do próprio dia, as da véspera que passam da meia-noite e as da madrugada seguinte."""
+    v = {}
+    for t, ch, pa, m, cod, _, _ in L:
+        if m >> i & 1:
+            v[t, ch, pa, cod] = 1
+        if i and m >> (i - 1) & 1 and t + ch[-1] > 86400:
+            v[t - 86400, ch, pa, cod] = 1
+        if m >> (i + 1) & 1 and t < 21600:
+            v[t + 86400, ch, pa, cod] = 1
+    return v
+
+
+def escrever_partes(pasta: Path, dias, paragens, percursos, trocos, ape, agora: dt.datetime, anterior: dict | None = None) -> dict:
+    """Por zona, um ficheiro com a rede (paragens, percursos e desenho), um com os transbordos a pé e um com as viagens de cada dia. O índice diz quais são.
+    O nome de cada ficheiro traz a soma de verificação do conteúdo, por isso pode ficar guardado no browser enquanto não mudar."""
+    pasta.mkdir(parents=True, exist_ok=True)
+    conta = conferir(percursos, dias, anterior)
+    de = {INDICE[e]: p for p, emps in PARTES.items() for e in emps}
+    dono, ordem = {}, {p: [] for p in PARTES}
+    for parte in PARTES:
+        for (e, _, _, seq) in percursos:
+            if de[e] == parte:
+                for s in seq:
+                    if s not in dono:
+                        dono[s] = parte
+                        ordem[parte].append(s)
+                    elif dono[s] not in ("base", parte):
+                        raise SystemExit(f"Paragem de duas zonas: {paragens[s]}")
+    nb, indice = len(ordem["base"]), {}
+    for parte, S in ordem.items():
+        for k, s in enumerate(S):
+            indice[s] = k if parte == "base" else nb + k
+    # os transbordos ficam na zona de quem os usa
+    liga = {p: {} for p in PARTES}
+    for i, L in enumerate(ape):
+        for j, d in L:
+            if i in dono and j in dono:
+                p = dono[i] if dono[i] != "base" else dono[j]
+                liga[p].setdefault(indice[i], []).append((indice[j], round(d)))
+    saida, tamanhos, soma_base = {}, {}, None
+
+    def grava(nome: str, b: bytes) -> str:
+        soma = hashlib.sha256(b).hexdigest()[:10]
+        ficheiro = f"{nome}-{soma}.bin"
+        (pasta / ficheiro).write_bytes(b)
+        tamanhos[nome] = len(b)
+        return ficheiro
+
+    for parte in PARTES:
+        w, nomes, linhas = Escritor(), {}, {}
+        # Em cada linha, primeiro os percursos com mais viagens: é por essa ordem que o mapa desenha uma linha escolhida
+        meus = sorted(((k, L) for k, L in percursos.items() if de[k[0]] == parte), key=lambda x: (x[0][0], x[0][1], -len(x[1])))
+        if not meus:
+            continue  # nenhuma empresa desta zona tem horário publicado
+        a = b = 0
+        for s in ordem[parte]:
+            n, lo, la, _ = paragens[s]
+            x, y = round(lo * 1e5), round(la * 1e5)
+            w.u(nomes.setdefault(n, len(nomes))), w.z(x - a), w.z(y - b)
+            a, b = x, y
+        for (e, linha, sentido, seq), L in meus:
+            destino = collections.Counter(x[5] for x in L if x[5]).most_common(1)
+            n = titulo(destino[0][0]) if destino else paragens[seq[-1]][0]
+            w.u(linhas.setdefault((e, linha), len(linhas))), w.u(nomes.setdefault(n, len(nomes))), w.u(sentido), w.u(len(seq))
+            c = 0
+            for s in seq:
+                w.z(indice[s] - c)
+                c = indice[s]
+        pares = dict.fromkeys(ab for (_, _, _, seq), _ in meus for ab in zip(seq, seq[1:]) if ab[0] != ab[1])
+        for i, j in pares:
+            fino, q = trocos[i, j]
+            w.u(indice[i]), w.z(indice[j] - indice[i])
+            pontos = desenhar(fino, q)
+            w.u(len(pontos) * 2 + fino)
+            k = 10 if fino else 1
+            a, b = round(paragens[i][1] * 1e5) * k, round(paragens[i][2] * 1e5) * k
+            for x, y in pontos:
+                w.z(x - a), w.z(y - b)
+                a, b = x, y
+        cab = {"v": 3, "parte": parte, "base": soma_base, "nb": 0 if parte == "base" else nb, "ns": len(ordem[parte]), "np": len(meus), "ng": len(pares), "nomes": list(nomes), "linhas": [[e, x] for e, x in linhas]}
+        if parte == "lx":
+            cab["rotas"] = dict(sorted(ROTAS_CARRIS.items()))
+        rede = grava(f"{parte}-rede", w.fecha(cab))
+        soma_base = soma_base or rede
+        # Os transbordos a pé só fazem falta aos itinerários
+        w, c = Escritor(), 0
+        w.u(len(liga[parte]))
+        for i, L in sorted(liga[parte].items()):
+            w.u(i - c), w.u(len(L))
+            c = i
+            for j, d in L:
+                w.z(j - i), w.u(d)
+        a_pe = grava(f"{parte}-pe", w.fecha({"v": 3, "parte": parte, "rede": rede}))
+        por_dia = {}
+        for i in range(1, len(dias)):
+            w, codigos = Escritor(), bytearray()
+            for (e, _, _, seq), L in meus:
+                vs = sorted(viagens_do_dia(L, i), key=lambda k: (k[0], k[1][-1], k[1], k[2], k[3]))
+                w.u(len(vs))
+                if not vs:
+                    continue
+                perfis = {}
+                for t, ch, pa, _ in vs:
+                    perfis.setdefault((ch, pa), len(perfis))
+                w.u(len(perfis))
+                for ch, pa in perfis:
+                    for k in range(1, len(seq)):
+                        w.u(ch[k] - pa[k - 1]), w.u(pa[k] - ch[k])
+                c = 0
+                for t, ch, pa, cod in vs:
+                    w.z(t - c), w.u(perfis[ch, pa])
+                    c = t
+                    # o código da viagem só serve para as posições em direto: hoje e amanhã chegam
+                    if i < 3 and EMPRESAS[e][0] in COM_CODIGO:
+                        codigos += cod.to_bytes(3, "little")
+            d = dias[i].isoformat()
+            por_dia[d] = grava(f"{parte}-{d}", w.fecha({"v": 3, "parte": parte, "rede": rede, "dia": d, "codigo": sorted(INDICE[e] for e in COM_CODIGO & set(PARTES[parte])) if i < 3 else []}, bytes(codigos)))
+        lon, lat = [paragens[s][1] for s in ordem[parte]], [paragens[s][2] for s in ordem[parte]]
+        saida[parte] = {"rede": rede, "pe": a_pe, "dias": por_dia, "area": [round(min(lon), 3), round(min(lat), 3), round(max(lon), 3), round(max(lat), 3)], "linhas": [[e, x] for e, x in linhas]}
+    ind = {"v": 3, "gerado": agora.strftime("%Y-%m-%dT%H:%M:%SZ"), "de": dias[1].isoformat(), "dias": len(dias) - 1, "emp": [e for e, _ in EMPRESAS], "conta": {e: n[1:] for e, n in conta.items()}, "partes": saida}
+    (pasta / "indice.json").write_text(json.dumps(ind, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return tamanhos
+
+
+NOME_DA_PARTE = re.compile(r"(base|lx|po|ma|at)-(rede|pe|\d{4}-\d{2}-\d{2})-[0-9a-f]{10}\.bin")
+
+
+def partes_do_indice(ind: dict) -> set[str]:
+    nomes = {f for p in ind["partes"].values() for f in (p["rede"], p["pe"], *p["dias"].values())}
+    if estranhos := [f for f in nomes if not NOME_DA_PARTE.fullmatch(f)]:
+        raise ValueError(f"nomes inesperados no índice: {estranhos}")
+    return nomes
+
+
+def manter_anteriores(pasta: Path, publicado: Path) -> int:
+    """Junta às partes novas as da publicação anterior: quem tem a página aberta, ou o índice ainda guardado, continua a encontrá-las."""
+    ind = ler_cabecalho(publicado / "indice.json")
+    n = 0
+    for f in sorted(partes_do_indice(ind)) if ind else []:
+        if not (pasta / f).exists() and (publicado / f).is_file():
+            shutil.copyfile(publicado / f, pasta / f)
+            n += 1
+    return n
+
+
 def main() -> None:
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument("--saida", type=Path, required=True)
+    a.add_argument("--partes", type=Path, help="pasta para os ficheiros por zona e por dia")
     a.add_argument("--pasta", type=Path, default=Path("/tmp/viagens"), help="onde ficam os ficheiros recolhidos")
     a.add_argument("--dia", type=dt.date.fromisoformat, help="primeiro dia (por omissão, hoje em Lisboa)")
-    a.add_argument("--anterior", type=Path, help="o ficheiro publicado, para distinguir uma recolha incompleta de um calendário que acabou")
+    a.add_argument("--anterior", type=Path, help="a pasta com o que está publicado, para distinguir uma recolha incompleta de um calendário que acabou")
     x = a.parse_args()
     agora = dt.datetime.now(dt.timezone.utc)
     from zoneinfo import ZoneInfo
 
     dados = preparar(x.pasta, x.dia or agora.astimezone(ZoneInfo("Europe/Lisbon")).date())
-    print(json.dumps(escrever(x.saida, *dados, agora, ler_cabecalho(x.anterior) if x.anterior else None), ensure_ascii=False))
+    anterior = (ler_cabecalho(x.anterior / "indice.json") or ler_cabecalho(x.anterior / "viagens.bin")) if x.anterior else None
+    print(json.dumps(escrever(x.saida, *dados, agora, anterior), ensure_ascii=False))
+    if x.partes:
+        print(json.dumps(escrever_partes(x.partes, *dados, agora, anterior), ensure_ascii=False))
+        if x.anterior:
+            print(f"Partes da publicação anterior que continuam disponíveis: {manter_anteriores(x.partes, x.anterior)}")
 
 
 if __name__ == "__main__":
