@@ -18,6 +18,16 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 30 de dezembro de 2026: metros da União Europeia e Defesa
+
+- Página nova, `/metros-da-europa` (prefixo `me-`): 40 redes em 17 países, com a extensão, as estações, as linhas, os passageiros e o ano de abertura (`data/transportes/metros.json`, cada número com a
+  ligação para a empresa ou entidade pública que o publica; o que não está publicado fica com um traço). Não entram as redes que circulam na rua com os carros. Os desenhos (`web/public/mapas/metros.json`)
+  são do OpenStreetMap, todos na mesma escala, e fazem-se com `web/scripts/preparar-metros.py`; o comprimento medido neles só serve para ordenar a galeria e para conferir os números oficiais.
+- Página nova, `/defesa` (prefixo `df-`; `web/lib/defesa.ts`, `web/components/defesa/`): 43 meios desenhados à escala (`silhuetas.ts`, em metros), militares, forças no estrangeiro, horas de voo, Lei de
+  Programação Militar, compras, transferências de armas declaradas à ONU (2006 a 2025) e quantidades declaradas até 2015. A Força Aérea e o Exército não publicam quantas unidades têm de cada modelo:
+  a página di-lo e não dá números. O `marinha.pt` recusa os pedidos do robô; as fichas dos navios foram lidas à mão. Rever todos os anos, com os relatórios de atividades e a edição nova das FND.
+- Radar de navios: não se fez. Em dezembro de 2026 não há posições de navios em direto que sejam gratuitas e que se possam publicar (o aisstream.io fecha a 31 de dezembro; os outros são pagos ou proíbem mostrá-las).
+
 ## 30 de dezembro de 2026: espaço aéreo, horas nas paragens e páginas mais leves
 
 - Página nova, `/espaco-aereo`: os aviões no ar nas duas regiões de informação de voo portuguesas, em direto, num mapa e num corte de perfil com o relevo; e os voos por dia desde 2013. As posições vêm do

@@ -30,6 +30,8 @@ import { dadosRegioes } from "../regioesUE";
 import type { Frequencia } from "../tipos";
 import { n0 } from "./comum";
 import { porExtenso } from "@/lib/euros";
+import { escrito, lugar, ordenadas, type Rede } from "@/lib/metros";
+import { HORAS_TOTAL, RAMOS } from "@/lib/defesa";
 
 const CINZA_REFERENCIA = "#8d9893";
 
@@ -330,5 +332,30 @@ export function cartaoEspacoAereo(d: { inicio: string; fim: string; lisboa: numb
     endereco: "lusometro.pt/espaco-aereo",
     ficheiro: `espaco-aereo-${d.fim.slice(0, 7)}`,
     visual: { tipo: "barras", coluna: "Voos no dia com mais voos", itens: itens.map(({ nome, valor, texto }) => ({ nome, valor, texto })) },
+  };
+}
+
+/** Os metros da União Europeia: as seis redes mais extensas e as duas portuguesas. */
+export function cartaoMetros(redes: Rede[]): CartaoPartilha {
+  const ordem = ordenadas(redes, "km"), escolhidas = [...ordem.slice(0, 6), ...ordem.slice(6).filter((r) => r.pais === "PT")];
+  return {
+    titulo: "Extensão das redes de metro",
+    subtitulo: `As seis redes mais extensas da União Europeia, Porto (${lugar(redes, "porto", "km")}.ª) e Lisboa (${lugar(redes, "lisboa", "km")}.ª), em quilómetros.`,
+    fonte: "Fonte: empresas de metro",
+    endereco: "lusometro.pt/metros-da-europa",
+    ficheiro: "metros-da-uniao-europeia",
+    visual: { tipo: "barras", coluna: "Quilómetros", itens: escolhidas.map((r) => ({ nome: r.cidade, valor: r.km!, texto: escrito(r, "km") })) },
+  };
+}
+
+export function cartaoDefesa(): CartaoPartilha {
+  const n = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 0 });
+  return {
+    titulo: "Militares de cada ramo das Forças Armadas",
+    subtitulo: `Em 2025. No mesmo ano, a Força Aérea voou ${n(HORAS_TOTAL.realizadas)} horas.`,
+    fonte: "Fonte: Exército, Marinha e Força Aérea",
+    endereco: "lusometro.pt/defesa",
+    ficheiro: "militares-por-ramo",
+    visual: { tipo: "barras", coluna: "Militares", itens: (["terra", "mar", "ar"] as const).map((r) => ({ nome: RAMOS[r].nome, valor: RAMOS[r].militares, texto: n(RAMOS[r].militares) })) },
   };
 }

@@ -107,10 +107,11 @@ export function areas(): Area[] {
           { href: "/meios-de-pagamento", nome: "Meios de pagamento", icone: "meios-de-pagamento", resumo: "Compras com cartão, levantamentos, transferências e débitos diretos, por mês." },
           { href: "/jogo-online", nome: "Jogo online", icone: "jogo-online", resumo: "Valor apostado, perdas dos jogadores, imposto e contas autoexcluídas, por trimestre." },
         ] },
-        { titulo: "Justiça e segurança", itens: [
+        { titulo: "Justiça, segurança e defesa", itens: [
           { href: "/crime", nome: "Criminalidade", icone: "crime", resumo: "Crimes registados em cada concelho, vítimas, condenados e reclusos." },
           { href: "/bombeiros", nome: "Bombeiros", icone: "bombeiros", resumo: "Bombeiros e corpos de bombeiros em cada concelho, serviços prestados e contas das associações." },
           { href: "/tribunais", nome: "Tribunais", icone: "tribunais", resumo: "Processos pendentes, duração média em cada comarca e magistrados e funcionários." },
+          { href: "/defesa", nome: "Defesa", icone: "defesa", resumo: "Aeronaves, navios, viaturas e armas das Forças Armadas, militares no estrangeiro e investimento até 2034." },
           { href: "/acidentes-na-estrada", nome: "Acidentes rodoviários", icone: "acidentes-na-estrada", resumo: "Vítimas por hora, dia da semana e concelho, e comparação com a União Europeia." },
         ] },
         { titulo: "Cultura e desporto", itens: [
@@ -256,6 +257,7 @@ export function areas(): Area[] {
           { href: "/europa/regioes", nome: "Regiões portuguesas na Europa", icone: "regioes-ue", resumo: "Comparação das regiões portuguesas com as restantes regiões da União Europeia." },
           { href: "/precos-na-europa", nome: "Preços na Europa", icone: "precos-na-europa", resumo: "Nível de preços de cada país europeu, por tipo de produto e serviço." },
           { href: "/europa/orcamento", nome: "Orçamento da União Europeia", icone: "orcamento-ue", resumo: "Contribuição de cada país para o orçamento da União Europeia e fundos recebidos." },
+          { href: "/metros-da-europa", nome: "Metros da União Europeia", icone: "metros-da-europa", resumo: "Extensão, estações e passageiros das 40 redes de metro, desenhadas na mesma escala." },
           { href: "/edificios-da-uniao", nome: "Sedes das instituições europeias", icone: "edificios-da-uniao", resumo: "Maquetes em 3D dos sete edifícios, funções de cada instituição e quem as dirige." },
         ] },
         { titulo: "No mundo", itens: [

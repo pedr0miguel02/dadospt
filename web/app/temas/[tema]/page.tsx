@@ -64,14 +64,14 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
   "comercio-externo": [{ href: "/comercio-com-o-mundo", nome: "Comércio internacional" }, { href: "/do-campo-a-mesa", nome: "Produção e consumo de alimentos" }],
   habitacao: [{ href: "/habitacao", nome: "Mercado da habitação" }],
   "cultura-e-desporto": [{ href: "/historia-de-portugal", nome: "História de Portugal" }, { href: "/cinema", nome: "Cinema" }, { href: "/desporto", nome: "Desporto" }, { href: "/cultura", nome: "Museus, espetáculos e livros" }],
-  "justica-e-seguranca": [{ href: "/crime", nome: "Criminalidade" }, { href: "/tribunais", nome: "Tribunais" }, { href: "/bombeiros", nome: "Bombeiros" }],
+  "justica-e-seguranca": [{ href: "/crime", nome: "Criminalidade" }, { href: "/tribunais", nome: "Tribunais" }, { href: "/bombeiros", nome: "Bombeiros" }, { href: "/defesa", nome: "Defesa" }],
   saude: [{ href: "/habitos-de-saude", nome: "Hábitos de saúde" }, { href: "/hospitais", nome: "Hospitais do SNS" }, { href: "/listas-de-espera", nome: "Listas de espera" }, { href: "/urgencias", nome: "Urgências hospitalares" }, { href: "/emergencia-medica", nome: "Emergência médica" }, { href: "/internamentos", nome: "Internamentos" }, { href: "/medicamentos", nome: "Medicamentos" }, { href: "/ensaios-clinicos", nome: "Ensaios clínicos" }, { href: "/causas-de-morte", nome: "Mortalidade" }, { href: "/alertas-alimentares", nome: "Alertas alimentares" }],
   "financas-publicas": [{ href: "/contas-do-estado", nome: "Contas do Estado" }, { href: "/empresas-do-estado", nome: "Empresas do Estado" }, { href: "/orcamento", nome: "Orçamento do Estado" }, { href: "/apoios-publicos", nome: "Apoios públicos" }, { href: "/patrimonio-doado", nome: "Património público doado" }, { href: "/tribunal-de-contas", nome: "Tribunal de Contas" }, { href: "/beneficios-fiscais", nome: "Benefícios fiscais" }],
   educacao: [{ href: "/pisa", nome: "Resultados do PISA" }, { href: "/escolas", nome: "Escolas" }, { href: "/cursos-superiores", nome: "Cursos superiores" }],
   turismo: [{ href: "/turismo", nome: "Turistas e dormidas" }, { href: "/alojamento-local", nome: "Alojamento local" }],
   empresas: [{ href: "/empresas", nome: "Criação e dissolução de empresas" }, { href: "/empresas-do-estado", nome: "Empresas do Estado" }],
   "banca-e-credito": [{ href: "/meios-de-pagamento", nome: "Meios de pagamento" }, { href: "/habitacao", nome: "Mercado da habitação" }],
-  transportes: [{ href: "/voos", nome: "Voos e aeroportos" }, { href: "/acidentes-na-estrada", nome: "Acidentes rodoviários" }, { href: "/transportes", nome: "Mapa dos transportes" }, { href: "/em-movimento", nome: "Em movimento" }, { href: "/espaco-aereo", nome: "Espaço aéreo" }],
+  transportes: [{ href: "/voos", nome: "Voos e aeroportos" }, { href: "/acidentes-na-estrada", nome: "Acidentes rodoviários" }, { href: "/transportes", nome: "Mapa dos transportes" }, { href: "/em-movimento", nome: "Em movimento" }, { href: "/espaco-aereo", nome: "Espaço aéreo" }, { href: "/metros-da-europa", nome: "Metros da União Europeia" }],
 };
 
 export default async function PaginaTema({ params }: Params) {
