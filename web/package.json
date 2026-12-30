@@ -8,7 +8,7 @@
     "build": "node scripts/mapa-base.mjs && node scripts/icones.mjs && next build && node scripts/indice-propostas.mjs && node scripts/depois-da-compilacao.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --test testes/api.test.mjs testes/icones.test.mjs testes/espaco-aereo.test.mjs testes/navios.test.mjs testes/metros.test.mjs testes/defesa.test.mjs testes/procura.test.mjs testes/listas.test.mjs testes/luz.test.mjs testes/fichas.test.mjs testes/alertas.test.mjs testes/unidades.test.mjs testes/formato.test.mjs testes/movimento.test.mjs testes/medalhas.test.mjs testes/comunicacao-social.test.mjs testes/endereco.test.mjs testes/transportes.test.mjs testes/eixos.test.mjs testes/recarregar.test.mjs testes/ritmo-ine.test.mjs testes/territorio.test.mjs testes/em-movimento.test.mjs"
+    "test": "node --test testes/api.test.mjs testes/icones.test.mjs testes/espaco-aereo.test.mjs testes/metros.test.mjs testes/defesa.test.mjs testes/procura.test.mjs testes/listas.test.mjs testes/luz.test.mjs testes/fichas.test.mjs testes/alertas.test.mjs testes/unidades.test.mjs testes/formato.test.mjs testes/movimento.test.mjs testes/medalhas.test.mjs testes/comunicacao-social.test.mjs testes/endereco.test.mjs testes/transportes.test.mjs testes/eixos.test.mjs testes/recarregar.test.mjs testes/ritmo-ine.test.mjs testes/territorio.test.mjs testes/em-movimento.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/google-sans-flex": "^5.3.5",

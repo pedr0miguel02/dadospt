@@ -18,21 +18,6 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
-## 30 de dezembro de 2026: página dos navios
-
-- `/navios`: embarcações em direto, navios nos portos e rotas do ano. Três fontes, cada uma na sua secção.
-- **Em direto** (`web/api/navios.mjs`, `components/navios/`): Open Waters AIS, sem chave, um pedido de 30 em 30 segundos, com o mapa de fundo de «Em movimento». Só passam as posições dos recetores de voluntários
-  (`deVoluntario` em `web/lib/navios.mjs`, ODbL 1.0): as do AISHub e do aisstream.io, que a rede também mostra, não podem ser publicadas por terceiros. Em dezembro de 2026 há recetores em Algés, Cascais e na Madeira;
-  no resto da costa e nos Açores não se vê nada, e a página di-lo. Quando houver mais recetores, aparecem sozinhos. O uso é gratuito enquanto o site não tiver receitas (os donativos não contam).
-- **Nos portos** (`web/api/portos.mjs`): serviço público do site do Porto de Lisboa (navios em porto e chegadas a 14 dias) e página de movimento dos Portos da Madeira (Funchal, Caniçal e Porto Santo), guardados dez minutos.
-  Os contactos dos agentes não saem da função. Leixões, Sines, Setúbal, Algarve e Açores não publicam a lista de navios de forma legível (ou só com registo na Janela Única Logística); Aveiro e Figueira da Foz não responderam.
-  Em Lisboa os navios estão desenhados à escala do comprimento registado (`Perfil.tsx`), com a forma do tipo de navio.
-- **Rotas do ano**: densidade de rotas da EMSA (EMODnet, CC BY 4.0), 2025, seis imagens feitas por `web/scripts/preparar-rotas-mar.py`. O valor é o número de vezes que os percursos atravessaram cada quilómetro quadrado, e não o número
-  de navios. Refazer em fevereiro de cada ano, com `--ano`.
-- **Fotografias**: Wikidata (número IMO) e Wikimedia Commons, só licenças livres com autor. `pipeline/pipeline/fotos_navios.py` junta-as uma vez por mês no ramo `fotos-navios` (`.github/workflows/fotos-navios.yml`), porque o Wikimedia
-  limita os pedidos seguidos; `web/api/navio.mjs` lê o ramo quando alguém escolhe um navio.
-- O nome dos portos de destino vem de `web/lib/portosMundo.mjs` (UN/LOCODE, só os lugares com porto).
-
 ## 30 de dezembro de 2026: espaço aéreo com partida, chegada e fotografia
 
 - Ao escolher um avião aparecem a partida, a chegada, o caminho que falta e uma fotografia. Os aviões não emitem de onde vêm nem para onde vão: `pipeline/pipeline/rotas_voos.py` lê todos os dias o
@@ -52,7 +37,7 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - Página nova, `/defesa` (prefixo `df-`; `web/lib/defesa.ts`, `web/components/defesa/`): 43 meios desenhados à escala (`silhuetas.ts`, em metros), militares, forças no estrangeiro, horas de voo, Lei de
   Programação Militar, compras, transferências de armas declaradas à ONU (2006 a 2025) e quantidades declaradas até 2015. A Força Aérea e o Exército não publicam quantas unidades têm de cada modelo:
   a página di-lo e não dá números. O `marinha.pt` recusa os pedidos do robô; as fichas dos navios foram lidas à mão. Rever todos os anos, com os relatórios de atividades e a edição nova das FND.
-- Radar de navios: ver a página `/navios`, mais acima.
+- Radar de navios: a página `/navios` esteve publicada na manhã de 30 de dezembro de 2026 e foi retirada. As posições em direto que são gratuitas e se podem publicar (recetores de voluntários da Open Waters AIS) só cobriam Lisboa, Cascais e a Madeira, e não o mar português. O código está no commit ff73b80f4.
 
 ## 30 de dezembro de 2026: espaço aéreo, horas nas paragens e páginas mais leves
 
