@@ -68,7 +68,7 @@ def feriado(d: dt.date) -> bool:
 
 # ---------- nomes ----------
 SIGLAS = {"IPO", "ISEP", "FEUP", "CTT", "EDP", "GNR", "PSP", "RTP", "ISCAP", "FEP", "FCUP", "FLUP", "USF", "UCSP", "EB", "ES", "BCG", "IMTT", "APDL", "CPN", "CMM", "AKI", "IKEA", "II", "III", "IV", "VI", "VII", "XXI", "XX",
-          "XXIII", "SEA", "CP", "AEP", "SRR"}
+          "XXIII", "SEA", "CP", "AEP", "SRR", "ISMAI", "ISPA", "ESAN", "CESPU", "TUAZ", "SDR", "SMTCB"}
 LIGACOES = {"DA", "DE", "DO", "DAS", "DOS", "E", "À", "AO"}
 
 
@@ -120,8 +120,16 @@ def obter(url: str, destino: Path, minimo: int) -> Path:
 
 
 def endereco_stcp() -> str:
-    with urllib.request.urlopen(urllib.request.Request(STCP, headers=AGENTE), timeout=60) as r:
-        recursos = json.load(r)["result"]["resources"]
+    for tentativa in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(STCP, headers=AGENTE), timeout=60) as r:
+                recursos = json.load(r)["result"]["resources"]
+            break
+        except (OSError, ValueError, KeyError) as erro:
+            if tentativa == 3:
+                raise SystemExit(f"Não foi possível obter {STCP}: {erro}") from erro
+            print(f"{STCP}: {erro}", file=sys.stderr)
+            time.sleep(30 * (tentativa + 1))
     gtfs = [x for x in recursos if "gtfs" in x["name"].lower() and x["url"].startswith("https://dadosabertos.cm-porto.pt/")]
     return max(gtfs, key=lambda x: x.get("created") or x.get("last_modified") or "")["url"]
 
@@ -156,6 +164,39 @@ class Viagem:
 
 #: Carris: as posições em direto trazem o número interno da linha (o início de route_id: 199), não o que está escrito no autocarro (736)
 ROTAS_CARRIS: dict[str, str] = {}
+
+
+def nome_do_destino(s: str, emp: str) -> str:
+    """O destino que a empresa dá à viagem, limpo: a barra que separa o destino do percurso («Funchal|VIA RAPIDA») passa a texto e, nas duas
+    empresas que misturam palavras em maiúsculas («11 Esc. ALFREDO DA SILVA», «CAMBEDO (Chaves)»), essas palavras passam a minúsculas."""
+    s = titulo(s).replace("VIA RAPIDA", "Via Rápida").replace("VIA RÁPIDA", "Via Rápida").replace("Via Rapida", "Via Rápida").replace("Larnja", "Laranja")
+    if emp == "TB":
+        s = re.sub(r"^\d{1,3} (?=[^\W\d_])", "", s)  # o número é o da linha, que já aparece ao lado
+    if emp in ("TB", "FL"):
+        s = re.sub(r"[^\W\d_]{2,}", lambda m: m[0] if m[0] in SIGLAS or not m[0].isupper() else m[0].lower() if m.start() and m[0] in LIGACOES | {"VIA"} else m[0].capitalize(), s)
+        s = s.replace("STº", "Stº")
+    if m := re.fullmatch(r"([^|]+?)\s*\|\s*([^|]+)", s):
+        a, b = m.groups()
+        if a.startswith(("Circular", "Circuito")):
+            s = f"{a}: {b}"
+        elif b.startswith("Via Rápida"):
+            s = f"{a} pela {b}"
+        elif re.match(r"(?i:via|por|pela|pelo) ", b):
+            s = f"{a} {b[0].lower()}{b[1:]}"
+        else:
+            s = f"{a}, {b}" if "(" in b else f"{a} ({b[0].lower() + b[1:] if b.startswith('Circular') else b})"
+    return re.sub(r"(?<=[ (])(?:Via(?! Rápida)|Até)(?= )", lambda m: m[0].lower(), s)
+
+
+def barco_circular(seq: tuple, nomes: list[str]) -> str:
+    """O destino de um barco. A Transtejo Soflusa escreve «P.Brandão > Belém» (as paragens seguintes), que se lê mal; fica a última paragem ou,
+    nas viagens que passam mais do que uma vez pelo mesmo cais, as paragens do circuito."""
+    if len(set(seq)) == len(seq):
+        return nomes[-1]
+    voltas = list(dict.fromkeys(nomes))
+    if seq[0] == seq[-1] and seq.count(seq[0]) == 2:
+        voltas = voltas[1:]
+    return "Circular por " + (", ".join(voltas[:-1]) + " e " if len(voltas) > 1 else "") + voltas[-1]
 
 
 def ler_gtfs(bd: duckdb.DuckDBPyConnection, nome: str, d: Path, dias: list[dt.date]):
@@ -221,6 +262,29 @@ def mascara_do_site(d: dict, dias: list[dt.date]) -> list[int]:
         v = int(m, 16)
         saida.append(sum(1 << i for i, dia in enumerate(dias) if 0 <= (dia - de).days < n and v >> (dia - de).days & 1))
     return saida
+
+
+def sem_paragens_impossiveis(viagens: list, onde: dict) -> int:
+    """Tira das viagens as paragens que estão noutro ponto do país: um código trocado no horário da empresa põe, por exemplo, uma paragem de
+    Sacavém no meio de uma linha de Setúbal, a 37 quilómetros e a um minuto da anterior. Fica a viagem, sem essa paragem. Só contam as que ficam
+    a mais de cinco quilómetros da anterior e da seguinte e a que nenhum autocarro chegaria a tempo."""
+    fora, vistas = {}, {}
+    for v in viagens:
+        if v.emp in ("ML", "MP", "CP", "FT", "TT") or len(v.paragens) < 4:
+            continue
+        ch = tuple(v.paragens)
+        if ch not in vistas:
+            x, y = plano([onde[p][1] for p in ch], [onde[p][2] for p in ch])
+            vistas[ch] = np.hypot(np.diff(x), np.diff(y))
+        d = vistas[ch]
+        maus = {i for i in range(1, len(ch) - 1) if min(d[i - 1], d[i]) > 5_000 and d[i - 1] / max(60, v.chega[i] - v.parte[i - 1]) > 40 and d[i] / max(60, v.chega[i + 1] - v.parte[i]) > 40}
+        if maus:
+            for i in maus:
+                fora[v.emp, v.linha, ch[i]] = onde[ch[i]][0]
+            v.paragens, v.chega, v.parte = ([x for i, x in enumerate(L) if i not in maus] for L in (v.paragens, v.chega, v.parte))
+    for (e, linha, _), nome in sorted(fora.items(), key=str):
+        print(f"{e} {linha}: a paragem «{nome}» está noutro ponto do país; fica de fora desta linha", flush=True)
+    return len(fora)
 
 
 # ---------- geometria ----------
@@ -455,6 +519,51 @@ def transbordos(paragens, serve, maximo=620):
 
 
 # ---------- junção ----------
+SITES_OFICIAIS = ("metrolisboa.pt", "metrodoporto.pt", "cp.pt", "fertagus.pt", "ttsl.pt", "carris.pt", "carrismetropolitana.pt", "mobicascais.pt", "tcbarreiro.pt", "stcp.pt", "unirmobilidade.pt", "horariosdofunchal.pt", "siga.madeira.gov.pt", "madeira.gov.pt")
+
+
+def ler_greves(ficheiro: Path) -> list[dict]:
+    """As greves anunciadas (data/transportes/greves.json), com as datas em segundos. Cada uma tem de citar o aviso oficial da empresa."""
+    if not ficheiro.exists():
+        return []
+    from urllib.parse import urlparse
+    from zoneinfo import ZoneInfo
+
+    def seg(t: str) -> int:
+        return int(dt.datetime.fromisoformat(t).replace(tzinfo=ZoneInfo("Europe/Lisbon")).timestamp())
+
+    saida = []
+    for g in json.loads(ficheiro.read_text(encoding="utf-8"))["greves"]:
+        sitio = (urlparse(g["fonte"]).hostname or "").removeprefix("www.")
+        a, b = map(seg, g["aviso"])
+        if g["empresa"] not in INDICE or sitio not in SITES_OFICIAIS or not a < b or not g["titulo"] or not g["texto"]:
+            raise ValueError(f"greve mal preenchida: {g['titulo']!r}")
+        fora = [[seg(x), seg(y)] for x, y in g["sem_horario"]]
+        if any(not a <= x < y <= b for x, y in fora):
+            raise ValueError(f"período sem horário fora do aviso: {g['titulo']!r}")
+        saida.append({"e": g["empresa"], "a": a, "b": b, "t": g["titulo"], "d": g["texto"], "i": g["itinerarios"], "u": g["fonte"], "fora": fora})
+    return saida
+
+
+def tirar_greves(viagens: list, dias: list[dt.date], greves: list[dict]) -> int:
+    """Nos períodos em que o horário não se aplica por causa de uma greve, as viagens dessa empresa saem do dia: mostrá-las seria inventar metros
+    e comboios que não circulam."""
+    from zoneinfo import ZoneInfo
+
+    n = 0
+    for g in greves:
+        for a, b in g["fora"]:
+            for i, d in enumerate(dias):
+                zero = dt.datetime(d.year, d.month, d.day, tzinfo=ZoneInfo("Europe/Lisbon")).timestamp()
+                if b <= zero or a >= zero + 30 * 3600:
+                    continue
+                for v in viagens:
+                    if v.emp == g["e"] and v.mascara >> i & 1 and a <= zero + v.parte[0] < b:
+                        v.mascara &= ~(1 << i)
+                        n += 1
+    return n
+
+
 def dias_de_comparacao(dias: list[dt.date]) -> list[dt.date]:
     """Para cada feriado que calha num dia útil, o mesmo dia da semana mais próximo que não é feriado."""
     saida = []
@@ -578,18 +687,28 @@ def preparar(pasta: Path, hoje: dt.date):
         uteis = [k for k, x in enumerate(dias) if x.weekday() < 5 and not feriado(x)]
         for e, _ in EMPRESAS:
             if i < DIAS and (n := quantas(e, i)) and n in {quantas(e, k) for k in uteis}:
+                if e == "MP" and (domingo := next((k for k, x in enumerate(dias[:DIAS]) if x.weekday() == 6), None)) is not None:
+                    # A Metro do Porto tem um só horário para domingos e feriados (avisos de 31-12-2025 e 27-11-2026)
+                    print(f"{e}: {d} é feriado e o horário é o de um dia útil; fica o de domingos e feriados", flush=True)
+                    for v in viagens:
+                        if v.emp == e:
+                            v.mascara = v.mascara & ~(1 << i) | (v.mascara >> domingo & 1) << i
+                    continue
                 print(f"{e}: {d} é feriado e o horário é o de um dia útil; fica sem horário nesse dia", flush=True)
                 for v in viagens:
                     if v.emp == e:
                         v.mascara &= ~(1 << i)
     for v in viagens:
         v.mascara &= todos
+    if n := tirar_greves(viagens, dias, ler_greves(TRANSPORTES / "greves.json")):
+        print(f"Greves: {n} viagens ficam de fora", flush=True)
     viagens = [v for v in viagens if v.mascara]
     antigas, p, f = desenhos_antigos(bd, fontes, viagens, reais)
     viagens += antigas
     # Sempre pela mesma ordem: com os mesmos horários saem ficheiros iguais, e quem já os tem não volta a descarregá-los
     viagens.sort(key=lambda v: (INDICE[v.emp], v.linha, v.sentido, [str(p) for p in v.paragens], v.parte[0], v.codigo, v.destino, v.mascara, str(v.forma)))
     brutas = {**p, **brutas}
+    sem_paragens_impossiveis(viagens, brutas)
     formas.update(f)
     # paragens: as do metro juntam-se à estação
     indice, paragens, chaves = {}, [], {}
@@ -643,10 +762,16 @@ def preparar(pasta: Path, hoje: dt.date):
         t = np.unique(np.r_[d, np.arange(0, d[-1], 20.0)])
         px, py = np.interp(t, d, x), np.interp(t, d, y)
         sx, sy = plano([paragens[i][1] for i in seq], [paragens[i][2] for i in seq])
-        r = alinhar(np.asarray(sx, float), np.asarray(sy, float), px, py)
+        sx, sy = np.asarray(sx, float), np.asarray(sy, float)
+        r = alinhar(sx, sy, px, py)
+        # Há desenhos oficiais que não entram na aldeia onde o horário manda parar (no Alto Tâmega, a mais de dois quilómetros). O percurso vai
+        # então até à paragem e volta; sem isto, o autocarro parava no meio da estrada.
+        longe = np.hypot(sx - px[r], sy - py[r]) > 150
         for i, ab in enumerate(zip(seq, seq[1:])):
             if ab not in trocos and ab[0] != ab[1]:
-                trocos[ab] = (False, np.c_[px[r[i]:r[i + 1] + 1] / KX, py[r[i]:r[i + 1] + 1] / 110950.0])
+                q = np.c_[px[r[i]:r[i + 1] + 1], py[r[i]:r[i + 1] + 1]]
+                q = np.concatenate([[[sx[i], sy[i]]]] * bool(longe[i]) + [q] + [[[sx[i + 1], sy[i + 1]]]] * bool(longe[i + 1]))
+                trocos[ab] = (False, q / [KX, 110950.0])
     serve = collections.defaultdict(set)
     for z, ((_, _, _, seq), L) in enumerate(percursos.items()):
         if any(x[3] for x in L):
@@ -788,7 +913,7 @@ def escrever(pasta: Path, dias, paragens, percursos, trocos, ape, agora: dt.date
             a, b = x, y
         for (e, linha, sentido, seq), L in meus:
             destino = collections.Counter(x[5] for x in L if x[5]).most_common(1)
-            n = titulo(destino[0][0]) if destino else paragens[seq[-1]][0]
+            n = barco_circular(seq, [paragens[i][0] for i in seq]) if EMPRESAS[e][0] == "TT" else nome_do_destino(destino[0][0], EMPRESAS[e][0]) if destino else paragens[seq[-1]][0]
             w.u(linhas.setdefault((e, linha), len(linhas))), w.u(nomes.setdefault(n, len(nomes))), w.u(sentido), w.u(len(seq))
             c = 0
             for s in seq:
@@ -845,7 +970,7 @@ def escrever(pasta: Path, dias, paragens, percursos, trocos, ape, agora: dt.date
             por_dia[d] = grava(f"{parte}-{d}", w.fecha({"v": 3, "parte": parte, "rede": rede, "dia": d, "codigo": sorted(INDICE[e] for e in COM_CODIGO & set(PARTES[parte])) if i < 3 else []}, bytes(codigos)))
         lon, lat = [paragens[s][1] for s in ordem[parte]], [paragens[s][2] for s in ordem[parte]]
         saida[parte] = {"rede": rede, "pe": a_pe, "dias": por_dia, "area": [round(min(lon), 3), round(min(lat), 3), round(max(lon), 3), round(max(lat), 3)], "linhas": [[e, x] for e, x in linhas]}
-    ind = {"v": 3, "gerado": agora.strftime("%Y-%m-%dT%H:%M:%SZ"), "de": dias[1].isoformat(), "dias": len(dias) - 1, "emp": [e for e, _ in EMPRESAS], "conta": {e: n[1:] for e, n in conta.items()}, "partes": saida}
+    ind = {"v": 3, "gerado": agora.strftime("%Y-%m-%dT%H:%M:%SZ"), "de": dias[1].isoformat(), "dias": len(dias) - 1, "emp": [e for e, _ in EMPRESAS], "conta": {e: n[1:] for e, n in conta.items()}, "greves": [g for g in ler_greves(TRANSPORTES / "greves.json") if g["b"] > agora.timestamp()], "partes": saida}
     (pasta / "indice.json").write_text(json.dumps(ind, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return tamanhos
 

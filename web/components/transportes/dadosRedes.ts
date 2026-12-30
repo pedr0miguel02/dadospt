@@ -1,7 +1,7 @@
 /** Carrega as redes do mapa e prepara-as para desenhar: traçados em Path2D, caixas, caminhos entre estações e horários. */
 import {
   descodificarTraco,
-  type ClasseEstrada, type Estrada, type Horario, type HorarioComboios, type HorarioMetro, type MapaEstradas, type MapaFerrovia, type MapaPais, type Percurso, type RedeMetro, type TrocoPortagem,
+  type ClasseEstrada, type Estrada, type Horario, type HorarioComboios, type HorarioMetro, type MapaEstradas, type MapaFerrovia, type MapaPais, type Percurso, type PracaMapa, type RadarMapa, type RedeMetro, type TrocoPortagem,
 } from "@/lib/transportesTipos";
 
 export interface Caixa { x0: number; y0: number; x1: number; y1: number }
@@ -65,6 +65,8 @@ export interface Dados {
   ilhas: { larga: Path2D; outra: Path2D };
   portagens: Portagem[];
   desenhoPortagens: Path2D;
+  radares: RadarMapa[];
+  pracas: PracaMapa[];
   linhas: { nome: string; km: number; estacoes: number[]; caixa: Caixa; tracos: Traco[]; passageiros: boolean }[];
   ferrovia: MapaFerrovia;
   trocos: Traco[];
@@ -88,6 +90,7 @@ export async function carregarMapa(): Promise<Dados> {
     vias, juntas, percursos: est.percursos.map((p) => ({ p, outros: tracos(p.o[0]), ligacoes: tracos(p.o[1]), detalhe: null })),
     ilhas: { larga: unir(tracos(est.ilhas.larga)), outra: unir(tracos(est.ilhas.outra)) },
     portagens, desenhoPortagens: unir(portagens.flatMap((p) => (p.traco ? [p.traco] : []))),
+    radares: est.radares, pracas: est.pracas,
     linhas: fer.linhas.map(([nome, km, estacoes, b], k) => { const js = fer.trocos.flatMap((t, j) => (t[2] === k ? [j] : [])); return { nome, km, estacoes, caixa: { x0: b[0], y0: b[1], x1: b[2], y1: b[3] }, tracos: js.map((j) => trocos[j]), passageiros: js.some((j) => usados.has(j)) }; }),
     ferrovia: fer, trocos, metros,
     linhasMetro: metros.flatMap((m, rede) => m.linhas.map((l, i) => ({ rede, i, tracos: tracos(l.t) }))),

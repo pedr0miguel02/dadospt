@@ -69,3 +69,14 @@ def test_as_portagens_guardadas_batem_com_a_tabela():
     for estrada, nome, km, taxas, traco in d["trocos"]:
         assert estrada in estradas and 0 < km < 60, (estrada, nome, km)
         assert taxas is None or (len(taxas) == 4 and taxas == sorted(taxas) and all(0 < x < 40 for x in taxas)), (estrada, nome, taxas)
+
+
+def test_radares_e_pracas_de_portagem():
+    d, e, t = (json.loads((DADOS / f).read_text(encoding="utf-8")) for f in ("radares.json", "estradas.json", "portagens.json"))
+    nomes = {x["n"] for x in e["estradas"]}
+    assert len(d["radares"]) >= 140 and len(d["portagens"]) >= 120 and d["fonte"] == "OpenStreetMap" and len(d["lido"]) == 10
+    for lon, lat, limite, media, estrada in d["radares"]:
+        assert -10 < lon < -6 and 36.9 < lat < 42.2 and media in (0, 1) and estrada in nomes and (limite is None or 30 <= limite <= 120)
+    for lon, lat, portico, troco, _ in d["portagens"]:
+        assert -10 < lon < -6 and 36.9 < lat < 42.2 and portico in (0, 1) and t["trocos"][troco][4], "só há praças junto de troços pagos"
+    assert {t["trocos"][x[3]][0] for x in d["portagens"]} >= {"A1", "A2", "A3", "A6", "A8", "Ponte Vasco da Gama"}

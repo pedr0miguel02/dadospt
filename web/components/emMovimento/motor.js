@@ -622,6 +622,8 @@ function aoPe(W, lo, la, max) {
     if (d0 > max) continue;
     let d = W ? W.ate(R.lon[s], R.lat[s]) : d0 * 1.35;
     if (d === Infinity && d0 < 60) d = d0 * 1.4;
+    // Uma estação de metro aqui ao lado: as passagens por baixo do chão e por dentro dos edifícios não estão nas quadrículas
+    if (d0 < 120 && R.emp_[R.vp[R.vo[s]]] < 2) d = Math.min(d, d0 * 1.4 + 60);
     if (d <= max) L.push([s, d]);
   }
   return L;
@@ -822,9 +824,15 @@ async function calcula({ de, para, t, dia, chegar, sem }) {
   const dp = WA ? WA.ate(...para) : dr * 1.35;
   if (dp < 2600) dir = Math.round(dp / PASSO);
   if (chegar) {
-    let a = t - 5 * 3600,
+    let a = t,
       b = t;
     const da = (x) => Math.min(INF, ...corre(x).map((o) => o.fim));
+    // Onde há poucas viagens, ou numa viagem comprida, a última que serve pode ser muitas horas antes
+    const cedo = t > 6 * 3600 ? 4 * 3600 : 0;
+    for (const h of [5, 10, 16]) {
+      a = Math.max(cedo, t - h * 3600);
+      if (a === cedo || da(a) <= t) break;
+    }
     if (da(a) <= t) {
       while (b - a > 45) {
         const m = (a + b) >> 1;
@@ -948,6 +956,12 @@ const PESO = { metro: 9, comboio: 7, barco: 5, a: 9, z: 5, h: 4, c: 4, p: 4, b: 
 /** Os nomes das ruas e dos sítios: um ficheiro por zona e outro, pequeno, com as localidades, os aeroportos e os cais de todas. */
 const NOMES = new Map(),
   quadra = (c) => Math.round(c[0] * 100) * 1e5 + Math.round(c[1] * 100);
+/** A porta do terminal. No OpenStreetMap, o ponto de um aeroporto é o meio da pista, a mais de um quilómetro de onde se entra. */
+const TERMINAIS = [
+  ["aeroporto humberto delgado", [-9.129, 38.7693]],
+  ["aeroporto francisco sa carneiro", [-8.6703, 41.2371]],
+  ["aeroporto internacional da madeira", [-16.7765, 32.6931]],
+];
 function nomesDe(z) {
   if (!NOMES.has(z)) {
     const p = abre(`${PASTA}sitios-${z}.bin`).then((b) => {
@@ -966,7 +980,9 @@ function nomesDe(z) {
             k: " " + nc(n),
             z: d.z ? Object.keys(REG)[d.z[i]] : z,
           },
-          h = quadra(s.c);
+          porta = s.t === "a" && TERMINAIS.find(([k]) => s.k.startsWith(" " + k));
+        if (porta) s.c = porta[1];
+        const h = quadra(s.c);
         L.push(s);
         (g.get(h) ?? g.set(h, []).get(h)).push(s);
       });
@@ -1014,7 +1030,40 @@ const porPerto = ([lo, la]) => {
 };
 /** A pesquisa de um sítio: na zona do mapa, nas estações e nos destaques das outras zonas. Se nada começar pelo que foi escrito, procura
  *  também nas ruas das outras zonas. Com `outras`, procura só nessas. */
-async function procuraSitio({ q, c, outras = false }) {
+/** Sítios que muita gente procura por outro nome: o que está nos ficheiros e, a seguir, os nomes por que também se procura (sem acentos). */
+const TAMBEM = [
+  ["aeroporto francisco sa carneiro", "aeroporto do porto", "aeroporto porto", "aeroporto de pedras rubras"],
+  ["aeroporto humberto delgado", "aeroporto de lisboa", "aeroporto lisboa", "aeroporto da portela"],
+  ["aeroporto internacional da madeira", "aeroporto do funchal", "aeroporto funchal", "aeroporto de santa cruz"],
+  ["estadio jose alvalade", "estadio de alvalade", "estadio do sporting", "estadio alvalade"],
+  ["estadio da luz", "estadio do benfica"],
+  ["estadio do dragao", "estadio do porto"],
+  ["pico do arieiro", "pico do areeiro"],
+  ["meo arena", "altice arena", "pavilhao atlantico"],
+  ["ubbo", "dolce vita tejo"],
+  ["almada forum", "forum almada"],
+  ["instituto superior tecnico", "ist", "tecnico"],
+  ["instituto universitario de lisboa", "iscte"],
+];
+const ESTACAO = /^(?:(?:estacao|gare|paragem)(?: (?:de|do|da) (?:metro|comboios?|autocarros?))?|metro|comboios?)(?: d[aeo]s?)? (?=.)/;
+/** Procura um sítio. Se o nome não aparece tal como foi escrito, tenta o nome por que é conhecido, a estação e a rua sem o número da porta. */
+async function procuraSitio(d) {
+  const q = nc(d.q),
+    outro = TAMBEM.find(([, ...L]) => L.some((n) => q === n || q.startsWith(n + " ") || (n.startsWith(q) && q.length > n.length * 0.6 && q.length > 5))),
+    r = await procuraNome(d);
+  const frente = async (texto, serve) => {
+    const x = await procuraNome({ ...d, q: texto }),
+      v = x.v.filter(serve),
+      tem = new Set(v.map((s) => s.n + s.c));
+    if (v.length) r.v = [...v, ...r.v.filter((s) => !tem.has(s.n + s.c))].slice(0, 9);
+  };
+  if (outro && !d.outras) await frente(outro[0], (s) => nc(s.n).startsWith(outro[0]));
+  else if (ESTACAO.test(q)) await frente(q.replace(ESTACAO, ""), (s) => s.t === "metro" || s.t === "comboio" || s.t === "barco");
+  const semPorta = q.replace(/ (?:n |no |numero )?\d{1,4}(?: [a-z])?(?=$| (?!de ))/, "");
+  if (!r.v.length && semPorta !== q && semPorta.length > 3) return procuraNome({ ...d, q: semPorta });
+  return r;
+}
+async function procuraNome({ q, c, outras = false }) {
   const Z = porPerto(c),
     diz = (v, mais) => ({ v: v.map(({ n, t, l, c }) => ({ n, t, l, c })), mais, zona: Z[0] });
   if (outras) {
@@ -1112,12 +1161,15 @@ function caminho(p) {
     g = [],
     est = [];
   for (let i = 0; i < n; i++) {
-    est.push(g.length);
+    let k = -1;
     if (i < n - 1)
       for (const q of troco(W.S[o + i], W.S[o + i + 1])) {
         const u = g.at(-1);
         if (!u || u[0] !== q[0] || u[1] !== q[1]) g.push(q);
+        // A paragem está no primeiro ponto do troço que sai dela, mesmo quando esse ponto já era o último do troço anterior
+        if (k < 0) k = g.length - 1;
       }
+    est.push(k < 0 ? g.length - 1 : k);
   }
   if (g.length < 2) g.push([g[0][0] + 1e-5, g[0][1]]);
   const la0 = g[g.length >> 1][1],
@@ -1132,6 +1184,15 @@ function caminho(p) {
     if (i) d[i] = d[i - 1] + Math.hypot(x[i] - x[i - 1], y[i] - y[i - 1]);
   });
   c = { p, g, x, y, d, lo0, la0, k, L: d[g.length - 1], est: est.map((q, i) => [W.nomes[W.nome[W.S[o + i]]], d[Math.min(q, g.length - 1)]]) };
+  // Nos metros o desenho entre duas estações começa no ponto da linha que lhe fica perto, e não na própria estação: acerta-se pela mais próxima
+  for (let i = 0; i < n; i++) {
+    const w = W.S[o + i],
+      j = Math.min(est[i], g.length - 1),
+      e = Math.hypot((W.lon[w] - lo0) * gr * RT * k - x[j], (W.lat[w] - la0) * gr * RT - y[j]);
+    if (e < 25) continue;
+    const m = encosta(c, W.lon[w], W.lat[w], null, i ? c.est[i - 1][1] : 0, i < n - 1 ? c.est[i + 1][1] : c.L);
+    if (m && m[1] < e - 10) c.est[i][1] = Math.min(Math.max(m[0], i ? c.est[i - 1][1] : 0), i < n - 1 ? c.est[i + 1][1] : c.L);
+  }
   if (CAMINHOS.size > 2500) CAMINHOS.clear();
   CAMINHOS.set(p, c);
   return c;
@@ -1390,7 +1451,7 @@ const FAZ = {
     }
     await garante([], HOJE);
     doDia(HOJE);
-    return { de: indice.de, dias: indice.dias, gerado: indice.gerado, conta: indice.conta };
+    return { de: indice.de, dias: indice.dias, gerado: indice.gerado, conta: indice.conta, greves: indice.greves ?? [] };
   },
   /** Os autocarros e os elétricos de uma zona. */
   abre: async (d) => {

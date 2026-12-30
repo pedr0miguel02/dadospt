@@ -8,7 +8,7 @@ import { pastaDados } from "./dados";
 import { tm06 } from "./tm06";
 import {
   SERVICOS, descodificarTraco, trafegoDe,
-  type AeroportoMapa, type Horario, type HorarioComboios, type HorarioMetro, type MapaEstradas, type MapaFerrovia, type MapaPais, type RedeMetro, type TrocoPortagem,
+  type AeroportoMapa, type Greve, type Horario, type HorarioComboios, type HorarioMetro, type MapaEstradas, type MapaFerrovia, type MapaPais, type PracaMapa, type RadarMapa, type RedeMetro, type TrocoPortagem,
 } from "./transportesTipos";
 
 const cache = new Map<string, unknown>();
@@ -29,9 +29,17 @@ export function mapaPais(): MapaPais {
 }
 
 export const portagens = () => ler<{ ano: number; url: string; trocos: TrocoPortagem[] }>("portagens.json");
+/** As greves dos comboios e dos metros anunciadas pelas empresas. */
+export const greves = (): Greve[] => ler<{ greves: Greve[] }>("greves.json").greves.filter((g) => ["CP", "FT", "ML", "MP"].includes(g.empresa)).map(({ empresa, aviso, sem_horario, titulo, fonte }) => ({ empresa, aviso, sem_horario, titulo, fonte }));
+/** Os radares fixos e os sítios das portagens (OpenStreetMap), nas unidades do mapa (web/scripts/preparar-radares.py). */
+export const radaresGuardados = () => ler<{ lido: string; radares: [number, number, number | null, 0 | 1, string][]; portagens: [number, number, 0 | 1, number, string | null][] }>("radares.json");
 export function mapaEstradas(): MapaEstradas & { versao: string } {
+  const r = radaresGuardados(), no = (lon: number, lat: number) => unidades(...tm06(lon, lat));
   const e = ler<MapaEstradas & { versao: string }>("estradas.json");
-  return { versao: e.versao, estradas: e.estradas, percursos: e.percursos, geral: e.geral, ilhas: e.ilhas, portagens: portagens().trocos };
+  return { versao: e.versao, estradas: e.estradas, percursos: e.percursos, geral: e.geral, ilhas: e.ilhas, portagens: portagens().trocos,
+    radares: r.radares.flatMap(([lon, lat, v, m, n]) => { const i = e.estradas.findIndex((q) => q.n === n); return i < 0 ? [] : [[...no(lon, lat), v, m, i] as RadarMapa]; }),
+    pracas: r.portagens.map(([lon, lat, p, t, nome]) => [...no(lon, lat), p, t, nome] as PracaMapa),
+  };
 }
 export const estradasDetalhe = () => ler<{ versao: string; detalhe: [string[], string[]][]; percursos: [string[], string[]][] }>("estradas-detalhe.json");
 

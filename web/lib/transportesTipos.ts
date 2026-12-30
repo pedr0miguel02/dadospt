@@ -63,6 +63,12 @@ export interface Percurso {
 }
 
 /** [estrada, sublanço, km, taxas das classes 1 a 4 (null: na Infraestruturas de Portugal), traçado] */
+/** Uma greve anunciada (data/transportes/greves.json), com as horas de Lisboa. Nos períodos «sem_horario», as viagens do horário não se mostram. */
+export interface Greve { empresa: string; aviso: [string, string]; sem_horario: [string, string][]; titulo: string; fonte: string }
+/** Um radar fixo de velocidade: [x, y, limite em km/h, 1 se controla a velocidade média, a estrada (posição em `estradas`)]. */
+export type RadarMapa = [number, number, number | null, 0 | 1, number];
+/** Onde se paga: [x, y, 1 se é um pórtico e 0 se é uma praça com cabines, o troço (posição em `portagens`), o nome]. */
+export type PracaMapa = [number, number, 0 | 1, number, string | null];
 export type TrocoPortagem = [string, string, number, number[] | null, string | null];
 
 export interface MapaEstradas {
@@ -72,6 +78,9 @@ export interface MapaEstradas {
   geral: [string[], string[]][];
   ilhas: { larga: string[]; outra: string[] };
   portagens: TrocoPortagem[];
+  /** Do OpenStreetMap (data/transportes/radares.json) */
+  radares: RadarMapa[];
+  pracas: PracaMapa[];
 }
 
 export interface MapaFerrovia {

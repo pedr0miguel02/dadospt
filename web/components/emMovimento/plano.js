@@ -232,19 +232,19 @@ export function plano(A) {
     return { dia, t: dia === hoje && P.h < 18000 && P.h < ja - 7200 ? P.h + 86400 : P.h };
   }
   /** Empresas da zona sem viagens no horário oficial desse dia. */
+  const empresasDe = (c) =>
+    c[1] < 34
+      ? ["HF", "CAM", "SI"]
+      : c[0] > -8.05 && c[1] > 41.25
+        ? ["FL"]
+        : c[1] > 40.8 && c[0] < -8.05
+          ? ["CP", "MP", "ST", "UN"]
+          : c[1] < 39.2 && c[0] < -8.4
+            ? ["CP", "ML", "FT", "CA", "CM", "MC", "TT"]
+            : ["CP"];
   function semViagens(h, dia, c) {
-    const Z =
-        c[1] < 34
-          ? ["HF", "CAM", "SI"]
-          : c[0] > -8.05 && c[1] > 41.2
-            ? ["FL"]
-            : c[1] > 40.8 && c[0] < -8.05
-              ? ["MP", "ST", "UN"]
-              : c[1] < 39.2 && c[0] < -8.4
-                ? ["ML", "FT", "CA", "CM", "MC", "TT"]
-                : [],
-      i = Math.round((Date.parse(dia) - Date.parse(h.de)) / 864e5);
-    return ["CP", ...Z].filter((e) => h.conta[e] && h.conta[e][i] === 0).map((e) => EMPRESAS[e][0]);
+    const i = Math.round((Date.parse(dia) - Date.parse(h.de)) / 864e5);
+    return empresasDe(c).filter((e) => h.conta[e] && h.conta[e][i] === 0);
   }
   async function calcula() {
     const eu = ++conta,
@@ -254,12 +254,23 @@ export function plano(A) {
     V.textContent = "";
     V.append(el("p", "vazio", "A calcular o caminho mais rápido."));
     desenha(null);
-    const { dia, t } = pedido();
-    let r, h;
+    const { dia: pedida, t } = pedido();
+    let dia = pedida,
+      r,
+      h;
     try {
       h = await A.horarios();
       if (!h) throw new Error("sem horários");
       r = await pede({ f: "planeia", dia, de: P.de.c, para: P.para.c, t, chegar: P.q === "chegar", sem: [...P.sem] });
+      // Já não há como ir hoje: ficam as primeiras ligações do dia seguinte
+      const amanha = hora.maisDias(dia, 1);
+      if (!r.erro && !r.opcoes?.length && P.q !== "chegar" && eu === conta && amanha < hora.maisDias(h.de, h.dias)) {
+        const s = await pede({ f: "planeia", dia: amanha, de: P.de.c, para: P.para.c, t: 4 * 3600, chegar: false, sem: [...P.sem] });
+        if (s.opcoes?.length) {
+          r = s;
+          dia = amanha;
+        }
+      }
     } catch (e) {
       console.error(e);
       if (eu === conta) {
@@ -269,10 +280,14 @@ export function plano(A) {
       return;
     }
     if (eu !== conta) return;
-    const faltam = semViagens(h, dia, P.de.c),
+    const daqui = new Set([...empresasDe(P.de.c), ...empresasDe(P.para.c)]),
+      emGreve = A.greves(dia).filter((g) => daqui.has(g.e)),
+      faltam = semViagens(h, dia, P.de.c).filter((e) => !emGreve.some((g) => g.e === e)),
       nota = () => {
-        if (dia !== hora.dia()) V.prepend(el("p", "nota", `Horários de ${hora.semanaDia(dia)}.`));
-        if (faltam.length) V.append(el("p", "nota", `Sem viagens no horário oficial publicado para este dia: ${faltam.join(", ")}.`));
+        if (dia !== pedida) V.prepend(el("p", "nota", `Já não há ligação a esta hora. Estas são as primeiras de ${hora.semanaDia(dia)}.`));
+        else if (dia !== hora.dia()) V.prepend(el("p", "nota", `Horários de ${hora.semanaDia(dia)}.`));
+        if (emGreve.length) V.prepend(el("p", "aviso", emGreve.map((g) => g.i).join("\n")));
+        if (faltam.length) V.append(el("p", "nota", `Sem viagens no horário oficial publicado para este dia: ${faltam.map((e) => EMPRESAS[e][0]).join(", ")}.`));
       };
     V.textContent = "";
     ops = r.opcoes ?? [];
@@ -310,7 +325,8 @@ export function plano(A) {
         T = [];
       b.type = "button";
       b.setAttribute("aria-pressed", "false");
-      h.append(el("b", "", `${hh(o.ini)} – ${hh(o.fim)}`), el("em", "", dura(o.fim - o.ini)));
+      // Uma saída depois das três da manhã já é a do dia seguinte
+      h.append(el("b", "", `${o.ini >= 97200 && t < 86400 ? `${hora.diaCurto(hora.maisDias(dia, 1))}, ` : ""}${hh(o.ini)} – ${hh(o.fim)}`), el("em", "", dura(o.fim - o.ini)));
       const tot = o.fim - o.ini;
       let x0 = o.ini;
       for (const p of o.pernas) {

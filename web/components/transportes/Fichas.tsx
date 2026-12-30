@@ -25,6 +25,18 @@ function Numeros({ itens }: { itens: [string, React.ReactNode, string?][] }) {
   return itens.length ? <dl className="tr-numeros">{itens.map(([t, v, nota]) => <div key={t}><dt>{t}</dt><dd>{v}{nota && <small>{nota}</small>}</dd></div>)}</dl> : null;
 }
 
+export function FichaRadar({ dados, i, aoEscolher }: Base & { i: number }) {
+  const [, , limite, media, k] = dados.radares[i], e = dados.vias[k].e, semNumero = !/^(A|IP|IC|EN|ER)\d/.test(e.n);
+  return (
+    <>
+      <header className="tr-ficha-cabeca">{!semNumero && <Placa c={e.c} n={e.n} grande />}<h3>Radar fixo{semNumero ? `, ${e.nome ?? e.n}` : <span className="sr-only">, {e.n}</span>}</h3><p>{media ? "Controla a velocidade média entre dois pontos da estrada." : "Controla a velocidade no momento em que o veículo passa."}</p></header>
+      <Numeros itens={limite ? [["Limite de velocidade", `${limite}\u00a0km/h`]] : []} />
+      <div className="tr-etiquetas"><button type="button" onClick={() => aoEscolher({ tipo: "estrada", i: k })}>Ver {semNumero ? "a estrada" : `${/^I/.test(e.n) ? "o" : "a"} ${e.n}`}</button></div>
+      <p className="tr-aparte">Posição e limite do OpenStreetMap, um mapa feito por voluntários: podem faltar radares ou haver limites que já mudaram. A lista oficial dos radares da rede nacional está em <a href="https://radaresavista.pt/" rel="noopener">Radares à Vista</a>, da ANSR.</p>
+    </>
+  );
+}
+
 export function FichaEstrada({ dados, i, troco, aoEscolher, trafego, portagens }: Base & { i: number; troco?: number; trafego: Trafego; portagens: InfoPortagens }) {
   const { p: r } = inteira(dados, i), membros = r.m.map((k) => dados.vias[k].e), e = membros[0], [classe, setClasse] = useState(0), tmda = trafegoDe(trafego, e.n), k = trafego.anos.length - 1, media = trafego.media[k];
   const ps = useMemo(() => dados.portagens.filter((p) => p.estrada === e.n), [dados, e.n]), doMapa = ps.filter((p) => p.traco && !p.nome.startsWith("Ponte 25")), comTaxa = doMapa.filter((p) => p.taxas), soma = comTaxa.reduce((s, p) => s + p.taxas![classe], 0), kmPortagem = doMapa.reduce((s, p) => s + p.km, 0);

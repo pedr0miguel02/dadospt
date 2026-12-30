@@ -4,11 +4,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { enderecoAtual, guardarEndereco } from "@/lib/endereco";
-import { SERVICOS, chaveMapa, type AeroportoMapa, type HorarioComboios, type HorarioMetro, type Trafego } from "@/lib/transportesTipos";
+import { SERVICOS, chaveMapa, type AeroportoMapa, type Greve, type HorarioComboios, type HorarioMetro, type Trafego } from "@/lib/transportesTipos";
 
 import { carregarDetalhe, carregarMapa, diaDe, inteira, pedir, porHora, redeComboios, redeMetro, viagensDoDia, type Caixa, type Dados, type Rede, type Viagem } from "./dadosRedes";
 import { Dia, type Modo } from "./Dia";
-import { FichaAeroporto, FichaComboio, FichaEstacao, FichaEstrada, FichaLinha, FichaMetroEstacao, FichaMetroLinha, type InfoPortagens, type PorAbrir } from "./Fichas";
+import { FichaAeroporto, FichaComboio, FichaEstacao, FichaEstrada, FichaLinha, FichaMetroEstacao, FichaMetroLinha, FichaRadar, type InfoPortagens, type PorAbrir } from "./Fichas";
 import { MapaRedes, type Camada, type ControloMapa, type Escolha } from "./MapaRedes";
 import { Pesquisa, type Achado } from "./Pesquisa";
 import { Placa } from "./Placa";
@@ -19,6 +19,7 @@ const CAMADAS: { c: Camada; nome: string; curto?: string; amostra: React.ReactNo
   { c: "metro", nome: "Metro", amostra: <i data-a="metro" /> },
   { c: "A", nome: "Autoestradas", amostra: <Placa c="A" n="A" /> },
   { c: "portagens", nome: "Portagens", amostra: <i data-a="portagem" /> },
+  { c: "radares", nome: "Radares fixos", curto: "Radares", amostra: <i data-a="radar" /> },
   { c: "IP", nome: "Itinerários principais", curto: "Principais", amostra: <Placa c="IP" n="IP" /> },
   { c: "IC", nome: "Itinerários complementares", curto: "Complementares", amostra: <Placa c="IC" n="IC" /> },
   { c: "EN", nome: "Estradas nacionais", curto: "Nacionais", amostra: <Placa c="EN" n="EN" /> },
@@ -26,10 +27,10 @@ const CAMADAS: { c: Camada; nome: string; curto?: string; amostra: React.ReactNo
   { c: "projeto", nome: "Em projeto", amostra: <i data-a="projeto" /> },
   { c: "aeroportos", nome: "Aeroportos", amostra: <i data-a="aviao"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10c1 0 1.700 1.300 1.700 3v3.300L10 1.800v2.400L1.700 1.700v4.100L4.300 7.900v1.700L0 8.300l-4.300 1.300V7.900l2.600-2.100V1.700L-10 4.200V1.800l8.300-5.500V-7c0-1.700.700-3 1.700-3z" transform="rotate(45)" /></svg></i> },
 ];
-const LIGADAS: Record<Camada, boolean> = { comboio: true, metro: true, A: true, portagens: true, IP: true, IC: true, EN: true, ER: true, projeto: false, aeroportos: true };
+const LIGADAS: Record<Camada, boolean> = { comboio: true, metro: true, A: true, portagens: true, radares: true, IP: true, IC: true, EN: true, ER: true, projeto: false, aeroportos: true };
 const MINUTOS_POR_SEGUNDO = 20;
 
-export function Redes({ aeroportos, anos, meses, peso, trafego, portagens, porAbrir }: { aeroportos: AeroportoMapa[]; anos: number[]; meses: string[]; peso: [number, number][]; trafego: Trafego; portagens: InfoPortagens; porAbrir: PorAbrir }) {
+export function Redes({ aeroportos, anos, meses, peso, trafego, portagens, porAbrir, greves }: { greves: Greve[]; aeroportos: AeroportoMapa[]; anos: number[]; meses: string[]; peso: [number, number][]; trafego: Trafego; portagens: InfoPortagens; porAbrir: PorAbrir }) {
   const [dados, setDados] = useState<Dados | null>(null), [erro, setErro] = useState(false), [detalhe, setDetalhe] = useState(false), [redes, setRedes] = useState<Rede[]>([]), [camadas, setCamadas] = useState(LIGADAS), [escolha, setEscolhaBruta] = useState<Escolha>(null);
   const [hoje, setHoje] = useState<string | null>(null), [dia, setDia] = useState(""), [modo, setModo] = useState<Modo>("vivo"), [minutoUI, setMinutoUI] = useState(0), minuto = useRef(0), [largo, setLargo] = useState(true), [inteiro, setInteiro] = useState(false);
   const mapa = useRef<ControloMapa>(null), seccao = useRef<HTMLDivElement>(null), ficha = useRef<HTMLDivElement>(null), lido = useRef(false), pesos = useMemo(() => new Map(peso), [peso]);
@@ -69,7 +70,14 @@ export function Redes({ aeroportos, anos, meses, peso, trafego, portagens, porAb
     return () => { cancelAnimationFrame(id); clearTimeout(id); };
   }, [modo, hoje]);
 
-  const viagens = useMemo<Viagem[]>(() => (dia ? redes.flatMap((r, i) => viagensDoDia(r, i, dia)).sort((a, b) => a.t0 - b.t0) : []), [redes, dia]);
+  const viagens = useMemo<Viagem[]>(() => {
+    if (!dia) return [];
+    // Nos períodos em que uma greve anula o horário, as viagens dessa empresa não se mostram
+    const emp = (v: Viagem) => { const r = redes[v.rede]; return r.chave === "metro-lisboa" ? "ML" : r.chave === "metro-porto" ? "MP" : r.percursos[v.p].tipo === 5 ? "FT" : "CP"; }, zero = Date.parse(`${dia}T00:00:00Z`);
+    const fora = greves.flatMap((g) => g.sem_horario.map(([a, b]) => ({ e: g.empresa, a: Date.parse(`${a}:00Z`), b: Date.parse(`${b}:00Z`) }))).filter((g) => g.b > zero && g.a < zero + 108e6);
+    return redes.flatMap((r, i) => viagensDoDia(r, i, dia)).filter((v) => !fora.some((g) => { const t = zero + v.t0 * 6e4; return t >= g.a && t < g.b && g.e === emp(v); })).sort((a, b) => a.t0 - b.t0);
+  }, [redes, dia, greves]);
+  const emGreve = greves.filter((g) => { const de = g.sem_horario[0]?.[0] ?? g.aviso[0], ate = g.sem_horario.at(-1)?.[1] ?? g.aviso[1]; return dia && de.slice(0, 10) <= dia && ate > `${dia}T04:00`; });
   const curvas = useMemo(() => {
     const i = redes.findIndex((r) => r.chave === "comboios");
     if (i < 0) return null;
@@ -96,6 +104,7 @@ export function Redes({ aeroportos, anos, meses, peso, trafego, portagens, porAb
     if (e.tipo === "linha") return dados.linhas[e.i].caixa;
     if (e.tipo === "estacao") { const [, x, y] = dados.ferrovia.estacoes[e.i]; return em(x, y, 900); }
     if (e.tipo === "aeroporto") return em(aeroportos[e.i].x, aeroportos[e.i].y, 2200);
+    if (e.tipo === "radar") return em(dados.radares[e.i][0], dados.radares[e.i][1], 500);
     if (e.tipo === "metroLinha") return junta(dados.linhasMetro[e.k].tracos);
     if (e.tipo === "metroEstacao") { const [, x, y] = dados.metros[e.rede].estacoes[e.i]; return em(x, y, 320); }
     const r = redes[e.v.rede];
@@ -106,7 +115,7 @@ export function Redes({ aeroportos, anos, meses, peso, trafego, portagens, porAb
     const e: Escolha = bruta?.tipo === "estrada" && dados ? { ...bruta, i: inteira(dados, bruta.i).p.m[0] } : bruta;
     setEscolhaBruta(e);
     // Ligar a camada do que se escolheu, se estava desligada
-    if (e && dados) setCamadas((c) => { const qual: Camada = e.tipo === "estrada" ? dados.vias[e.i].e.c : e.tipo === "aeroporto" ? "aeroportos" : e.tipo === "metroLinha" || e.tipo === "metroEstacao" ? "metro" : "comboio"; return c[qual] || e.tipo === "comboio" ? c : { ...c, [qual]: true }; });
+    if (e && dados) setCamadas((c) => { const qual: Camada = e.tipo === "estrada" ? dados.vias[e.i].e.c : e.tipo === "aeroporto" ? "aeroportos" : e.tipo === "radar" ? "radares" : e.tipo === "metroLinha" || e.tipo === "metroEstacao" ? "metro" : "comboio"; return c[qual] || e.tipo === "comboio" ? c : { ...c, [qual]: true }; });
     if (e?.tipo === "estrada" && dados && !dados.vias[e.i].geral.length && dados.vias[e.i].geralFalta.length) setCamadas((c) => ({ ...c, projeto: true }));
     const u = enderecoAtual(), n = nomeDe(e);
     if (n) u.searchParams.set("ver", n); else u.searchParams.delete("ver");
@@ -175,12 +184,14 @@ export function Redes({ aeroportos, anos, meses, peso, trafego, portagens, porAb
               {escolha.tipo === "estacao" && <FichaEstacao {...base} i={escolha.i} redes={redes} viagens={viagens} minuto={minutoUI} />}
               {escolha.tipo === "comboio" && <FichaComboio {...base} v={escolha.v} redes={redes} minuto={minutoUI} />}
               {escolha.tipo === "aeroporto" && <FichaAeroporto a={aeroportos[escolha.i]} anos={anos} meses={meses} />}
+              {escolha.tipo === "radar" && <FichaRadar {...base} i={escolha.i} />}
               {escolha.tipo === "metroLinha" && <FichaMetroLinha {...base} dia={dia} k={escolha.k} redes={redes} viagens={viagens} />}
               {escolha.tipo === "metroEstacao" && <FichaMetroEstacao {...base} dia={dia} rede={escolha.rede} i={escolha.i} redes={redes} viagens={viagens} minuto={minutoUI} />}
             </div>
           )}
         </MapaRedes>
       </div>
+      {emGreve.length > 0 && <div className="tr-greve">{emGreve.map((g) => <p key={g.titulo}><b>{g.titulo}.</b> {g.sem_horario.length ? "As viagens anuladas não aparecem no mapa e outras podem ser suprimidas." : "Algumas viagens podem ter outra hora."} <a href={g.fonte} rel="noopener">Aviso da empresa</a></p>)}</div>}
       <Dia curvas={curvas} minuto={minutoUI} dia={dia || "2026-01-01"} hoje={hoje ?? ""} modo={modo} aAndar={modo === "anda"} ultimo={redes.find((r) => r.chave === "comboios")?.ate ?? "9999-12-31"}
         aoMudar={mudaHora} aoAndar={() => { if (modo === "anda") { setModo("parado"); setMinutoUI(minuto.current); } else setModo("anda"); }}
         aoAgora={() => { const a = agoraEmLisboa(); setDia(a.iso); minuto.current = a.minuto; setMinutoUI(a.minuto); setModo("vivo"); }}

@@ -11,6 +11,7 @@ Mapa dos transportes públicos em direto, com itinerários. Nenhuma fonte pede c
 | Posições da STCP | Porto Digital (CC0) | idem |
 | Horários de todas as empresas | GTFS da TML, da Carris e da STCP; CP e Metro do Porto de `data/transportes` | `pipeline/pipeline/viagens.py` → ramo `horarios` → `web/api/horarios.mjs`, por `/fonte/horarios/` |
 | Avisos das empresas | TML, plataforma GO | `web/api/avisos.mjs`, por `/fonte/avisos.json` |
+| Greves | Avisos oficiais de cada empresa, introduzidos à mão em `data/transportes/greves.json` | `viagens.py` → `indice.json` (campo `greves`) |
 | Freguesias | Direção-Geral do Território (CAOP 2025) | dentro de `web/mapa-base/sitios.bin` |
 | Mapa de fundo, ruas a pé, prédios, nomes de sítios, desenho das linhas de metro | OpenStreetMap (ODbL), pelos mosaicos do OpenFreeMap (esquema OpenMapTiles) | `web/mapa-base/*.bin`, `web/public/em-movimento/` |
 
@@ -51,8 +52,13 @@ posições faltarem. O crédito ao OpenStreetMap tem de estar sempre visível no
 - **Fim do ano**: vários calendários acabam a 31 de dezembro (em 2026: STCP, UNIR e Flaviamobil). Para o Metro de Lisboa e a Fertagus usa-se então o horário de `data/transportes`; para as outras
   empresas, a página diz que não há viagens publicadas para esse dia. As posições em direto continuam: guarda-se o desenho das linhas da última semana com horário. A recolha compara com o ficheiro
   anterior para distinguir um calendário que acabou de uma recolha incompleta.
-- **Feriados**: uma empresa que não preveja o feriado no calendário (tem tantas viagens como no mesmo dia da semana seguinte) fica sem horário nesse dia, em vez de mostrar viagens que não existem. Em
-  2026, é o caso do Metro do Porto a 1 de janeiro.
+- **Feriados**: uma empresa que não preveja o feriado no calendário (tem tantas viagens como no mesmo dia da semana seguinte) fica sem horário nesse dia, em vez de mostrar viagens que não existem. O Metro
+  do Porto tem um só horário para domingos e feriados: nesse caso usa-se o do domingo.
+- **Greves**: os metros e os comboios que circulam pelo horário apareceriam no mapa como se nada fosse. Quando uma empresa anuncia uma greve, acrescenta-se a `data/transportes/greves.json` com a ligação ao
+  aviso oficial: `aviso` é o período em que a faixa aparece e `sem_horario` são os períodos em que as viagens dessa empresa saem do mapa e dos itinerários. Ao enviar o ficheiro, a tarefa dos horários corre
+  e o mapa fica certo em cerca de dez minutos, sem publicar o site. O mapa de `/transportes` lê o mesmo ficheiro, na publicação seguinte.
+- **Paragens noutro ponto do país**: um código trocado no horário põe uma paragem a dezenas de quilómetros, no meio de uma viagem. Essa paragem sai (`sem_paragens_impossiveis`).
+- **Desenhos oficiais que não passam na paragem**: no Alto Tâmega há linhas que param em aldeias onde o desenho não entra. O percurso vai até à paragem e volta.
 - **Limites do alojamento**: a primeira visita descarrega cerca de 2,1 MB em Lisboa (1,1 MB são horários); ir depois ao Porto soma 0,5 MB de horários e à Madeira 0,3 MB. Um itinerário em Lisboa
   soma mais 1,2 MB (transbordos, ruas a pé e nomes). Quem volta noutro dia descarrega as viagens desse dia e a base não muda; as redes de
   Lisboa e do Porto mudam quase todos os dias, porque só trazem os percursos com viagens nos oito dias. A resposta de uma função não pode

@@ -18,6 +18,21 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 30 de dezembro de 2026: revisão do «Em movimento», greves, radares e portagens
+
+- **Paragens no sítio certo**: a distância de cada paragem ao longo do percurso contava a partir do ponto seguinte do desenho. Nas retas compridas dos comboios o erro passava de cinco quilómetros. Corrigido em
+  `caminho()` (`motor.js`), com teste.
+- **Metro do Porto**: a Linha E acabava 270 m antes da estação Aeroporto e a Linha F cortava caminho entre Rio Tinto e Campainha. Desenhos corrigidos com os carris do OpenStreetMap (`viagens_metros.json` e `redes.json`).
+- **Greves**: `data/transportes/greves.json`, com a ligação ao aviso oficial. As viagens anuladas saem do mapa e dos itinerários, e aparece uma faixa por baixo das zonas. Primeira utilização: Metro de Lisboa, Metro do
+  Porto e CP, a 31 de dezembro e 1 de janeiro. Ver `docs/em-movimento.md`.
+- **Itinerários**: conferidos 252 pedidos (cerca de 1 600 viagens) com os horários oficiais das empresas. «Chegar até» procurava só cinco horas para trás e falhava onde há poucas viagens; se já não há ligação hoje,
+  mostra as primeiras do dia seguinte; os aeroportos passam a ser a porta do terminal e não o meio da pista.
+- **Pesquisa**: «aeroporto do Porto», «estação do Oriente», «estádio de Alvalade» ou uma rua com número de porta não davam nada (`TAMBEM`, `ESTACAO` e `procuraSitio`, em `motor.js`).
+- **Recolha dos horários**: o portal de dados do Porto falhou uma vez e a recolha das 11h parou; agora tenta quatro vezes. Destinos sem maiúsculas soltas nem barras.
+- **Ícone** próprio, para não ser igual ao do mapa dos transportes.
+- **Radares fixos e praças de portagem** no mapa de `/transportes` (`web/scripts/preparar-radares.py`, todos os domingos em `mapas.yml`). São do OpenStreetMap (ODbL): a lista oficial da ANSR é pública, mas os termos do
+  site pedem autorização escrita para a reproduzir. Conferido estrada a estrada: em todas, o OpenStreetMap tem pelo menos tantos radares como os 123 locais da lista oficial. Os pórticos de autoestradas que já não têm portagem ficam de fora, pela tabela do IMT.
+
 ## 30 de dezembro de 2026: espaço aéreo com partida, chegada e fotografia
 
 - Ao escolher um avião aparecem a partida, a chegada, o caminho que falta e uma fotografia. Os aviões não emitem de onde vêm nem para onde vão: `pipeline/pipeline/rotas_voos.py` lê todos os dias o

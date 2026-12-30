@@ -16,6 +16,8 @@ const RITMO = 15,
 const PAUSA = 20 * 60;
 /** Zonas com posições em direto: latitude, longitude e meio lado, em graus. */
 const ZONAS = { lx: [38.73, -9.14, 0.42], po: [41.16, -8.62, 0.42], ma: [32.72, -16.95, 0.5], at: [41.6, -7.56, 0.42] };
+/** As empresas de cada zona. A CP passa em todas menos na Madeira. */
+const DA_ZONA = { lx: ["ML", "FT", "CA", "CM", "MC", "TB", "TT", "CP"], po: ["MP", "ST", "UN", "CP"], ma: ["HF", "CAM", "SI"], at: ["FL"], "": ["CP"] };
 const ORDEM = ["ML", "MP", "CP", "FT", "CA", "CAe", "CM", "MC", "ST", "UN", "TT", "HF", "CAM", "SI", "FL"];
 const GESTOS = ["dragPan", "scrollZoom", "touchZoomRotate", "dragRotate", "touchPitch", "doubleClickZoom", "keyboard", "boxZoom"];
 const INCLINA = 56,
@@ -38,6 +40,8 @@ export function monta(raiz) {
     M = null,
     tom = temaEscuro() ? "noite" : "dia",
     avisos = [],
+    greves = [],
+    faixa = "",
     horarios = null,
     ruas = null,
     volta = 0,
@@ -55,7 +59,7 @@ export function monta(raiz) {
   const margens = () => {
     if (!estreito()) return { top: 70, bottom: 70, left: 70, right: 90 };
     const h = palco.clientHeight,
-      f = { mapa: 212, rota: 0.64, passos: 0.54, ficha: 0.58, avisos: 0.58 }[raiz.dataset.vista] ?? 0.4,
+      f = { mapa: $("b-greve").hidden ? 212 : 266, rota: 0.64, passos: 0.54, ficha: 0.58, avisos: 0.58 }[raiz.dataset.vista] ?? 0.4,
       b = f > 1 ? f : h * f;
     return { top: 58, left: 34, right: 62, bottom: Math.min(h - 150, b + 26) };
   };
@@ -142,12 +146,18 @@ export function monta(raiz) {
         auto.desvio = 0;
         map.fitBounds(b, { padding: margens(), maxZoom: 16.2, bearing: 0, duration: calmo ? 0 : 1300, essential: true });
       },
-      avisos: (e, l) => avisos.filter((a) => a.e === e && a.l.includes(l) && a.a < R.agora() + 86400),
+      avisos: (e, l) => avisos.filter((a) => a.e === e && !a.fora && a.l.includes(l) && a.a < R.agora() + 86400),
+      // As greves que mexem nas viagens desse dia
+      greves: (d) =>
+        greves.filter((g) => {
+          const [a, b] = g.fora.length ? [g.fora[0][0], g.fora.at(-1)[1]] : [g.a, g.b];
+          return a < R.zero(R.maisDias(d, 1)) && b > R.zero(d) + 4 * 3600;
+        }),
     });
     json("/fonte/avisos.json")
       .then((d) => {
-        avisos = d.v;
-        botaoAvisos();
+        avisos = [...greves, ...d.v];
+        faixa = "";
       })
       .catch(() => {});
     volta = requestAnimationFrame(quadro);
@@ -216,6 +226,10 @@ export function monta(raiz) {
   async function abreHorarios() {
     try {
       horarios = await M.pede({ f: "carrega", dia, ...ruas });
+      // As greves vêm com os horários: nos períodos em que o horário não se aplica, as viagens já vêm de fora
+      avisos = [...horarios.greves, ...avisos.filter((a) => !a.fora)];
+      greves = horarios.greves;
+      faixa = "";
       indexaLinhas(await M.pede({ f: "linhas" }));
       ultimoHorario = -1e9;
       semMotor = false;
@@ -597,6 +611,7 @@ export function monta(raiz) {
     $("f-nome").textContent = l.nome;
     $("f-emp").textContent = l.empresa;
     $("f-cor").style.background = l.cor;
+    contaVista();
     let G = [];
     try {
       G = await M.pede({ f: "tracado", emp: l.op, linha: l.l });
@@ -615,6 +630,7 @@ export function monta(raiz) {
     escolhida = null;
     frota.realce = null;
     $("filtro").hidden = true;
+    contaVista();
     if (!S.v) percurso(null);
     rota?.redesenha();
   }
@@ -641,7 +657,7 @@ export function monta(raiz) {
             ? `Barco${para}`
             : `${v.grupo === "eletrico" ? "Elétrico" : "Autocarro"}${v.l ? ` ${v.l}` : ""}${para}`;
   };
-  const avisosDe = (v) => avisos.filter((a) => a.e === v.op && a.l.includes(v.l) && a.a < R.agora() + 86400).slice(0, 2);
+  const avisosDe = (v) => avisos.filter((a) => a.e === v.op && (a.fora || a.l.includes(v.l)) && a.a < R.agora() + 86400 && (!a.b || a.b > R.agora())).slice(0, 2);
   const idade = (v) => {
     const s = Math.max(5, Math.round(v.atraso / 5) * 5);
     return v.fonte === 2 ? "pelo horário" : `${v.fonte ? "posição estimada pela empresa" : "posição por GPS"}, de há ${s}${NBSP}s`;
@@ -716,11 +732,13 @@ export function monta(raiz) {
     let comHoras = false;
     prox.forEach(([, m, i], j) => {
       const h = v.horaEm(i),
-        aqui = j === 0 && na;
+        // O veículo aparece com o atraso da posição: uma hora prevista que já passou é uma chegada que está a acontecer
+        aqui = j === 0 && na,
+        ja = aqui || (h !== null && v.fonte !== 2 && h < R.agora() - 20);
       comHoras ||= h !== null;
       D[j].textContent = aqui ? "" : longe(m);
       // As previstas arredondam ao minuto; as do horário mostram-se como estão publicadas
-      H[j].textContent = aqui ? "agora" : h === null ? "" : R.hm(v.fonte === 2 ? h : Math.round(h / 60) * 60);
+      H[j].textContent = ja ? "agora" : h === null ? "" : R.hm(v.fonte === 2 ? h : Math.round(h / 60) * 60);
     });
     const nota = c.querySelector(".emv-horas");
     if (nota) {
@@ -818,6 +836,8 @@ export function monta(raiz) {
       l.append(el("p", "vazio", "Os horários não abriram. Verifique a ligação e recarregue a página."));
       return;
     }
+    const daqui = e.t === "m" ? [e.rede.id === "lx" ? "ML" : "MP"] : ["CP", "FT"];
+    for (const g of greves) if (daqui.includes(g.e) && g.a < R.agora() + 86400 && g.b > R.agora()) l.append(el("p", "aviso", `${g.t}.`));
     if (!G.length) {
       l.append(el("p", "vazio", "Sem partidas nas próximas duas horas, segundo o horário oficial."));
       return;
@@ -883,28 +903,52 @@ export function monta(raiz) {
       indice.push({ n: nome, s: E[0], k: semAcentos(`${l} ${E[0]}`), p: metro ? 4 : 1, f: () => escolheLinha(x), cor: x.cor });
     }
   }
-  function botaoAvisos() {
-    const n = avisos.filter((a) => a.a < R.agora()).length,
-      b = $("b-avisos");
+  /** A greve anunciada, numa faixa por baixo das zonas, e o botão com os avisos das empresas da zona que está à vista. */
+  function faixas(aqui) {
+    const t = R.agora(),
+      nova = [aqui, Math.floor(t / 60), avisos.length].join("|");
+    if (nova === faixa) return;
+    faixa = nova;
+    const L = avisos.filter((a) => (!a.b || a.b > t) && (aqui === "pt" || DA_ZONA[aqui]?.includes(a.e))),
+      n = L.filter((a) => a.a < t).length,
+      b = $("b-avisos"),
+      g = L.filter((a) => a.fora && a.a < t),
+      f = $("b-greve");
     b.children[0].textContent = n;
     b.children[1].textContent = n === 1 ? "aviso das empresas em vigor" : "avisos das empresas em vigor";
-    b.dataset.n = n;
-    b.onclick = () => {
-      const V = $("v-avisos"),
-        z = el("button", "volta");
-      V.textContent = "";
-      z.type = "button";
-      z.append(svg("M15 5l-7 7 7 7"), "Voltar");
-      z.onclick = recua;
-      V.append(z, el("strong", "", "Avisos das empresas"));
-      for (const a of avisos) {
-        const d = el("div", "av"),
-          q = a.a > R.agora() ? `A partir de ${R.diaMes(a.a)}` : a.b && a.b - R.agora() < 60 * 86400 ? `Até ${R.diaMes(a.b)}` : `Desde ${R.diaMes(a.a)}`;
-        d.append(el("span", "q", `${EMPRESAS[a.e]?.[0] ?? ""}, ${q[0].toLowerCase()}${q.slice(1)}`), el("h3", "", a.t), el("p", "", a.d));
-        V.append(d);
+    b.hidden = !n;
+    b.onclick = () => abreAvisos(L);
+    f.hidden = !g.length;
+    raiz.style.setProperty("--emv-greve", g.length ? "54px" : "0px");
+    if (!g.length) return;
+    const ini = Math.min(...g.map((a) => a.fora[0]?.[0] ?? a.a)),
+      d = R.dia(ini),
+      onde = [...new Set(g.map((a) => EMPRESAS[a.e][0]))];
+    f.children[1].textContent = `Greve${d <= R.dia() ? "" : d === R.maisDias(R.dia(), 1) ? " amanhã" : ` a partir de ${R.diaMes(ini)}`}: ${onde.length > 1 ? `${onde.slice(0, -1).join(", ")} e ${onde.at(-1)}` : onde[0]}`;
+    f.onclick = () => abreAvisos(L);
+  }
+  function abreAvisos(L) {
+    const V = $("v-avisos"),
+      z = el("button", "volta");
+    V.textContent = "";
+    z.type = "button";
+    z.append(svg("M15 5l-7 7 7 7"), "Voltar");
+    z.onclick = recua;
+    V.append(z, el("strong", "", "Avisos das empresas"));
+    for (const a of L) {
+      const d = el("div", "av"),
+        q = a.a > R.agora() ? `A partir de ${R.diaMes(a.a)}` : a.b && a.b - R.agora() < 60 * 86400 ? `Até ${R.diaMes(a.b)}` : `Desde ${R.diaMes(a.a)}`;
+      d.append(el("span", "q", a.fora ? EMPRESAS[a.e][0] : `${EMPRESAS[a.e]?.[0] ?? ""}, ${q[0].toLowerCase()}${q.slice(1)}`), el("h3", "", a.t), el("p", "", a.d));
+      if (a.u) {
+        const u = el("a", "", "Ver o aviso da empresa");
+        u.href = a.u;
+        u.target = "_blank";
+        u.rel = "noopener noreferrer";
+        d.append(u);
       }
-      vista("avisos");
-    };
+      V.append(d);
+    }
+    vista("avisos");
   }
   function interface_() {
     raiz.querySelectorAll("[data-v]").forEach((b) => {
@@ -1205,7 +1249,7 @@ export function monta(raiz) {
       c = {};
     let quantos = 0;
     for (const v of frota.todos) {
-      if (!v.ativo() || (frota.modo && v.grupo !== frota.modo)) continue;
+      if (!v.ativo() || (frota.modo && v.grupo !== frota.modo) || (escolhida && !(v.op === escolhida.op && v.l === escolhida.l))) continue;
       const lo = lonDe(v.p[0]),
         la = latDe(v.p[1]);
       if (v.p[0] && (lo < w || lo > e || la < s || la > n)) continue;
@@ -1268,7 +1312,7 @@ export function monta(raiz) {
       const z = map.getZoom(),
         c = map.getCenter(),
         aqui = z < 8 ? "pt" : (Object.keys(ZONAS).find((k) => Math.hypot(ZONAS[k][0] - c.lat, (ZONAS[k][1] - c.lng) * 0.77) < ZONAS[k][2]) ?? "");
-      $("b-avisos").hidden = !Number($("b-avisos").dataset.n) || !(aqui === "lx" || aqui === "pt");
+      faixas(aqui);
       raiz.querySelectorAll("[data-v]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === aqui)));
     }
   }

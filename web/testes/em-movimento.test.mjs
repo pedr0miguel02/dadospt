@@ -152,7 +152,7 @@ test("ruas: os nomes dividem-se por zona e os quadros a pé em quadrados, sem pe
 });
 
 /** Horários de brincar, no formato de pipeline/pipeline/viagens.py: o metro A–B na base e, na zona de Lisboa, a 736 da Carris de A para C, a pé de B. */
-function horariosDeBrincar(dia, edicao = "0") {
+function horariosDeBrincar(dia, edicao = "0", desenho = false) {
   const n4 = (x) => { const b = Buffer.alloc(4); b.writeUInt32LE(x); return b; };
   const faz = (cab, escreve, resto = []) => {
     const o = [], u = (v) => { while (v > 127) { o.push((v & 127) | 128); v = Math.floor(v / 128); } o.push(v); };
@@ -164,14 +164,18 @@ function horariosDeBrincar(dia, edicao = "0") {
   F[nome("base-rede")] = faz({ nb: 0, ns: 2, np: 1, ng: 0, nomes: ["A", "B"], linhas: [[0, "Azul"]] }, (u, z) => { u(0); z(-915000); z(3870000); u(1); z(0); z(2000); u(0); u(1); u(1); u(2); z(0); z(1); });
   F[nome("base-pe")] = faz({ rede: nome("base-rede") }, (u) => u(0));
   F[nome(`base-${dia}`)] = faz({ rede: nome("base-rede"), codigo: [] }, (u, z) => { u(1); u(1); u(300); u(0); z(36000); u(0); });
-  F[nome("lx-rede")] = faz({ nb: 2, ns: 1, np: 2, ng: 0, nomes: ["C"], linhas: [[4, "736"], [4, "28E"]], rotas: { 199: "736", 75: "28E" } }, (u, z) => {
+  F[nome("lx-rede")] = faz({ nb: 2, ns: 1, np: 2, ng: desenho ? 2 : 0, nomes: ["C"], linhas: [[4, "736"], [4, "28E"]], rotas: { 199: "736", 75: "28E" } }, (u, z) => {
     u(0); z(-915000); z(3874000); // C, dois quilómetros a norte de B
-    u(0); u(0); u(1); u(2); z(0); z(2); // 736: A → C
+    if (desenho) { u(0); u(0); u(1); u(3); z(0); z(1); z(1); } // 736: A → B → C, com o desenho das ruas
+    else { u(0); u(0); u(1); u(2); z(0); z(2); } // 736: A → C
     u(1); u(0); u(1); u(2); z(2); z(-2); // 28E: C → A
+    if (!desenho) return;
+    u(0); z(1); u(6); for (const y of [0, 1000, 1000]) { z(0); z(y); } // de A a B, com um ponto a meio
+    u(1); z(1); u(4); for (const y of [0, 2000]) { z(0); z(y); } // de B a C: começa no ponto onde o troço anterior acabou
   });
   F[nome("lx-pe")] = faz({ rede: nome("lx-rede") }, (u, z) => { u(1); u(1); u(1); z(1); u(400); });
   // as duas viagens têm o mesmo código: só a linha diz qual é
-  F[nome(`lx-${dia}`)] = faz({ rede: nome("lx-rede"), codigo: [4] }, (u, z) => { for (let k = 0; k < 2; k++) { u(1); u(1); u(600); u(0); z(36000); u(0); } }, [...bytes, ...bytes]);
+  F[nome(`lx-${dia}`)] = faz({ rede: nome("lx-rede"), codigo: [4] }, (u, z) => { for (let k = 0; k < 2; k++) { u(1); u(1); if (desenho && !k) { u(300); u(0); u(300); } else u(600); u(0); z(36000); u(0); } }, [...bytes, ...bytes]);
   const parte = (z, area, linhas) => ({ rede: nome(`${z}-rede`), pe: nome(`${z}-pe`), dias: { [dia]: nome(`${z}-${dia}`) }, area, linhas });
   F["indice.json"] = JSON.stringify({ v: 3, gerado: "", de: dia, dias: 1, emp: ["ML", "MP", "CP", "FT", "CA"], conta: { ML: [1] }, partes: { base: parte("base", [-9.2, 38.6, -9.1, 38.8], [[0, "Azul"]]), lx: parte("lx", [-9.2, 38.6, -9.1, 38.8], [[4, "736"], [4, "28E"]]) } });
   return F;
@@ -186,7 +190,7 @@ test("horários por partes: só se descarrega o que faz falta, e tudo se junta n
   await import("../components/emMovimento/motor.js");
   let n = 0;
   const pede = async (d) => { await globalThis.onmessage({ data: { id: ++n, ...d } }); return respostas.get(n); };
-  assert.deepEqual(await pede({ f: "carrega", dia: "2026-12-29", pasta: "/x/", ruas: [] }), { de: "2026-12-29", dias: 1, gerado: "", conta: { ML: [1] } });
+  assert.deepEqual(await pede({ f: "carrega", dia: "2026-12-29", pasta: "/x/", ruas: [] }), { de: "2026-12-29", dias: 1, gerado: "", conta: { ML: [1] }, greves: [] });
   assert.deepEqual(pedidos.map((f) => f.slice(0, 9)), ["indice.js", "base-rede", "base-2026"], "ao abrir vem só a base");
   assert.deepEqual(await pede({ f: "linhas" }), [["ML", "Azul"], ["CA", "736"], ["CA", "28E"]]);
 
@@ -219,6 +223,9 @@ test("horários por partes: só se descarrega o que faz falta, e tudo se junta n
   assert.equal(o.opcoes[0].pernas.find((p) => p.m === "metro").linha, "Azul");
   assert.equal((await pede({ f: "planeia", dia: "2027-03-01", de: [-9.15, 38.7], para: [-9.15, 38.74], t: 35000, chegar: false, sem: [] })).erro, "semdia");
 
+  // «chegar até» às 20h: o único metro do dia é o das 10h, muito mais cedo, e tem de aparecer
+  assert.equal((await pede({ f: "planeia", dia: "2026-12-29", de: [-9.15, 38.7], para: [-9.15, 38.72], t: 72000, chegar: true, sem: [] })).opcoes[0].fim < 37500, true);
+
   // o nome de um metro do horário leva a hora de partida absoluta: à meia-noite, quem vai a meio da viagem continua a ser o mesmo
   assert.deepEqual((await pede({ f: "horario", emps: ["ML"], t: 36100, base: 1000 })).v.map((x) => x[0]), ["hML0-37000"]);
 
@@ -230,6 +237,13 @@ test("horários por partes: só se descarrega o que faz falta, e tudo se junta n
   await pede({ f: "abre", zonas: ["lx"] });
   const s = await pede({ f: "situa", t: T + 60_000, v: V });
   assert.ok(s.v[0][3] > 1e6 && s.novos[s.v[0][3]].dest === "C");
+
+  // Onde fica cada paragem ao longo do percurso: B está a meio, mesmo quando o troço que sai dela começa no ponto onde o anterior acabou
+  F = { ...horariosDeBrincar("2026-12-31", "2", true) };
+  await pede({ f: "carrega", dia: "2026-12-31" });
+  await pede({ f: "abre", zonas: ["lx"] });
+  const w = await pede({ f: "situa", t: T + 120_000, v: V }), est = w.novos[w.v[0][3]].est;
+  assert.deepEqual(est.map(([n, d]) => [n, Math.round(d / 10)]), [["A", 0], ["B", 222], ["C", 445]]);
 });
 
 test("o número da linha pode chegar depois da posição, sem o veículo sair do mapa", () => {

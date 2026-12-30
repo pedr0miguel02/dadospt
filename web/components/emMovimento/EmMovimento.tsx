@@ -93,6 +93,7 @@ export function EmMovimento({ notas }: { notas: React.ReactNode }) {
             <div className="emv-abas" id="emv-zonas" role="group" aria-label="Zona">
               <button type="button" data-v="lx">Lisboa</button><button type="button" data-v="po">Porto</button><button type="button" data-v="ma">Madeira</button><button type="button" data-v="at">Alto Tâmega</button><button type="button" data-v="pt">País</button>
             </div>
+            <button id="emv-b-greve" type="button" hidden><Traco d="M12 4.200L21.300 19.800H2.700zM12 10.200v4.200M12 17.100v.1" /><span /><Traco d="M9 5l7 7-7 7" /></button>
             <div id="emv-tipos" role="group" aria-label="Tipo de transporte no mapa">
               {MODOS.map(([m, nome, d]) => <button type="button" key={nome} data-m={m} aria-pressed={!m}><Traco d={d} /><span>{nome}</span></button>)}
             </div>

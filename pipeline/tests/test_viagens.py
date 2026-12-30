@@ -1,6 +1,7 @@
 """Os horários do mapa «Em movimento» (pipeline/viagens.py). Só corre onde estão as dependências de requirements-viagens.lock."""
 import datetime as dt
 import gzip
+import io
 import json
 
 import pytest
@@ -30,6 +31,78 @@ def test_codigo_igual_ao_da_funcao_das_posicoes():
 ])
 def test_titulo(bruto, certo):
     assert v.titulo(bruto) == certo
+
+
+@pytest.mark.parametrize("bruto,emp,certo", [
+    ("ISMAI", "MP", "ISMAI"), ("11 Esc. ALFREDO DA SILVA", "TB", "Esc. Alfredo da Silva"), ("71 TERMINAL Circulação", "TB", "Terminal Circulação"),
+    ("6 Av. J.J. FERNANDES (VIA Bº PALMEIRAS)", "TB", "Av. J.J. Fernandes (via Bº Palmeiras)"), ("CAMBEDO (Chaves)", "FL", "Cambedo (Chaves)"),
+    ("Funchal|VIA RAPIDA", "SI", "Funchal pela Via Rápida"), ("Boa Morte|via Moreno", "SI", "Boa Morte via Moreno"), ("Circular | Canedo", "UN", "Circular: Canedo"),
+    ("Alhos Vedros | Circular via Arroteias", "CM", "Alhos Vedros (circular via Arroteias)"), ("Arouca (CCT)", "UN", "Arouca (CCT)"),
+])
+def test_nome_do_destino(bruto, emp, certo):
+    assert v.nome_do_destino(bruto, emp) == certo
+
+
+def test_destino_dos_barcos():
+    assert v.barco_circular((1, 2, 3), ["Trafaria", "Porto Brandão", "Belém"]) == "Belém"
+    assert v.barco_circular((1, 2, 3, 1), ["Cais do Sodré", "Seixal", "Barreiro", "Cais do Sodré"]) == "Circular por Seixal e Barreiro"
+    assert v.barco_circular((1, 2, 3, 1, 2, 3), ["A", "B", "C"] * 2) == "Circular por A, B e C"
+
+
+def _viagem(emp, parte, mascara=0b1111, paragens=("a", "b"), passo=60):
+    ch = [parte + passo * i for i in range(len(paragens))]
+    return v.Viagem(emp, "1", "x", 0, list(paragens), ch, list(ch), None, mascara, 0)
+
+
+def test_paragem_noutro_ponto_do_pais_sai_da_viagem():
+    onde = {"a": ("A", -8.80, 38.53), "b": ("B", -8.81, 38.53), "c": ("Sacavém", -9.11, 38.79), "d": ("D", -8.81, 38.526), "e": ("E", -8.814, 38.524)}
+    x = _viagem("CM", 0, paragens="abcde")
+    assert v.sem_paragens_impossiveis([x], onde) == 1
+    assert x.paragens == list("abde") and x.chega == [0, 60, 180, 240] and x.parte == x.chega
+    # Um expresso que demora o tempo certo a lá chegar fica como está
+    y = _viagem("CM", 0, paragens="abcde", passo=2400)
+    assert v.sem_paragens_impossiveis([y], onde) == 0 and len(y.paragens) == 5
+
+
+def test_greve_tira_so_as_viagens_do_periodo():
+    dias = [dt.date(2026, 12, 30) + dt.timedelta(i) for i in range(4)]
+    fora = [[int(dt.datetime(2026, 12, 31, 20, tzinfo=dt.timezone.utc).timestamp()), int(dt.datetime(2027, 1, 1, 6, tzinfo=dt.timezone.utc).timestamp())]]
+    cedo, tarde, noite, outra = _viagem("CP", 5 * 3600), _viagem("CP", 21 * 3600), _viagem("CP", 25 * 3600), _viagem("FT", 21 * 3600)
+    assert v.tirar_greves([cedo, tarde, noite, outra], dias, [{"e": "CP", "fora": fora}]) == 3
+    assert (cedo.mascara, tarde.mascara, noite.mascara, outra.mascara) == (0b1011, 0b1101, 0b1101, 0b1111)
+
+
+def test_greves_guardadas_citam_o_aviso_oficial(tmp_path):
+    for g in v.ler_greves(v.TRANSPORTES / "greves.json"):
+        assert g["a"] < g["b"] and g["u"].startswith("https://") and g["i"] and g["d"].endswith(".")
+    assert v.ler_greves(tmp_path / "nada.json") == []
+    f = tmp_path / "greves.json"
+    f.write_text(json.dumps({"greves": [{"empresa": "CP", "aviso": ["2026-12-31T00:00", "2027-01-01T00:00"], "sem_horario": [], "titulo": "x", "texto": "x", "itinerarios": "x", "fonte": "https://jornal.pt/x"}]}))
+    with pytest.raises(ValueError):
+        v.ler_greves(f)
+
+
+def test_portal_do_porto_em_baixo_tenta_outra_vez(monkeypatch):
+    pedidos, esperas = [], []
+
+    def abre(*_, **__):
+        pedidos.append(1)
+        if len(pedidos) < 3:
+            raise TimeoutError("sem resposta")
+        return io.BytesIO(json.dumps({"result": {"resources": [{"format": "GTFS", "name": "GTFS STCP 16-12-2026", "url": "https://dadosabertos.cm-porto.pt/gtfs.zip", "created": "2026-12-16"}]}}).encode())
+
+    monkeypatch.setattr(v.urllib.request, "urlopen", abre)
+    monkeypatch.setattr(v.time, "sleep", esperas.append)
+    assert v.endereco_stcp() == "https://dadosabertos.cm-porto.pt/gtfs.zip" and len(pedidos) == 3 and esperas == [30, 60]
+
+
+def test_os_carris_dos_metros_chegam_as_estacoes():
+    d = json.loads((v.Path(v.__file__).parent / "viagens_metros.json").read_text(encoding="utf-8"))
+    for e, limite in (("MP", 160), ("ML", 200)):
+        for ch, c in d[e]["trocos"].items():
+            for k, (lon, lat) in zip(map(int, ch.split("-")), (c[:2], c[-2:])):
+                x, y = v.plano([d[e]["estacoes"][k][1], lon / 1e6], [d[e]["estacoes"][k][2], lat / 1e6])
+                assert np.hypot(x[1] - x[0], y[1] - y[0]) < limite, (e, d[e]["estacoes"][k][0])
 
 
 def test_mascara_do_site_conta_a_partir_do_primeiro_dia():

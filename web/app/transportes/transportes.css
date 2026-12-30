@@ -2,20 +2,20 @@
 
 .pagina-transportes {
   --tr-mar: #dbe7f6; --tr-terra: #ffffff; --tr-espanha: #edf1f7; --tr-costa: #7fa3d6; --tr-limite: #b9c7d9;
-  --tr-a: #1764f2; --tr-ip: #0b8457; --tr-ic: #53657c; --tr-en: #9aacc2; --tr-er: #bccada; --tr-portagem: #ffb61f;
+  --tr-a: #1764f2; --tr-ip: #0b8457; --tr-ic: #53657c; --tr-en: #9aacc2; --tr-er: #bccada; --tr-portagem: #ffb61f; --tr-portagem-tinta: #2b1c00; --tr-radar: #d92d20; --tr-aviso: #fdeecb; --tr-aviso-tinta: #4c3200;
   --tr-fer: #ee4a2d; --tr-comboio: #8f1d0a; --tr-urbano: #ee4a2d; --tr-longo: #0a1626; --tr-aviao: #0a1626; --tr-aviao-tinta: #ffffff;
   --tr-placa: #ffffff; --tr-placa-tinta: #0a1626; --tr-placa-ip: #0b7a50; --tr-placa-a: #1257dc;
 }
 :root[data-theme="dark"] .pagina-transportes {
   --tr-mar: #050b14; --tr-terra: #121d2d; --tr-espanha: #0b1420; --tr-costa: #35527e; --tr-limite: #2b3b54;
-  --tr-a: #4d8bff; --tr-ip: #2fbf8a; --tr-ic: #9db0c8; --tr-en: #4c617d; --tr-er: #35475f; --tr-portagem: #ffc53d;
+  --tr-a: #4d8bff; --tr-ip: #2fbf8a; --tr-ic: #9db0c8; --tr-en: #4c617d; --tr-er: #35475f; --tr-portagem: #ffc53d; --tr-portagem-tinta: #2b1c00; --tr-radar: #ff5a4d; --tr-aviso: #3d2f0c; --tr-aviso-tinta: #ffe3a1;
   --tr-fer: #ff7259; --tr-comboio: #ffc4b8; --tr-urbano: #ff7259; --tr-longo: #ffffff; --tr-aviao: #f1f5fa; --tr-aviao-tinta: #0a1626;
   --tr-placa: #e9eef5; --tr-placa-tinta: #0a1626; --tr-placa-ip: #0b7a50; --tr-placa-a: #1c5fe0;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) .pagina-transportes {
     --tr-mar: #050b14; --tr-terra: #121d2d; --tr-espanha: #0b1420; --tr-costa: #35527e; --tr-limite: #2b3b54;
-    --tr-a: #4d8bff; --tr-ip: #2fbf8a; --tr-ic: #9db0c8; --tr-en: #4c617d; --tr-er: #35475f; --tr-portagem: #ffc53d;
+    --tr-a: #4d8bff; --tr-ip: #2fbf8a; --tr-ic: #9db0c8; --tr-en: #4c617d; --tr-er: #35475f; --tr-portagem: #ffc53d; --tr-portagem-tinta: #2b1c00; --tr-radar: #ff5a4d; --tr-aviso: #3d2f0c; --tr-aviso-tinta: #ffe3a1;
     --tr-fer: #ff7259; --tr-comboio: #ffc4b8; --tr-urbano: #ff7259; --tr-longo: #ffffff; --tr-aviao: #f1f5fa; --tr-aviao-tinta: #0a1626;
     --tr-placa: #e9eef5; --tr-placa-tinta: #0a1626; --tr-placa-ip: #0b7a50; --tr-placa-a: #1c5fe0;
   }
@@ -52,6 +52,7 @@
 .tr-camadas i { display: grid; place-items: center; width: 22px; height: 22px; flex: none; }
 .tr-camadas i[data-a]::before { content: ""; width: 20px; height: 4px; border-radius: 2px; background: var(--tr-fer); }
 .tr-camadas i[data-a="metro"]::before { background: linear-gradient(90deg, #ffcc00 25%, #6699cc 25% 50%, #00b487 50% 75%, #ff3366 75%); }
+.tr-camadas i[data-a="radar"]::before { width: 16px; height: 16px; margin: auto; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 4px var(--tr-radar); }
 .tr-camadas i[data-a="portagem"]::before { height: 7px; background: linear-gradient(var(--tr-a) 32%, var(--tr-portagem) 32% 68%, var(--tr-a) 68%); }
 .tr-camadas i[data-a="projeto"]::before { background: repeating-linear-gradient(90deg, var(--tr-ic) 0 5px, transparent 5px 8px); }
 .tr-camadas i[data-a="aviao"]::before { content: none; }
@@ -65,6 +66,8 @@
 .tr-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; opacity: 0; transition: opacity 0.6s; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .tr-canvas[data-pronto] { opacity: 1; }
 .tr-canvas:active { cursor: grabbing; }
+.tr-greve { display: grid; gap: 6px; margin-top: 12px; padding: 12px 18px; border-radius: 18px; background: var(--tr-aviso); color: var(--tr-aviso-tinta); font-size: 0.95rem; line-height: 1.45; }
+.tr-greve p { margin: 0; } .tr-greve a { color: inherit; font-weight: 600; white-space: nowrap; }
 .tr-zoom, .tr-ecra, .tr-ir button { position: absolute; }
 .tr-zoom { left: 14px; bottom: 14px; display: grid; background: var(--pedra); border-radius: 22px; box-shadow: var(--sombra); overflow: hidden; }
 .tr-zoom button, .tr-ecra { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: var(--pedra); transition: background 0.15s; }

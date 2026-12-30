@@ -14,13 +14,14 @@ import { METROS_POR_UNIDADE, SERVICOS, type AeroportoMapa, type ClasseEstrada } 
 
 import { inteira, posicao, type Caixa, type Dados, type Rede, type Traco, type Viagem } from "./dadosRedes";
 
-export type Camada = "comboio" | "metro" | ClasseEstrada | "portagens" | "projeto" | "aeroportos";
+export type Camada = "comboio" | "metro" | ClasseEstrada | "portagens" | "radares" | "projeto" | "aeroportos";
 export type Escolha =
   | { tipo: "estrada"; i: number; troco?: number }
   | { tipo: "linha"; i: number }
   | { tipo: "estacao"; i: number }
   | { tipo: "comboio"; v: Viagem }
   | { tipo: "aeroporto"; i: number }
+  | { tipo: "radar"; i: number }
   | { tipo: "metroLinha"; k: number }
   | { tipo: "metroEstacao"; rede: number; i: number }
   | null;
@@ -57,12 +58,12 @@ const AVIAO = "M0-10c1 0 1.7 1.3 1.7 3v3.3L10 1.8v2.4L1.7 1.7v4.1L4.3 7.900v1.70
 /** A espessura de cada traço, em píxeis, conforme a escala. */
 const grossura = (c: ClasseEstrada | "fer" | "metro", mpp: number) => { const z = Math.max(0.6, 800 / mpp); return { A: 1.9 * z ** 0.3, IP: 1.4 * z ** 0.31, IC: 1.15 * z ** 0.33, EN: 0.62 * z ** 0.42, ER: 0.5 * z ** 0.43, fer: 1.5 * z ** 0.24, metro: 1.5 * z ** 0.32 }[c]; };
 
-interface Cores { mar: string; terra: string; espanha: string; costa: string; limite: string; A: string; IP: string; IC: string; EN: string; ER: string; portagem: string; fer: string; comboio: string; urbano: string; longo: string; aviao: string; aviaoTinta: string; placa: string; placaTinta: string; placaIP: string; placaA: string; tinta: string; tinta2: string; tinta3: string; fundo: string; letra: string }
+interface Cores { mar: string; terra: string; espanha: string; costa: string; limite: string; A: string; IP: string; IC: string; EN: string; ER: string; portagem: string; portagemTinta: string; radar: string; fer: string; comboio: string; urbano: string; longo: string; aviao: string; aviaoTinta: string; placa: string; placaTinta: string; placaIP: string; placaA: string; tinta: string; tinta2: string; tinta3: string; fundo: string; letra: string }
 function lerCores(el: HTMLElement): Cores {
   const cs = getComputedStyle(el), v = (n: string) => cs.getPropertyValue(n).trim() || "#888";
   return {
     mar: v("--tr-mar"), terra: v("--tr-terra"), espanha: v("--tr-espanha"), costa: v("--tr-costa"), limite: v("--tr-limite"), A: v("--tr-a"), IP: v("--tr-ip"), IC: v("--tr-ic"), EN: v("--tr-en"), ER: v("--tr-er"),
-    portagem: v("--tr-portagem"), fer: v("--tr-fer"), comboio: v("--tr-comboio"), urbano: v("--tr-urbano"), longo: v("--tr-longo"), aviao: v("--tr-aviao"), aviaoTinta: v("--tr-aviao-tinta"), placa: v("--tr-placa"), placaTinta: v("--tr-placa-tinta"), placaIP: v("--tr-placa-ip"), placaA: v("--tr-placa-a"),
+    portagem: v("--tr-portagem"), portagemTinta: v("--tr-portagem-tinta"), radar: v("--tr-radar"), fer: v("--tr-fer"), comboio: v("--tr-comboio"), urbano: v("--tr-urbano"), longo: v("--tr-longo"), aviao: v("--tr-aviao"), aviaoTinta: v("--tr-aviao-tinta"), placa: v("--tr-placa"), placaTinta: v("--tr-placa-tinta"), placaIP: v("--tr-placa-ip"), placaA: v("--tr-placa-a"),
     tinta: v("--tinta"), tinta2: v("--tinta-2"), tinta3: v("--tinta-3"), fundo: v("--pedra"), letra: getComputedStyle(document.body).fontFamily,
   };
 }
@@ -174,6 +175,32 @@ export const MapaRedes = forwardRef<ControloMapa, Props>(function MapaRedes(prop
     }
     if (cam.metro && mpp < 80) dados.metros.forEach((m, k) => { const cor = new Map<number, string>(); for (const l of m.linhas) for (const e of l.estacoes) cor.set(e, cor.has(e) ? cores.tinta : l.cor); m.estacoes.forEach(([nome, ex, ey], i) => { const x = X(ex), y = Y(ey); if (x < -9 || y < -9 || x > w + 9 || y > h + 9) return; const r = mpp > 35 ? 2.4 : mpp > 16 ? 3.4 : 4.4; bola(x, y, r, cores.fundo, cor.get(i) ?? cores.tinta, 1.7); if (mpp < 26) nomes.push([nome, x + r + 4, y + 4, 30 + k / 9]); }); });
 
+    // Onde se paga (praças e pórticos) e os radares: de longe um ponto; de perto o símbolo do euro e o sinal com o limite de velocidade
+    const visivel = (x: number, y: number) => x > -14 && y > -14 && x < w + 14 && y < h + 14;
+    if (cam.portagens && cam.A && mpp < 420) {
+      const r = mpp > 150 ? 3 : mpp > 55 ? 5 : 7.5;
+      for (const [px, py, portico] of dados.pracas) {
+        const x = X(px), y = Y(py);
+        if (!visivel(x, y)) continue;
+        gn.beginPath(); gn.roundRect(x - r, y - r, 2 * r, 2 * r, r * 0.42); gn.fillStyle = cores.portagem; gn.fill(); gn.lineWidth = r > 4 ? 1.6 : 1.1; gn.strokeStyle = cores.fundo; gn.stroke();
+        if (r > 4) { gn.font = `760 ${r * 1.55}px ${cores.letra}`; gn.textAlign = "center"; gn.fillStyle = cores.portagemTinta; gn.fillText("€", x, y + r * 0.56); if (portico && r > 6) gn.fillRect(x - r * 0.6, y - r * 0.82, r * 1.2, 1.3); ocupados.push([x - r - 2, y - r - 2, x + r + 2, y + r + 2]); }
+      }
+    }
+    if (cam.radares) {
+      const r = mpp > 700 ? 2.5 : mpp > 330 ? 3.4 : mpp > 130 ? 5.4 : 9.5, postos: [number, number][] = [];
+      for (const [rx, ry, limite, , via] of dados.radares) {
+        const x = X(rx), y = Y(ry);
+        // Dois sinais quase no mesmo sítio leem-se como um; separam-se quando o mapa se aproxima
+        if (!cam[dados.vias[via].e.c] || !visivel(x, y) || postos.some(([a, b]) => Math.hypot(a - x, b - y) < r * 1.35)) continue;
+        postos.push([x, y]);
+        gn.beginPath(); gn.arc(x, y, r + 1, 0, Math.PI * 2); gn.fillStyle = cores.fundo; gn.fill();
+        gn.beginPath(); gn.arc(x, y, r, 0, Math.PI * 2); gn.fillStyle = cores.radar; gn.fill();
+        gn.beginPath(); gn.arc(x, y, r * (r > 6 ? 0.74 : 0.5), 0, Math.PI * 2); gn.fillStyle = "#fff"; gn.fill();
+        if (r > 6) { if (limite) { gn.font = `740 ${limite > 99 ? 7.6 : 9}px ${cores.letra}`; gn.textAlign = "center"; gn.fillStyle = "#15171c"; gn.fillText(String(limite), x, y + 3.1); } ocupados.push([x - r - 2, y - r - 2, x + r + 2, y + r + 2]); }
+      }
+    }
+    gn.textAlign = "left";
+
     // Aeroportos: um avião em cada um, maior onde há mais passageiros
     if (cam.aeroportos) {
       const f = Math.min(1.35, Math.max(1, (700 / mpp) ** 0.16));
@@ -241,7 +268,7 @@ export const MapaRedes = forwardRef<ControloMapa, Props>(function MapaRedes(prop
       for (const passo of [0, 1]) { g.strokeStyle = passo ? cor : borda; g.lineWidth = (larg + (passo ? 0 : 3.4)) / v.s; for (const t of ts) { if (cresce && sai < 1) g.setLineDash([Math.max(0.01, t.comp * sai), t.comp * 2 + 9]); g.stroke(t.d); } g.setLineDash([]); }
     };
     if (!final) {
-    if (esc && esc.tipo !== "estacao" && esc.tipo !== "aeroporto" && esc.tipo !== "metroEstacao") { noEcra(); g.globalAlpha = 0.62 * sai; g.fillStyle = cores.terra; g.fillRect(0, 0, w, h); g.globalAlpha = 1; }
+    if (esc && esc.tipo !== "estacao" && esc.tipo !== "aeroporto" && esc.tipo !== "metroEstacao" && esc.tipo !== "radar") { noEcra(); g.globalAlpha = 0.62 * sai; g.fillStyle = cores.terra; g.fillRect(0, 0, w, h); g.globalAlpha = 1; }
     if (esc?.tipo === "estrada") {
       const perto = mpp < DETALHE, r = inteira(dados, esc.i), membros = r.p.m.map((i) => dados.vias[i]), via = membros[0], larg = Math.max(3.6, grossura(via.e.c, mpp) * 1.35), cor = via.e.c === "EN" || via.e.c === "ER" ? cores.tinta : cores[via.e.c];
       const falta = membros.flatMap((v) => (perto && v.detalheFalta) || v.geralFalta), [outros, ligacoes] = (perto && r.detalhe) || [r.outros, r.ligacoes];
@@ -289,6 +316,7 @@ export const MapaRedes = forwardRef<ControloMapa, Props>(function MapaRedes(prop
     if (esc?.tipo === "estacao") { const e = dados.ferrovia.estacoes[esc.i]; ponto(e[1], e[2], 5.5, cores.fundo, cores.fer, 3); pulsar(e[1], e[2], 10, cores.fer); }
     if (esc?.tipo === "metroEstacao") { const e = dados.metros[esc.rede].estacoes[esc.i]; pulsar(e[1], e[2], 9, cores.tinta); }
     if (esc?.tipo === "aeroporto") { const a = aer[esc.i]; pulsar(a.x, a.y, 19, cores.aviao); }
+    if (esc?.tipo === "radar") pulsar(dados.radares[esc.i][0], dados.radares[esc.i][1], 14, cores.radar);
   }, [dados]);
 
   // --- Compor -------------------------------------------------------------------------------------------------
@@ -389,7 +417,7 @@ export const MapaRedes = forwardRef<ControloMapa, Props>(function MapaRedes(prop
     let vivo = true, ultimo = 0;
     const passo = (t: number) => {
       if (!vivo) return;
-      const e = estado.current.escolha, pulsa = !reduzido.current && !!e && ["estacao", "aeroporto", "metroEstacao", "comboio"].includes(e.tipo), cada = aAndar ? 0 : pulsa ? 33 : 500;
+      const e = estado.current.escolha, pulsa = !reduzido.current && !!e && ["estacao", "aeroporto", "metroEstacao", "comboio", "radar"].includes(e.tipo), cada = aAndar ? 0 : pulsa ? 33 : 500;
       if (aVista.current && !document.hidden && t - ultimo >= cada && interagir.current === 0) { ultimo = t; fazerImagem(t); }
       requestAnimationFrame(passo);
     };
@@ -406,6 +434,8 @@ export const MapaRedes = forwardRef<ControloMapa, Props>(function MapaRedes(prop
     let melhor: Escolha = null, dist = Infinity;
     const ver = (x: number, y: number, raio: number, prefere: number, e: () => Escolha) => { const d = Math.hypot(X(x) - px, Y(y) - py); if (d < raio * folga && d * prefere < dist) { dist = d * prefere; melhor = e(); } };
     if (cam.aeroportos) aer.forEach((a, i) => ver(a.x, a.y, 17, 0.6, () => ({ tipo: "aeroporto", i })));
+    if (cam.radares && mpp < 900) dados.radares.forEach(([x, y, , , via], i) => { if (cam[dados.vias[via].e.c]) ver(x, y, mpp > 330 ? 8 : 13, 0.7, () => ({ tipo: "radar", i })); });
+    if (cam.portagens && cam.A && mpp < 300) dados.pracas.forEach(([x, y, , troco]) => ver(x, y, mpp > 150 ? 8 : 12, 0.75, () => ({ tipo: "estrada", i: dados.vias.findIndex((q) => q.e.n === dados.portagens[troco].estrada), troco })));
     if (mpp < 420) for (const vg of vs) { if (vg.t0 > min.current) break; if (vg.t1 < min.current) continue; const r = rs[vg.rede], metro = r.chave !== "comboios"; if (metro ? !cam.metro || mpp > 60 : !cam.comboio) continue; const q = posicao(r, vg, min.current); if (q) ver(q.x, q.y, 11, 0.8, () => ({ tipo: "comboio", v: vg })); }
     if (cam.comboio) dados.ferrovia.estacoes.forEach(([, x, y], i) => { const n = pes.get(i) ?? 0; if (n >= (mpp > 700 ? 1e9 : mpp > 420 ? 120 : mpp > 260 ? 40 : mpp > 170 ? 12 : 0) && (n || mpp < 40)) ver(x, y, 13, 1, () => ({ tipo: "estacao", i })); });
     if (cam.metro && mpp < 80) dados.metros.forEach((m, rede) => m.estacoes.forEach(([, x, y], i) => ver(x, y, 13, 1, () => ({ tipo: "metroEstacao", rede, i }))));

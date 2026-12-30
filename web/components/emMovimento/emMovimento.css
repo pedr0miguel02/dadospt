@@ -317,6 +317,45 @@ html:has(.emv) {
   gap: 0;
   justify-content: space-between;
 }
+/* uma greve anunciada: abre os avisos */
+#emv-b-greve {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  margin: 8px 0 2px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #fdeecb;
+  color: #4c3200;
+  font-size: 15px;
+  font-weight: 620;
+  line-height: 1.25;
+}
+#emv-b-greve span {
+  flex: 1;
+}
+#emv-b-greve svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+#emv-b-greve svg:last-child {
+  width: 16px;
+  height: 16px;
+}
+:root[data-theme="dark"] #emv-b-greve {
+  background: #3d2f0c;
+  color: #ffe3a1;
+}
+.emv-av a {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--azulT);
+  font-weight: 600;
+  font-size: 14.5px;
+}
 /* um só tipo de transporte de cada vez */
 #emv-tipos {
   display: flex;
@@ -921,6 +960,7 @@ html:has(.emv) {
   background: #fdeecb;
   color: #4c3200 !important;
   font-size: 14px !important;
+  white-space: pre-line;
 }
 :root[data-theme="dark"] .emv-aviso {
   background: #3d2f0c;
@@ -1246,7 +1286,7 @@ html:has(.emv) {
     padding: 6px 18px 0;
   }
   .emv[data-vista="mapa"] #emv-painel {
-    height: calc(204px + env(safe-area-inset-bottom));
+    height: calc(204px + var(--emv-greve, 0px) + env(safe-area-inset-bottom));
   }
   .emv[data-vista="mapa"] :is(#emv-c-de, #emv-traco, #emv-troca) {
     display: none;
@@ -1300,7 +1340,7 @@ html:has(.emv) {
   }
   #emv-filtro {
     top: auto;
-    bottom: calc(220px + env(safe-area-inset-bottom));
+    bottom: calc(220px + var(--emv-greve, 0px) + env(safe-area-inset-bottom));
     max-width: calc(100% - 20px);
   }
   #emv-recado {
