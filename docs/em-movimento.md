@@ -57,3 +57,8 @@ posições faltarem. O crédito ao OpenStreetMap tem de estar sempre visível no
   soma mais 1,2 MB (transbordos, ruas a pé e nomes). Quem volta noutro dia descarrega as viagens desse dia e a base não muda; as redes de
   Lisboa e do Porto mudam quase todos os dias, porque só trazem os percursos com viagens nos oito dias. A resposta de uma função não pode
   passar de 4,5 MB: a tarefa recusa ficheiros acima de 4,3 MB.
+
+## Horas em cada paragem
+
+Ao tocar num veículo, o cartão mostra a distância e a hora de cada paragem até ao fim da viagem. A conta é feita em `horas()` (`motor.js`): o tempo de viagem do horário oficial entre a última posição recebida e
+cada paragem, mais o avanço ou o atraso desse momento. Um veículo parado na primeira paragem espera pela hora de partida. Nos comboios da CP e no Metro do Porto, que não publicam posições, são as horas do horário.

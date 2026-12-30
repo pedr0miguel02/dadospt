@@ -200,6 +200,15 @@ test("horários por partes: só se descarrega o que faz falta, e tudo se junta n
   assert.ok(Math.abs(r.v[0][5] - 1112) < 3, "a um quilómetro da partida");
   assert.equal(r.novos[1].dest, "C");
 
+  // Horas de chegada: a 736 sai às 10h00 e leva 600 s até C. Visto a um quilómetro (300 s de caminho) às 10h07, vai com dois minutos de atraso
+  const s0 = r.v[0][5], meia = { f: "horas", veiculo: "com a viagem", p: 1, base: 0 };
+  const chega = await pede({ ...meia, q: 36000 + (600 * s0) / 4448 + 120, s: s0 });
+  assert.ok(Math.abs(chega[1] - 36720) < 3, String(chega));
+  // antes da hora de partida, espera por ela; pelo horário, é a hora publicada
+  assert.equal((await pede({ ...meia, q: 35400, s: 0 }))[1], 36600);
+  assert.equal((await pede({ ...meia, veiculo: "outro", q: 36500, s: 900, partida: 36000 }))[1], 36600);
+  assert.equal(await pede({ ...meia, p: 99, q: 1, s: 0 }), null);
+
   // uma zona que não existe no índice não é erro
   assert.equal(await pede({ f: "abre", zonas: ["at"] }), true);
   assert.equal((await pede({ f: "tracado", emp: "CA", linha: "736" })).length, 1);
@@ -233,6 +242,21 @@ test("o número da linha pode chegar depois da posição, sem o veículo sair do
   // um elétrico tem outra cor e outra forma: esse troca-se
   assert.notEqual(f.porId.get("b"), b);
   assert.equal(f.porId.get("b").grupo, "eletrico");
+});
+
+test("horas nas paragens: a que já passou, a prevista e a do horário", () => {
+  const f = new Frota({}), t = 1000, g = [[-9.15, 38.7], [-9.15, 38.74]], est = [["A", 0], ["B", 1000], ["C", 3000]];
+  f.recebe({ novos: { 5: { g, est, dest: "C" } }, v: [["a", "CA", "736", 5, t - 60, 500]] }, t);
+  const v = f.porId.get("a");
+  v.agora = t;
+  assert.equal(v.horaEm(2), null, "sem horário não se inventa uma hora");
+  v.recebe(t - 10, 1500, t);
+  assert.ok(Math.abs(v.horaEm(1) - (t - 35)) < 2, "a meio entre duas posições");
+  v.chega = [900, 980, 1200];
+  assert.equal(v.horaEm(2), 1200);
+  v.agora = 1300;
+  assert.equal(v.horaEm(2), 1300, "nunca antes de agora");
+  assert.deepEqual(v.proximas(9).map((x) => x[2]), [0, 1, 2].filter((i) => est[i][1] >= v.dist - 22));
 });
 
 test("um tipo de transporte de cada vez", () => {

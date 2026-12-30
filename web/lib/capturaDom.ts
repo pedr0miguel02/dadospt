@@ -83,6 +83,17 @@ function embutir(url: string): Promise<string | null> {
   return p;
 }
 
+/** Um ficheiro com vários desenhos, lido uma vez. */
+const ficheirosDesenhos = new Map<string, Promise<Document | null>>();
+function desenhos(url: string): Promise<Document | null> {
+  let p = ficheirosDesenhos.get(url);
+  if (!p) {
+    p = fetch(url).then((r) => (r.ok ? r.text() : Promise.reject())).then((t) => new DOMParser().parseFromString(t, "image/svg+xml")).catch(() => null);
+    ficheirosDesenhos.set(url, p);
+  }
+  return p;
+}
+
 /** As letras do site (só as de alfabeto latino), embutidas para o SVG as usar. */
 let letrasCss: Promise<string> | null = null;
 function letrasEmbutidas(): Promise<string> {
@@ -402,6 +413,15 @@ export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: 
       u.el.setAttribute("style", `${u.el.getAttribute("style") ?? ""};${u.prop}:${v}`);
     }),
   ]);
+  // Os ícones do site estão num ficheiro à parte (components/IconeTema.tsx): na imagem vai uma cópia do desenho
+  await Promise.all(Array.from(copia.querySelectorAll('use[href*=".svg#"]')).map(async (u) => {
+    const [ficheiro, nome] = u.getAttribute("href")!.split("#"), desenho = (await desenhos(ficheiro))?.getElementById(nome);
+    if (!desenho) { u.remove(); return; }
+    const g = document.createElementNS(NS_SVG, "svg");
+    g.setAttribute("viewBox", desenho.getAttribute("viewBox") ?? "0 0 100 100");
+    for (const n of Array.from(desenho.childNodes)) g.appendChild(document.importNode(n, true));
+    u.replaceWith(g);
+  }));
   const letras = await letrasEmbutidas();
 
   // --- 3. SVG e canvas ---------------------------------------------------------------------------------------------

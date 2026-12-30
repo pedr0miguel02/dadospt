@@ -192,9 +192,10 @@ export function areas(): Area[] {
           { href: "/concelhos/comparar", nome: "Comparar concelhos", icone: "comparar-territorios", resumo: "Comparação de até quatro concelhos com o valor do país." },
           { href: "/concelhos/encontrar", nome: "Encontrar concelhos", icone: "encontrar", resumo: "Concelhos com os melhores valores nos critérios que escolher." },
         ] },
-        { titulo: "Serviços próximos", itens: [
+        { titulo: "Transportes e serviços", itens: [
           { href: "/hospitais", nome: "Hospitais do SNS", icone: "hospitais", resumo: "Mapa dos hospitais, distância ao local onde está e indicadores de cada hospital." },
           { href: "/em-movimento", nome: "Em movimento", icone: "transportes", resumo: "Metro, comboios, autocarros e barcos em direto, e o itinerário mais rápido entre dois sítios." },
+          { href: "/espaco-aereo", nome: "Espaço aéreo", icone: "espaco-aereo", resumo: "Aviões em direto no continente, na Madeira e nos Açores, e voos por dia desde 2013." },
           { href: "/transportes", nome: "Mapa dos transportes", icone: "transportes", resumo: "Comboios, metro, estradas, portagens e aeroportos de todo o país." },
           { href: "/combustiveis", nome: "Combustíveis", icone: "combustiveis", resumo: "Preço em cada posto de abastecimento e os mais baratos em cada concelho." },
           { href: "/servicos-publicos", nome: "Lojas e Espaços Cidadão", icone: "servicos", resumo: "Morada, horário e serviços de cada Loja do Cidadão e Espaço Cidadão." },

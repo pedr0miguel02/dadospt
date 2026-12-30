@@ -82,6 +82,8 @@ class Veiculo {
     this.alvo = 0;
     this.ultima = 0;
     this.perdido = false;
+    this.partida = undefined;
+    this.chega = null;
   }
   /** Distância no percurso no instante t. */
   em(t) {
@@ -135,14 +137,30 @@ class Veiculo {
   get espera() {
     return this.fonte !== 2 && this.r > this.fim + 2;
   }
-  /** As próximas paragens e a que distância estão. */
+  /** As próximas paragens, a que distância estão e o seu número no percurso. */
   proximas(n = 4) {
     const r = [];
-    for (const [nome, s] of this.est ?? []) {
-      if (r.length === n) break;
-      if (s >= this.dist - (this.fonte ? 14 : 22)) r.push([nome, Math.max(0, s - this.dist)]);
-    }
+    (this.est ?? []).forEach(([nome, s], i) => {
+      if (r.length < n && s >= this.dist - (this.fonte ? 14 : 22)) r.push([nome, Math.max(0, s - this.dist), i]);
+    });
     return r;
+  }
+  /** A que horas chega à paragem i. O mapa mostra o veículo com um pequeno atraso: as paragens entre o sítio onde aparece e a última posição
+   *  recebida já têm a hora a que passou; as seguintes, a prevista (`horas`, em motor.js). */
+  horaEm(i) {
+    const s = this.est[i][1],
+      T = this.t,
+      S = this.s,
+      n = T.length;
+    if (this.fonte !== 2 && n > 1 && s <= S[n - 1]) {
+      let k = n - 1;
+      while (k > 1 && S[k - 1] >= s) k--;
+      const d = S[k] - S[k - 1];
+      return T[k - 1] + (d > 0 ? lim((s - S[k - 1]) / d, 0, 1) : 1) * (T[k] - T[k - 1]);
+    }
+    if (!this.chega) return null;
+    // Parado à espera de uma posição, a hora prevista não pode ficar para trás
+    return this.fonte === 2 ? this.chega[i] : Math.max(this.chega[i], this.agora);
   }
   /** Uma posição nova: q é o instante em que foi medida, s a distância no percurso. */
   recebe(q, s, agora) {
@@ -204,6 +222,7 @@ class Veiculo {
   muda(percurso, cam, est, dest) {
     const velho = this.cam;
     this.percurso = percurso;
+    this.chega = null;
     this.cam = cam;
     this.est = est;
     if (dest) this.dest = dest;
@@ -290,7 +309,7 @@ export class Frota {
   /** Os veículos que circulam pelo horário: os que já cá estão continuam, os novos entram. */
   horario({ novos, v: lista }) {
     this.guarda(novos);
-    for (const [id, op, linha, p, T, S] of lista) {
+    for (const [id, op, linha, p, T, S, partida] of lista) {
       if (this.porId.has(id)) continue;
       const pc = this.percursos.get(p);
       if (!pc || !T.length) continue;
@@ -300,6 +319,7 @@ export class Frota {
       v.t = T;
       v.s = S;
       v.ultima = v.fim;
+      v.partida = partida;
     }
   }
   /** Tira do mapa os que circulam pelo horário e pertencem a estas empresas (voltaram as posições em direto). */

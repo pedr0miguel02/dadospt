@@ -318,3 +318,17 @@ export function cartaoVoos(d: DadosVoos): CartaoPartilha {
     visual: { tipo: "barras", coluna: "Milhares de passageiros", itens: l.map((p) => ({ nome: p.nome, valor: p.v[u], texto: Math.round(p.v[u] / 1000).toLocaleString("pt-PT", { useGrouping: "always" }), pais: p.iso })) },
   };
 }
+
+/** Os doze meses mais recentes de voos por dia: a imagem da página do espaço aéreo. */
+export function cartaoEspacoAereo(d: { inicio: string; fim: string; lisboa: number[]; santaMaria: number[] }): CartaoPartilha {
+  const t0 = Date.parse(d.inicio), maior = (v: number[]) => v.reduce((m, x, i) => (x >= v[m] ? i : m), 0), quando = (i: number) => new Date(t0 + i * 86_400_000).toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const itens = ([["Região de Lisboa", d.lisboa], ["Região de Santa Maria", d.santaMaria]] as const).map(([nome, v]) => { const i = maior(v); return { nome, valor: v[i], texto: v[i].toLocaleString("pt-PT", { useGrouping: "always" }), quando: quando(i) }; });
+  return {
+    titulo: "O dia com mais voos no espaço aéreo português",
+    subtitulo: `Lisboa: ${itens[0].quando}. Santa Maria: ${itens[1].quando}. Voos num só dia, desde ${d.inicio.slice(0, 4)}.`,
+    fonte: "Fonte: EUROCONTROL",
+    endereco: "lusometro.pt/espaco-aereo",
+    ficheiro: `espaco-aereo-${d.fim.slice(0, 7)}`,
+    visual: { tipo: "barras", coluna: "Voos no dia com mais voos", itens: itens.map(({ nome, valor, texto }) => ({ nome, valor, texto })) },
+  };
+}

@@ -384,7 +384,7 @@ export function monta(raiz) {
   }
 
   /* ---------- seguir um veículo ---------- */
-  const S = { v: null, giro: 0, z: 17, i: 60, t0: 0, b: 0 };
+  const S = { v: null, giro: 0, z: 17, i: 60, t0: 0, b: 0, todas: false, pedi: "" };
   let ultimoCartao = "";
   /** Fora das zonas com ruas desenhadas ao pormenor, segue-se de mais alto. */
   const comRuas = (v) => {
@@ -397,6 +397,8 @@ export function monta(raiz) {
     fechaFicha(false);
     S.v = frota.segue = v;
     S.t0 = performance.now();
+    S.todas = false;
+    S.pedi = "";
     S.de = { z: map.getZoom(), p: map.getPitch(), b: map.getBearing(), c: map.getCenter() };
     S.giro = 0;
     S.z = (!comRuas(v) ? 15.1 : v.grupo === "metro" || v.grupo === "comboio" ? 17.1 : v.grupo === "barco" ? 16.3 : 18) - (estreito() ? 0.25 : 0);
@@ -644,14 +646,29 @@ export function monta(raiz) {
     const s = Math.max(5, Math.round(v.atraso / 5) * 5);
     return v.fonte === 2 ? "pelo horário" : `${v.fonte ? "posição estimada pela empresa" : "posição por GPS"}, de há ${s}${NBSP}s`;
   };
+  /** As horas de chegada, pedidas uma vez por cada posição nova. */
+  async function pedeHoras(v) {
+    if (!v.est || v.percurso === null || semMotor) return;
+    const ch = `${v.i}|${v.percurso}|${v.ultima}`;
+    if (S.pedi === ch) return;
+    S.pedi = ch;
+    try {
+      const p = v.percurso,
+        h = await M.pede({ f: "horas", veiculo: v.id, p, q: v.ultima, s: v.s[v.s.length - 1], base: R.zero(dia), partida: v.partida });
+      if (v.percurso === p) v.chega = h;
+    } catch {
+      /* ficam só as distâncias */
+    }
+  }
   function cartao() {
     const v = S.v,
-      prox = v.proximas(6),
+      prox = v.proximas(S.todas ? 200 : estreito() ? 3 : 5),
+      faltam = v.est ? v.est.length - (prox[0]?.[2] ?? v.est.length) : 0,
       kmh = Math.round(v.velocidade() * 3.6),
       n0 = prox[0],
       quieto = kmh < 2 && !v.espera,
       na = n0 && n0[1] < 20 && quieto,
-      ch = [v.i, v.dest, prox.map((x) => x[0]).join(), na].join("|"),
+      ch = [v.i, v.dest, prox.map((x) => x[0]).join(), na, S.todas, v.fonte].join("|"),
       c = $("cartao");
     if (ch !== ultimoCartao) {
       ultimoCartao = ch;
@@ -671,21 +688,49 @@ export function monta(raiz) {
       if (prox.length) {
         const u = el("ol", "prox");
         u.style.setProperty("--cor", v.cor);
-        prox.slice(0, estreito() ? 3 : 5).forEach(([n], i) => {
+        prox.forEach(([n], i) => {
           const li = el("li", i ? "" : "ja");
-          li.append(el("i"), el("b", "", n), el("em"));
+          li.append(el("i"), el("b", "", n), el("em"), el("time"));
           u.append(li);
         });
         c.append(u);
+        if (faltam > prox.length || S.todas) {
+          const b = el("button", "mais", S.todas ? "Mostrar menos paragens" : `Ver as ${faltam} paragens até ao fim`);
+          b.type = "button";
+          b.setAttribute("aria-expanded", String(S.todas));
+          b.onclick = () => {
+            S.todas = !S.todas;
+            cartao();
+          };
+          c.append(b);
+        }
+        c.append(el("p", "nota horas"));
       }
       for (const a of avisosDe(v)) c.append(el("p", "aviso", a.t));
     }
     const anda = v.espera ? "à espera da próxima posição" : quieto ? (na ? "na paragem" : "parado") : v.fonte ? "em andamento" : `${kmh}${NBSP}km/h`;
     c.querySelector(".emv-sub").textContent = `${v.empresa}, ${anda}, ${idade(v)}`;
-    c.querySelectorAll(".emv-prox em").forEach((e, i) => {
-      const m = prox[i]?.[1];
-      e.textContent = m == null ? "" : i === 0 && na ? "agora" : longe(m);
+    pedeHoras(v);
+    const D = c.querySelectorAll(".emv-prox em"),
+      H = c.querySelectorAll(".emv-prox time");
+    let comHoras = false;
+    prox.forEach(([, m, i], j) => {
+      const h = v.horaEm(i),
+        aqui = j === 0 && na;
+      comHoras ||= h !== null;
+      D[j].textContent = aqui ? "" : longe(m);
+      // As previstas arredondam ao minuto; as do horário mostram-se como estão publicadas
+      H[j].textContent = aqui ? "agora" : h === null ? "" : R.hm(v.fonte === 2 ? h : Math.round(h / 60) * 60);
     });
+    const nota = c.querySelector(".emv-horas");
+    if (nota) {
+      const t = !comHoras
+        ? ""
+        : v.fonte === 2
+          ? "Horas do horário oficial, sem contar atrasos."
+          : "Horas previstas: a última posição recebida mais o tempo de viagem do horário oficial.";
+      if (nota.textContent !== t) nota.textContent = t;
+    }
     const b = $("balao"),
       bt = n0 ? [n0[0], na ? "na paragem" : `a ${longe(n0[1])}`] : [v.grupo === "barco" && v.dest ? v.dest : curta(v), anda];
     b.style.background = v.cor;

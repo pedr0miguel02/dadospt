@@ -236,14 +236,16 @@ function juntaDia(parte, dia, b) {
       e = W.linhas[W.pl[p]][0];
     let t = 0;
     for (let i = 0; i < m; i++) {
-      V.push([(t += z()), base[u()]]);
+      t += z();
+      const k = base[u()];
+      V.push([t, k]);
       // código da viagem → percurso, para as posições em direto
       if (tem.has(e)) {
         const ch = e * 16777216 + (b[c] | (b[c + 1] << 8) | (b[c + 2] << 16));
         c += 3;
         const ja = r.cod.get(ch);
-        if (!ja) r.cod.set(ch, [p]);
-        else if (!ja.includes(p)) ja.push(p);
+        if (!ja) r.cod.set(ch, [p, t, k]);
+        else ja.push(p, t, k);
       }
     }
     r.viagens.push([p, V]);
@@ -1155,11 +1157,15 @@ function encosta(c, lon, lat, rumo, a = 0, b = Infinity, espera = null) {
   }
   return m;
 }
-/** O percurso de uma viagem, pelo código que a empresa envia com a posição. O código é um resumo de 24 bits e, de longe a longe, duas viagens têm o mesmo: só serve o da linha certa. */
+/** As viagens com o código que a empresa envia com a posição, em [parte, percurso, partida, tempos]. O código é um resumo de 24 bits e, de longe
+ *  a longe, duas viagens têm o mesmo: só servem as da linha certa. */
 function daViagem(e, cod, linha) {
-  for (const x of DIAS.get(HOJE)?.values() ?? [])
-    for (const p of x.cod.get(e * 16777216 + cod) ?? []) if (linha === undefined || W.linhas[W.pl[p]][1] === linha) return p;
-  return null;
+  const r = [];
+  for (const x of DIAS.get(HOJE)?.values() ?? []) {
+    const L = x.cod.get(e * 16777216 + cod) ?? [];
+    for (let i = 0; i < L.length; i += 3) if (linha === undefined || W.linhas[W.pl[L[i]]][1] === linha) r.push([x, L[i], L[i + 1], L[i + 2]]);
+  }
+  return r;
 }
 /** As empresas da base: metro, comboios e barcos. */
 const DA_BASE = new Set(["ML", "MP", "CP", "FT", "TT"]);
@@ -1179,7 +1185,8 @@ function situa({ v: L, t, soBase }) {
     h.t = q;
     h.pts.push([lon, lat, rumo]);
     if (h.pts.length > 4) h.pts.shift();
-    let p = cod >= 0 ? daViagem(e, cod, emp === "CA" ? W.rotas[bruta] : bruta) : null,
+    h.viagens = cod >= 0 ? daViagem(e, cod, emp === "CA" ? W.rotas[bruta] : bruta) : null;
+    let p = h.viagens?.[0]?.[1] ?? null,
       m = null;
     // O nome da linha é o do horário. A Carris envia nas posições um número interno (199) e não o do autocarro (736): sem
     // correspondência, a linha fica sem número, para nunca aparecer o errado
@@ -1239,6 +1246,42 @@ function situa({ v: L, t, soBase }) {
   return { novos, v: saida };
 }
 const DADOS = new Set();
+/** A que horas chega um veículo a cada paragem do seu percurso, em segundos desde 1970. `q` é a hora da última posição e `s` a distância a que
+ *  estava. Aos tempos de viagem do horário oficial soma-se o avanço ou o atraso que o veículo levava. Sem o código da viagem, usa-se a que passa
+ *  ali à hora mais próxima. Quem circula pelo horário (`partida`) chega à hora do horário. */
+function horas({ veiculo, p, q, s, base, partida }) {
+  const i = p - G * 1e6;
+  if (!(i >= 0 && i < W.np)) return null;
+  const S = caminho(i).est.map((x) => x[1]),
+    n = S.length,
+    t = q - base,
+    h = VISTOS.get(veiculo);
+  let V = (h?.viagens ?? []).filter((v) => v[1] === i);
+  if (!V.length)
+    for (const x of DIAS.get(HOJE)?.values() ?? []) {
+      x.porP ??= new Map(x.viagens);
+      for (const [a, k] of x.porP.get(i) ?? []) V.push([x, i, a, k]);
+    }
+  if (partida !== undefined) V = V.filter((v) => v[2] === partida - base);
+  /** A hora a que o horário o põe à distância s. */
+  const ali = ([x, , a, k]) => {
+    let j = 0;
+    while (j < n - 2 && S[j + 1] <= s) j++;
+    const f = Math.min(1, Math.max(0, (s - S[j]) / (S[j + 1] - S[j] || 1)));
+    return a + x.D[k + j] + f * (x.A[k + j + 1] - x.D[k + j]);
+  };
+  let m = null;
+  for (const v of V) {
+    const d = t - ali(v);
+    // Ainda na primeira paragem, a viagem é a próxima a sair e não a que já saiu
+    const custo = s < S[0] + 150 && d > 180 ? d * 3 : Math.abs(d);
+    if (!m || custo < m.custo) m = { v, d, custo };
+  }
+  if (!m) return null;
+  const [x, , a, k] = m.v,
+    desvio = partida !== undefined || (s < S[0] + 150 && m.d < 0) ? 0 : m.d;
+  return S.map((_, j) => base + a + x.A[k + j] + desvio);
+}
 /** Os comboios e os metros que circulam pelo horário, para as empresas que não publicam posições. `base` é a meia-noite do dia, em segundos. */
 function peloHorario({ emps, t, base }) {
   const r = doDia(HOJE),
@@ -1279,7 +1322,7 @@ function peloHorario({ emps, t, base }) {
         novos[deFora(p)] = { g: c.g, est: c.est, dest: W.nomes[W.pd[p]] };
       }
       // a hora de partida é a absoluta: à meia-noite, uma viagem a decorrer passa para o dia novo e continua a ser a mesma
-      v.push([`h${W.emp[r.emp_[q]]}${p}-${base + a}`, W.emp[r.emp_[q]], W.linhas[r.pl[q]][1], deFora(p), T, S]);
+      v.push([`h${W.emp[r.emp_[q]]}${p}-${base + a}`, W.emp[r.emp_[q]], W.linhas[r.pl[q]][1], deFora(p), T, S, base + a]);
     }
   }
   return { novos, v, G };
@@ -1359,6 +1402,7 @@ const FAZ = {
   planeia,
   situa,
   horario: peloHorario,
+  horas,
   partidas,
   linhas,
   tracado,

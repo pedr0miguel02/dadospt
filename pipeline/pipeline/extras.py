@@ -47,6 +47,7 @@ RECOLHAS = {
     "redes_transportes": "Metro de Lisboa e Metro do Porto: linhas, traçados, estações e horário (GTFS)",
     "comboios": "Horário dos comboios da CP e da Fertagus (GTFS)",
     "aeroportos": "Passageiros, voos e carga de cada aeroporto (Eurostat)",
+    "espaco_aereo": "Voos por dia nas regiões de informação de voo de Lisboa e de Santa Maria (EUROCONTROL)",
     "subvencoes": "Subvenções e benefícios públicos (Inspeção-Geral de Finanças)",
     "beneficios_fiscais": "Benefícios fiscais das pessoas coletivas (Autoridade Tributária)",
     "emissoes": "Emissões das instalações no comércio europeu de licenças (Comissão Europeia, APA)",

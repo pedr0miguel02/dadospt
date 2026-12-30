@@ -18,6 +18,15 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 30 de dezembro de 2026: espaço aéreo, horas nas paragens e páginas mais leves
+
+- Página nova, `/espaco-aereo`: os aviões no ar nas duas regiões de informação de voo portuguesas, em direto, num mapa e num corte de perfil com o relevo; e os voos por dia desde 2013. As posições vêm do
+  adsb.fi e, se falhar, do adsb.lol (`web/api/avioes.mjs`, sem chave, com 15 segundos de cópia na CDN). Não são uma fonte oficial e a página di-lo. Os voos por dia são do EUROCONTROL (`pipeline/pipeline/espaco_aereo.py`,
+  um ficheiro por mês). O mapa faz-se com `web/scripts/preparar-espaco-aereo.py`, que confirma a área das duas regiões com a que a NAV publica.
+- Em movimento: ao tocar num veículo aparecem a hora prevista e a distância de cada paragem até ao fim da viagem. Confirmado com os veículos reais: nos autocarros, metade das previsões até cinco minutos
+  falha por cerca de meio minuto.
+- Os desenhos dos ícones saíram das páginas para um só ficheiro (`npm run icones`, `web/public/desenhos/`): cada publicação passou de 1,6 para 1,36 GB. O plano Hobby da Vercel tem 10 GB para todas as publicações.
+
 ## 29 de dezembro de 2026: mapa dos transportes em direto
 
 - Página nova, `/em-movimento`: metro, comboios, autocarros, elétricos e barcos em direto em Lisboa, no Porto, na Madeira e no Alto Tâmega, e os comboios da CP em todo o país. O mapa é plano ao
