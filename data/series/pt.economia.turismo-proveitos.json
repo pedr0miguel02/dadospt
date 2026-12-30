@@ -42,12 +42,12 @@
     "escala": 0.001
   },
   "datas": {
-    "ultimo_periodo": "2026-10",
-    "publicado_pela_fonte": "2026-11-30",
-    "recolhido_em": "2026-12-01T00:29:31Z",
-    "ultima_verificacao": "2026-12-30T12:18:07Z",
-    "ultima_tentativa": "2026-12-30T12:18:07Z",
-    "proxima_publicacao_esperada": "2027-01-14"
+    "ultimo_periodo": "2026-11",
+    "publicado_pela_fonte": "2026-12-30",
+    "recolhido_em": "2026-12-30T14:17:51Z",
+    "ultima_verificacao": "2026-12-30T14:17:51Z",
+    "ultima_tentativa": "2026-12-30T14:17:51Z",
+    "proxima_publicacao_esperada": "2027-02-14"
   },
   "estado": "ok",
   "mensagem_estado": null,
@@ -756,11 +756,24 @@
     },
     {
       "periodo": "2026-10",
-      "valor": 752.717,
+      "valor": 746.576,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-12-01T00:29:31Z"
+    },
+    {
+      "periodo": "2026-11",
+      "valor": 391.523,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-30T14:17:51Z"
     }
   ],
-  "revisoes": [],
+  "revisoes": [
+    {
+      "periodo": "2026-10",
+      "valor_anterior": 752.717,
+      "valor_novo": 746.576,
+      "detetada_em": "2026-12-30T14:17:51Z"
+    }
+  ],
   "assinatura_fonte": "b5798276b0ce95c9"
 }
