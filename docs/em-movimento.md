@@ -11,7 +11,7 @@ Mapa dos transportes públicos em direto, com itinerários. Nenhuma fonte pede c
 | Posições da STCP | Porto Digital (CC0) | idem |
 | Horários de todas as empresas | GTFS da TML, da Carris e da STCP; CP e Metro do Porto de `data/transportes` | `pipeline/pipeline/viagens.py` → ramo `horarios` → `web/api/horarios.mjs`, por `/fonte/horarios/` |
 | Avisos das empresas | TML, plataforma GO | `web/api/avisos.mjs`, por `/fonte/avisos.json` |
-| Greves | Avisos oficiais de cada empresa, introduzidos à mão em `data/transportes/greves.json` | `viagens.py` → `indice.json` (campo `greves`) |
+| Greves | Metro de Lisboa, Metro do Porto e Conselho Económico e Social; acertos à mão em `data/transportes/greves.json` | `greves_transportes.py` → `indice.json` (campo `greves`) |
 | Freguesias | Direção-Geral do Território (CAOP 2025) | dentro de `web/mapa-base/sitios.bin` |
 | Mapa de fundo, ruas a pé, prédios, nomes de sítios, desenho das linhas de metro | OpenStreetMap (ODbL), pelos mosaicos do OpenFreeMap (esquema OpenMapTiles) | `web/mapa-base/*.bin`, `web/public/em-movimento/` |
 
@@ -54,9 +54,14 @@ posições faltarem. O crédito ao OpenStreetMap tem de estar sempre visível no
   anterior para distinguir um calendário que acabou de uma recolha incompleta.
 - **Feriados**: uma empresa que não preveja o feriado no calendário (tem tantas viagens como no mesmo dia da semana seguinte) fica sem horário nesse dia, em vez de mostrar viagens que não existem. O Metro
   do Porto tem um só horário para domingos e feriados: nesse caso usa-se o do domingo.
-- **Greves**: os metros e os comboios que circulam pelo horário apareceriam no mapa como se nada fosse. Quando uma empresa anuncia uma greve, acrescenta-se a `data/transportes/greves.json` com a ligação ao
-  aviso oficial: `aviso` é o período em que a faixa aparece e `sem_horario` são os períodos em que as viagens dessa empresa saem do mapa e dos itinerários. Ao enviar o ficheiro, a tarefa dos horários corre
-  e o mapa fica certo em cerca de dez minutos, sem publicar o site. O mapa de `/transportes` lê o mesmo ficheiro, na publicação seguinte.
+- **Greves**: os metros e os comboios que circulam pelo horário apareceriam no mapa como se nada fosse. `greves_transportes.py` lê os avisos duas vezes por dia, com os horários: as notícias do Metro de Lisboa
+  (API do WordPress), as doze notícias mais recentes do Metro do Porto (são numeradas) e as decisões do Tribunal Arbitral sobre serviços mínimos no site do Conselho Económico e Social, que cobrem a CP, a Carris, a
+  STCP e a Transtejo Soflusa. Os textos que aparecem são nossos, com ligação ao original. As viagens só saem do mapa e dos itinerários (`fora`) quando a própria empresa diz que o serviço para ou que quase todas as
+  linhas fecham, e no máximo quatro dias seguidos; nos outros casos há só o aviso. Uma greve suspensa deixa de aparecer. Se uma fonte falhar, ficam os avisos que dela já estavam publicados e os horários seguem.
+  A página de greves (`/greves`) não serve para isto: a DGERT publica contagens mensais, sem empresas nem dias.
+- **Greves escritas à mão** (`data/transportes/greves.json`): para pormenores que a leitura não apanha, como as horas em que a CP para. Substituem o que foi lido sobre a mesma empresa e os mesmos dias. `aviso` é o
+  período em que a faixa aparece e `sem_horario` são os períodos sem viagens. Ao enviar o ficheiro, a tarefa dos horários corre e o mapa fica certo em cerca de dez minutos, sem publicar o site. O mapa de
+  `/transportes` lê as greves do mesmo índice.
 - **Paragens noutro ponto do país**: um código trocado no horário põe uma paragem a dezenas de quilómetros, no meio de uma viagem. Essa paragem sai (`sem_paragens_impossiveis`).
 - **Desenhos oficiais que não passam na paragem**: no Alto Tâmega há linhas que param em aldeias onde o desenho não entra. O percurso vai até à paragem e volta.
 - **Limites do alojamento**: a primeira visita descarrega cerca de 2,1 MB em Lisboa (1,1 MB são horários); ir depois ao Porto soma 0,5 MB de horários e à Madeira 0,3 MB. Um itinerário em Lisboa

@@ -20,6 +20,7 @@ on:
     paths:
       - ".github/workflows/horarios-transportes.yml"
       - "pipeline/pipeline/viagens.py"
+      - "pipeline/pipeline/greves_transportes.py"
       - "pipeline/pipeline/viagens_metros.json"
       - "data/transportes/greves.json"
       - "pipeline/requirements-viagens.lock"
@@ -64,7 +65,7 @@ jobs:
 
       - name: Testar o construtor
         working-directory: pipeline
-        run: python -m pytest -q --noconftest tests/test_viagens.py
+        run: python -m pytest -q --noconftest tests/test_viagens.py tests/test_greves_transportes.py
 
       - name: Juntar os horários
         working-directory: pipeline

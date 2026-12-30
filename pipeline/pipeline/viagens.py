@@ -523,7 +523,7 @@ SITES_OFICIAIS = ("metrolisboa.pt", "metrodoporto.pt", "cp.pt", "fertagus.pt", "
 
 
 def ler_greves(ficheiro: Path) -> list[dict]:
-    """As greves anunciadas (data/transportes/greves.json), com as datas em segundos. Cada uma tem de citar o aviso oficial da empresa."""
+    """As greves escritas à mão (data/transportes/greves.json), com as datas em segundos. Cada uma tem de citar o aviso oficial da empresa."""
     if not ficheiro.exists():
         return []
     from urllib.parse import urlparse
@@ -541,7 +541,9 @@ def ler_greves(ficheiro: Path) -> list[dict]:
         fora = [[seg(x), seg(y)] for x, y in g["sem_horario"]]
         if any(not a <= x < y <= b for x, y in fora):
             raise ValueError(f"período sem horário fora do aviso: {g['titulo']!r}")
-        saida.append({"e": g["empresa"], "a": a, "b": b, "t": g["titulo"], "d": g["texto"], "i": g["itinerarios"], "u": g["fonte"], "fora": fora})
+        # O primeiro dia da greve: um serviço que fecha às 23h da véspera já conta para o dia seguinte
+        ini = int(dt.datetime.fromtimestamp((fora[0][0] if fora else a) + 3 * 3600, ZoneInfo("Europe/Lisbon")).replace(hour=0, minute=0, second=0).timestamp())
+        saida.append({"e": g["empresa"], "a": a, "b": b, "ini": ini, "t": g["titulo"], "d": g["texto"], "i": g["itinerarios"], "u": g["fonte"], "fora": fora, "o": "manual"})
     return saida
 
 
@@ -603,7 +605,7 @@ def desenhos_antigos(bd, fontes: dict[str, Path], viagens: list, dias: list[dt.d
     return saida, paragens, formas
 
 
-def preparar(pasta: Path, hoje: dt.date):
+def preparar(pasta: Path, hoje: dt.date, greves: list[dict] | None = None):
     reais = [hoje + dt.timedelta(days=i - 1) for i in range(DIAS)]
     dias = reais + dias_de_comparacao(reais)  # os de comparação saem no fim
     fontes = recolher(pasta)
@@ -700,7 +702,7 @@ def preparar(pasta: Path, hoje: dt.date):
                         v.mascara &= ~(1 << i)
     for v in viagens:
         v.mascara &= todos
-    if n := tirar_greves(viagens, dias, ler_greves(TRANSPORTES / "greves.json")):
+    if n := tirar_greves(viagens, dias, greves or []):
         print(f"Greves: {n} viagens ficam de fora", flush=True)
     viagens = [v for v in viagens if v.mascara]
     antigas, p, f = desenhos_antigos(bd, fontes, viagens, reais)
@@ -863,7 +865,7 @@ def viagens_do_dia(L, i: int) -> dict:
     return v
 
 
-def escrever(pasta: Path, dias, paragens, percursos, trocos, ape, agora: dt.datetime, anterior: dict | None = None) -> dict:
+def escrever(pasta: Path, dias, paragens, percursos, trocos, ape, agora: dt.datetime, anterior: dict | None = None, greves: list[dict] | None = None) -> dict:
     """Por zona, um ficheiro com a rede (paragens, percursos e desenho), um com os transbordos a pé e um com as viagens de cada dia. O índice diz quais são.
     O nome de cada ficheiro traz a soma de verificação do conteúdo, por isso pode ficar guardado no browser enquanto não mudar."""
     pasta.mkdir(parents=True, exist_ok=True)
@@ -970,7 +972,7 @@ def escrever(pasta: Path, dias, paragens, percursos, trocos, ape, agora: dt.date
             por_dia[d] = grava(f"{parte}-{d}", w.fecha({"v": 3, "parte": parte, "rede": rede, "dia": d, "codigo": sorted(INDICE[e] for e in COM_CODIGO & set(PARTES[parte])) if i < 3 else []}, bytes(codigos)))
         lon, lat = [paragens[s][1] for s in ordem[parte]], [paragens[s][2] for s in ordem[parte]]
         saida[parte] = {"rede": rede, "pe": a_pe, "dias": por_dia, "area": [round(min(lon), 3), round(min(lat), 3), round(max(lon), 3), round(max(lat), 3)], "linhas": [[e, x] for e, x in linhas]}
-    ind = {"v": 3, "gerado": agora.strftime("%Y-%m-%dT%H:%M:%SZ"), "de": dias[1].isoformat(), "dias": len(dias) - 1, "emp": [e for e, _ in EMPRESAS], "conta": {e: n[1:] for e, n in conta.items()}, "greves": [g for g in ler_greves(TRANSPORTES / "greves.json") if g["b"] > agora.timestamp()], "partes": saida}
+    ind = {"v": 3, "gerado": agora.strftime("%Y-%m-%dT%H:%M:%SZ"), "de": dias[1].isoformat(), "dias": len(dias) - 1, "emp": [e for e, _ in EMPRESAS], "conta": {e: n[1:] for e, n in conta.items()}, "greves": [g for g in greves or [] if g["b"] > agora.timestamp()], "partes": saida}
     (pasta / "indice.json").write_text(json.dumps(ind, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return tamanhos
 
@@ -1006,8 +1008,14 @@ def main() -> None:
     agora = dt.datetime.now(dt.timezone.utc)
     from zoneinfo import ZoneInfo
 
-    dados = preparar(x.pasta, x.dia or agora.astimezone(ZoneInfo("Europe/Lisbon")).date())
-    print(json.dumps(escrever(x.saida, *dados, agora, ler_indice(x.anterior / "indice.json") if x.anterior else None), ensure_ascii=False))
+    from .greves_transportes import juntar, recolher as recolher_greves
+
+    hoje, anterior = x.dia or agora.astimezone(ZoneInfo("Europe/Lisbon")).date(), ler_indice(x.anterior / "indice.json") if x.anterior else None
+    greves = juntar(ler_greves(TRANSPORTES / "greves.json"), recolher_greves(hoje, (anterior or {}).get("greves")))
+    for g in greves:
+        print(f"Greve ({g['o']}): {g['t']}{', sem horário' if g['fora'] else ''}", flush=True)
+    dados = preparar(x.pasta, hoje, greves)
+    print(json.dumps(escrever(x.saida, *dados, agora, anterior, greves), ensure_ascii=False))
     if x.anterior:
         print(f"Partes da publicação anterior que continuam disponíveis: {manter_anteriores(x.saida, x.anterior)}")
 

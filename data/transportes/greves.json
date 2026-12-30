@@ -1,5 +1,5 @@
 {
-  "nota": "Greves anunciadas pelas empresas de transportes, introduzidas à mão a partir dos avisos oficiais. «aviso» é o período em que o mapa «Em movimento» mostra o aviso. «sem_horario» são os períodos em que o horário não se aplica: o mapa não mostra essas viagens e os itinerários não as usam. Horas de Lisboa.",
+  "nota": "As greves são lidas dos avisos oficiais duas vezes por dia (pipeline/pipeline/greves_transportes.py). Aqui escrevem-se à mão as que têm pormenores que a leitura automática não apanha: enquanto durarem, substituem o que foi lido sobre a mesma empresa e os mesmos dias. «aviso» é o período em que o mapa «Em movimento» mostra o aviso. «sem_horario» são os períodos em que o horário não se aplica: o mapa não mostra essas viagens e os itinerários não as usam. Horas de Lisboa.",
   "greves": [
     {
       "empresa": "ML",

@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { enderecoAtual, guardarEndereco } from "@/lib/endereco";
-import { SERVICOS, chaveMapa, type AeroportoMapa, type Greve, type HorarioComboios, type HorarioMetro, type Trafego } from "@/lib/transportesTipos";
+import { SERVICOS, chaveMapa, type AeroportoMapa, type Greve, type GreveIndice, type HorarioComboios, type HorarioMetro, type Trafego } from "@/lib/transportesTipos";
 
 import { carregarDetalhe, carregarMapa, diaDe, inteira, pedir, porHora, redeComboios, redeMetro, viagensDoDia, type Caixa, type Dados, type Rede, type Viagem } from "./dadosRedes";
 import { Dia, type Modo } from "./Dia";
@@ -29,8 +29,10 @@ const CAMADAS: { c: Camada; nome: string; curto?: string; amostra: React.ReactNo
 ];
 const LIGADAS: Record<Camada, boolean> = { comboio: true, metro: true, A: true, portagens: true, radares: true, IP: true, IC: true, EN: true, ER: true, projeto: false, aeroportos: true };
 const MINUTOS_POR_SEGUNDO = 20;
+/** Segundos para a hora de Lisboa, em AAAA-MM-DDTHH:MM. */
+const emLisboa = (s: number) => new Date(s * 1000).toLocaleString("sv-SE", { timeZone: "Europe/Lisbon" }).slice(0, 16).replace(" ", "T");
 
-export function Redes({ aeroportos, anos, meses, peso, trafego, portagens, porAbrir, greves }: { greves: Greve[]; aeroportos: AeroportoMapa[]; anos: number[]; meses: string[]; peso: [number, number][]; trafego: Trafego; portagens: InfoPortagens; porAbrir: PorAbrir }) {
+export function Redes({ aeroportos, anos, meses, peso, trafego, portagens, porAbrir, greves: guardadas }: { greves: Greve[]; aeroportos: AeroportoMapa[]; anos: number[]; meses: string[]; peso: [number, number][]; trafego: Trafego; portagens: InfoPortagens; porAbrir: PorAbrir }) {
   const [dados, setDados] = useState<Dados | null>(null), [erro, setErro] = useState(false), [detalhe, setDetalhe] = useState(false), [redes, setRedes] = useState<Rede[]>([]), [camadas, setCamadas] = useState(LIGADAS), [escolha, setEscolhaBruta] = useState<Escolha>(null);
   const [hoje, setHoje] = useState<string | null>(null), [dia, setDia] = useState(""), [modo, setModo] = useState<Modo>("vivo"), [minutoUI, setMinutoUI] = useState(0), minuto = useRef(0), [largo, setLargo] = useState(true), [inteiro, setInteiro] = useState(false);
   const mapa = useRef<ControloMapa>(null), seccao = useRef<HTMLDivElement>(null), ficha = useRef<HTMLDivElement>(null), lido = useRef(false), pesos = useMemo(() => new Map(peso), [peso]);
@@ -48,6 +50,15 @@ export function Redes({ aeroportos, anos, meses, peso, trafego, portagens, porAb
       pedir<HorarioComboios>("comboios").then((h) => { if (vivo) setRedes((r) => [redeComboios(d, h), ...r.filter((x) => x.chave !== "comboios")]); }).catch(() => undefined);
     }).catch(() => { if (vivo) setErro(true); });
     return () => { vivo = false; mq.removeEventListener("change", ver); };
+  }, []);
+  // As greves são lidas duas vezes por dia com os horários do mapa «Em movimento»; se não responderem, ficam as que vieram com a página
+  const [greves, setGreves] = useState(guardadas);
+  useEffect(() => {
+    const c = new AbortController();
+    fetch("/fonte/horarios/indice.json", { signal: c.signal }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).then((i: { greves: GreveIndice[] }) => {
+      setGreves(i.greves.filter((g) => ["CP", "FT", "ML", "MP"].includes(g.e)).map((g) => ({ empresa: g.e, aviso: [emLisboa(g.a), emLisboa(g.b)], sem_horario: g.fora.map(([a, b]): [string, string] => [emLisboa(a), emLisboa(b)]), titulo: g.t, fonte: g.u, inicio: g.ini ? emLisboa(g.ini) : undefined, origem: g.o })));
+    }).catch(() => undefined);
+    return () => c.abort();
   }, []);
   // Os horários do metro pedem-se depois dos comboios, para o mapa abrir mais depressa
   useEffect(() => {
@@ -77,7 +88,7 @@ export function Redes({ aeroportos, anos, meses, peso, trafego, portagens, porAb
     const fora = greves.flatMap((g) => g.sem_horario.map(([a, b]) => ({ e: g.empresa, a: Date.parse(`${a}:00Z`), b: Date.parse(`${b}:00Z`) }))).filter((g) => g.b > zero && g.a < zero + 108e6);
     return redes.flatMap((r, i) => viagensDoDia(r, i, dia)).filter((v) => !fora.some((g) => { const t = zero + v.t0 * 6e4; return t >= g.a && t < g.b && g.e === emp(v); })).sort((a, b) => a.t0 - b.t0);
   }, [redes, dia, greves]);
-  const emGreve = greves.filter((g) => { const de = g.sem_horario[0]?.[0] ?? g.aviso[0], ate = g.sem_horario.at(-1)?.[1] ?? g.aviso[1]; return dia && de.slice(0, 10) <= dia && ate > `${dia}T04:00`; });
+  const emGreve = greves.filter((g) => { const de = g.sem_horario[0]?.[0] ?? g.inicio ?? g.aviso[0], ate = g.sem_horario.at(-1)?.[1] ?? g.aviso[1]; return dia && de.slice(0, 10) <= dia && ate > `${dia}T04:00`; });
   const curvas = useMemo(() => {
     const i = redes.findIndex((r) => r.chave === "comboios");
     if (i < 0) return null;
@@ -191,7 +202,7 @@ export function Redes({ aeroportos, anos, meses, peso, trafego, portagens, porAb
           )}
         </MapaRedes>
       </div>
-      {emGreve.length > 0 && <div className="tr-greve">{emGreve.map((g) => <p key={g.titulo}><b>{g.titulo}.</b> {g.sem_horario.length ? "As viagens anuladas não aparecem no mapa e outras podem ser suprimidas." : "Algumas viagens podem ter outra hora."} <a href={g.fonte} rel="noopener">Aviso da empresa</a></p>)}</div>}
+      {emGreve.length > 0 && <div className="tr-greve">{emGreve.map((g) => <p key={g.titulo}><b>{g.titulo}.</b> {g.sem_horario.length ? "As viagens anuladas não aparecem no mapa e outras podem ser suprimidas." : "Algumas viagens podem ter outra hora ou não se realizar."} <a href={g.fonte} rel="noopener">{g.origem === "tribunal-arbitral" ? "Decisão do Tribunal Arbitral" : "Aviso da empresa"}</a></p>)}</div>}
       <Dia curvas={curvas} minuto={minutoUI} dia={dia || "2026-01-01"} hoje={hoje ?? ""} modo={modo} aAndar={modo === "anda"} ultimo={redes.find((r) => r.chave === "comboios")?.ate ?? "9999-12-31"}
         aoMudar={mudaHora} aoAndar={() => { if (modo === "anda") { setModo("parado"); setMinutoUI(minuto.current); } else setModo("anda"); }}
         aoAgora={() => { const a = agoraEmLisboa(); setDia(a.iso); minuto.current = a.minuto; setMinutoUI(a.minuto); setModo("vivo"); }}

@@ -150,7 +150,7 @@ export function monta(raiz) {
       // As greves que mexem nas viagens desse dia
       greves: (d) =>
         greves.filter((g) => {
-          const [a, b] = g.fora.length ? [g.fora[0][0], g.fora.at(-1)[1]] : [g.a, g.b];
+          const [a, b] = g.fora.length ? [g.fora[0][0], g.fora.at(-1)[1]] : [g.ini ?? g.a, g.b];
           return a < R.zero(R.maisDias(d, 1)) && b > R.zero(d) + 4 * 3600;
         }),
     });
@@ -837,7 +837,7 @@ export function monta(raiz) {
       return;
     }
     const daqui = e.t === "m" ? [e.rede.id === "lx" ? "ML" : "MP"] : ["CP", "FT"];
-    for (const g of greves) if (daqui.includes(g.e) && g.a < R.agora() + 86400 && g.b > R.agora()) l.append(el("p", "aviso", `${g.t}.`));
+    for (const g of greves) if (daqui.includes(g.e) && (g.ini ?? g.a) < R.agora() + 86400 && g.b > R.agora()) l.append(el("p", "aviso", `${g.t}.`));
     if (!G.length) {
       l.append(el("p", "vazio", "Sem partidas nas próximas duas horas, segundo o horário oficial."));
       return;
@@ -921,10 +921,22 @@ export function monta(raiz) {
     f.hidden = !g.length;
     raiz.style.setProperty("--emv-greve", g.length ? "54px" : "0px");
     if (!g.length) return;
-    const ini = Math.min(...g.map((a) => a.fora[0]?.[0] ?? a.a)),
-      d = R.dia(ini),
-      onde = [...new Set(g.map((a) => EMPRESAS[a.e][0]))];
-    f.children[1].textContent = `Greve${d <= R.dia() ? "" : d === R.maisDias(R.dia(), 1) ? " amanhã" : ` a partir de ${R.diaMes(ini)}`}: ${onde.length > 1 ? `${onde.slice(0, -1).join(", ")} e ${onde.at(-1)}` : onde[0]}`;
+    // Primeiro as empresas em greve hoje, depois as que a têm marcada: «Greve: CP; amanhã, Metro de Lisboa»
+    const hoje = R.dia(),
+      quando = new Map();
+    for (const a of [...g].sort((x, y) => (x.ini ?? x.a) - (y.ini ?? y.a))) {
+      const d = R.dia(Math.max(a.ini ?? a.fora[0]?.[0] ?? a.a, t)),
+        nome = EMPRESAS[a.e][0];
+      if (![...quando.values()].some((n) => n.includes(nome))) quando.set(d, [...(quando.get(d) ?? []), nome]);
+    }
+    f.children[1].textContent = [...quando]
+      .sort()
+      .map(([d, n], k) => {
+        const q = d === hoje ? "" : d === R.maisDias(hoje, 1) ? "amanhã" : `a partir de ${R.diaMes(R.zero(d) + 43200)}`,
+          onde = n.length > 1 ? `${n.slice(0, -1).join(", ")} e ${n.at(-1)}` : n[0];
+        return k ? `${q}, ${onde}` : `Greve${q && ` ${q}`}: ${onde}`;
+      })
+      .join("; ");
     f.onclick = () => abreAvisos(L);
   }
   function abreAvisos(L) {
@@ -940,7 +952,7 @@ export function monta(raiz) {
         q = a.a > R.agora() ? `A partir de ${R.diaMes(a.a)}` : a.b && a.b - R.agora() < 60 * 86400 ? `Até ${R.diaMes(a.b)}` : `Desde ${R.diaMes(a.a)}`;
       d.append(el("span", "q", a.fora ? EMPRESAS[a.e][0] : `${EMPRESAS[a.e]?.[0] ?? ""}, ${q[0].toLowerCase()}${q.slice(1)}`), el("h3", "", a.t), el("p", "", a.d));
       if (a.u) {
-        const u = el("a", "", "Ver o aviso da empresa");
+        const u = el("a", "", a.o === "tribunal-arbitral" ? "Ver a decisão do Tribunal Arbitral" : "Ver o aviso da empresa");
         u.href = a.u;
         u.target = "_blank";
         u.rel = "noopener noreferrer";
