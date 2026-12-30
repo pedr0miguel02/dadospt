@@ -9,7 +9,7 @@ parte por zona (autocarros e elétricos). Cada parte tem a rede, as viagens de c
 (indice.json) diz que ficheiros são. Ficam no ramo «horarios», que tem sempre um só commit (.github/workflows/horarios-transportes.yml),
 e o site lê-os por /fonte/horarios/ (web/api/horarios.mjs).
 
-Corre com:  python -m pipeline.viagens --saida ../horarios/viagens.bin --partes ../horarios
+Corre com:  python -m pipeline.viagens --saida ../horarios
 """
 from __future__ import annotations
 
@@ -655,17 +655,12 @@ def preparar(pasta: Path, hoje: dt.date):
     return reais, paragens, percursos, trocos, transbordos(paragens, serve)
 
 
-def ler_cabecalho(ficheiro: Path) -> dict | None:
-    """O que se publicou da última vez (que dias traz e quantas viagens de cada empresa): o índice das partes ou o ficheiro único."""
+def ler_indice(ficheiro: Path) -> dict | None:
+    """O índice publicado da última vez: que partes há, que dias traz e quantas viagens de cada empresa."""
     try:
-        d = ficheiro.read_bytes()
-        if ficheiro.suffix == ".json":
-            c = json.loads(d)
-            return c if c["v"] == 3 else None
-        d = gzip.decompress(d)
-        c = json.loads(d[4:4 + int.from_bytes(d[:4], "little")])
-        return c if c["v"] == 2 else None
-    except (OSError, ValueError, KeyError, EOFError):
+        c = json.loads(ficheiro.read_bytes())
+        return c if c["v"] == 3 else None
+    except (OSError, ValueError, KeyError, TypeError):
         return None
 
 
@@ -703,79 +698,6 @@ def desenhar(fino: bool, q) -> list:
     return np.round(np.c_[w[:, 0] / KX, w[:, 1] / 110950.0] * (1e6 if fino else 1e5)).astype(int).tolist()
 
 
-def escrever(saida: Path, dias, paragens, percursos, trocos, ape, agora: dt.datetime, anterior: dict | None = None) -> dict:
-    nomes, linhas, mascaras, o, codigos = {}, {}, {}, bytearray(), bytearray()
-
-    def nome(s):
-        return nomes.setdefault(s, len(nomes))
-
-    def u(v):
-        v = int(v)
-        if v < 0:
-            raise ValueError(v)
-        while v > 127:
-            o.append(v & 127 | 128)
-            v >>= 7
-        o.append(v)
-
-    def z(v):
-        v = int(v)
-        u(v * 2 if v >= 0 else -v * 2 - 1)
-
-    a = b = 0
-    for n, lo, la, _ in paragens:
-        x, y = round(lo * 1e5), round(la * 1e5)
-        u(nome(n)), z(x - a), z(y - b)
-        a, b = x, y
-    total = 0
-    for (e, linha, sentido, seq), L in percursos.items():
-        # a mesma viagem em dias diferentes conta uma vez, com os dias somados
-        juntas = {}
-        for t, ch, pa, m, cod, _, _ in L:
-            if m:
-                juntas[t, ch, pa, cod] = juntas.get((t, ch, pa, cod), 0) | m
-        destino = collections.Counter(x[5] for x in L if x[5]).most_common(1)
-        u(linhas.setdefault((e, linha), len(linhas))), u(nome(titulo(destino[0][0]) if destino else paragens[seq[-1]][0])), u(sentido), u(len(seq))
-        c = 0
-        for s in seq:
-            z(s - c)
-            c = s
-        perfis, vs = {}, []
-        for (t, ch, pa, cod), m in sorted(juntas.items(), key=lambda k: (k[0][0], k[0][1][-1])):
-            vs.append((t, perfis.setdefault((ch, pa), len(perfis)), mascaras.setdefault(m, len(mascaras)), cod))
-        u(len(perfis))
-        for ch, pa in perfis:
-            for i in range(1, len(seq)):
-                u(ch[i] - pa[i - 1]), u(pa[i] - ch[i])
-        u(len(vs))
-        c = 0
-        for t, p, m, cod in vs:
-            u(t - c), u(p), u(m)
-            c = t
-            if EMPRESAS[e][0] in COM_CODIGO:
-                codigos += cod.to_bytes(3, "little")
-        total += len(vs)
-    for i, L in enumerate(ape):
-        u(len(L))
-        for j, d in L:
-            z(j - i), u(round(d))
-    for (i, j), (fino, q) in trocos.items():
-        u(i), z(j - i)
-        q = desenhar(fino, q)
-        u(len(q) * 2 + fino)
-        a, b = round(paragens[i][1] * 1e5) * (10 if fino else 1), round(paragens[i][2] * 1e5) * (10 if fino else 1)
-        for x, y in q:
-            z(x - a), z(y - b)
-            a, b = x, y
-    cab = {"v": 2, "de": dias[0].isoformat(), "dias": len(dias), "gerado": agora.strftime("%Y-%m-%dT%H:%M:%SZ"), "masc": list(mascaras), "emp": [e for e, _ in EMPRESAS], "codigo": sorted(INDICE[e] for e in COM_CODIGO),
-           "nomes": list(nomes), "rotas": ROTAS_CARRIS, "linhas": [[e, l] for e, l in linhas], "ns": len(paragens), "np": len(percursos), "ng": len(trocos), "conta": conferir(percursos, dias, anterior)}
-    j = json.dumps(cab, ensure_ascii=False, separators=(",", ":")).encode()
-    saida.parent.mkdir(parents=True, exist_ok=True)
-    saida.write_bytes(gzip.compress(len(j).to_bytes(4, "little") + j + len(o).to_bytes(4, "little") + bytes(o) + bytes(codigos), 9, mtime=0))
-    return {"paragens": len(paragens), "percursos": len(percursos), "viagens": total, "bytes": saida.stat().st_size, "conta": cab["conta"]}
-
-
-#: O ficheiro de cada empresa. O metro, os comboios e os barcos são leves e vão à parte, para todo o país; os autocarros e os elétricos, por zona.
 PARTES = {"base": ("ML", "MP", "CP", "FT", "TT"), "lx": ("CA", "CM", "MC", "TB"), "po": ("ST", "UN"), "ma": ("HF", "CAM", "SI"), "at": ("FL",)}
 
 
@@ -816,7 +738,7 @@ def viagens_do_dia(L, i: int) -> dict:
     return v
 
 
-def escrever_partes(pasta: Path, dias, paragens, percursos, trocos, ape, agora: dt.datetime, anterior: dict | None = None) -> dict:
+def escrever(pasta: Path, dias, paragens, percursos, trocos, ape, agora: dt.datetime, anterior: dict | None = None) -> dict:
     """Por zona, um ficheiro com a rede (paragens, percursos e desenho), um com os transbordos a pé e um com as viagens de cada dia. O índice diz quais são.
     O nome de cada ficheiro traz a soma de verificação do conteúdo, por isso pode ficar guardado no browser enquanto não mudar."""
     pasta.mkdir(parents=True, exist_ok=True)
@@ -940,7 +862,7 @@ def partes_do_indice(ind: dict) -> set[str]:
 
 def manter_anteriores(pasta: Path, publicado: Path) -> int:
     """Junta às partes novas as da publicação anterior: quem tem a página aberta, ou o índice ainda guardado, continua a encontrá-las."""
-    ind = ler_cabecalho(publicado / "indice.json")
+    ind = ler_indice(publicado / "indice.json")
     n = 0
     for f in sorted(partes_do_indice(ind)) if ind else []:
         if not (pasta / f).exists() and (publicado / f).is_file():
@@ -951,8 +873,7 @@ def manter_anteriores(pasta: Path, publicado: Path) -> int:
 
 def main() -> None:
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    a.add_argument("--saida", type=Path, required=True)
-    a.add_argument("--partes", type=Path, help="pasta para os ficheiros por zona e por dia")
+    a.add_argument("--saida", type=Path, required=True, help="pasta para o índice e as partes")
     a.add_argument("--pasta", type=Path, default=Path("/tmp/viagens"), help="onde ficam os ficheiros recolhidos")
     a.add_argument("--dia", type=dt.date.fromisoformat, help="primeiro dia (por omissão, hoje em Lisboa)")
     a.add_argument("--anterior", type=Path, help="a pasta com o que está publicado, para distinguir uma recolha incompleta de um calendário que acabou")
@@ -961,12 +882,9 @@ def main() -> None:
     from zoneinfo import ZoneInfo
 
     dados = preparar(x.pasta, x.dia or agora.astimezone(ZoneInfo("Europe/Lisbon")).date())
-    anterior = (ler_cabecalho(x.anterior / "indice.json") or ler_cabecalho(x.anterior / "viagens.bin")) if x.anterior else None
-    print(json.dumps(escrever(x.saida, *dados, agora, anterior), ensure_ascii=False))
-    if x.partes:
-        print(json.dumps(escrever_partes(x.partes, *dados, agora, anterior), ensure_ascii=False))
-        if x.anterior:
-            print(f"Partes da publicação anterior que continuam disponíveis: {manter_anteriores(x.partes, x.anterior)}")
+    print(json.dumps(escrever(x.saida, *dados, agora, ler_indice(x.anterior / "indice.json") if x.anterior else None), ensure_ascii=False))
+    if x.anterior:
+        print(f"Partes da publicação anterior que continuam disponíveis: {manter_anteriores(x.saida, x.anterior)}")
 
 
 if __name__ == "__main__":

@@ -73,11 +73,12 @@ def test_um_calendario_que_acabou_nao_trava_os_outros(capsys):
         v.conferir(todos, dias)
 
 
-def test_ler_cabecalho_ignora_um_ficheiro_estragado(tmp_path):
-    f = tmp_path / "x.bin"
-    f.write_bytes(b"nada")
-    assert v.ler_cabecalho(f) is None
-    assert v.ler_cabecalho(tmp_path / "falta.bin") is None
+def test_um_indice_estragado_nao_conta(tmp_path):
+    f = tmp_path / "indice.json"
+    for conteudo in (b"nada", b"[]", b"{}", b'{"v": 2}'):
+        f.write_bytes(conteudo)
+        assert v.ler_indice(f) is None
+    assert v.ler_indice(tmp_path / "falta.json") is None
 
 
 def test_dias_de_comparacao():
@@ -127,7 +128,7 @@ def partes(tmp_path, monkeypatch):
     }
     trocos = {(0, 1): (True, None), (0, 2): (False, None), (2, 0): (False, None), (3, 4): (False, np.array([[-8.611, 41.148], [-8.609, 41.15], [-8.606, 41.149]]))}
     ape = [[(2, 310.4)], [], [(0, 310.4)], [], []]
-    v.escrever_partes(tmp_path, dias, paragens, percursos, trocos, ape, dt.datetime(2026, 12, 29, 4))
+    v.escrever(tmp_path, dias, paragens, percursos, trocos, ape, dt.datetime(2026, 12, 29, 4))
     return tmp_path, json.loads((tmp_path / "indice.json").read_text(encoding="utf-8"))
 
 
@@ -183,4 +184,4 @@ def test_as_partes_anteriores_continuam_disponiveis(partes, tmp_path_factory):
     assert v.manter_anteriores(novas, antes) == len(v.partes_do_indice(ind)) - 1
     assert v.partes_do_indice(ind) == {f.name for f in novas.iterdir()}
     assert v.manter_anteriores(novas, tmp_path_factory.mktemp("nada")) == 0
-    assert v.ler_cabecalho(antes / "indice.json")["dias"] == 8
+    assert v.ler_indice(antes / "indice.json")["dias"] == 8

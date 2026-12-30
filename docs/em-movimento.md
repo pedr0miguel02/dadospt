@@ -54,5 +54,6 @@ posições faltarem. O crédito ao OpenStreetMap tem de estar sempre visível no
 - **Feriados**: uma empresa que não preveja o feriado no calendário (tem tantas viagens como no mesmo dia da semana seguinte) fica sem horário nesse dia, em vez de mostrar viagens que não existem. Em
   2026, é o caso do Metro do Porto a 1 de janeiro.
 - **Limites do alojamento**: a primeira visita descarrega cerca de 2,1 MB em Lisboa (1,1 MB são horários); ir depois ao Porto soma 0,5 MB de horários e à Madeira 0,3 MB. Um itinerário em Lisboa
-  soma mais 1,2 MB (transbordos, ruas a pé e nomes). Nos dias seguintes só mudam as viagens do dia (cerca de 0,3 MB), enquanto as empresas não mudarem os percursos. A resposta de uma função não pode
+  soma mais 1,2 MB (transbordos, ruas a pé e nomes). Quem volta noutro dia descarrega as viagens desse dia e a base não muda; as redes de
+  Lisboa e do Porto mudam quase todos os dias, porque só trazem os percursos com viagens nos oito dias. A resposta de uma função não pode
   passar de 4,5 MB: a tarefa recusa ficheiros acima de 4,3 MB.

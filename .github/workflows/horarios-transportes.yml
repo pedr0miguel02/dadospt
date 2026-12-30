@@ -67,7 +67,7 @@ jobs:
 
       - name: Juntar os horários
         working-directory: pipeline
-        run: python -m pipeline.viagens --saida ../horarios/viagens.bin --partes ../horarios --anterior ../anterior
+        run: python -m pipeline.viagens --saida ../horarios --anterior ../anterior
 
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
@@ -99,7 +99,7 @@ jobs:
           import gzip, json, pathlib, re, sys
           PARTE = re.compile(r"(base|lx|po|ma|at)-(rede|pe|\d{4}-\d{2}-\d{2})-[0-9a-f]{10}\.bin")
           L = list(pathlib.Path(".").rglob("*"))
-          if estranhos := [str(f) for f in L if not f.is_file() or f.is_symlink() or not (str(f) in ("indice.json", "viagens.bin") or PARTE.fullmatch(str(f)))]:
+          if estranhos := [str(f) for f in L if not f.is_file() or f.is_symlink() or not (str(f) == "indice.json" or PARTE.fullmatch(str(f)))]:
               sys.exit(f"ficheiros inesperados: {estranhos[:5]}")
           # A função que os entrega (web/api/horarios.mjs) não pode responder com mais de 4,5 MB
           if len(L) > 110 or any(f.stat().st_size > 4_300_000 for f in L):
@@ -118,9 +118,6 @@ jobs:
               for f in (p["pe"], *p["dias"].values()):
                   if cabecalho(f)["rede"] != p["rede"]:
                       sys.exit(f"{f} é de outra rede")
-          c = cabecalho("viagens.bin")
-          if c["v"] != 2 or c["dias"] != 9:
-              sys.exit("ficheiro único inesperado")
           print(i["de"])
           FIM
           )

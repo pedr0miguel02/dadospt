@@ -16,7 +16,6 @@ const FICHEIRO = /^(indice\.json|(base|lx|po|ma|at)-(rede|pe|\d{4}-\d{2}-\d{2})-
 export async function GET(pedido) {
   const erro = (/** @type {number} */ status) => new Response("{}", { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
   const params = new URL(pedido.url).searchParams, f = params.get("f") ?? "";
-  if (![...params.keys()].length) return inteiro(erro);
   if (!FICHEIRO.test(f) || [...params.keys()].length !== 1) return erro(404);
   try {
     const r = await fetch(RAMO + f, { signal: AbortSignal.timeout(15_000) });
@@ -32,21 +31,6 @@ export async function GET(pedido) {
         "CDN-Cache-Control": indice ? "public, s-maxage=300, stale-while-revalidate=1800" : "public, s-maxage=604800",
         "X-Robots-Tag": "noindex",
       },
-    });
-  } catch {
-    return erro(502);
-  }
-}
-
-/** O ficheiro único da versão anterior da página, para quem ainda a tiver aberta. @param {(status: number) => Response} erro */
-async function inteiro(erro) {
-  try {
-    const r = await fetch(RAMO + "viagens.bin", { signal: AbortSignal.timeout(15_000) });
-    if (!r.ok) throw new Error(String(r.status));
-    const b = await r.arrayBuffer(), i = new Uint8Array(b);
-    if (b.byteLength < 100_000 || i[0] !== 0x1f || i[1] !== 0x8b) throw new Error("ficheiro inesperado");
-    return new Response(b, {
-      headers: { "Content-Type": "application/octet-stream", "Cache-Control": "public, max-age=7200", "CDN-Cache-Control": "public, s-maxage=21600, stale-while-revalidate=86400", "X-Robots-Tag": "noindex" },
     });
   } catch {
     return erro(502);

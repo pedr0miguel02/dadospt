@@ -48,11 +48,11 @@ test("posições: ficam de fora as antigas, as sem coordenadas e as de empresas 
   assert.throws(() => lerCarris(Uint8Array.from([18, 200, 1, 2]), T));
 });
 
-test("horários: só o ficheiro certo, e um erro não fica guardado", async () => {
+test("horários: só os ficheiros certos, e um erro não fica guardado", async () => {
   let n = 0;
   globalThis.fetch = async () => { n++; return new Response("{}"); };
   const parte = "lx-2026-12-29-0123456789.bin";
-  for (const q of ["?x=1", "?f=", "?f=README.md", "?f=../main/x.bin", `?f=${parte}&x=1`, `?f=xx-${parte.slice(3)}`, "?f=lx-rede.bin", "?f=indice.json&f=indice.json"]) assert.equal((await horarios(pedido(`/api/horarios${q}`))).status, 404, q);
+  for (const q of ["", "?x=1", "?f=", "?f=README.md", "?f=../main/x.bin", `?f=${parte}&x=1`, `?f=xx-${parte.slice(3)}`, "?f=lx-rede.bin", "?f=indice.json&f=indice.json"]) assert.equal((await horarios(pedido(`/api/horarios${q}`))).status, 404, q);
   assert.equal(n, 0);
   const i = await horarios(pedido("/api/horarios?f=indice.json"));
   assert.equal(i.status, 200);
@@ -66,13 +66,6 @@ test("horários: só o ficheiro certo, e um erro não fica guardado", async () =
   }
   globalThis.fetch = async (u) => { assert.ok(String(u).endsWith(`/horarios/${parte}`)); return new Response(gzipSync("x")); };
   assert.match((await horarios(pedido(`/api/horarios?f=${parte}`))).headers.get("Cache-Control"), /immutable/);
-  globalThis.fetch = async () => new Response("<html>");
-  const mau = await horarios(pedido("/api/horarios"));
-  assert.equal(mau.status, 502);
-  assert.equal(mau.headers.get("Cache-Control"), "no-store");
-  const b = Buffer.concat([gzipSync("x"), Buffer.alloc(200_000)]);
-  globalThis.fetch = async () => new Response(b);
-  assert.equal((await horarios(pedido("/api/horarios"))).status, 200);
 });
 
 test("avisos: linhas, datas e ordem", async () => {

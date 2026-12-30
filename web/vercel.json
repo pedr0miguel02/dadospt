@@ -70,10 +70,6 @@
       "destination": "/api/veiculos?z=:z"
     },
     {
-      "source": "/fonte/horarios.bin",
-      "destination": "/api/horarios"
-    },
-    {
       "source": "/fonte/horarios/:f",
       "destination": "/api/horarios?f=:f"
     },
