@@ -281,7 +281,13 @@ export function plano(A) {
     }
     if (eu !== conta) return;
     const daqui = new Set([...empresasDe(P.de.c), ...empresasDe(P.para.c)]),
-      emGreve = A.greves(dia).filter((g) => daqui.has(g.e)),
+      // Só as greves que apanham as horas destas opções, e nunca a de uma empresa que as opções usam
+      zero = hora.zero(dia),
+      O = r.opcoes ?? [],
+      desde = P.q === "chegar" ? Math.min(t - 10800, ...O.map((o) => o.ini)) : dia === pedida ? t : 4 * 3600,
+      ate = P.q === "chegar" ? t : Math.max(...(O.length ? O.map((o) => o.fim) : [desde + 10800])),
+      usadas = new Set(O.flatMap((o) => o.pernas.map((p) => p.emp))),
+      emGreve = A.greves(zero + desde, zero + ate).filter((g) => daqui.has(g.e) && !(g.fora.length && usadas.has(g.e))),
       faltam = semViagens(h, dia, P.de.c).filter((e) => !emGreve.some((g) => g.e === e)),
       nota = () => {
         if (dia !== pedida) V.prepend(el("p", "nota", `Já não há ligação a esta hora. Estas são as primeiras de ${hora.semanaDia(dia)}.`));

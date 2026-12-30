@@ -28,6 +28,8 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - **Greves lidas automaticamente** (`greves_transportes.py`): avisos do Metro de Lisboa e do Metro do Porto e decisões do Tribunal Arbitral (Conselho Económico e Social), duas vezes por dia, com os horários.
   Conferido com 24 notícias do Metro de Lisboa desde 2021, oito do Metro do Porto desde dezembro de 2025 e 35 decisões desde maio de 2024: dias certos em todos, menos em duas decisões que não dizem o dia da greve e
   por isso não dão aviso. O ficheiro escrito à mão continua a valer mais. O mapa de `/transportes` passou a ler as greves ao abrir.
+- **Aviso de greve nos itinerários**: na véspera de uma greve que começa às 23h, todos os itinerários desse dia diziam «não usam o metro», mesmo os que o usavam. O aviso passou a contar só com as horas das opções
+  apresentadas (`grevesEntre`, em `relogio.js`) e nunca aparece se alguma opção usar essa empresa. O texto da greve de 31 de dezembro segue a atualização do Metro de Lisboa: serviço reduzido até às 3h.
 - **Itinerários**: conferidos 252 pedidos (cerca de 1 600 viagens) com os horários oficiais das empresas. «Chegar até» procurava só cinco horas para trás e falhava onde há poucas viagens; se já não há ligação hoje,
   mostra as primeiras do dia seguinte; os aeroportos passam a ser a porta do terminal e não o meio da pista.
 - **Pesquisa**: «aeroporto do Porto», «estação do Oriente», «estádio de Alvalade» ou uma rua com número de porta não davam nada (`TAMBEM`, `ESTACAO` e `procuraSitio`, em `motor.js`).

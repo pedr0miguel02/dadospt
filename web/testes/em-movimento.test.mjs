@@ -283,3 +283,15 @@ test("um tipo de transporte de cada vez", () => {
   f.fora.add("CA");
   assert.equal(vistos(), "bc");
 });
+
+test("uma greve só conta para os itinerários das horas em que não há serviço", () => {
+  const z = hora.zero("2026-12-30"),
+    metro = { e: "ML", a: z, b: z + 2 * 86400, ini: z + 86400, fora: [[z + 23 * 3600, z + 28 * 3600]] },
+    parcial = { e: "CA", a: z, b: z + 2 * 86400, ini: z + 86400, fora: [] },
+    em = (h1, h2) => hora.grevesEntre([metro, parcial], z + h1 * 3600, z + h2 * 3600).map((g) => g.e);
+  // Na véspera, às 18h30, o metro ainda anda: o aviso não pode dizer que os itinerários não o usam
+  assert.deepEqual(em(18.5, 19.5), []);
+  assert.deepEqual(em(22.8, 23.4), ["ML"]);
+  assert.deepEqual(em(25, 26), ["ML", "CA"]);
+  assert.deepEqual(em(30, 31), ["CA"]);
+});

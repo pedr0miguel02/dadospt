@@ -9,6 +9,8 @@ export function acerta(servidor, idade) {
   // Diferenças pequenas são o tempo da viagem pela rede; só um relógio mesmo errado se corrige
   if (Math.abs(d - desvio) > 45) desvio = Math.abs(d) > 45 ? d : 0;
 }
+/** As greves que apanham um intervalo de tempo, em segundos desde 1970. As que tiram viagens contam só nas horas sem serviço. */
+export const grevesEntre = (greves, ini, fim) => greves.filter((g) => (g.fora.length ? g.fora : [[g.ini ?? g.a, g.b]]).some(([a, b]) => a < fim && b > ini));
 const PARTES = new Intl.DateTimeFormat("en-CA", {
   timeZone: FUSO,
   year: "numeric",

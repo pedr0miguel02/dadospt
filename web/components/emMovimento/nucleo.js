@@ -147,12 +147,7 @@ export function monta(raiz) {
         map.fitBounds(b, { padding: margens(), maxZoom: 16.2, bearing: 0, duration: calmo ? 0 : 1300, essential: true });
       },
       avisos: (e, l) => avisos.filter((a) => a.e === e && !a.fora && a.l.includes(l) && a.a < R.agora() + 86400),
-      // As greves que mexem nas viagens desse dia
-      greves: (d) =>
-        greves.filter((g) => {
-          const [a, b] = g.fora.length ? [g.fora[0][0], g.fora.at(-1)[1]] : [g.ini ?? g.a, g.b];
-          return a < R.zero(R.maisDias(d, 1)) && b > R.zero(d) + 4 * 3600;
-        }),
+      greves: (ini, fim) => R.grevesEntre(greves, ini, fim),
     });
     json("/fonte/avisos.json")
       .then((d) => {
