@@ -71,7 +71,7 @@ const VER_TAMBEM: Record<string, { href: string; nome: string }[]> = {
   turismo: [{ href: "/turismo", nome: "Turistas e dormidas" }, { href: "/alojamento-local", nome: "Alojamento local" }],
   empresas: [{ href: "/empresas", nome: "Criação e dissolução de empresas" }, { href: "/empresas-do-estado", nome: "Empresas do Estado" }],
   "banca-e-credito": [{ href: "/meios-de-pagamento", nome: "Meios de pagamento" }, { href: "/habitacao", nome: "Mercado da habitação" }],
-  transportes: [{ href: "/voos", nome: "Voos e aeroportos" }, { href: "/acidentes-na-estrada", nome: "Acidentes rodoviários" }, { href: "/transportes", nome: "Mapa dos transportes" }, { href: "/em-movimento", nome: "Em movimento" }, { href: "/espaco-aereo", nome: "Espaço aéreo" }, { href: "/metros-da-europa", nome: "Metros da União Europeia" }],
+  transportes: [{ href: "/voos", nome: "Voos e aeroportos" }, { href: "/acidentes-na-estrada", nome: "Acidentes rodoviários" }, { href: "/transportes", nome: "Mapa dos transportes" }, { href: "/em-movimento", nome: "Em movimento" }, { href: "/espaco-aereo", nome: "Espaço aéreo" }, { href: "/navios", nome: "Navios" }, { href: "/metros-da-europa", nome: "Metros da União Europeia" }],
 };
 
 export default async function PaginaTema({ params }: Params) {

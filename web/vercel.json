@@ -78,6 +78,18 @@
       "destination": "/api/avioes"
     },
     {
+      "source": "/fonte/navios.json",
+      "destination": "/api/navios"
+    },
+    {
+      "source": "/fonte/portos.json",
+      "destination": "/api/portos"
+    },
+    {
+      "source": "/fonte/navio/:p(foto-[0-9]{7}|rasto-[2-7][0-9]{8}).json",
+      "destination": "/api/navio?p=:p"
+    },
+    {
       "source": "/fonte/horarios/:f",
       "destination": "/api/horarios?f=:f"
     },
@@ -92,7 +104,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://view.eumetsat.int https://t.plnspttrs.net; font-src 'self'; connect-src 'self' https://ec.europa.eu https://bpstat.bportugal.pt https://api.open-meteo.com https://marine-api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://view.eumetsat.int https://t.plnspttrs.net https://upload.wikimedia.org; font-src 'self'; connect-src 'self' https://ec.europa.eu https://bpstat.bportugal.pt https://api.open-meteo.com https://marine-api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
         },
         {
           "key": "X-Content-Type-Options",

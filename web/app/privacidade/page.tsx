@@ -168,7 +168,8 @@ export default function Privacidade() {
             apenas o indicador, sem qualquer dado sobre quem visita. Na página da meteorologia, o navegador pede também a previsão do
             lugar escolhido ao Open-Meteo (open-meteo.com), com a latitude e a longitude desse lugar, e as imagens do satélite à EUMETSAT
             (view.eumetsat.int). O lugar escolhido fica guardado só no navegador. Na página do espaço aéreo, quando se escolhe um avião, o navegador
-            pede a fotografia ao servidor de imagens do Planespotters.net (t.plnspttrs.net), que recebe o endereço IP e os dados técnicos desse pedido. Os valores do INE são pedidos por uma função do próprio
+            pede a fotografia ao servidor de imagens do Planespotters.net (t.plnspttrs.net), que recebe o endereço IP e os dados técnicos desse pedido. Na página dos navios
+            acontece o mesmo com o Wikimedia Commons (upload.wikimedia.org), quando se escolhe um navio com fotografia. Os valores do INE são pedidos por uma função do próprio
             alojamento, pelo que o INE não recebe o endereço de quem visita.
           </p>
           <p>

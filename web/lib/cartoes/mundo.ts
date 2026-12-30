@@ -322,6 +322,17 @@ export function cartaoVoos(d: DadosVoos): CartaoPartilha {
 }
 
 /** Os doze meses mais recentes de voos por dia: a imagem da página do espaço aéreo. */
+/** Navios: o quilómetro quadrado mais atravessado em cada sítio (EMSA). */
+export function cartaoNavios(ano: number, picos: { nome: string; n: number }[]): CartaoPartilha {
+  return {
+    titulo: "Onde passam mais navios no mar português",
+    subtitulo: `Vezes que o quilómetro quadrado mais movimentado de cada sítio foi atravessado em ${ano}, pelo tipo de navio que lá passa mais.`,
+    fonte: "Fonte: EMSA, através da EMODnet",
+    endereco: "lusometro.pt/navios",
+    ficheiro: `navios-${ano}`,
+    visual: { tipo: "barras", coluna: `Travessias em ${ano}`, itens: picos.slice(0, 6).map((p) => ({ nome: p.nome, valor: p.n, texto: p.n.toLocaleString("pt-PT", { useGrouping: "always" }) })) },
+  };
+}
 export function cartaoEspacoAereo(d: { inicio: string; fim: string; lisboa: number[]; santaMaria: number[] }): CartaoPartilha {
   const t0 = Date.parse(d.inicio), maior = (v: number[]) => v.reduce((m, x, i) => (x >= v[m] ? i : m), 0), quando = (i: number) => new Date(t0 + i * 86_400_000).toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const itens = ([["Região de Lisboa", d.lisboa], ["Região de Santa Maria", d.santaMaria]] as const).map(([nome, v]) => { const i = maior(v); return { nome, valor: v[i], texto: v[i].toLocaleString("pt-PT", { useGrouping: "always" }), quando: quando(i) }; });
