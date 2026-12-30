@@ -37,12 +37,12 @@
     "url_valor": "https://bpstat.bportugal.pt/serie/12504543"
   },
   "datas": {
-    "ultimo_periodo": "2026-Q2",
-    "publicado_pela_fonte": "2026-09-24T14:00:00Z",
-    "recolhido_em": "2026-10-06T22:51:49Z",
-    "ultima_verificacao": "2026-12-28T02:21:36Z",
-    "ultima_tentativa": "2026-12-28T02:21:36Z",
-    "proxima_publicacao_esperada": "2026-12-29"
+    "ultimo_periodo": "2026-Q3",
+    "publicado_pela_fonte": "2026-12-30T15:00:00Z",
+    "recolhido_em": "2026-12-30T18:45:15Z",
+    "ultima_verificacao": "2026-12-30T18:45:15Z",
+    "ultima_tentativa": "2026-12-30T18:45:15Z",
+    "proxima_publicacao_esperada": "2027-03-31"
   },
   "estado": "ok",
   "mensagem_estado": null,
@@ -433,17 +433,36 @@
     },
     {
       "periodo": "2026-Q1",
-      "valor": 18.031681,
+      "valor": 18.028527,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
     },
     {
       "periodo": "2026-Q2",
-      "valor": 18.212691,
+      "valor": 18.229455,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-10-06T22:51:49Z"
+    },
+    {
+      "periodo": "2026-Q3",
+      "valor": 17.893783,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-30T18:45:15Z"
     }
   ],
-  "revisoes": [],
+  "revisoes": [
+    {
+      "periodo": "2026-Q1",
+      "valor_anterior": 18.031681,
+      "valor_novo": 18.028527,
+      "detetada_em": "2026-12-30T18:45:15Z"
+    },
+    {
+      "periodo": "2026-Q2",
+      "valor_anterior": 18.212691,
+      "valor_novo": 18.229455,
+      "detetada_em": "2026-12-30T18:45:15Z"
+    }
+  ],
   "assinatura_fonte": "af01d8127d607fa7"
 }

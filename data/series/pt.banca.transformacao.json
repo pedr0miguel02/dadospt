@@ -40,12 +40,12 @@
     "url_valor": "https://bpstat.bportugal.pt/serie/12562721"
   },
   "datas": {
-    "ultimo_periodo": "2026-Q2",
-    "publicado_pela_fonte": "2026-09-24T14:00:00Z",
-    "recolhido_em": "2026-10-07T12:38:11Z",
-    "ultima_verificacao": "2026-12-28T02:21:36Z",
-    "ultima_tentativa": "2026-12-28T02:21:36Z",
-    "proxima_publicacao_esperada": "2026-12-29"
+    "ultimo_periodo": "2026-Q3",
+    "publicado_pela_fonte": "2026-12-30T15:00:00Z",
+    "recolhido_em": "2026-12-30T18:45:15Z",
+    "ultima_verificacao": "2026-12-30T18:45:15Z",
+    "ultima_tentativa": "2026-12-30T18:45:15Z",
+    "proxima_publicacao_esperada": "2027-03-31"
   },
   "estado": "ok",
   "mensagem_estado": null,
@@ -490,11 +490,24 @@
     },
     {
       "periodo": "2026-Q2",
-      "valor": 77.082782,
+      "valor": 77.084585,
       "provisorio": false,
       "visto_pela_1a_vez": "2026-10-07T12:38:11Z"
+    },
+    {
+      "periodo": "2026-Q3",
+      "valor": 78.952181,
+      "provisorio": false,
+      "visto_pela_1a_vez": "2026-12-30T18:45:15Z"
     }
   ],
-  "revisoes": [],
+  "revisoes": [
+    {
+      "periodo": "2026-Q2",
+      "valor_anterior": 77.082782,
+      "valor_novo": 77.084585,
+      "detetada_em": "2026-12-30T18:45:15Z"
+    }
+  ],
   "assinatura_fonte": "5ed1f22895941051"
 }
