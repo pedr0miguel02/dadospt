@@ -7,8 +7,10 @@ import { BandeiraPais } from "@/components/BandeiraPais";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { nomePais } from "@/lib/paisesMundo";
 import { chave } from "@/lib/nomes";
+import { normalizar } from "@/lib/rotaVoo.mjs";
 
-import { faseDe, modeloDe, NO, nomeDe, PE, rumoDe, type Aviao } from "./frota";
+import { faltaDe, faseDe, feitoDe, modeloDe, NO, nomeDe, PE, rumoDe, type Aviao } from "./frota";
+import { Foto } from "./Foto";
 import { corDe, FAIXAS, Radar as Motor, type Estado, type Lugar, type NomeVista } from "./radar";
 
 const NB = "\u00a0", mil = (v: number) => Math.round(v).toLocaleString("pt-PT", { useGrouping: "always" });
@@ -27,15 +29,22 @@ function Cartao({ a, agora, fechar, seguir }: { a: Aviao; agora: number; fechar:
     ...(fase ? [["Movimento", <>{fase}{fase !== "em voo nivelado" && sobe ? <small> {sobe}{NB}metros por segundo</small> : null}</>] as [string, React.ReactNode]] : []),
     ...(!a.reservado && a.matricula ? [["Matrícula", a.matricula] as [string, React.ReactNode]] : []),
     ...(a.pais && !a.reservado ? [["País de registo", <span key="p" className="ea-pais"><BandeiraPais pais={a.pais} largura={22} />{nomePais(a.pais)}</span>] as [string, React.ReactNode]] : []),
-    ["Última posição", `há ${s} segundo${s === 1 ? "" : "s"}`],
   ];
   return (
     <div className="ea-cartao">
       <button type="button" className="ea-fecha" onClick={fechar} aria-label="Voltar à lista"><Traco d="M6 6l12 12M18 6L6 18" /></button>
+      {!a.reservado && <Foto key={a.id} hex={a.id} matricula={a.matricula} desenho={<Seta g={0} cor="#5b86c9" />} />}
       <h3>{nomeDe(a)}</h3>
       <p>{[a.companhia, modelo].filter(Boolean).join(" · ") || (a.reservado ? "O dono deste avião pediu para não ser identificado nos sites que mostram a posição dos aviões." : "Companhia e modelo não identificados")}</p>
+      {!a.rota && !a.reservado && normalizar(a.voo) && <p className="ea-semrota">Partida e chegada por confirmar.</p>}
+      {a.rota && <div className="ea-rota">
+        <div className="ea-pontas">{[a.rota.de, a.rota.para].map((p, i) => <div key={i}><b>{p[2]}</b><span><BandeiraPais pais={p[1]} largura={18} />{p[0]}</span></div>)}</div>
+        <div className="ea-linha" style={{ "--f": feitoDe(a) } as React.CSSProperties} aria-hidden="true"><i /><Seta g={90} cor="#fff" /></div>
+        <p>Rota habitual deste voo. {(faltaDe(a) ?? 0) < 12 ? "Está a chegar." : <>Faltam {mil(Math.round(faltaDe(a)! / 10) * 10)}{NB}km em linha reta.</>}</p>
+      </div>}
       <dl>{linhas.map(([t, v]) => <div key={t}><dt>{t}</dt><dd>{v}</dd></div>)}</dl>
-      <button type="button" className="ea-segue" onClick={seguir}>Centrar no mapa</button>
+      <p className="ea-pulso" data-perdido={s < 40 ? undefined : ""}><i aria-hidden="true" />{s < 40 ? <>Em direto. O mapa recebe a posição do avião de 15 em 15 segundos. A atual tem {s}{NB}segundo{s === 1 ? "" : "s"}.</> : <>O avião deixou de ser captado há {s}{NB}segundos. O mapa mostra onde deve estar.</>}</p>
+      <button type="button" className="ea-segue" onClick={seguir}>Seguir no mapa</button>
     </div>
   );
 }
@@ -56,13 +65,13 @@ export function Radar({ lugares }: { lugares: Lugar[] }) {
   const lisboa = e.lista.filter((a) => a.regiao === "lisboa").length, maria = e.lista.length - lisboa, a = eleito ? e.lista.find((x) => x.id === eleito) ?? null : null;
   const vistos = useMemo(() => {
     const p = chave(q);
-    return p ? e.lista.filter((x) => chave([nomeDe(x), x.matricula, x.companhia ?? "", modeloDe(x) ?? "", x.pais ? nomePais(x.pais) : ""].join(" ")).includes(p)) : e.lista;
+    return p ? e.lista.filter((x) => chave([nomeDe(x), x.matricula, x.companhia ?? "", modeloDe(x) ?? "", x.pais ? nomePais(x.pais) : "", ...(x.rota ? [x.rota.de, x.rota.para].flatMap((p) => [p[0], p[2], nomePais(p[1])]) : [])].join(" ")).includes(p)) : e.lista;
   }, [e.lista, q]);
   const agora = typeof performance === "undefined" ? 0 : performance.now(), hora = e.hora && new Date(Date.now() - (agora - e.hora)).toLocaleTimeString("pt-PT");
 
   return (
     <section className="ea-radar" ref={caixa} data-cheio={cheio || undefined} data-fundo="marinho" aria-labelledby="ea-radar">
-      <TituloSeccao id="ea-radar" fonte="Fonte: adsb.fi e adsb.lol, com as posições emitidas pelos aviões. Não é uma fonte oficial" ler={<>Cada símbolo é um avião no ar, virado para onde voa. A cor diz a altitude. Em baixo está o mesmo espaço visto de lado, de sul para norte: cada avião fica por baixo do lugar que tem no mapa, à altitude a que voa, sobre o relevo de Portugal. As linhas tracejadas são os limites das duas regiões de informação de voo.</>}>Aviões no ar agora</TituloSeccao>
+      <TituloSeccao id="ea-radar" fonte="Fonte: adsb.fi e adsb.lol, com as posições emitidas pelos aviões. Não é uma fonte oficial" ler={<>Cada símbolo é um avião no ar, virado para onde voa. A cor diz a altitude. Em baixo está o mesmo espaço visto de lado, de sul para norte: cada avião fica por baixo do lugar que tem no mapa, à altitude a que voa, sobre o relevo de Portugal. As linhas tracejadas são os limites das duas regiões de informação de voo. Ao escolher um avião, a linha contínua é o caminho mais curto desde a partida e os pontos são o que falta até à chegada.<br />Os aviões não emitem de onde vêm nem para onde vão. A partida e a chegada são as das viagens anteriores com o mesmo número de voo e só aparecem quando combinam com a posição e o rumo do avião. Num voo desviado, ou com a rota mudada há pouco, podem não ser as desse dia.</>}>Aviões no ar agora</TituloSeccao>
       <div className="ea-corpo">
         <div className="ea-palco">
           <div className="ea-mapa">
@@ -78,15 +87,15 @@ export function Radar({ lugares }: { lugares: Lugar[] }) {
           <div className="ea-perfil"><canvas ref={corte} aria-hidden="true" /></div>
           <ul className="ea-legenda" aria-label="Altitude">{FAIXAS.map((f, i) => <li key={f.cor}><i style={{ background: f.cor }} />{FAIXA[i].replace(/(\d)(\d{3}) m/, `$1${NB}$2${NB}m`)}</li>)}</ul>
         </div>
-        <div className="ea-lado">
+        <div className="ea-lado" data-cartao={a ? "" : undefined}>
           <p className="ea-conta"><b>{e.hora ? e.lista.length : "–"}</b> {e.lista.length === 1 ? "avião com posição recebida" : "aviões com posição recebida"}</p>
           <dl className="ea-regioes"><div><dt>Região de Lisboa</dt><dd>{e.hora ? lisboa : "–"}</dd></div><div><dt>Região de Santa Maria</dt><dd>{e.hora ? maria : "–"}</dd></div></dl>
           {a ? <Cartao a={a} agora={agora} fechar={() => motor.current?.eleger(null)} seguir={() => motor.current?.eleger(a.id, true)} /> : (
             <div className="ea-lista">
-              <input type="search" value={q} onChange={(x) => setQ(x.target.value)} placeholder="Voo, companhia, modelo ou país" aria-label="Procurar um avião" data-sem-imagem="" />
+              <input type="search" value={q} onChange={(x) => setQ(x.target.value)} placeholder="Voo, companhia, cidade ou país" aria-label="Procurar um avião" data-sem-imagem="" />
               {vistos.length ? <ul>{vistos.map((x) => (
                 <li key={x.id}><button type="button" onClick={() => motor.current?.eleger(x.id, true)}>
-                  <Seta g={x.rumo} cor={corDe(x.alt)} /><span><b>{nomeDe(x)}</b><small>{x.companhia ?? modeloDe(x) ?? (x.pais && !x.reservado ? nomePais(x.pais) : "Não identificado")}</small></span><em>{metros(x)}<small>{kmh(x)}</small></em>
+                  <Seta g={x.rumo} cor={corDe(x.alt)} /><span><b>{nomeDe(x)}</b><small>{x.rota ? `${x.rota.de[0].split(",")[0]} – ${x.rota.para[0].split(",")[0]}` : x.companhia ?? modeloDe(x) ?? (x.pais && !x.reservado ? nomePais(x.pais) : "Não identificado")}</small></span><em>{metros(x)}<small>{kmh(x)}</small></em>
                 </button></li>))}</ul> : <p>{e.fase === "direto" ? (q ? "Nenhum avião corresponde à procura." : "Nenhum avião com posição recebida neste momento.") : ""}</p>}
             </div>
           )}

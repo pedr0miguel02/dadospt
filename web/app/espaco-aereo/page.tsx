@@ -15,7 +15,7 @@ import { PartilharPagina } from "@/components/PartilharPagina";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { cartaoEspacoAereo } from "@/lib/cartoes/mundo";
 
-const DESCRICAO = "Radar com os aviões no espaço aéreo português em direto: altitude, velocidade e rumo de cada voo no continente, na Madeira e nos Açores, e o número de voos por dia desde 2013.";
+const DESCRICAO = "Radar com os aviões no espaço aéreo português em direto: partida, chegada, altitude e velocidade de cada voo no continente, na Madeira e nos Açores, e o número de voos por dia desde 2013.";
 export const metadata: Metadata = { title: "Espaço aéreo: aviões em direto", description: DESCRICAO, alternates: { canonical: "/espaco-aereo" } };
 
 interface Voos { inicio: string; fim: string; lisboa: number[]; santaMaria: number[] }
@@ -43,7 +43,7 @@ export default function EspacoAereo() {
           <p>Aviões em direto no espaço aéreo sob responsabilidade portuguesa.<Info sobre="as posições dos aviões">Cada avião emite por rádio, várias vezes por segundo, a posição, a altitude e a velocidade (sistema ADS-B). As emissões são captadas por recetores em terra, de voluntários. A meio do Atlântico não há recetores: aí voam mais aviões do que os que o mapa mostra. Também não aparecem os que não usam este sistema, como alguns aviões militares e de recreio. As posições são pedidas de 15 em 15 segundos e, entre duas, cada avião avança com o último rumo e a última velocidade. Este mapa não serve para navegação aérea.</Info></p>
         </header>
         <Radar lugares={lugares} />
-        <p className="org-fonte ea-fonte-radar">Fonte das posições: <a href="https://adsb.fi/">adsb.fi</a> e <a href="https://www.adsb.lol/">adsb.lol</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>), redes de recetores de voluntários. Não são uma fonte oficial. Limites das regiões: <a href="https://ais.nav.pt/">NAV Portugal, AIP, ENR 2.1</a>. Países: Eurostat, © EuroGeographics. Relevo: Copernicus GLO-90.</p>
+        <p className="org-fonte ea-fonte-radar">Fonte das posições: <a href="https://adsb.fi/">adsb.fi</a> e <a href="https://www.adsb.lol/">adsb.lol</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>), redes de recetores de voluntários. Não são uma fonte oficial. Partida e chegada: viagens do mesmo voo captadas pelo adsb.lol nas últimas semanas, completadas com a lista do <a href="https://github.com/vradarserver/standing-data">Virtual Radar Server</a>, de voluntários. Fotografias: <a href="https://www.planespotters.net/">Planespotters.net</a>, com o nome de cada autor. Limites das regiões: <a href="https://ais.nav.pt/">NAV Portugal, AIP, ENR 2.1</a>. Países: Eurostat, © EuroGeographics. Relevo: Copernicus GLO-90.</p>
         <VoosPorDia inicio={v.inicio} series={{ lisboa: v.lisboa, santaMaria: v.santaMaria }} fonte={<>Fonte: EUROCONTROL, <a href="https://ansperformance.eu/reference/dataset/en-route-atfm-delay-fir/">Performance Review Unit</a>, até {ate}</>} />
         <section className="ea-duas" aria-labelledby="ea-duas">
           <TituloSeccao id="ea-duas">As duas regiões de informação de voo</TituloSeccao>

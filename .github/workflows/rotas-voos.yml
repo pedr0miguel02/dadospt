@@ -1,0 +1,116 @@
+# De onde vem e para onde vai cada voo do mapa do espaço aéreo (pipeline/pipeline/rotas_voos.py).
+#
+# Uma vez por dia lê o arquivo que o adsb.lol publica no GitHub com tudo o que os seus recetores captaram (cerca de 3 GB, em corrente, sem o
+# guardar) e fica só com a partida e a chegada dos voos que passaram nas regiões portuguesas, nos últimos 28 dias. O resultado fica no ramo
+# "rotas-voos", que tem sempre um só commit (é substituído), e a função web/api/avioes.mjs lê-o de hora a hora. Se um dia falhar, o seguinte apanha-o.
+#
+# Como nos horários, são dois trabalhos: "ler" não pode escrever no repositório; "gravar" confirma os ficheiros e envia-os. Só usa a biblioteca
+# padrão do Python e nenhuma das fontes pede chave.
+
+name: Rotas dos voos
+
+on:
+  schedule:
+    - cron: "52 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/rotas-voos.yml"
+      - "pipeline/pipeline/rotas_voos.py"
+      - "pipeline/pipeline/aeroportos_nomes.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rotas-voos
+  cancel-in-progress: false
+
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            data/aeroportos.json
+            pipeline
+            web/public/mapas/espaco-aereo.json
+          sparse-checkout-cone-mode: false
+
+      - name: Ler o que está publicado
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        continue-on-error: true
+        with:
+          ref: rotas-voos
+          path: anterior
+          persist-credentials: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+
+      - name: Juntar as rotas
+        working-directory: pipeline
+        run: python -m pipeline.rotas_voos --saida ../rotas --anterior ../anterior
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: rotas-${{ github.run_id }}
+          path: rotas/
+          if-no-files-found: error
+          retention-days: 1
+
+  gravar:
+    needs: ler
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: rotas-${{ github.run_id }}
+          path: ${{ runner.temp }}/rotas
+
+      - name: Confirmar os ficheiros e substituir o ramo
+        env:
+          NOVOS: ${{ runner.temp }}/rotas
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORIO: ${{ github.repository }}
+        run: |
+          cd "$NOVOS"
+          dia=$(python3 -I - <<'FIM'
+          import json, pathlib, re, sys
+          L = sorted(str(f) for f in pathlib.Path(".").rglob("*"))
+          if L != ["dias.json", "rotas.json"] or any(pathlib.Path(f).is_symlink() or pathlib.Path(f).stat().st_size > 6_000_000 for f in L):
+              sys.exit(f"ficheiros inesperados: {L[:5]}")
+          r, d = (json.loads(pathlib.Path(f).read_text(encoding="utf-8")) for f in ("rotas.json", "dias.json"))
+          VOO, ROTA = re.compile(r"[A-Z]{3}\d[A-Z0-9]{0,4}"), re.compile(r"([A-Z0-9]{8})+")
+          if r["v"] != 1 or not 0 < len(d) <= 29 or len(r["rotas"]) < 1_000 or len(r["aeroportos"]) < 100:
+              sys.exit("rotas incompletas")
+          if any(not VOO.fullmatch(v) or not ROTA.fullmatch(p) for v, p in r["rotas"].items()):
+              sys.exit("um voo ou uma rota com outra forma")
+          if any(len(a) != 5 or not re.fullmatch(r"[A-Z]{2}", a[1]) or re.search(r"[<>]", a[0]) for a in r["aeroportos"].values()):
+              sys.exit("um aeroporto com outra forma")
+          print(r["ate"])
+          FIM
+          )
+          cat > LEIA-ME.md <<'FIM'
+          Partida e chegada dos voos que passaram nas regiões de informação de voo portuguesas.
+
+          Resulta do arquivo diário do adsb.lol e tem a mesma licença: Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).
+          Contains information from adsb.lol, which is made available under the ODbL. Quando só se viu uma das pontas da viagem, a outra é a da lista de
+          rotas do Virtual Radar Server (https://github.com/vradarserver/standing-data), CC0 1.0.
+          FIM
+          # A Vercel não publica este ramo
+          mkdir -p web && echo '{"git":{"deploymentEnabled":false}}' > web/vercel.json && cp web/vercel.json vercel.json
+          git init -q -b rotas-voos
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "rotas dos voos: até $dia"
+          git push -q --force "https://x-access-token:$GH_TOKEN@github.com/$REPOSITORIO.git" rotas-voos

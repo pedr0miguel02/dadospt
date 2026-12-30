@@ -1,9 +1,14 @@
 /** Os aviões do mapa: o que chegou da fonte e onde está cada um agora, entre duas posições recebidas. */
 import { companhiaDoVoo, MODELOS, paisDoEndereco } from "@/lib/avioes";
 
+import { distancia } from "@/lib/rotaVoo.mjs";
+
 import { avancar, dentro, type Mapa, type Ponto } from "./geo";
 
-export type Linha = [string, string, string, string, number | null, number | null, number | null, number | null, number, number, number, string, number];
+export type Linha = [string, string, string, string, number | null, number | null, number | null, number | null, number, number, number, string, number, string?];
+/** Um aeroporto da resposta: cidade, país, código IATA, longitude e latitude. */
+export type NoAeroporto = [string, string, string, number, number];
+export interface Rota { de: NoAeroporto; para: NoAeroporto }
 export type Regiao = "lisboa" | "santaMaria" | null;
 export const PE = 0.3048, NO = 1.852;
 /** Sem posição nova ao fim deste tempo, o avião sai do mapa: deixou de ser captado ou aterrou. */
@@ -16,6 +21,8 @@ export interface Aviao {
   lon0: number; lat0: number; t0: number; alt0: number | null; nos: number | null; rumo0: number | null; sobe: number | null;
   /** O que se vê: a posição prevista e o que falta corrigir desde a anterior. */
   lon: number; lat: number; alt: number | null; rumo: number; ex: number; ey: number; ea: number; te: number;
+  /** De onde vem e para onde vai, quando a rota do voo combina com a posição e o rumo. */
+  rota: Rota | null;
   regiao: Regiao; nasceu: number; saiu: number | null; rasto: number[];
 }
 
@@ -38,18 +45,20 @@ export class Frota {
   }
 
   /** `idade`: há quantos segundos a resposta foi feita (o tempo que esteve guardada na CDN). */
-  receber(linhas: Linha[], idade: number, agora: number): void {
-    for (const [id, voo, matricula, modelo, alt, nos, rumo, sobe, x, y, seg, cat, reservado] of linhas) {
+  receber(linhas: Linha[], idade: number, agora: number, aeroportos: Record<string, NoAeroporto> = {}): void {
+    for (const [id, voo, matricula, modelo, alt, nos, rumo, sobe, x, y, seg, cat, reservado, rota] of linhas) {
       const lon = x / 1e4, lat = y / 1e4, t0 = agora - (seg + idade) * 1000, velho = this.todos.get(id);
       if (velho && t0 <= velho.t0 + 500) continue;
       const a: Aviao = velho ?? {
         id, voo, matricula, modelo, companhia: null, pais: paisDoEndereco(id), reservado: !!reservado, forma: forma(modelo, cat), lon0: lon, lat0: lat, t0, alt0: alt, nos, rumo0: rumo, sobe,
-        lon, lat, alt, rumo: rumo ?? 0, ex: 0, ey: 0, ea: 0, te: agora, regiao: null, nasceu: agora, saiu: null, rasto: [],
+        lon, lat, alt, rumo: rumo ?? 0, ex: 0, ey: 0, ea: 0, te: agora, rota: null, regiao: null, nasceu: agora, saiu: null, rasto: [],
       };
       if (velho) this.mover(a, agora);
-      const antes: Ponto = [a.lon, a.lat], altAntes = a.alt;
+      const antes: Ponto = [a.lon, a.lat], altAntes = a.alt, vooAntes = a.voo;
       Object.assign(a, { voo: voo || a.voo, matricula: matricula || a.matricula, modelo: modelo || a.modelo, lon0: lon, lat0: lat, t0, alt0: alt ?? a.alt0, nos, rumo0: rumo ?? a.rumo0, sobe, saiu: null });
       a.companhia = companhiaDoVoo(a.voo);
+      const de = aeroportos[rota?.slice(0, 4) ?? ""], para = aeroportos[rota?.slice(4) ?? ""];
+      if (de && para) a.rota = { de, para }; else if (voo && voo !== vooAntes) a.rota = null;
       a.ex = a.ey = a.ea = 0;
       this.mover(a, agora);
       if (velho) {
@@ -94,3 +103,7 @@ const LADOS = ["norte", "nordeste", "leste", "sudeste", "sul", "sudoeste", "oest
 export const rumoDe = (g: number) => LADOS[Math.round(g / 45) % 8];
 /** «a subir», «a descer» ou «em voo nivelado»: 300 pés por minuto separam uma subida das pequenas correções de altitude. */
 export const faseDe = (a: Aviao) => (a.sobe === null ? null : a.sobe > 300 ? "a subir" : a.sobe < -300 ? "a descer" : "em voo nivelado");
+/** Os quilómetros em linha reta que faltam até ao aeroporto de chegada. */
+export const faltaDe = (a: Aviao) => (a.rota ? distancia(a.lon, a.lat, a.rota.para[3], a.rota.para[4]) : null);
+/** A parte do caminho já feita, de 0 a 1. */
+export const feitoDe = (a: Aviao) => { if (!a.rota) return 0; const d = distancia(a.rota.de[3], a.rota.de[4], a.lon, a.lat); return d / Math.max(1, d + faltaDe(a)!); };

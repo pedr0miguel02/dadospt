@@ -33,7 +33,7 @@ export default function Privacidade() {
         </div>
         <header className="tema-cabeca">
           <h1>Política de privacidade</h1>
-          <p className="tema-resumo">Última atualização: 28 de dezembro de 2026.</p>
+          <p className="tema-resumo">Última atualização: 30 de dezembro de 2026.</p>
         </header>
 
         <section>
@@ -167,7 +167,8 @@ export default function Privacidade() {
             IP e os dados técnicos desse pedido, nos termos das suas próprias políticas de privacidade; o pedido identifica
             apenas o indicador, sem qualquer dado sobre quem visita. Na página da meteorologia, o navegador pede também a previsão do
             lugar escolhido ao Open-Meteo (open-meteo.com), com a latitude e a longitude desse lugar, e as imagens do satélite à EUMETSAT
-            (view.eumetsat.int). O lugar escolhido fica guardado só no navegador. Os valores do INE são pedidos por uma função do próprio
+            (view.eumetsat.int). O lugar escolhido fica guardado só no navegador. Na página do espaço aéreo, quando se escolhe um avião, o navegador
+            pede a fotografia ao servidor de imagens do Planespotters.net (t.plnspttrs.net), que recebe o endereço IP e os dados técnicos desse pedido. Os valores do INE são pedidos por uma função do próprio
             alojamento, pelo que o INE não recebe o endereço de quem visita.
           </p>
           <p>

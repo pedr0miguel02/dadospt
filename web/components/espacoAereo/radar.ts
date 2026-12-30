@@ -2,8 +2,8 @@
  * O mapa do espaço aéreo e, por baixo, o corte de perfil: dois desenhos com a mesma escala de lado a lado, para que cada avião fique
  * exatamente por baixo do lugar que tem no mapa. Tudo em Canvas; o React só trata da lista e dos botões (Radar.tsx).
  */
-import { Frota, nomeDe, PE, type Aviao, type Linha } from "./frota";
-import { abrir, paraLat, paraY, type FicheiroMapa, type Mapa, type Ponto } from "./geo";
+import { Frota, nomeDe, PE, type Aviao, type Linha, type NoAeroporto } from "./frota";
+import { abrir, arco, paraLat, paraY, type FicheiroMapa, type Mapa, type Ponto } from "./geo";
 
 export interface Lugar { nome: string; lon: number; lat: number; codigo?: string; ordem: number }
 export interface Estado { fase: "espera" | "direto" | "falha"; lista: Aviao[]; hora: number }
@@ -83,10 +83,10 @@ export class Radar {
     try {
       const r = await fetch("/fonte/avioes.json", { signal: c.signal });
       if (!r.ok) throw new Error(String(r.status));
-      const d = (await r.json()) as { t: number; falha?: boolean; v: Linha[] };
+      const d = (await r.json()) as { t: number; falha?: boolean; v: Linha[]; a?: Record<string, NoAeroporto> };
       if (d.falha) throw new Error("sem posições");
       if (this.morto) return;
-      this.frota.receber(d.v, Number(r.headers.get("age")) || 0, performance.now());
+      this.frota.receber(d.v, Number(r.headers.get("age")) || 0, performance.now(), d.a);
       this.fase = "direto"; this.recebido = performance.now(); this.seguidas = 0;
     } catch {
       if (this.morto || this.pedindo !== c) return;
@@ -274,7 +274,7 @@ export class Radar {
     this.nomes(g, cabe);
 
     const e = this.eleito ? this.frota.todos.get(this.eleito) : null;
-    if (e) this.rasto(g, e, agora);
+    if (e) { this.caminho(g, e); this.rasto(g, e, agora); }
     vivos.forEach((a, i) => { if (a !== e && a !== this.alvo) this.aviao(g, a, em[i], agora, false); });
     vivos.forEach((a, i) => { if (a === e || a === this.alvo) this.aviao(g, a, em[i], agora, true); });
     // Os nomes dos voos: sempre o do escolhido, os outros só onde cabem
@@ -334,6 +334,16 @@ export class Radar {
     }
     g.rotate((a.rumo * Math.PI) / 180); g.scale(f, f);
     g.lineWidth = 2.6 / f; g.strokeStyle = "rgb(4 16 38 / .75)"; g.stroke(this.formas[a.forma]); g.fillStyle = cor; g.fill(this.formas[a.forma]); g.restore();
+  }
+
+  /** O caminho mais curto desde o aeroporto de partida, a cheio, e até ao de chegada, a tracejado. */
+  private caminho(g: CanvasRenderingContext2D, a: Aviao): void {
+    if (!a.rota) return;
+    const { de, para } = a.rota, linha = (p: Ponto, q: Ponto) => { g.beginPath(); arco(p, q).forEach(([lon, lat], i) => (i ? g.lineTo(this.px({ lon }), this.py({ lat })) : g.moveTo(this.px({ lon }), this.py({ lat })))); g.stroke(); };
+    g.save(); g.lineWidth = 1.6; g.lineCap = "round"; g.strokeStyle = "rgb(255 255 255 / .34)"; linha([de[3], de[4]], [a.lon, a.lat]);
+    g.setLineDash([2, 7]); g.lineWidth = 2.2; g.strokeStyle = "rgb(255 255 255 / .85)"; linha([a.lon, a.lat], [para[3], para[4]]); g.setLineDash([]);
+    for (const p of [de, para]) { g.fillStyle = "#fff"; g.beginPath(); g.arc(this.px({ lon: p[3] }), this.py({ lat: p[4] }), 4, 0, 7); g.fill(); }
+    g.restore();
   }
 
   private rasto(g: CanvasRenderingContext2D, a: Aviao, agora: number): void {

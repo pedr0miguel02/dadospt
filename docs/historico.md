@@ -18,6 +18,17 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 30 de dezembro de 2026: espaço aéreo com partida, chegada e fotografia
+
+- Ao escolher um avião aparecem a partida, a chegada, o caminho que falta e uma fotografia. Os aviões não emitem de onde vêm nem para onde vão: `pipeline/pipeline/rotas_voos.py` lê todos os dias o
+  arquivo aberto do adsb.lol (3 GB, em corrente) e guarda os aeroportos onde cada voo que passou nas regiões portuguesas começou e acabou, nos últimos 28 dias. Fica no ramo `rotas-voos`
+  (`.github/workflows/rotas-voos.yml`), com a licença ODbL, e a função `web/api/avioes.mjs` lê-o de hora a hora: não é preciso publicar o site para as rotas se atualizarem.
+- A rota só se mostra quando combina com a posição, o rumo e a subida do avião (`web/lib/rotaVoo.mjs`); se duas serviam, não se mostra nenhuma. Verificado com três dias que não entraram no ficheiro (26 a 28 de dezembro, com
+  os dias anteriores): das rotas mostradas, 99,5 % eram as que o avião fez nesse dia; as outras são quase todas voos desviados. A lista do Virtual Radar Server sozinha falhava em 10 % dos voos nunca vistos: só
+  completa a ponta que falta ou confirma uma viagem vista uma só vez.
+- Fotografias: Planespotters.net, por `web/api/foto.mjs`. As condições obrigam a carregar a imagem do servidor deles, com o nome do autor e a ligação, e a não a guardar. Está na política de privacidade.
+- «Última posição» passou a uma frase que diz de quanto em quanto tempo chegam as posições.
+
 ## 30 de dezembro de 2026: metros da União Europeia e Defesa
 
 - Página nova, `/metros-da-europa` (prefixo `me-`): 40 redes em 17 países, com a extensão, as estações, as linhas, os passageiros e o ano de abertura (`data/transportes/metros.json`, cada número com a

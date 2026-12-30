@@ -41,3 +41,11 @@ export function avancar(lon: number, lat: number, rumo: number, nos: number, s: 
   const milhas = (nos * s) / 3600, r = rumo / G;
   return [lon + (milhas * Math.sin(r)) / (60 * Math.cos(lat / G)), lat + (milhas * Math.cos(r)) / 60];
 }
+
+/** O caminho mais curto entre dois sítios, em `n` partes. */
+export function arco([o, a]: Ponto, [l, b]: Ponto, n = 48): Ponto[] {
+  const v = (x: number, y: number) => [Math.cos(y / G) * Math.cos(x / G), Math.cos(y / G) * Math.sin(x / G), Math.sin(y / G)], A = v(o, a), B = v(l, b);
+  const w = Math.acos(Math.max(-1, Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2])));
+  if (w < 1e-6) return [[o, a], [l, b]];
+  return Array.from({ length: n + 1 }, (_, i) => { const f = Math.sin((1 - i / n) * w) / Math.sin(w), g = Math.sin((i / n) * w) / Math.sin(w), p = A.map((q, j) => f * q + g * B[j]); return [Math.atan2(p[1], p[0]) * G, Math.atan2(p[2], Math.hypot(p[0], p[1])) * G] as Ponto; });
+}

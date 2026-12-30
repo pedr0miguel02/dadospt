@@ -9,12 +9,15 @@
  * Resposta: { t, v }, com uma lista por avião: [endereço de 24 bits, voo, matrícula, modelo, altitude em pés, velocidade em nós, rumo em graus,
  * pés por minuto a subir, longitude e latitude em décimas de milésimo de grau, idade da posição em segundos, categoria, identidade reservada].
  * Só vão os aviões no ar, dentro das duas regiões de informação de voo ou a menos de meio grau delas, para entrarem no mapa já em andamento.
+ * Um voo comercial leva ainda a partida e a chegada («LPPTLFPO»), e a resposta traz em «a» o nome, o país, o código e o sítio de cada aeroporto. Os aviões
+ * não o emitem: vem do ficheiro de rotas do ramo «rotas-voos» (pipeline/pipeline/rotas_voos.py) e só vai quando combina com a posição e o rumo.
  * Quando o dono do avião pediu para não ser identificado nos sites de seguimento, o voo, a matrícula e o modelo não são enviados.
  * Se nenhuma das fontes responder, a resposta é { t, falha: true, v: [] } e também fica guardada, para não insistir com elas.
  */
 import { createHash, randomUUID } from "node:crypto";
 
 import { REGIOES } from "../lib/regioesVoo.mjs";
+import { rotaDoVoo } from "../lib/rotaVoo.mjs";
 
 export const config = { maxDuration: 30 };
 
@@ -26,6 +29,30 @@ const FONTES = [
   [(a, o) => `https://opendata.adsb.fi/api/v3/lat/${a}/lon/${o}/dist/250`, 1050],
   [(a, o) => `https://api.adsb.lol/v2/point/${a}/${o}/250`, 200],
 ];
+const ROTAS = "https://raw.githubusercontent.com/pedr0miguel02/dadospt/rotas-voos/rotas.json";
+/** O ficheiro muda uma vez por dia: cada instância da função lê-o de hora a hora. Sem ele, o mapa funciona à mesma, sem partidas nem chegadas. @type {{ t: number, r: import("../lib/rotaVoo.mjs").Rotas | null }} */
+let guardadas = { t: 0, r: null };
+async function lerRotas() {
+  const agora = Date.now();
+  if (agora - guardadas.t < (guardadas.r ? 3_600_000 : 300_000)) return guardadas.r;
+  try {
+    const r = await fetch(ROTAS, { headers: AGENTE, signal: AbortSignal.timeout(8_000) }), d = r.ok ? await r.json() : null;
+    if (d?.v !== 1 || !d.aeroportos || !d.rotas) throw new Error("ficheiro inesperado");
+    guardadas = { t: agora, r: d };
+  } catch { guardadas = { t: agora, r: guardadas.r }; }
+  return guardadas.r;
+}
+/** Junta a cada voo a rota que combina com ele e devolve os aeroportos que aparecem. @param {any[][]} avioes @param {import("../lib/rotaVoo.mjs").Rotas | null} rotas */
+export function comRotas(avioes, rotas) {
+  /** @type {Record<string, [string, string, string, number, number]>} */
+  const a = {};
+  if (rotas) for (const v of avioes) {
+    const r = v[12] ? null : rotaDoVoo(rotas, v[1], { lon: v[8] / 1e4, lat: v[9] / 1e4, rumo: v[6], sobe: v[7] });
+    if (!r) continue;
+    v.push(r.join("")); for (const k of r) a[k] = rotas.aeroportos[k];
+  }
+  return a;
+}
 /** Posições com mais de um minuto já não dizem onde está um avião. */
 const IDADE_MAXIMA = 60;
 const MARGEM = 0.5;
@@ -62,6 +89,7 @@ const espera = (/** @type {number} */ ms) => new Promise((r) => setTimeout(r, ms
 /** @param {Request} pedido @param {number} [pausa] só para os testes @returns {Promise<Response>} */
 export async function GET(pedido, pausa) {
   if ([...new URL(pedido.url).searchParams.keys()].length) return new Response("{}", { status: 404, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+  const rotas = lerRotas();
   for (const [endereco, intervalo] of FONTES) {
     /** @type {Map<string, any[]>} */
     const avioes = new Map();
@@ -74,7 +102,8 @@ export async function GET(pedido, pausa) {
         if (!Array.isArray(d?.ac)) throw new Error("resposta sem aviões");
         juntar(d, Date.now(), avioes);
       }
-      return resposta({ t: Date.now(), v: [...avioes.values()] });
+      const v = [...avioes.values()], a = comRotas(v, await rotas);
+      return resposta({ t: Date.now(), v, a });
     } catch { /* a fonte seguinte */ }
   }
   return resposta({ t: Date.now(), falha: true, v: [] });
