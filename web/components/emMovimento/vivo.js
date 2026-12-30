@@ -46,6 +46,8 @@ class Rasto extends Caminho {
   }
 }
 
+/** A empresa, com os elétricos da Carris à parte. */
+export const chaveDe = (op, linha) => (op === "CA" && /^\d+E$/.test(linha) ? "CAe" : op);
 let conta = 0;
 class Veiculo {
   constructor(id, op, linha, corLinha) {
@@ -54,8 +56,7 @@ class Veiculo {
     this.op = op;
     this.l = linha;
     this.dest = "";
-    const eletrico = op === "CA" && /^\d+E$/.test(linha),
-      chave = eletrico ? "CAe" : op,
+    const chave = chaveDe(op, linha),
       x = EMPRESAS[chave];
     this.chave = chave;
     this.grupo = x[3];
@@ -243,6 +244,7 @@ export class Frota {
     this.plano = false;
     this.segue = null;
     this.fora = new Set();
+    this.modo = null;
     this.realce = null;
     this.agora = 0;
   }
@@ -264,6 +266,8 @@ export class Frota {
     for (const [id, op, linha, p, q, a, b, rumo] of lista) {
       if (!EMPRESAS[op] || agora - q > ESQUECE) continue;
       let v = this.porId.get(id);
+      // A linha pode chegar depois da posição, quando os horários da zona acabam de abrir
+      if (v && !v.l && linha && v.op === op && v.chave === chaveDe(op, linha)) v.l = linha;
       if (v && (v.op !== op || v.l !== linha)) {
         v.perdido = true;
         this.porId.delete(id);
@@ -300,7 +304,15 @@ export class Frota {
   }
   /** Tira do mapa os que circulam pelo horário e pertencem a estas empresas (voltaram as posições em direto). */
   semHorario(emps) {
-    for (const v of this.todos) if (v.fonte === 2 && emps.includes(v.op)) v.perdido = true;
+    for (const v of this.todos)
+      if (v.fonte === 2 && emps.includes(v.op) && !v.perdido) {
+        v.perdido = true;
+        this.porId.delete(v.id);
+      }
+  }
+  /** Se um veículo está à vista com os botões e a lista de empresas como estão. */
+  mostra(v) {
+    return !this.fora.has(v.chave) && (!this.modo || this.modo === v.grupo);
   }
   passo(agora, dt) {
     this.agora = agora;
@@ -311,7 +323,7 @@ export class Frota {
       if (!v.cam) continue;
       v.avanca(agora, dt);
       if (v.fonte === 2 ? agora > v.fim + 40 : agora - v.ultima > ESQUECE) v.perdido = true;
-      const quer = v.ativo() && !this.fora.has(v.chave) ? (this.realce && !this.realce(v) ? 0.16 : 1) : 0;
+      const quer = v.ativo() && this.mostra(v) ? (this.realce && !this.realce(v) ? 0.16 : 1) : 0;
       if (v.alfa !== quer) {
         const q = dt * 3.5;
         v.alfa = Math.abs(quer - v.alfa) <= q ? quer : v.alfa + Math.sign(quer - v.alfa) * q;

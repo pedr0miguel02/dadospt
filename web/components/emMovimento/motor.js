@@ -6,192 +6,256 @@ const PASSO = 1.25,
   INF = 1e9,
   RONDAS = 12,
   ANDAR = 1200;
-let R = null;
-const BASE = "/em-movimento/",
-  GRELHAS = {},
+let R = null,
+  HOJE = null;
+const HORARIOS = "/fonte/horarios/",
   N = 192;
 const abre = async (u) => {
   const r = await fetch(u);
-  if (!r.ok) throw new Error(u + " " + r.status);
+  if (!r.ok) throw Object.assign(new Error(u + " " + r.status), { estado: r.status });
   return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
 };
 
-/* ---------- horários: o ficheiro traz vários dias; cada dia monta-se à parte ---------- */
-let W = null,
-  abrindo = null;
-const DIAS_FEITOS = new Map(),
-  dia_ = (d) => Math.round((Date.parse(d + "T00:00:00Z") - Date.parse(W.de + "T00:00:00Z")) / 864e5);
-const carrega = () =>
-  (abrindo ??= abreHorarios().catch((e) => {
-    abrindo = null;
-    throw e;
-  }));
-async function abreHorarios() {
-  const b = await abre("/fonte/horarios.bin"),
-    dv = new DataView(b.buffer),
-    n0 = dv.getUint32(0, true),
-    C = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + n0))),
-    n1 = dv.getUint32(4 + n0, true);
-  if (C.v !== 2) throw new Error("versão do ficheiro");
-  let i = 8 + n0;
-  const u = () => {
+/* ---------- horários ----------
+   Vêm em partes (pipeline/pipeline/viagens.py): a «base», com o metro, os comboios e os barcos de todo o país, e uma por zona, com os
+   autocarros e os elétricos. Cada parte tem a rede (paragens, percursos e desenho), as viagens de cada dia e os transbordos a pé. Só se
+   descarrega o que faz falta; as partes juntam-se aqui numa só rede, sempre a seguir às que já cá estão. */
+let W = null, // a rede, com todas as partes já juntas
+  I = null, // o índice (a promessa e, depois de lido, o conteúdo)
+  indice = null,
+  G = 0; // a edição: sobe quando os horários são publicados de novo e é preciso recomeçar
+const PARTES = new Map(),
+  DIAS = new Map(),
+  DIAS_FEITOS = new Map(),
+  FICHEIROS = new Map();
+const baixa = (f) => {
+  if (!FICHEIROS.has(f)) {
+    const p = abre(HORARIOS + f);
+    p.catch(() => {}).finally(() => FICHEIROS.delete(f));
+    FICHEIROS.set(f, p);
+  }
+  return FICHEIROS.get(f);
+};
+async function abreIndice() {
+  I ??= fetch(HORARIOS + "indice.json", { cache: G ? "reload" : "default" })
+    .then(async (r) => {
+      if (!r.ok) throw new Error("índice dos horários " + r.status);
+      const i = await r.json();
+      if (i.v !== 3) throw new Error("versão do índice");
+      return (indice = i);
+    })
+    .catch((e) => {
+      I = null;
+      throw e;
+    });
+  return I;
+}
+/** Os horários foram publicados de novo e os ficheiros que faltam já não são os desta edição. */
+function recomeca() {
+  G++;
+  I = W = null;
+  for (const m of [PARTES, DIAS, DIAS_FEITOS, FICHEIROS, CAMINHOS, VISTOS, DADOS]) m.clear();
+}
+/** O número de um percurso para fora do motor: noutra edição, o mesmo número é outro percurso. */
+const deFora = (p) => G * 1e6 + p;
+/** Descarrega e junta as partes que ainda faltam: a base e estas zonas, com as viagens de um dia e, para os itinerários, os transbordos a pé. */
+async function garante(zonas, dia, pe = false) {
+  try {
+    await junta(zonas, dia, pe);
+  } catch (e) {
+    if (e.estado !== 404) throw e;
+    recomeca();
+    await junta(zonas, dia, pe);
+  }
+}
+async function junta(zonas, dia, pe) {
+  const i = await abreIndice(),
+    g = G,
+    falta = [];
+  if (!i.partes.base.dias[dia]) throw Object.assign(new Error("semdia"), { estado: 404 });
+  for (const n of new Set(["base", ...zonas])) {
+    const p = i.partes[n];
+    if (!p) continue;
+    if (!PARTES.has(n)) falta.push([0, n, p.rede]);
+    if (pe && !PARTES.get(n)?.pe) falta.push([1, n, p.pe]);
+    if (!DIAS.get(dia)?.has(n)) falta.push([2, n, p.dias[dia]]);
+  }
+  if (!falta.length) return;
+  const B = await Promise.all(falta.map((x) => baixa(x[2])));
+  if (g !== G) return junta(zonas, dia, pe);
+  W ??= {
+    emp: i.emp,
+    ns: 0,
+    np: 0,
+    nomes: [],
+    linhas: [],
+    rotas: {},
+    nome: [],
+    lon: [],
+    lat: [],
+    pl: [],
+    pd: [],
+    ps: [],
+    so: [0],
+    S: [],
+    daLinha: new Map(),
+    geo: new Map(),
+    bufs: [],
+    viz: new Map(),
+  };
+  falta
+    .map((x, k) => [...x, B[k]])
+    .sort((a, b) => a[0] - b[0])
+    .forEach(([q, n, , b]) => {
+      if (q === 0) juntaRede(n, b, i.partes[n].rede);
+      else if (q === 1) juntaPe(n, b);
+      else juntaDia(n, dia, b);
+    });
+  DIAS_FEITOS.clear();
+  // Ficam o dia de hoje e os dois últimos que foram pedidos
+  for (const d of [...DIAS.keys()]) if (DIAS.size > 3 && d !== HOJE && d !== dia) DIAS.delete(d);
+}
+/** Lê um ficheiro: o cabeçalho e os números de tamanho variável que vêm a seguir. */
+function leitor(b) {
+  const dv = new DataView(b.buffer, b.byteOffset),
+    n = dv.getUint32(0, true),
+    C = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + n)));
+  if (C.v !== 3) throw new Error("versão do ficheiro");
+  const L = {
+    C,
+    b,
+    i: 8 + n,
+    fim: 8 + n + dv.getUint32(4 + n, true),
+    u() {
       let r = 0,
         s = 1,
         c;
       do {
-        c = b[i++];
+        c = b[L.i++];
         r += (c & 127) * s;
         s *= 128;
       } while (c > 127);
       return r;
     },
-    z = () => {
-      const v = u();
+    z() {
+      const v = L.u();
       return v & 1 ? -(v + 1) / 2 : v / 2;
-    };
-  const { ns, np } = C,
-    nome = new Uint32Array(ns),
-    lon = new Float64Array(ns),
-    lat = new Float64Array(ns);
+    },
+  };
+  return L;
+}
+/** As paragens da base têm os primeiros números; as da zona vêm a seguir, a partir do sítio onde a zona foi junta. */
+const lugar = (nb, s0) => (c) => (c < nb ? c : s0 + c - nb);
+function juntaRede(parte, b, ficheiro) {
+  if (PARTES.has(parte)) return;
+  const L = leitor(b),
+    { C, u, z } = L,
+    s0 = W.ns,
+    p0 = W.np,
+    n0 = W.nomes.length,
+    l0 = W.linhas.length,
+    onde = lugar(C.nb, s0),
+    buf = W.bufs.push(b) - 1;
+  W.nomes.push(...C.nomes);
+  W.linhas.push(...C.linhas);
+  Object.assign(W.rotas, C.rotas);
   let x = 0,
     y = 0;
-  for (let k = 0; k < ns; k++) {
-    nome[k] = u();
-    lon[k] = (x += z()) / 1e5;
-    lat[k] = (y += z()) / 1e5;
+  for (let k = 0; k < C.ns; k++) {
+    W.nome.push(n0 + u());
+    W.lon.push((x += z()) / 1e5);
+    W.lat.push((y += z()) / 1e5);
   }
-  const pl = new Uint16Array(np),
-    pd = new Uint32Array(np),
-    ps = new Uint8Array(np),
-    so = new Uint32Array(np + 1),
-    S = [],
-    to = new Uint32Array(np + 1),
-    tt = [],
-    tp = [],
-    tm = [],
-    A = [],
-    D = [];
-  for (let p = 0; p < np; p++) {
-    pl[p] = u();
-    pd[p] = u();
-    ps[p] = u();
-    const n = u();
+  for (let k = 0; k < C.np; k++) {
+    const l = l0 + u();
+    W.pl.push(l);
+    W.pd.push(n0 + u());
+    W.ps.push(u());
     let c = 0;
-    so[p] = S.length;
-    for (let k = 0; k < n; k++) S.push((c += z()));
-    const q = u(),
-      base = [];
-    for (let f = 0; f < q; f++) {
-      base.push(A.length);
-      A.push(0);
-      D.push(0);
-      let t = 0;
-      for (let k = 1; k < n; k++) {
-        t += u();
-        A.push(t);
-        t += u();
-        D.push(t);
-      }
-    }
-    const m = u();
-    to[p] = tt.length;
-    c = 0;
-    for (let k = 0; k < m; k++) {
-      tt.push((c += u()));
-      tp.push(base[u()]);
-      tm.push(C.masc[u()]);
-    }
+    for (let n = u(); n; n--) W.S.push(onde((c += z())));
+    W.so.push(W.S.length);
+    const [e, nome] = W.linhas[l],
+      ch = W.emp[e] + "|" + nome;
+    (W.daLinha.get(ch) ?? W.daLinha.set(ch, []).get(ch)).push(p0 + k);
   }
-  so[np] = S.length;
-  to[np] = tt.length;
-  const xo = new Uint32Array(ns + 1),
-    xs = [],
-    xd = [];
-  for (let k = 0; k < ns; k++) {
-    xo[k] = xs.length;
-    for (let n = u(); n; n--) {
-      xs.push(k + z());
-      xd.push(u());
-    }
-  }
-  xo[ns] = xs.length;
-  const geo = new Map();
-  for (let g = 0; g < C.ng; g++) {
+  for (let k = 0; k < C.ng; k++) {
     const a = u(),
       d = a + z();
-    geo.set(a * 65536 + d, i);
-    const n = u() >> 1;
-    for (let k = 0; k < 2 * n; k++) u();
+    W.geo.set(onde(a) * 65536 + onde(d), buf * 2 ** 28 + L.i);
+    for (let n = (u() >> 1) * 2; n; n--) u();
   }
-  // código da viagem → percurso, para as posições em direto
-  i = 8 + n0 + n1;
-  const cod = new Map(),
-    tem = new Set(C.codigo);
-  for (let p = 0; p < np; p++) {
-    const e = C.linhas[pl[p]][0];
-    if (!tem.has(e)) continue;
-    for (let k = to[p]; k < to[p + 1]; k++) {
-      const c = b[i] | (b[i + 1] << 8) | (b[i + 2] << 16);
-      i += 3;
-      const ch = e * 16777216 + c;
-      if (!cod.has(ch)) cod.set(ch, p);
-    }
-  }
-  const daLinha = new Map();
-  for (let p = 0; p < np; p++) {
-    const [e, l] = C.linhas[pl[p]],
-      k = C.emp[e] + "|" + l;
-    (daLinha.get(k) ?? daLinha.set(k, []).get(k)).push(p);
-  }
-  W = {
-    ...C,
-    nome,
-    lon,
-    lat,
-    pl,
-    pd,
-    ps,
-    so,
-    S: Uint16Array.from(S),
-    to,
-    tt,
-    tp,
-    tm,
-    A: Int32Array.from(A),
-    D: Int32Array.from(D),
-    xo,
-    xs: Uint16Array.from(xs),
-    xd: Uint16Array.from(xd),
-    geo,
-    b,
-    cod,
-    daLinha,
-  };
-  return resumo();
+  if (L.i !== L.fim) throw new Error("rede cortada: " + parte);
+  W.ns += C.ns;
+  W.np += C.np;
+  PARTES.set(parte, { rede: ficheiro, s0, p0, np: C.np, nb: C.nb, pe: false });
 }
-const resumo = () => ({ de: W.de, dias: W.dias, gerado: W.gerado, conta: W.conta });
-/** As viagens de um dia, com as da véspera que passam da meia-noite e as da madrugada seguinte. Em cada fila ninguém ultrapassa ninguém. */
-function doDia(d) {
-  if (DIAS_FEITOS.has(d)) return DIAS_FEITOS.get(d);
-  const k = dia_(d);
-  if (!(k >= 0 && k < W.dias)) throw new Error("semdia");
-  const { np, ns, so, to, S, A, D } = W,
-    filas = [],
-    bit = (m, i) => i >= 0 && i < W.dias && (m >> i) & 1;
-  for (let p = 0; p < np; p++) {
-    const n = so[p + 1] - so[p],
-      L = [];
-    for (let t = to[p]; t < to[p + 1]; t++) {
-      const m = W.tm[t],
-        s = W.tt[t],
-        q = W.tp[t];
-      if (bit(m, k)) L.push([s, q]);
-      if (bit(m, k - 1) && s + A[q + n - 1] > 86400) L.push([s - 86400, q]);
-      if (bit(m, k + 1) && s < 21600) L.push([s + 86400, q]);
+function juntaPe(parte, b) {
+  const P = PARTES.get(parte);
+  if (P.pe) return;
+  const { u, z } = leitor(b),
+    onde = lugar(P.nb, P.s0);
+  let i = 0;
+  for (let n = u(); n; n--) {
+    i += u();
+    const k = onde(i),
+      L = W.viz.get(k) ?? W.viz.set(k, []).get(k);
+    for (let m = u(); m; m--) {
+      const j = i + z();
+      L.push([onde(j), u()]);
     }
-    if (!L.length) continue;
-    L.sort((a, b) => a[0] - b[0] || A[a[1] + n - 1] - A[b[1] + n - 1]);
-    const F = [];
+  }
+  P.pe = true;
+}
+function juntaDia(parte, dia, b) {
+  const D = DIAS.get(dia) ?? DIAS.set(dia, new Map()).get(dia);
+  if (D.has(parte)) return;
+  const L = leitor(b),
+    { C, u, z } = L,
+    P = PARTES.get(parte),
+    r = { viagens: [], A: [], D: [], cod: new Map(), filas: null },
+    tem = new Set(C.codigo);
+  if (C.rede !== P.rede) throw Object.assign(new Error("dia de outra edição"), { estado: 404 });
+  let c = L.fim;
+  for (let k = 0; k < P.np; k++) {
+    const p = P.p0 + k,
+      n = W.so[p + 1] - W.so[p],
+      m = u();
+    if (!m) continue;
+    const base = [];
+    for (let q = u(); q; q--) {
+      base.push(r.A.length);
+      r.A.push(0);
+      r.D.push(0);
+      let t = 0;
+      for (let i = 1; i < n; i++) {
+        r.A.push((t += u()));
+        r.D.push((t += u()));
+      }
+    }
+    const V = [],
+      e = W.linhas[W.pl[p]][0];
+    let t = 0;
+    for (let i = 0; i < m; i++) {
+      V.push([(t += z()), base[u()]]);
+      // código da viagem → percurso, para as posições em direto
+      if (tem.has(e)) {
+        const ch = e * 16777216 + (b[c] | (b[c + 1] << 8) | (b[c + 2] << 16));
+        c += 3;
+        const ja = r.cod.get(ch);
+        if (!ja) r.cod.set(ch, [p]);
+        else if (!ja.includes(p)) ja.push(p);
+      }
+    }
+    r.viagens.push([p, V]);
+  }
+  D.set(parte, r);
+}
+/** Separa as viagens de cada percurso em filas: em cada fila ninguém ultrapassa ninguém. */
+function separa({ viagens, A, D }) {
+  const filas = [];
+  for (const [p, L] of viagens) {
+    const n = W.so[p + 1] - W.so[p],
+      F = [];
     for (const v of L) {
       let ok = false;
       for (const f of F) {
@@ -212,8 +276,34 @@ function doDia(d) {
     }
     for (const f of F) filas.push([p, f]);
   }
+  return filas;
+}
+/** As viagens de um dia, de todas as partes já descarregadas: as do dia, as da véspera que passam da meia-noite e as da madrugada seguinte. */
+function doDia(d) {
+  if (DIAS_FEITOS.has(d)) return DIAS_FEITOS.get(d);
+  if (!DIAS.has(d)) throw new Error("semdia");
+  const { ns, so, S } = W,
+    filas = [],
+    A = [],
+    D = [];
+  for (const x of DIAS.get(d).values()) {
+    x.filas ??= separa(x);
+    for (const [p, f] of x.filas) filas.push([p, f, A.length]);
+    for (const v of x.A) A.push(v);
+    for (const v of x.D) D.push(v);
+  }
   const nf = filas.length,
-    r = { ...W, np: nf, orig: new Uint32Array(nf), pl: new Uint16Array(nf), pd: new Uint32Array(nf), so: new Uint32Array(nf + 1), to: new Uint32Array(nf + 1) };
+    r = {
+      ...W,
+      A: Int32Array.from(A),
+      D: Int32Array.from(D),
+      np: nf,
+      orig: new Uint32Array(nf),
+      pl: new Uint16Array(nf),
+      pd: new Uint32Array(nf),
+      so: new Uint32Array(nf + 1),
+      to: new Uint32Array(nf + 1),
+    };
   let q = 0,
     v = 0;
   filas.forEach(([p, f], i) => {
@@ -230,11 +320,11 @@ function doDia(d) {
   r.S = new Uint16Array(q);
   r.tt = new Int32Array(v);
   r.tp = new Uint32Array(v);
-  filas.forEach(([p, f], i) => {
-    r.S.set(S.subarray(so[p], so[p + 1]), r.so[i]);
+  filas.forEach(([p, f, a0], i) => {
+    for (let k = so[p], j = r.so[i]; k < so[p + 1]; k++, j++) r.S[j] = S[k];
     f.forEach(([s, a], j) => {
       r.tt[r.to[i] + j] = s;
-      r.tp[r.to[i] + j] = a;
+      r.tp[r.to[i] + j] = a0 + a;
     });
   });
   // em cada paragem, que percursos passam e em que posição
@@ -253,22 +343,34 @@ function doDia(d) {
     }
   r.emp_ = Uint8Array.from(r.pl, (l) => W.linhas[l][0]);
   r.eletrico = Uint8Array.from(r.pl, (l) => (W.linhas[l][0] === 4 && /^\d+E$/.test(W.linhas[l][1]) ? 1 : 0));
+  // os transbordos a pé: de cada paragem, para que paragens e a quantos metros
+  r.xo = new Uint32Array(ns + 1);
+  r.xs = [];
+  r.xd = [];
+  for (let k = 0; k < ns; k++) {
+    r.xo[k] = r.xs.length;
+    for (const [j, m] of W.viz.get(k) ?? []) {
+      r.xs.push(j);
+      r.xd.push(m);
+    }
+  }
+  r.xo[ns] = r.xs.length;
   if (DIAS_FEITOS.size > 1) DIAS_FEITOS.delete(DIAS_FEITOS.keys().next().value);
   DIAS_FEITOS.set(d, r);
   return r;
 }
-const modoDe = (p) => {
-  const e = R.emp_[p];
-  return R.eletrico[p] ? "eletrico" : e < 2 ? "metro" : e < 4 ? "comboio" : R.emp[e] === "TT" ? "barco" : "bus";
+const modoDe = (p, r = R) => {
+  const e = r.emp_[p];
+  return r.eletrico[p] ? "eletrico" : e < 2 ? "metro" : e < 4 ? "comboio" : r.emp[e] === "TT" ? "barco" : "bus";
 };
 /** Estações e cais, para a pesquisa. */
-function estacoes() {
+function estacoes(R) {
   const v = new Map(),
     o = [];
   for (let s = 0; s < R.ns; s++) {
     let m = null;
     for (let e = R.vo[s]; e < R.vo[s + 1]; e++) {
-      const k = modoDe(R.vp[e]);
+      const k = modoDe(R.vp[e], R);
       if (k === "metro" || k === "comboio" || k === "barco") {
         m = k;
         break;
@@ -289,9 +391,9 @@ function troco(a, d) {
     B = [W.lon[d], W.lat[d]],
     g = W.geo.get(a * 65536 + d);
   if (g === undefined) return [A, B];
-  let i = g;
-  const b = W.b,
-    u = () => {
+  const b = W.bufs[Math.floor(g / 2 ** 28)];
+  let i = g % 2 ** 28;
+  const u = () => {
       let r = 0,
         s = 1,
         c;
@@ -322,15 +424,27 @@ const reg = (lo, la) =>
     const b = REG[r];
     return lo >= b[0] && lo <= b[2] && la >= b[1] && la <= b[3];
   });
-async function grelha(r) {
-  return (GRELHAS[r] ??= (async () => {
-    const b = await abre(`${BASE}ape-${r}.bin`),
-      n = new DataView(b.buffer).getUint32(0, true),
-      C = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + n))),
-      m = new Map();
-    C.q.forEach(([x, y], i) => m.set(x * 16384 + y, 4 + n + (i * N * N) / 8));
-    return { b, m };
-  })());
+/** Por onde se anda a pé: quadrados de 4 × 4 quadros de 192 × 192 quadrículas de dez metros (web/scripts/mapa-base.mjs). */
+let PASTA = "",
+  QUADRADOS = new Set();
+const ABERTOS = new Map();
+async function quadrado(k) {
+  if (!QUADRADOS.has(k)) return null;
+  if (!ABERTOS.has(k)) {
+    const p = abre(`${PASTA}ape/${k}.bin`).then((b) => {
+      const m = new Map();
+      let o = 2;
+      for (let i = 0; i < 16; i++)
+        if (((b[0] | (b[1] << 8)) >> i) & 1) {
+          m.set(i, o);
+          o += (N * N) / 8;
+        }
+      return { b, m };
+    });
+    p.catch(() => ABERTOS.delete(k));
+    ABERTOS.set(k, p);
+  }
+  return ABERTOS.get(k);
 }
 const K14 = 2 ** 14 * N,
   cx = (lo) => ((lo + 180) / 360) * K14,
@@ -346,16 +460,23 @@ const metro_ = (la) => (40075016.7 * Math.cos((la * Math.PI) / 180)) / K14,
 async function anda(lo, la, raio) {
   const r = reg(lo, la);
   if (!r) return null;
-  const G = await grelha(r),
-    m = metro_(la),
+  const m = metro_(la),
     Q = Math.ceil(raio / m),
     L = 2 * Q + 1,
     X0 = Math.floor(cx(lo)) - Q,
     Y0 = Math.floor(cy(la)) - Q,
     livre = new Uint8Array(L * L);
-  for (let ty = Math.floor(Y0 / N); ty <= Math.floor((Y0 + L - 1) / N); ty++)
-    for (let tx = Math.floor(X0 / N); tx <= Math.floor((X0 + L - 1) / N); tx++) {
-      const o = G.m.get(tx * 16384 + ty);
+  const tx0 = Math.floor(X0 / N),
+    tx1 = Math.floor((X0 + L - 1) / N),
+    ty0 = Math.floor(Y0 / N),
+    ty1 = Math.floor((Y0 + L - 1) / N),
+    K = [];
+  for (let y = ty0 >> 2; y <= ty1 >> 2; y++) for (let x = tx0 >> 2; x <= tx1 >> 2; x++) K.push(`${x}/${y}`);
+  const Q4 = new Map(await Promise.all(K.map(async (k) => [k, await quadrado(k)])));
+  for (let ty = ty0; ty <= ty1; ty++)
+    for (let tx = tx0; tx <= tx1; tx++) {
+      const g = Q4.get(`${tx >> 2}/${ty >> 2}`),
+        o = g?.m.get((ty & 3) * 4 + (tx & 3));
       if (o === undefined) continue;
       const x0 = Math.max(X0, tx * N),
         x1 = Math.min(X0 + L, tx * N + N),
@@ -364,7 +485,7 @@ async function anda(lo, la, raio) {
       for (let y = y0; y < y1; y++)
         for (let x = x0; x < x1; x++) {
           const j = (y - ty * N) * N + x - tx * N;
-          if ((G.b[o + (j >> 3)] >> (7 - (j & 7))) & 1) livre[(y - Y0) * L + x - X0] = 1;
+          if ((g.b[o + (j >> 3)] >> (7 - (j & 7))) & 1) livre[(y - Y0) * L + x - X0] = 1;
         }
     }
   const perto = (x, y, max) => {
@@ -653,8 +774,33 @@ function aperta(I, dIni, dFim) {
   I.ape = dIni + dFim + L.reduce((s, l) => s + (l.de ? l.de[1] : 0), 0);
   return I;
 }
-async function planeia({ de, para, t, dia, chegar, sem }) {
-  await carrega();
+/** De que zonas são precisos os horários: as de cada ponta e, numa viagem comprida, as de Lisboa e do Porto que fiquem a caminho, onde se pode mudar. */
+function zonasDoItinerario(P, de, para) {
+  const Z = new Set(),
+    em = ([lo, la], [a, b, c, d]) => lo > a - 0.04 && lo < c + 0.04 && la > b - 0.03 && la < d + 0.03,
+    Q = Object.keys(P).filter((z) => z !== "base");
+  for (const z of Q) if (em(de, P[z].area) || em(para, P[z].area)) Z.add(z);
+  if (![...Z].some((z) => em(de, P[z].area) && em(para, P[z].area)))
+    for (const z of ["lx", "po"]) if (P[z] && Math.min(de[1], para[1]) - 0.4 < P[z].area[3] && Math.max(de[1], para[1]) + 0.4 > P[z].area[1]) Z.add(z);
+  return [...Z];
+}
+let filaDePedidos = Promise.resolve();
+/** Um itinerário de cada vez: o cálculo usa a rede do dia pedido. */
+const planeia = (d) => {
+  const p = filaDePedidos.then(async () => {
+    const g = G;
+    try {
+      return await calcula(d);
+    } catch (e) {
+      if (g === G) throw e;
+      return calcula(d); // a meio do cálculo entraram horários novos
+    }
+  });
+  filaDePedidos = p.catch(() => {});
+  return p;
+};
+async function calcula({ de, para, t, dia, chegar, sem }) {
+  await garante(zonasDoItinerario((await abreIndice()).partes, de, para), dia, true);
   R = doDia(dia);
   const dr = reta(...de, ...para);
   if (dr < 40) return { erro: "perto" };
@@ -775,7 +921,6 @@ async function conta(o, de, para, WA, WB, dI, dF) {
   return { ini: o.ini, fim: o.fim, ape: o.ape, pernas: P.filter((q) => q.m !== "pe" || q.metros > 8) };
 }
 /* ---------- ruas e sítios com nome ---------- */
-let Z = null;
 const nc = (s) =>
     s
       .normalize("NFD")
@@ -798,79 +943,131 @@ const nc = (s) =>
     prof: "professor",
   };
 const PESO = { metro: 9, comboio: 7, barco: 5, a: 9, z: 5, h: 4, c: 4, p: 4, b: 3, d: 3, l: 2, e: 2, s: 2, j: 2, r: 1.5, i: 1, t: 1, f: 0.5 };
-const sitios = () =>
-  (Z ??= (async () => {
-    await carrega();
-    R ??= doDia(HOJE);
-    const [d] = await Promise.all([abre(BASE + "sitios.bin").then((b) => JSON.parse(new TextDecoder().decode(b)))]),
-      n = d.n.split("\n"),
-      L = [];
-    for (const [nome, t, lo, la] of estacoes()) L.push({ n: nome, t, l: null, c: [lo, la], r: 0 });
-    let x = 0,
-      y = 0;
-    for (let i = 0; i < n.length; i++) L.push({ n: n[i], t: d.t[i], l: d.f[d.l[i]], c: [(x += d.x[i]) / 1e5, (y += d.y[i]) / 1e5], r: +d.r[i] });
-    const g = new Map();
-    for (const s of L) {
-      s.k = " " + nc(s.n);
-      if (s.l) {
-        const h = Math.round(s.c[0] * 100) * 1e5 + Math.round(s.c[1] * 100);
+/** Os nomes das ruas e dos sítios: um ficheiro por zona e outro, pequeno, com as localidades, os aeroportos e os cais de todas. */
+const NOMES = new Map(),
+  quadra = (c) => Math.round(c[0] * 100) * 1e5 + Math.round(c[1] * 100);
+function nomesDe(z) {
+  if (!NOMES.has(z)) {
+    const p = abre(`${PASTA}sitios-${z}.bin`).then((b) => {
+      const d = JSON.parse(new TextDecoder().decode(b)),
+        L = [],
+        g = new Map();
+      let x = 0,
+        y = 0;
+      d.n.split("\n").forEach((n, i) => {
+        const s = {
+            n,
+            t: d.t[i],
+            l: d.f[d.l[i]],
+            c: [(x += d.x[i]) / 1e5, (y += d.y[i]) / 1e5],
+            r: +d.r[i],
+            k: " " + nc(n),
+            z: d.z ? Object.keys(REG)[d.z[i]] : z,
+          },
+          h = quadra(s.c);
+        L.push(s);
         (g.get(h) ?? g.set(h, []).get(h)).push(s);
-      }
+      });
+      return { L, g };
+    });
+    p.catch(() => NOMES.delete(z));
+    NOMES.set(z, p);
+  }
+  return NOMES.get(z);
+}
+let ESTACOES = null;
+async function estacoesDoPais() {
+  if (ESTACOES?.G !== G || !ESTACOES)
+    try {
+      await garante([], HOJE);
+      ESTACOES = { G, L: estacoes(doDia(HOJE)).map(([n, t, lo, la]) => ({ n, t, l: null, c: [lo, la], r: 0, k: " " + nc(n) })) };
+    } catch {
+      return []; // sem horários, a pesquisa continua com as ruas
     }
-    for (const s of L)
-      if (!s.l) {
-        let m = 1e9;
-        for (let a = -1; a < 2; a++)
-          for (let b = -1; b < 2; b++)
-            for (const q of g.get((Math.round(s.c[0] * 100) + a) * 1e5 + Math.round(s.c[1] * 100) + b) ?? []) {
-              const e = reta(...s.c, ...q.c);
-              if (e < m) {
-                m = e;
-                s.l = q.l;
-              }
+  return ESTACOES.L;
+}
+/** Junta as zonas pedidas. Uma estação fica com a localidade da rua mais próxima. */
+async function sitios(zonas) {
+  const [E, ...Z] = await Promise.all([estacoesDoPais(), ...zonas.map(nomesDe)]);
+  for (const s of E) {
+    if (s.l) continue;
+    let m = 1e9;
+    for (const { g } of Z)
+      for (let a = -1; a < 2; a++)
+        for (let b = -1; b < 2; b++)
+          for (const q of g.get(quadra(s.c) + a * 1e5 + b) ?? []) {
+            const e = reta(...s.c, ...q.c);
+            if (e < m) {
+              m = e;
+              s.l = q.l;
             }
-      }
-    return { L, g };
-  })());
-async function procuraSitio({ q, c }) {
-  const { L } = await sitios(),
-    t = nc(q)
-      .split(" ")
-      .filter(Boolean)
-      .map((w, i, a) => (ABR[w] && i < a.length - 1 ? ABR[w] : w));
+          }
+  }
+  return { E, Z };
+}
+/** Da zona mais próxima para a mais distante. */
+const porPerto = ([lo, la]) => {
+  const d = (z) => Math.hypot((Math.max(REG[z][0] - lo, 0, lo - REG[z][2]) * 77) / 100, Math.max(REG[z][1] - la, 0, la - REG[z][3]));
+  return Object.keys(REG).sort((a, b) => d(a) - d(b));
+};
+/** A pesquisa de um sítio: na zona do mapa, nas estações e nos destaques das outras zonas. Se nada começar pelo que foi escrito, procura
+ *  também nas ruas das outras zonas. Com `outras`, procura só nessas. */
+async function procuraSitio({ q, c, outras = false }) {
+  const Z = porPerto(c),
+    diz = (v, mais) => ({ v: v.map(({ n, t, l, c }) => ({ n, t, l, c })), mais, zona: Z[0] });
+  if (outras) {
+    const r = await sitios(Z.slice(1));
+    return diz(escolhe([r.E.filter((s) => reg(...s.c) !== Z[0]), ...r.Z.map((z) => z.L)], q, c), false);
+  }
+  const [r, D] = await Promise.all([sitios(Z.slice(0, 1)), nomesDe("destaques")]),
+    v = escolhe([r.E, r.Z[0].L, D.L.filter((s) => s.z !== Z[0])], q, c),
+    k = " " + palavras(q).join(" ");
+  if (v.some((s) => s.k.startsWith(k))) return diz(v, true);
+  const t = await sitios(Z);
+  return diz(escolhe([t.E, ...t.Z.map((z) => z.L)], q, c), false);
+}
+const palavras = (q) =>
+  nc(q)
+    .split(" ")
+    .filter(Boolean)
+    .map((w, i, a) => (ABR[w] && i < a.length - 1 ? ABR[w] : w));
+/** Os nove melhores resultados destas listas. */
+function escolhe(listas, q, c) {
+  const t = palavras(q);
   if (!t.length) return [];
   const T = t.map((w) => " " + w),
     junto = " " + t.join(" "),
     O = [];
-  for (const s of L) {
-    let f = 0,
-      ok = true;
-    for (const w of T)
-      if (!s.k.includes(w)) {
-        if (
-          s.l &&
-          nc(s.l[1] + " " + s.l[0])
-            .split(" ")
-            .some((z) => z.startsWith(w.slice(1)))
-        ) {
-          f++;
-          if (f === T.length) ok = false;
-        } else {
-          ok = false;
-          break;
+  for (const L of listas)
+    for (const s of L) {
+      let f = 0,
+        ok = true;
+      for (const w of T)
+        if (!s.k.includes(w)) {
+          if (
+            s.l &&
+            nc(s.l[1] + " " + s.l[0])
+              .split(" ")
+              .some((z) => z.startsWith(w.slice(1)))
+          ) {
+            f++;
+            if (f === T.length) ok = false;
+          } else {
+            ok = false;
+            break;
+          }
         }
-      }
-    if (!ok) continue;
-    const d = reta(...c, ...s.c) / 1000;
-    O.push([
-      (s.k === junto ? 9 : s.k.startsWith(junto) ? 6 : s.k.includes(junto) ? 4 : 1) +
-        PESO[s.t] -
-        s.r * 0.22 -
-        Math.log2(1 + d) * 1.05 -
-        Math.min(3, (s.k.length - junto.length) * 0.05),
-      s,
-    ]);
-  }
+      if (!ok) continue;
+      const d = reta(...c, ...s.c) / 1000;
+      O.push([
+        (s.k === junto ? 9 : s.k.startsWith(junto) ? 6 : s.k.includes(junto) ? 4 : 1) +
+          PESO[s.t] -
+          s.r * 0.22 -
+          Math.log2(1 + d) * 1.05 -
+          Math.min(3, (s.k.length - junto.length) * 0.05),
+        s,
+      ]);
+    }
   O.sort((a, b) => b[0] - a[0]);
   const v = new Set(),
     r = [];
@@ -878,29 +1075,28 @@ async function procuraSitio({ q, c }) {
     const k = s.k + (s.l?.[1] ?? "") + (s.t === "r" ? s.l?.[0] : "");
     if (v.has(k)) continue;
     v.add(k);
-    r.push({ n: s.n, t: s.t, l: s.l, c: s.c });
+    r.push(s);
     if (r.length === 9) break;
   }
   return r;
 }
 /** O nome do que está mais perto de um ponto do mapa. */
 async function pertoDe({ c }) {
-  const { g } = await sitios();
+  const z = reg(...c),
+    { E, Z } = await sitios(z ? [z] : []);
   let m = 400,
     b = null;
-  for (let i = -1; i < 2; i++)
-    for (let j = -1; j < 2; j++)
-      for (const s of g.get((Math.round(c[0] * 100) + i) * 1e5 + Math.round(c[1] * 100) + j) ?? []) {
-        const d = reta(...c, ...s.c) + (s.t === "r" ? 0 : s.t === "z" ? 180 : 60);
-        if (d < m) {
-          m = d;
-          b = s;
-        }
-      }
+  const ve = (s) => {
+    const d = reta(...c, ...s.c) + (s.t === "r" ? 0 : s.t === "z" ? 180 : 60);
+    if (d < m) {
+      m = d;
+      b = s;
+    }
+  };
+  for (const { g } of Z) for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const s of g.get(quadra(c) + i * 1e5 + j) ?? []) ve(s);
   return b && { n: `Perto de ${b.n}`, l: b.l };
 }
 /* ---------- posições em direto: cada veículo encostado ao seu percurso ---------- */
-let HOJE = null;
 const CAMINHOS = new Map(),
   VISTOS = new Map(),
   RT = 6371008.8,
@@ -959,10 +1155,20 @@ function encosta(c, lon, lat, rumo, a = 0, b = Infinity, espera = null) {
   }
   return m;
 }
-function situa({ v: L, t }) {
+/** O percurso de uma viagem, pelo código que a empresa envia com a posição. O código é um resumo de 24 bits e, de longe a longe, duas viagens têm o mesmo: só serve o da linha certa. */
+function daViagem(e, cod, linha) {
+  for (const x of DIAS.get(HOJE)?.values() ?? [])
+    for (const p of x.cod.get(e * 16777216 + cod) ?? []) if (linha === undefined || W.linhas[W.pl[p]][1] === linha) return p;
+  return null;
+}
+/** As empresas da base: metro, comboios e barcos. */
+const DA_BASE = new Set(["ML", "MP", "CP", "FT", "TT"]);
+/** Encosta cada posição ao percurso do veículo. Com `soBase`, deixa os autocarros para quando os horários da zona chegarem. */
+function situa({ v: L, t, soBase }) {
   const novos = {},
     saida = [];
   for (const [id, emp, bruta, cod, sentido, lo, la, rumo, idade] of L) {
+    if (soBase && !DA_BASE.has(emp)) continue;
     const e = W.emp.indexOf(emp),
       lon = lo / 1e5,
       lat = la / 1e5,
@@ -973,11 +1179,11 @@ function situa({ v: L, t }) {
     h.t = q;
     h.pts.push([lon, lat, rumo]);
     if (h.pts.length > 4) h.pts.shift();
-    let p = cod >= 0 ? (W.cod.get(e * 16777216 + cod) ?? null) : null,
+    let p = cod >= 0 ? daViagem(e, cod, emp === "CA" ? W.rotas[bruta] : bruta) : null,
       m = null;
     // O nome da linha é o do horário. A Carris envia nas posições um número interno (199) e não o do autocarro (736): sem
     // correspondência, a linha fica sem número, para nunca aparecer o errado
-    const linha = p !== null ? W.linhas[W.pl[p]][1] : emp === "CA" ? (W.rotas?.[bruta] ?? "") : bruta;
+    const linha = p !== null ? W.linhas[W.pl[p]][1] : emp === "CA" ? (W.rotas[bruta] ?? "") : bruta;
     const medida = emp !== "CA" ? rumo : null;
     if (p === null) {
       // sem viagem conhecida: o percurso da linha que melhor explica as últimas posições
@@ -1020,14 +1226,14 @@ function situa({ v: L, t }) {
     const muda = h.p !== p;
     h.p = p;
     h.s = muda ? m[0] : Math.max(m[0], h.s - 60);
-    if (muda || !novos[p]) {
+    if (muda || !DADOS.has(p)) {
       const c = caminho(p);
       if (!DADOS.has(p)) {
         DADOS.add(p);
-        novos[p] = { g: c.g, est: c.est, dest: W.nomes[W.pd[p]] };
+        novos[deFora(p)] = { g: c.g, est: c.est, dest: W.nomes[W.pd[p]] };
       }
     }
-    saida.push([id, emp, linha, p, q, m[0]]);
+    saida.push([id, emp, linha, deFora(p), q, m[0]]);
   }
   if (VISTOS.size > 6000) for (const [k, h] of VISTOS) if (t / 1000 - h.t > 900) VISTOS.delete(k);
   return { novos, v: saida };
@@ -1070,12 +1276,13 @@ function peloHorario({ emps, t, base }) {
       }
       if (!DADOS.has(p)) {
         DADOS.add(p);
-        novos[p] = { g: c.g, est: c.est, dest: W.nomes[W.pd[p]] };
+        novos[deFora(p)] = { g: c.g, est: c.est, dest: W.nomes[W.pd[p]] };
       }
-      v.push([`h${W.emp[r.emp_[q]]}${p}-${a}`, W.emp[r.emp_[q]], W.linhas[r.pl[q]][1], p, T, S]);
+      // a hora de partida é a absoluta: à meia-noite, uma viagem a decorrer passa para o dia novo e continua a ser a mesma
+      v.push([`h${W.emp[r.emp_[q]]}${p}-${base + a}`, W.emp[r.emp_[q]], W.linhas[r.pl[q]][1], deFora(p), T, S]);
     }
   }
-  return { novos, v };
+  return { novos, v, G };
 }
 /** As próximas partidas de uma estação, por linha e destino. */
 function partidas({ c, emps, t }) {
@@ -1110,14 +1317,18 @@ function partidas({ c, emps, t }) {
     .slice(0, 12);
 }
 /** Todas as linhas com horário: [empresa, linha]. */
-const linhas = () => W.linhas.map(([e, l]) => [W.emp[e], l]);
+const linhas = () => Object.values(indice.partes).flatMap((p) => p.linhas.map(([e, l]) => [indice.emp[e], l]));
 /** O desenho de uma linha: os percursos mais frequentes que, juntos, passam por todas as suas paragens. */
-function tracado({ emp, linha }) {
-  const P = [...(W.daLinha.get(`${emp}|${linha}`) ?? [])].sort((a, b) => W.to[b + 1] - W.to[b] - W.to[a + 1] + W.to[a]),
-    tem = new Set(),
+async function tracado({ emp, linha }) {
+  const e = indice.emp.indexOf(emp);
+  await garante(
+    Object.keys(indice.partes).filter((z) => indice.partes[z].linhas.some((l) => l[0] === e && l[1] === linha)),
+    HOJE,
+  );
+  const tem = new Set(),
     g = [];
-  for (const p of P) {
-    const S = [...W.S.subarray(W.so[p], W.so[p + 1])],
+  for (const p of W.daLinha.get(`${emp}|${linha}`) ?? []) {
+    const S = W.S.slice(W.so[p], W.so[p + 1]),
       novas = S.filter((x) => !tem.has(x));
     if (g.length && novas.length < Math.max(2, S.length * 0.12)) continue;
     for (const x of novas) tem.add(x);
@@ -1127,11 +1338,21 @@ function tracado({ emp, linha }) {
   return g;
 }
 const FAZ = {
+  /** O primeiro pedido: o dia e onde estão as ruas. Abre o metro, os comboios e os barcos. */
   carrega: async (d) => {
-    const r = await carrega();
     HOJE = d.dia;
-    R = doDia(d.dia);
-    return r;
+    if (d.pasta) {
+      PASTA = d.pasta;
+      QUADRADOS = new Set(d.ruas);
+    }
+    await garante([], HOJE);
+    doDia(HOJE);
+    return { de: indice.de, dias: indice.dias, gerado: indice.gerado, conta: indice.conta };
+  },
+  /** Os autocarros e os elétricos de uma zona. */
+  abre: async (d) => {
+    await garante(d.zonas, HOJE);
+    return true;
   },
   sitios: procuraSitio,
   perto: pertoDe,
@@ -1142,9 +1363,11 @@ const FAZ = {
   linhas,
   tracado,
 };
+/** Os que não esperam pelos horários ou que tratam deles. */
+const SOZINHOS = new Set(["carrega", "abre", "sitios", "perto", "planeia"]);
 self.onmessage = async ({ data: d }) => {
   try {
-    if (d.f !== "carrega" && d.f !== "planeia" && !W) await carrega();
+    if (!SOZINHOS.has(d.f)) await garante([], HOJE);
     self.postMessage({ id: d.id, r: await FAZ[d.f](d) });
   } catch (e) {
     self.postMessage({ id: d.id, erro: String(e?.message || e) });

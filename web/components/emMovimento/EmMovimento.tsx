@@ -10,6 +10,16 @@ function Traco({ d, id }: { d: string; id?: string }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" id={id}><path d={d} /></svg>;
 }
 
+/** Os tipos de transporte, com um desenho simples de cada um visto de frente (o barco, de lado). */
+const MODOS = [
+  ["", "Tudo", "M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z"],
+  ["metro", "Metro", "M4 20V11.500a8 8 0 0 1 16 0V20M8.500 16.500V11a3.500 3.500 0 0 1 7 0v5.500zM9.500 20l1-1.500M14.500 20l-1-1.500M8.500 13h7"],
+  ["comboio", "Comboio", "M6 13.500V7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v6.500a3.500 3.500 0 0 1-3.500 3.500h-5A3.500 3.500 0 0 1 6 13.500zM6 10h12M9 17l-3 4M15 17l3 4M9.500 13.500v.01M14.500 13.500v.01"],
+  ["bus", "Autocarro", "M5 17.500V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v10.500zM5 12.500h14M8 17.500V20M16 17.500V20M8.500 15v.01M15.500 15v.01M2.500 8.500v3M21.500 8.500v3"],
+  ["eletrico", "Elétrico", "M7 18.500l-1-7L7.500 8h9l1.500 3.500-1 7zM6 12.500h12M12 8V4.500M8.500 3l3.500 1.500L15.500 3M12 15.500v.01M9 18.500V21M15 18.500V21"],
+  ["barco", "Barco", "M3 14.500h18L18.500 20h-13zM6.500 14.500V10h8l3 4.500M10.500 10V6h3v4"],
+] as const;
+
 /**
  * O mapa «Em movimento». O React só desenha a estrutura: o mapa, os veículos e os resultados são postos por nucleo.js, que só
  * é pedido depois de a página abrir (traz o MapLibre e o Three.js).
@@ -82,6 +92,9 @@ export function EmMovimento({ notas }: { notas: React.ReactNode }) {
           <section id="emv-v-mapa" aria-label="Transportes no mapa">
             <div className="emv-abas" id="emv-zonas" role="group" aria-label="Zona">
               <button type="button" data-v="lx">Lisboa</button><button type="button" data-v="po">Porto</button><button type="button" data-v="ma">Madeira</button><button type="button" data-v="at">Alto Tâmega</button><button type="button" data-v="pt">País</button>
+            </div>
+            <div id="emv-tipos" role="group" aria-label="Tipo de transporte no mapa">
+              {MODOS.map(([m, nome, d]) => <button type="button" key={nome} data-m={m} aria-pressed={!m}><Traco d={d} /><span>{nome}</span></button>)}
             </div>
             <div id="emv-proc"><Traco d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M16.500 16.500L21 21" /><input id="emv-q" type="search" placeholder="Procurar linha ou estação" autoComplete="off" aria-label="Procurar linha ou estação" /></div>
             <div id="emv-res" hidden />

@@ -6,7 +6,7 @@ import { DETALHE, TRES_D, estilo, protocolos, quais } from "./mapa.js";
 import { plano } from "./plano.js";
 import * as R from "./relogio.js";
 import { Camada, EMPRESAS, descodifica, entre, latDe, lonDe } from "./veiculos.js";
-import { Frota } from "./vivo.js";
+import { Frota, chaveDe } from "./vivo.js";
 
 const ml = maplibre.default ?? maplibre;
 /** Segundos entre dois pedidos de posições: com uma zona à vista e com o país inteiro. */
@@ -19,6 +19,7 @@ const ZONAS = { lx: [38.73, -9.14, 0.42], po: [41.16, -8.62, 0.42], ma: [32.72, 
 const ORDEM = ["ML", "MP", "CP", "FT", "CA", "CAe", "CM", "MC", "ST", "UN", "TT", "HF", "CAM", "SI", "FL"];
 const GESTOS = ["dragPan", "scrollZoom", "touchZoomRotate", "dragRotate", "touchPitch", "doubleClickZoom", "keyboard", "boxZoom"];
 const INCLINA = 56,
+  NENHUNS = { metro: "metros", comboio: "comboios", bus: "autocarros", eletrico: "elétricos", barco: "barcos" },
   NOMES_FONTE = { GO: "plataforma GO da TML", Carris: "Carris", STCP: "STCP" };
 
 /** Põe o mapa a funcionar dentro de `raiz` (components/emMovimento/EmMovimento.tsx). Devolve a função que o desliga. */
@@ -38,6 +39,7 @@ export function monta(raiz) {
     tom = temaEscuro() ? "noite" : "dia",
     avisos = [],
     horarios = null,
+    ruas = null,
     volta = 0,
     morto = false;
 
@@ -53,7 +55,7 @@ export function monta(raiz) {
   const margens = () => {
     if (!estreito()) return { top: 70, bottom: 70, left: 70, right: 90 };
     const h = palco.clientHeight,
-      f = { mapa: 158, rota: 0.64, passos: 0.54, ficha: 0.58, avisos: 0.58 }[raiz.dataset.vista] ?? 0.4,
+      f = { mapa: 212, rota: 0.64, passos: 0.54, ficha: 0.58, avisos: 0.58 }[raiz.dataset.vista] ?? 0.4,
       b = f > 1 ? f : h * f;
     return { top: 58, left: 34, right: 62, bottom: Math.min(h - 150, b + 26) };
   };
@@ -74,6 +76,7 @@ export function monta(raiz) {
     ml.setWorkerUrl(`${BASE}gerado/${indice.programas}/leitor.js`);
     protocolos(ml, indice);
     M = motor(indice.programas);
+    ruas = { pasta: `${BASE}gerado/${indice.mosaicos}/`, ruas: indice.ruas };
     for (const m of r.metros) for (const [n, c] of m.linhas) cores[(m.id === "lx" ? "ML" : "MP") + n] = c;
     redes = prepara(r);
     frota = new Frota(cores);
@@ -131,6 +134,8 @@ export function monta(raiz) {
       recado,
       horarios: () => comHorarios,
       realce: (f) => {
+        // Um itinerário junta vários transportes: os botões por tipo voltam a mostrar todos
+        if (f && frota.modo) escolheModo(null);
         frota.realce = f;
       },
       enquadra: (b) => {
@@ -201,11 +206,16 @@ export function monta(raiz) {
     parado = false,
     ultimoHorario = -1e9,
     tentou = 0;
-  const Z = Object.fromEntries(Object.keys(ZONAS).map((z) => [z, { pedido: -1e9, pendente: false, t: 0, falhas: [], erro: false, lido: 0 }]));
-  /** Os horários de hoje. Sem eles o mapa continua, só com as posições. */
+  const Z = Object.fromEntries(
+    Object.keys(ZONAS).map((z) => [
+      z,
+      { pedido: -1e9, pendente: false, t: 0, falhas: [], erro: false, lido: 0, dados: null, aberta: null, aAbrir: false, falhou: 0 },
+    ]),
+  );
+  /** Os horários de hoje do metro, dos comboios e dos barcos. Sem eles o mapa continua, só com as posições. */
   async function abreHorarios() {
     try {
-      horarios = await M.pede({ f: "carrega", dia });
+      horarios = await M.pede({ f: "carrega", dia, ...ruas });
       indexaLinhas(await M.pede({ f: "linhas" }));
       ultimoHorario = -1e9;
       semMotor = false;
@@ -216,6 +226,38 @@ export function monta(raiz) {
       tentou = performance.now();
       return null;
     }
+  }
+  const aoPerto = () => map.getZoom() >= 8;
+  /** Os horários dos autocarros e dos elétricos de uma zona: só quando ela está à vista, e não se o mapa mostra só outro tipo de transporte. */
+  async function abreZona(z) {
+    const e = Z[z],
+      d = dia;
+    e.aAbrir = true;
+    try {
+      await comHorarios;
+      if (semMotor || morto) return;
+      await M.pede({ f: "abre", zonas: [z] });
+      e.aberta = d;
+      e.falhou = 0;
+    } catch (x) {
+      e.falhou = performance.now();
+      if (!morto) console.warn("horários:", z, x.message);
+    } finally {
+      e.aAbrir = false;
+    }
+    if (e.dados && !morto) await entrega(z).catch(() => {});
+  }
+  /** Encosta as posições de uma zona aos percursos. Enquanto os horários da zona não chegam, só as do metro, dos comboios e dos barcos. */
+  async function entrega(z) {
+    const e = Z[z],
+      d = e.dados,
+      r = semMotor
+        ? {
+            novos: {},
+            v: d.v.map(([id, op, l, , , lo, la, rumo, idade]) => [id, op, op === "CA" ? "" : l, null, d.t / 1000 - idade, lo / 1e5, la / 1e5, rumo]),
+          }
+        : await M.pede({ f: "situa", v: d.v, t: d.t, soBase: aoPerto() && e.aberta !== dia && !e.falhou });
+    if (!morto) frota.recebe(r, R.agora());
   }
   async function pedePosicoes(z) {
     const e = Z[z];
@@ -230,12 +272,9 @@ export function monta(raiz) {
       e.lido = R.agora();
       if (d.t === e.t) return;
       e.t = d.t;
+      e.dados = d;
       await comHorarios;
-      if (morto) return;
-      const r = semMotor
-        ? { novos: {}, v: d.v.map(([id, op, l, , , lo, la, rumo, idade]) => [id, op, op === "CA" ? "" : l, null, d.t / 1000 - idade, lo / 1e5, la / 1e5, rumo]) }
-        : await M.pede({ f: "situa", v: d.v, t: d.t });
-      if (!morto) frota.recebe(r, R.agora());
+      if (!morto) await entrega(z);
     } catch (x) {
       e.erro = true;
       e.falhas = [];
@@ -249,6 +288,7 @@ export function monta(raiz) {
     }
   }
   /** Comboios da CP e Metro do Porto não publicam posições: circulam pelo horário. O Metro de Lisboa e a Fertagus também, se as posições faltarem. */
+  let edicao = 0;
   async function pedeHorario() {
     ultimoHorario = performance.now();
     if (!horarios || semMotor) return;
@@ -257,7 +297,9 @@ export function monta(raiz) {
     try {
       const r = await M.pede({ f: "horario", emps: ["CP", "MP", ...faltam], t: R.doDia(), base: R.zero(dia) });
       if (morto) return;
-      frota.semHorario(ha);
+      // Com horários novos, os percursos têm outros números: os veículos do horário entram de novo
+      frota.semHorario(r.G === edicao ? ha : ["ML", "MP", "CP", "FT"]);
+      edicao = r.G;
       frota.horario(r);
     } catch (e) {
       if (!morto) console.warn("horário:", e.message);
@@ -291,6 +333,15 @@ export function monta(raiz) {
     for (const z of L) {
       const e = Z[z];
       if (!e.pendente && agora - e.pedido > (e.erro ? ritmo * 2 : ritmo)) pedePosicoes(z);
+      if (
+        aoPerto() &&
+        (!frota.modo || frota.modo === "bus" || frota.modo === "eletrico") &&
+        e.aberta !== dia &&
+        !e.aAbrir &&
+        !semMotor &&
+        (!e.falhou || agora - e.falhou > 60e3)
+      )
+        abreZona(z);
     }
     if (horarios && agora - ultimoHorario > 40e3) pedeHorario();
   }
@@ -309,6 +360,7 @@ export function monta(raiz) {
     else t = `Posições recebidas há ${n}${NBSP}s.`;
     if (mau.length && !erro) t += ` Sem resposta: ${mau.join(" e ")}.`;
     if (semMotor) t += " Os horários não abriram: faltam a CP e o Metro do Porto.";
+    else if (L.some((z) => z.falhou && z.aberta !== dia)) t += " Os horários dos autocarros não abriram. Nova tentativa dentro de momentos.";
     if ($("estado").textContent !== t) $("estado").textContent = t;
   }
 
@@ -535,6 +587,7 @@ export function monta(raiz) {
   async function escolheLinha(l) {
     solta(false);
     fechaFicha();
+    if (frota.modo && EMPRESAS[chaveDe(l.op, l.l)][3] !== frota.modo) escolheModo(null);
     escolhida = l;
     if (estreito()) raiz.classList.remove("emv-aberto");
     frota.realce = (v) => v.op === l.op && v.l === l.l;
@@ -745,15 +798,28 @@ export function monta(raiz) {
   }
 
   /* ---------- botões, procura e filtros ---------- */
+  const comMetro = () => (!frota.modo || frota.modo === "metro") && !(frota.fora.has("ML") && frota.fora.has("MP"));
   function metroVe() {
-    const l = !(frota.fora.has("ML") && frota.fora.has("MP"));
+    const l = comMetro(),
+      c = !frota.modo || frota.modo === "comboio";
     for (const x of [...quais(map, "metro"), "est-m", "n-est-m"]) map.setLayoutProperty(x, "visibility", l ? "visible" : "none");
+    for (const x of ["cp", "est-cp", "n-est-cp"]) map.setLayoutProperty(x, "visibility", c ? "visible" : "none");
     if (l && auto.plano) semRelevo();
   }
   function semRelevo() {
     for (const x of ["predio", ...quais(map, "metroc-")]) map.setLayoutProperty(x, "visibility", auto.plano ? "none" : "visible");
     map.setLayerZoomRange("predio-plano", 13.2, auto.plano ? 22 : 15);
     map.setPaintProperty("predio-plano", "fill-opacity", auto.plano ? 0.85 : ["interpolate", ["linear"], ["zoom"], 13.2, 0, 13.9, 0.85, 14.5, 0.85, 14.95, 0]);
+  }
+  /** Um só tipo de transporte no mapa, ou todos. Tocar outra vez no mesmo botão volta a mostrar todos. */
+  function escolheModo(m) {
+    const velho = frota.modo;
+    frota.modo = m && m !== velho ? m : null;
+    if (S.v && !frota.mostra(S.v)) solta();
+    if (escolhida && frota.modo && EMPRESAS[chaveDe(escolhida.op, escolhida.l)][3] !== frota.modo) largaLinha();
+    raiz.querySelectorAll("[data-m]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === (frota.modo ?? ""))));
+    metroVe();
+    contaVista();
   }
   const indice = [];
   let indexado = false;
@@ -764,7 +830,7 @@ export function monta(raiz) {
     for (const [op, l] of L) {
       if (op === "CP" || op === "FT" || !EMPRESAS[op] || vistas.has(op + l)) continue;
       vistas.add(op + l);
-      const chave = op === "CA" && /^\d+E$/.test(l) ? "CAe" : op,
+      const chave = chaveDe(op, l),
         E = EMPRESAS[chave],
         metro = E[3] === "metro",
         nome = (metro ? "Linha " : op === "TT" ? "Barco " : "") + l,
@@ -804,6 +870,9 @@ export function monta(raiz) {
         raiz.classList.remove("emv-aberto");
         vai({ ...VISTAS()[b.dataset.v], bearing: 0 });
       };
+    });
+    raiz.querySelectorAll("[data-m]").forEach((b) => {
+      b.onclick = () => escolheModo(b.dataset.m || null);
     });
     for (const k of ORDEM) {
       const E = EMPRESAS[k],
@@ -1041,7 +1110,7 @@ export function monta(raiz) {
       L.push([v, lo, la, f, gr ? 1 : 0]);
     }
     L.sort((a, c) => c[4] - a[4] || (persist.get(c[0].i) ?? 0) - (persist.get(a[0].i) ?? 0) || a[0].i - c[0].i);
-    if (z > 12.1 && !frota.fora.has("ML"))
+    if (z > 12.1 && comMetro())
       for (const q of redes.lista) {
         if (q.t !== "m" || q.c[0] < w || q.c[0] > e || q.c[1] < s || q.c[1] > n) continue;
         const p = map.project(q.c),
@@ -1089,17 +1158,24 @@ export function monta(raiz) {
       s = b.getSouth(),
       n = b.getNorth(),
       c = {};
+    let quantos = 0;
     for (const v of frota.todos) {
-      if (!v.ativo()) continue;
+      if (!v.ativo() || (frota.modo && v.grupo !== frota.modo)) continue;
       const lo = lonDe(v.p[0]),
         la = latDe(v.p[1]);
       if (v.p[0] && (lo < w || lo > e || la < s || la > n)) continue;
       c[v.chave] = (c[v.chave] ?? 0) + 1;
+      quantos++;
     }
+    // Um tipo de transporte que não há nesta zona: diz-se, para o mapa não parecer avariado
+    const L = zonasAVista(),
+      vazio = frota.modo && !quantos && !rota?.apanha && !parado && horarios && L.every((k) => Z[k].lido && !Z[k].aAbrir);
+    if (vazio) recado(`Não há ${NENHUNS[frota.modo]} a circular nesta vista.`);
+    else if ($("recado").textContent.startsWith("Não há ")) recado(null);
     for (const x of $("grupos").children) {
       const q = c[x.dataset.g] ?? 0,
         fora = frota.fora.has(x.dataset.g);
-      x.hidden = !q && !fora;
+      x.hidden = (!q && !fora) || (frota.modo !== null && EMPRESAS[x.dataset.g][3] !== frota.modo);
       x.lastChild.textContent = fora ? "escondido" : q.toLocaleString("pt-PT", { useGrouping: "always" });
     }
   }
@@ -1194,6 +1270,7 @@ export function monta(raiz) {
     solta,
     ficha,
     escolheLinha,
+    escolheModo,
     vista,
   };
   return () => {

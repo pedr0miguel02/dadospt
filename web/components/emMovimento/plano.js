@@ -37,6 +37,8 @@ const TIPOS = {
     ["eletrico", "Elétrico"],
     ["barco", "Barco"],
   ];
+const ZONAS = { lx: "de Lisboa", po: "do Porto", ma: "da Madeira", at: "do Alto Tâmega" },
+  frase = (L) => `${L.slice(0, -1).join(", ")} e ${L.at(-1)}`;
 const hh = (t) => `${String(Math.floor(t / 3600) % 24).padStart(2, "0")}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}`,
   dura = (s) => {
     const m = Math.max(1, Math.round(s / 60));
@@ -124,7 +126,7 @@ export function plano(A) {
     A.vista("lista");
     lista();
   }
-  async function lista() {
+  async function lista(outras = false) {
     const V = $("v-lista"),
       t = campo[foco].value.trim(),
       eu = ++vez,
@@ -141,8 +143,7 @@ export function plano(A) {
     }
     let achados;
     try {
-      await A.horarios();
-      achados = await pede({ f: "sitios", q: t, c: A.centro() });
+      achados = await pede({ f: "sitios", q: t, c: A.centro(), outras });
     } catch (e) {
       if (eu === vez) {
         V.textContent = "";
@@ -152,7 +153,8 @@ export function plano(A) {
     }
     if (eu !== vez || dono !== foco) return;
     V.textContent = "";
-    if (!achados.length)
+    if (!achados.v.length && outras) V.append(el("p", "vazio", "Nada encontrado nas outras zonas."));
+    else if (!achados.v.length)
       V.append(
         el(
           "p",
@@ -160,7 +162,7 @@ export function plano(A) {
           "Nada encontrado. A pesquisa abrange as zonas de Lisboa, do Porto, da Madeira e do Alto Tâmega, e as estações de comboio de todo o país. Experimente só o nome da rua, sem o número da porta, ou escolha no mapa.",
         ),
       );
-    for (const r of achados) {
+    for (const r of achados.v) {
       const b = el("button", "r"),
         s = el("span");
       b.type = "button";
@@ -174,26 +176,42 @@ export function plano(A) {
       b.onclick = () => poe(dono, { n: r.n, l: r.l, c: r.c });
       V.append(b);
     }
-    if (achados.length < 4) acoes(V);
+    if (achados.mais)
+      acao(
+        V,
+        IC.sitio,
+        "Procurar nas outras zonas",
+        `Ruas ${frase(
+          Object.keys(ZONAS)
+            .filter((z) => z !== achados.zona)
+            .map((z) => ZONAS[z]),
+        )}`,
+        () => {
+          V.textContent = "";
+          V.append(el("p", "vazio", "A procurar nas outras zonas."));
+          lista(true);
+        },
+      );
+    if (achados.v.length < 4) acoes(V);
+  }
+  function acao(V, ic, a, b, fn) {
+    const x = el("button", "r acao"),
+      s = el("span");
+    x.type = "button";
+    s.append(el("b", "", a), el("small", "", b));
+    x.append(svg(ic), s);
+    x.onclick = fn;
+    V.append(x);
   }
   function acoes(V) {
-    const f = (ic, a, b, fn) => {
-        const x = el("button", "r acao"),
-          s = el("span");
-        x.type = "button";
-        s.append(el("b", "", a), el("small", "", b));
-        x.append(svg(ic), s);
-        x.onclick = fn;
-        V.append(x);
-      },
-      k = foco;
-    f(IC.mapa, "Escolher no mapa", "Toque no sítio exato", () => {
+    const k = foco;
+    acao(V, IC.mapa, "Escolher no mapa", "Toque no sítio exato", () => {
       apanha = k;
       A.recado(k === "de" ? "Toque no mapa: ponto de partida" : "Toque no mapa: destino");
       A.vista("mapa");
       campo[k].blur();
     });
-    f(IC.alvo, "Usar a minha localização", "Fica só neste aparelho", () => {
+    acao(V, IC.alvo, "Usar a minha localização", "Fica só neste aparelho", () => {
       const nao = () => {
         V.querySelector(".emv-vazio")?.remove();
         V.append(el("p", "vazio", "Não foi possível obter a localização. Escolha no mapa ou escreva a rua."));
@@ -678,6 +696,10 @@ export function plano(A) {
     },
     get ativo() {
       return !!(P.de && P.para);
+    },
+    /** À espera de um toque no mapa. */
+    get apanha() {
+      return apanha !== null;
     },
     limpaTudo() {
       for (const k of ["de", "para"]) {

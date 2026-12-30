@@ -158,29 +158,97 @@ test("ruas: os nomes dividem-se por zona e os quadros a pé em quadrados, sem pe
   assert.throws(() => dividirRuas(gzipSync(Buffer.concat([n, cab, quadros[0]]))), /cortadas/);
 });
 
-/** Um ficheiro de horários com uma linha da Carris, a 736, de A para B (o formato de pipeline/viagens.py). */
-function horarioPequeno() {
-  const o = [], u = (v) => { while (v > 127) { o.push((v & 127) | 128); v = Math.floor(v / 128); } o.push(v); }, z = (v) => u(v >= 0 ? v * 2 : -v * 2 - 1);
-  u(0); z(-915000); z(3870000); u(1); z(0); z(2000); // paragens: nome, longitude e latitude
-  u(0); u(1); u(1); u(2); z(0); z(1); u(1); u(300); u(0); u(1); u(36000); u(0); u(0); // percurso: linha, destino, sentido, paragens, tempos e viagem das 10h
-  u(0); u(0); // sem transbordos
-  const cab = Buffer.from(JSON.stringify({ v: 2, de: "2026-12-28", dias: 9, gerado: "", masc: [511], emp: ["ML", "MP", "CP", "FT", "CA"], codigo: [4], nomes: ["A", "B"], rotas: { 199: "736" }, linhas: [[4, "736"]], ns: 2, np: 1, ng: 0, conta: {} }));
-  const n = (x) => { const b = Buffer.alloc(4); b.writeUInt32LE(x); return b; }, c = codigo("abc");
-  return gzipSync(Buffer.concat([n(cab.length), cab, n(o.length), Buffer.from(o), Buffer.from([c & 255, (c >> 8) & 255, c >> 16])]));
+/** Horários de brincar, no formato de pipeline/pipeline/viagens.py: o metro A–B na base e, na zona de Lisboa, a 736 da Carris de A para C, a pé de B. */
+function horariosDeBrincar(dia, edicao = "0") {
+  const n4 = (x) => { const b = Buffer.alloc(4); b.writeUInt32LE(x); return b; };
+  const faz = (cab, escreve, resto = []) => {
+    const o = [], u = (v) => { while (v > 127) { o.push((v & 127) | 128); v = Math.floor(v / 128); } o.push(v); };
+    escreve(u, (v) => u(v >= 0 ? v * 2 : -v * 2 - 1));
+    const j = Buffer.from(JSON.stringify({ v: 3, ...cab }));
+    return gzipSync(Buffer.concat([n4(j.length), j, n4(o.length), Buffer.from(o), Buffer.from(resto)]));
+  };
+  const nome = (x) => `${x}-${edicao.repeat(10)}.bin`, F = {}, c = codigo("abc"), bytes = [c & 255, (c >> 8) & 255, c >> 16];
+  F[nome("base-rede")] = faz({ nb: 0, ns: 2, np: 1, ng: 0, nomes: ["A", "B"], linhas: [[0, "Azul"]] }, (u, z) => { u(0); z(-915000); z(3870000); u(1); z(0); z(2000); u(0); u(1); u(1); u(2); z(0); z(1); });
+  F[nome("base-pe")] = faz({ rede: nome("base-rede") }, (u) => u(0));
+  F[nome(`base-${dia}`)] = faz({ rede: nome("base-rede"), codigo: [] }, (u, z) => { u(1); u(1); u(300); u(0); z(36000); u(0); });
+  F[nome("lx-rede")] = faz({ nb: 2, ns: 1, np: 2, ng: 0, nomes: ["C"], linhas: [[4, "736"], [4, "28E"]], rotas: { 199: "736", 75: "28E" } }, (u, z) => {
+    u(0); z(-915000); z(3874000); // C, dois quilómetros a norte de B
+    u(0); u(0); u(1); u(2); z(0); z(2); // 736: A → C
+    u(1); u(0); u(1); u(2); z(2); z(-2); // 28E: C → A
+  });
+  F[nome("lx-pe")] = faz({ rede: nome("lx-rede") }, (u, z) => { u(1); u(1); u(1); z(1); u(400); });
+  // as duas viagens têm o mesmo código: só a linha diz qual é
+  F[nome(`lx-${dia}`)] = faz({ rede: nome("lx-rede"), codigo: [4] }, (u, z) => { for (let k = 0; k < 2; k++) { u(1); u(1); u(600); u(0); z(36000); u(0); } }, [...bytes, ...bytes]);
+  const parte = (z, area, linhas) => ({ rede: nome(`${z}-rede`), pe: nome(`${z}-pe`), dias: { [dia]: nome(`${z}-${dia}`) }, area, linhas });
+  F["indice.json"] = JSON.stringify({ v: 3, gerado: "", de: dia, dias: 1, emp: ["ML", "MP", "CP", "FT", "CA"], conta: { ML: [1] }, partes: { base: parte("base", [-9.2, 38.6, -9.1, 38.8], [[0, "Azul"]]), lx: parte("lx", [-9.2, 38.6, -9.1, 38.8], [[4, "736"], [4, "28E"]]) } });
+  return F;
 }
 
-test("o número da linha é o do autocarro, não o interno da Carris", async () => {
-  const respostas = new Map();
+test("horários por partes: só se descarrega o que faz falta, e tudo se junta numa rede", async () => {
+  const respostas = new Map(), pedidos = [];
+  let F = horariosDeBrincar("2026-12-29"), base = 0;
   globalThis.self = globalThis;
-  globalThis.postMessage = ({ id, r, erro }) => respostas.set(id, erro ?? r);
-  globalThis.fetch = async () => new Response(horarioPequeno());
+  globalThis.postMessage = ({ id, r, erro }) => respostas.set(id, erro ? { erro } : r);
+  globalThis.fetch = async (u) => { const f = String(u).split("/").pop(); pedidos.push(f); return f in F ? new Response(F[f]) : new Response("", { status: 404 }); };
   await import("../components/emMovimento/motor.js");
-  const pede = async (id, d) => { await globalThis.onmessage({ data: { id, ...d } }); return respostas.get(id); };
-  assert.equal((await pede(1, { f: "carrega", dia: "2026-12-29" })).de, "2026-12-28");
-  const v = (id, rota, cod) => [id, "CA", rota, cod, 1, -915000, 3871000, null, 20];
-  const r = await pede(2, { f: "situa", t: T, v: [v("com a viagem", "199", codigo("abc")), v("sem a viagem", "199", 1), v("linha desconhecida", "555", 1)] });
-  assert.deepEqual(r.v.map((x) => [x[0], x[2], x[3]]), [["com a viagem", "736", 0], ["sem a viagem", "736", 0], ["linha desconhecida", "", null]]);
-  assert.ok(Math.abs(r.v[0][5] - 1112) < 3, "a meio do percurso");
-  assert.equal(r.novos[0].dest, "B");
-  assert.deepEqual(await pede(3, { f: "linhas" }), [["CA", "736"]]);
+  let n = 0;
+  const pede = async (d) => { await globalThis.onmessage({ data: { id: ++n, ...d } }); return respostas.get(n); };
+  assert.deepEqual(await pede({ f: "carrega", dia: "2026-12-29", pasta: "/x/", ruas: [] }), { de: "2026-12-29", dias: 1, gerado: "", conta: { ML: [1] } });
+  assert.deepEqual(pedidos.map((f) => f.slice(0, 9)), ["indice.js", "base-rede", "base-2026"], "ao abrir vem só a base");
+  assert.deepEqual(await pede({ f: "linhas" }), [["ML", "Azul"], ["CA", "736"], ["CA", "28E"]]);
+
+  // a zona ainda não abriu: os autocarros esperam por ela, para nunca aparecerem com o número errado
+  const v = (id, rota, cod) => [id, "CA", rota, cod, 1, -915000, 3871000, null, 20], V = [v("com a viagem", "199", codigo("abc")), v("sem a viagem", "199", 1), v("elétrico", "75", codigo("abc")), v("desconhecida", "555", 1)];
+  assert.deepEqual((await pede({ f: "situa", t: T, v: V, soBase: true })).v, []);
+  assert.equal(await pede({ f: "abre", zonas: ["lx"] }), true);
+  assert.equal(pedidos.length, 5, "a rede da zona e o dia; os transbordos ficam para os itinerários");
+  const r = await pede({ f: "situa", t: T, v: V });
+  assert.deepEqual(r.v.map((x) => [x[0], x[2], x[3]]), [["com a viagem", "736", 1], ["sem a viagem", "736", 1], ["elétrico", "28E", 2], ["desconhecida", "", null]]);
+  assert.ok(Math.abs(r.v[0][5] - 1112) < 3, "a um quilómetro da partida");
+  assert.equal(r.novos[1].dest, "C");
+
+  // uma zona que não existe no índice não é erro
+  assert.equal(await pede({ f: "abre", zonas: ["at"] }), true);
+  assert.equal((await pede({ f: "tracado", emp: "CA", linha: "736" })).length, 1);
+
+  // para um itinerário vêm também os transbordos a pé
+  const o = await pede({ f: "planeia", dia: "2026-12-29", de: [-9.15, 38.7], para: [-9.15, 38.72], t: 35000, chegar: false, sem: [] });
+  assert.equal(pedidos.filter((f) => /-pe-/.test(f)).length, 2);
+  assert.equal(o.opcoes[0].pernas.find((p) => p.m === "metro").linha, "Azul");
+  assert.equal((await pede({ f: "planeia", dia: "2027-03-01", de: [-9.15, 38.7], para: [-9.15, 38.74], t: 35000, chegar: false, sem: [] })).erro, "semdia");
+
+  // o nome de um metro do horário leva a hora de partida absoluta: à meia-noite, quem vai a meio da viagem continua a ser o mesmo
+  assert.deepEqual((await pede({ f: "horario", emps: ["ML"], t: 36100, base: 1000 })).v.map((x) => x[0]), ["hML0-37000"]);
+
+  // publicaram-se horários novos e os ficheiros mudaram de nome: recomeça com o índice novo e os percursos mudam de número
+  base = pedidos.length;
+  F = horariosDeBrincar("2026-12-30", "1");
+  assert.equal((await pede({ f: "carrega", dia: "2026-12-30" })).de, "2026-12-30");
+  assert.ok(pedidos.slice(base).includes("indice.json"));
+  await pede({ f: "abre", zonas: ["lx"] });
+  const s = await pede({ f: "situa", t: T + 60_000, v: V });
+  assert.ok(s.v[0][3] > 1e6 && s.novos[s.v[0][3]].dest === "C");
+});
+
+test("o número da linha pode chegar depois da posição, sem o veículo sair do mapa", () => {
+  const f = new Frota({}), t = T / 1000, g = [[-9.15, 38.7], [-9.15, 38.72]];
+  f.recebe({ novos: {}, v: [["a", "CA", "", null, t - 20, -9.15, 38.71, 0], ["b", "CA", "", null, t - 20, -9.15, 38.71, 0]] }, t);
+  const [a, b] = f.todos;
+  f.recebe({ novos: { 5: { g, est: [], dest: "A" } }, v: [["a", "CA", "736", 5, t - 5, 1300], ["b", "CA", "28E", 5, t - 5, 1300]] }, t + 1);
+  assert.equal(f.porId.get("a"), a);
+  assert.equal(a.l, "736");
+  // um elétrico tem outra cor e outra forma: esse troca-se
+  assert.notEqual(f.porId.get("b"), b);
+  assert.equal(f.porId.get("b").grupo, "eletrico");
+});
+
+test("um tipo de transporte de cada vez", () => {
+  const f = new Frota({}), t = T / 1000;
+  f.recebe({ novos: {}, v: [["a", "CA", "736", null, t - 20, -9.15, 38.71, 0], ["b", "CA", "28E", null, t - 20, -9.15, 38.71, 0], ["c", "TT", "Cacilhas", null, t - 20, -9.15, 38.69, 0]] }, t);
+  const vistos = () => f.todos.filter((v) => f.mostra(v)).map((v) => v.id).sort().join("");
+  assert.equal(vistos(), "abc");
+  for (const [m, q] of [["bus", "a"], ["eletrico", "b"], ["barco", "c"], ["metro", ""]]) { f.modo = m; assert.equal(vistos(), q, m); }
+  f.modo = null;
+  f.fora.add("CA");
+  assert.equal(vistos(), "bc");
 });

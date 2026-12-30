@@ -9,9 +9,9 @@ Mapa dos transportes públicos em direto, com itinerários. Nenhuma fonte pede c
 | Posições: Carris Metropolitana, Metro de Lisboa, Fertagus, Transtejo Soflusa, MobiCascais, UNIR, Horários do Funchal, CAM, SIGA Rodoeste, Flaviamobil | TML, plataforma GO (CC BY 4.0) | `web/api/veiculos.mjs`, por `/fonte/veiculos/{lx,po,ma,at}.json` |
 | Posições da Carris | GTFS-Realtime da Carris (Lei n.º 26/2016, com indicação da fonte) | idem |
 | Posições da STCP | Porto Digital (CC0) | idem |
-| Horários de todas as empresas | GTFS da TML, da Carris e da STCP; CP e Metro do Porto de `data/transportes` | `pipeline/pipeline/viagens.py` → ramo `horarios` → `web/api/horarios.mjs`, por `/fonte/horarios.bin` |
+| Horários de todas as empresas | GTFS da TML, da Carris e da STCP; CP e Metro do Porto de `data/transportes` | `pipeline/pipeline/viagens.py` → ramo `horarios` → `web/api/horarios.mjs`, por `/fonte/horarios/` |
 | Avisos das empresas | TML, plataforma GO | `web/api/avisos.mjs`, por `/fonte/avisos.json` |
-| Freguesias | Direção-Geral do Território (CAOP 2025) | dentro de `sitios.bin` |
+| Freguesias | Direção-Geral do Território (CAOP 2025) | dentro de `web/mapa-base/sitios.bin` |
 | Mapa de fundo, ruas a pé, prédios, nomes de sítios, desenho das linhas de metro | OpenStreetMap (ODbL), pelos mosaicos do OpenFreeMap (esquema OpenMapTiles) | `web/mapa-base/*.bin`, `web/public/em-movimento/` |
 
 A CP e o Metro do Porto não publicam a posição dos comboios: circulam pelo horário. O Metro de Lisboa e a Fertagus passam também a circular pelo horário se as
@@ -27,21 +27,32 @@ posições faltarem. O crédito ao OpenStreetMap tem de estar sempre visível no
 - **Hora**: a de Lisboa, pelo relógio do aparelho; se este estiver errado mais de 45 segundos, acerta-se pelo do servidor (`relogio.js`).
 - **Itinerários** (`motor.js`, `planeia`): procura por rondas (RAPTOR) com os horários do dia escolhido, e a pé por uma grelha de dez metros tirada das ruas. Corre num *worker*, no
   aparelho. Confirmado com um segundo cálculo independente: cerca de 6 000 pedidos ao acaso em quatro dias diferentes, sem diferenças na hora de chegada (até doze veículos por viagem).
-- **Horários**: o ficheiro traz nove dias (de ontem a daqui a sete). A tarefa `horarios-transportes.yml` corre às 3h35 e às 15h35 (UTC) e substitui o ramo `horarios`, que tem sempre um só
-  commit. Se vier incompleto (mínimos em `MINIMOS`), não se publica e fica o anterior.
+- **Horários**: oito dias, a começar no próprio, divididos em partes para cada visita só descarregar o que usa. A parte «base» tem o metro, os comboios e os barcos de todo o país; as outras
+  (`lx`, `po`, `ma`, `at`) têm os autocarros e os elétricos de cada zona. Cada parte tem três tipos de ficheiro: `rede` (paragens, percursos e desenho), um por dia (viagens) e `pe` (transbordos a pé,
+  só para itinerários). `indice.json` diz quais são. O nome de cada ficheiro leva a soma de verificação do conteúdo, por isso pode ficar guardado no browser e na CDN. O motor junta as partes numa
+  só rede à medida que chegam (`garante`, em `motor.js`).
+- **Quando se descarrega**: ao abrir, a base e a zona à vista; outra zona, quando se vai para lá; outro dia, quando se escolhe. Num itinerário entre zonas vêm as das duas pontas e, nas viagens
+  compridas, as de Lisboa e do Porto se ficarem a caminho. Com o país inteiro à vista, ou só com metro, comboios ou barcos no mapa, as dos autocarros não se pedem.
+- **Recolha**: a tarefa `horarios-transportes.yml` corre às 3h35 e às 15h35 (UTC) e substitui o ramo `horarios`, que tem sempre um só commit. Se vier incompleta (mínimos em `MINIMOS`), não se publica
+  e fica a anterior. As partes da publicação anterior mantêm-se até à seguinte, para quem tem a página aberta; se uma já não existir, a página lê o índice outra vez e recomeça.
+- **Ruas**: os nomes estão num ficheiro por zona e as quadrículas a pé em quadrados de cerca de sete quilómetros. A pesquisa procura na zona do mapa, nas estações de todo o país e num ficheiro pequeno
+  com as localidades, os aeroportos e os cais das outras zonas; só vai às ruas das outras zonas se não encontrar nada ou se a pessoa pedir.
+- **Tipos de transporte**: os botões por baixo das zonas deixam no mapa só o metro, os comboios, os autocarros, os elétricos ou os barcos (`escolheModo`, em `nucleo.js`).
 - **Política de segurança**: usa-se a versão do MapLibre que não cria programas a partir de texto. O leitor de mosaicos e o motor são copiados por `web/scripts/mapa-base.mjs` para
   `public/em-movimento/gerado/`, em pastas com a soma de verificação no nome. Esse guião corre antes de compilar e de `npm run dev`; depois de mudar `motor.js` em desenvolvimento, é preciso
   corrê-lo outra vez.
 
 ## O que pode falhar
 
-- **Número das linhas da Carris**: nas posições vem o número interno (199) e não o do autocarro (736). A tabela está em `routes.txt` e vai no ficheiro dos horários (`rotas`). Sem correspondência, o
+- **Número das linhas da Carris**: nas posições vem o número interno (199) e não o do autocarro (736). A tabela está em `routes.txt` e vai na rede de Lisboa (`rotas`). Sem correspondência, o
   autocarro aparece sem número.
+- **Códigos de viagem repetidos**: o código tem 24 bits e, em cada dia, cerca de uma dúzia de viagens tem o mesmo código que outra de outra linha. O percurso só serve se for o da linha que vem na posição.
 
 - **Fim do ano**: vários calendários acabam a 31 de dezembro (em 2026: STCP, UNIR e Flaviamobil). Para o Metro de Lisboa e a Fertagus usa-se então o horário de `data/transportes`; para as outras
   empresas, a página diz que não há viagens publicadas para esse dia. As posições em direto continuam: guarda-se o desenho das linhas da última semana com horário. A recolha compara com o ficheiro
   anterior para distinguir um calendário que acabou de uma recolha incompleta.
 - **Feriados**: uma empresa que não preveja o feriado no calendário (tem tantas viagens como no mesmo dia da semana seguinte) fica sem horário nesse dia, em vez de mostrar viagens que não existem. Em
   2026, é o caso do Metro do Porto a 1 de janeiro.
-- **Limites do alojamento**: cada visita descarrega entre 4 e 8 MB na primeira vez (os horários são 3 MB; a pesquisa de ruas e os itinerários, mais 3 MB, só quando se usam). A resposta de uma função não pode passar de 4,5 MB: a tarefa recusa um ficheiro acima de
-  4,3 MB.
+- **Limites do alojamento**: a primeira visita descarrega cerca de 2,1 MB em Lisboa (1,1 MB são horários); ir depois ao Porto soma 0,5 MB de horários e à Madeira 0,3 MB. Um itinerário em Lisboa
+  soma mais 1,2 MB (transbordos, ruas a pé e nomes). Nos dias seguintes só mudam as viagens do dia (cerca de 0,3 MB), enquanto as empresas não mudarem os percursos. A resposta de uma função não pode
+  passar de 4,5 MB: a tarefa recusa ficheiros acima de 4,3 MB.

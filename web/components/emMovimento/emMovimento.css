@@ -317,6 +317,46 @@ html:has(.emv) {
   gap: 0;
   justify-content: space-between;
 }
+/* um só tipo de transporte de cada vez */
+#emv-tipos {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 6px;
+}
+#emv-tipos button {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 44px;
+  font-size: 12.5px;
+  line-height: 1.2;
+  font-weight: 560;
+  color: var(--ink2);
+}
+#emv-tipos svg {
+  width: 46px;
+  height: 30px;
+  padding: 3px 11px;
+  border-radius: 11px;
+  stroke-width: 1.9;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+#emv-tipos button:hover svg {
+  background: var(--sup);
+}
+#emv-tipos button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 680;
+}
+#emv-tipos button[aria-pressed="true"] svg {
+  background: var(--azul);
+  color: #fff;
+}
+#emv-tipos button:active svg {
+  transform: scale(0.94);
+}
 #emv-proc {
   position: relative;
   margin-top: 12px;
@@ -1190,7 +1230,7 @@ html:has(.emv) {
     padding: 6px 18px 0;
   }
   .emv[data-vista="mapa"] #emv-painel {
-    height: calc(150px + env(safe-area-inset-bottom));
+    height: calc(204px + env(safe-area-inset-bottom));
   }
   .emv[data-vista="mapa"] :is(#emv-c-de, #emv-traco, #emv-troca) {
     display: none;
@@ -1243,7 +1283,7 @@ html:has(.emv) {
   }
   #emv-filtro {
     top: auto;
-    bottom: calc(166px + env(safe-area-inset-bottom));
+    bottom: calc(220px + env(safe-area-inset-bottom));
     max-width: calc(100% - 20px);
   }
   #emv-recado {

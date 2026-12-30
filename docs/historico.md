@@ -23,6 +23,9 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - Página nova, `/em-movimento`: metro, comboios, autocarros, elétricos e barcos em direto em Lisboa, no Porto, na Madeira e no Alto Tâmega, e os comboios da CP em todo o país. O mapa é plano ao
   longe e passa a 3D ao aproximar; um toque num veículo segue-o; um toque numa estação mostra as próximas partidas. Itinerário mais rápido entre dois sítios, para hoje e para os sete dias
   seguintes, calculado no aparelho. Tudo em `docs/em-movimento.md`.
+- No mesmo dia, os horários passaram a vir em partes, por zona e por dia, e as ruas por zona: a primeira visita passou de 4,1 para 2,1 MB e um itinerário em Lisboa de 7,3 para 3,3 MB. Cerca de 2 600
+  itinerários ao acaso, dentro das zonas e entre elas, deram o mesmo resultado antes e depois. Botões novos para ver só um tipo de transporte. Corrigidos: comboios repetidos no mapa à passagem da
+  meia-noite e, de longe a longe, um autocarro da Carris Metropolitana com o número de outra linha.
 - Tarefa automática nova, `horarios-transportes.yml`, com o ramo `horarios` (um só commit, como o ramo `tempo`).
 - `pipeline/tests/test_segredos.py`: os testes falham se uma chave, um token ou uma palavra-passe entrar no repositório.
 - O OpenStreetMap entra só como mapa de fundo e está identificado como fonte não oficial (página, Fontes e notas do mapa).
