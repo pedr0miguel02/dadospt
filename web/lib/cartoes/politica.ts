@@ -6,7 +6,7 @@
 import { duracao as tempoNoGoverno, pessoas, type DadosGovernos } from "../governosTipos";
 import { destinoDe, partidosAR, votosDesenho } from "@/lib/votosParlamento";
 import { dataLonga } from "@/lib/periodos";
-import { dadosRecentes, dosUltimosDias } from "@/lib/recentes";
+import { dadosRecentes, dosUltimosDias, quantosPorLer } from "@/lib/recentes";
 import { dadosAlteracoes } from "@/lib/alteracoes";
 import { comPrazo, dadosConcursos } from "@/lib/concursos";
 import { diasAte, hojeLisboa } from "@/lib/concursosTipos";
@@ -478,7 +478,7 @@ export async function cartaoRecentes(): Promise<CartaoPartilha | null> {
   const topo: ItemBarra[] = [...cs].sort((a, b) => b[5] - a[5]).slice(0, 7).map((c) => ({ nome: c[7].length > 52 ? `${c[7].slice(0, 50).trimEnd()}…` : c[7], valor: c[5], texto: euros(c[5]), detalhe: d.nomes[c[3]][1] }));
   return {
     titulo: "Contratos públicos recentes",
-    subtitulo: `Publicados no Portal BASE de ${dataLonga(d.dias[0][0]).replace(/ de \d{4}$/, "")} a ${dataLonga(d.ate)}.`,
+    subtitulo: `Publicados no Portal BASE de ${dataLonga(d.dias[0][0]).replace(/ de \d{4}$/, "")} a ${dataLonga(d.ate)}.${quantosPorLer(d) ? " Alguns dias estão por acabar de ler." : ""}`,
     fonte: "Fonte: IMPIC, Portal BASE",
     endereco: "lusometro.pt/contratos/recentes",
     ficheiro: `contratos-recentes-${d.ate}`,

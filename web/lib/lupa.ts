@@ -4,7 +4,8 @@ import "server-only";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-import { arrumarNome, encontrarConcelho } from "./contratos";
+import { arrumarNome } from "./contratos";
+import { codigoDaCamara, indiceDosConcelhos } from "./locaisBase";
 import type { FichaEmpresa, FichaEntidade, Lupa, ModoRede, Rede } from "./lupaTipos";
 import { concelhos } from "./territorio";
 
@@ -60,11 +61,10 @@ let porConcelho: Map<string, string> | null = null;
 export async function fichaDoConcelho(codigo: string): Promise<string | null> {
   if (!porConcelho) {
     porConcelho = new Map();
-    const todos = await concelhos();
+    const indice = indiceDosConcelhos(await concelhos());
     for (const [k, f] of Object.entries(fichasEntidades())) {
-      const m = /^(?:c[aâ]mara municipal|munic[ií]pio)\s+(?:d[aeo]s?\s+)?(.+)$/iu.exec(f.n);
-      const c = m && encontrarConcelho({ nome: m[1].normalize("NFD").replace(/\p{M}/gu, "").toLowerCase(), nuts: "" }, todos);
-      if (c && !porConcelho.has(c.codigo)) porConcelho.set(c.codigo, k);
+      const c = codigoDaCamara(k, f.n, indice);
+      if (c && !porConcelho.has(c)) porConcelho.set(c, k);
     }
   }
   return porConcelho.get(codigo) ?? null;

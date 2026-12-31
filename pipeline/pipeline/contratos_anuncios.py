@@ -260,11 +260,18 @@ def recolher(cliente, pasta: Path, base: dict, lig: Ligacoes | None = None, loca
             lista[r["n"]] = r
             if r["n"] in antigos_lotes.get("lotes", {}):
                 por_lotes[r["n"]] = antigos_lotes["lotes"][r["n"]]
+    # Os anúncios que o ficheiro ainda não tem, já lidos no Portal BASE (contratos_base.py), ficam
+    ficheiro_ate = ate
+    for r in antigo.get("abertos") or []:
+        if r.get("b") and r["p"] > ficheiro_ate and r["l"] >= hoje and r["n"] not in lista:
+            lista[r["n"]] = r
+            lista.pop((r.get("a") or [""])[0], None)
+    ate = max(ate, antigo.get("ate") or "") if antigo.get("base_lido") else ate
     usadas = {r["e"][0] for r in lista.values()}
     novo = {
-        **base, "url": PAGINA, "ate": ate, "anos": [anos[a] for a in sorted(anos)],
+        **base, "url": PAGINA, "ate": ate, "ficheiro_ate": ficheiro_ate, **{k: antigo[k] for k in ("base_lido", "base_vistos") if k in antigo}, "anos": [anos[a] for a in sorted(anos)],
         "abertos": sorted(lista.values(), key=lambda r: (r["l"], r["n"])), "regioes": {k: v for k, v in sorted(regioes.items()) if k in usadas},
-        "desfecho": desfecho(por_ano, lig, ate) if lig and lig.primeiro else antigo.get("desfecho"),
+        "desfecho": desfecho(por_ano, lig, ficheiro_ate) if lig and lig.primeiro else antigo.get("desfecho"),
     }
     if len(novo["abertos"]) < 50:
         raise ValueError(f"concursos: só {len(novo['abertos'])} abertos")

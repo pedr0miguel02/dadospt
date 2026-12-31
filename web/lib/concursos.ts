@@ -20,11 +20,11 @@ export function dadosConcursos(): DadosConcursos | null {
   if (cache !== undefined) return cache;
   const f = path.join(PASTA, "concursos.json");
   if (!existsSync(f)) return (cache = null);
-  const d = JSON.parse(readFileSync(f, "utf-8")) as DadosConcursos & { abertos: (Omit<Concurso, "e"> & { e: [string, string] })[] };
+  const d = JSON.parse(readFileSync(f, "utf-8")) as DadosConcursos & { base_lido?: string; abertos: (Omit<Concurso, "e"> & { e: [string, string] })[] };
   const fichas = fichasEntidades();
   const hoje = hojeLisboa();
   cache = {
-    ate: d.ate, atualizado: d.atualizado, url: d.url, anos: d.anos, desfecho: d.desfecho,
+    ate: d.ate, atualizado: [d.atualizado, d.base_lido ?? ""].sort().at(-1)!, url: d.url, anos: d.anos, desfecho: d.desfecho,
     abertos: d.abertos.filter((c) => c.l >= hoje).map((c) => ({ ...c, e: [c.e[0], arrumarNome(c.e[1]), fichas[c.e[0]] ? 1 : 0], o: c.o.length >= 198 ? `${frase(c.o).replace(/\s+\S*$/, "")}…` : frase(c.o), c: c.c.map(([k, t]) => [k, t] as [string, string]) })),
   };
   return cache;

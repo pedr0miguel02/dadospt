@@ -20,6 +20,8 @@ export interface Concurso {
   /** O anúncio no Diário da República e as peças na plataforma. */
   d: string | null; s: string | null;
   u?: 1; q?: 1;
+  /** Lido no Portal BASE, antes de chegar ao ficheiro do IMPIC: sem os critérios nem os lotes. */
+  b?: 1;
   /** O anúncio que este altera: [número, data]. */
   a?: [string, string];
 }

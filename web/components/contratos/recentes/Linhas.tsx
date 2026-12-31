@@ -33,6 +33,7 @@ export function Linhas({ contratos, nomes, concelhos, esconder }: {
               </p>
               <p className="crc-notas">
                 <span><i className={`gc-ponto gc-${grupo.cor}`} />{grupo.nome}</span>
+                {esconder && !onde.includes(esconder) && !sitios.length && <span>da câmara, sem concelho de execução indicado</span>}
                 {sitios.length > 0 && <span>{sitios.length > 3 ? `${sitios.length} concelhos` : sitios.map((x, i) => <span key={x}><a href={`/concelhos/${concelhos[x]?.slug}`}>{concelhos[x]?.nome}</a>{i < sitios.length - 1 && ","}</span>)}</span>}
                 {cel && cel !== pub && <span>assinado a {dia(cel)}{cel.slice(0, 4) !== pub.slice(0, 4) && ` ${cel.slice(0, 4)}`}</span>}
               </p>

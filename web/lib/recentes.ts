@@ -6,31 +6,30 @@ import path from "node:path";
 
 import type { Achado } from "@/components/Analise";
 
-import { arrumarNome, chaveConcelho } from "./contratos";
+import { arrumarNome } from "./contratos";
 import { euros, percentagem } from "./euros";
+import { codigoDaCamara, codigoDoLocal, indiceDosConcelhos } from "./locaisBase";
 import { fichasEmpresas, fichasEntidades } from "./lupa";
-import type { ContratoRecente, NomeRecente } from "./recentesTipos";
+import { ehDoConcelho, type ContratoRecente, type NomeRecente } from "./recentesTipos";
 import { concelhos } from "./territorio";
 
 interface Bruto {
   ate: string; atualizado: string; url: string;
+  /** Até onde vai o ficheiro do IMPIC; daí para a frente, os contratos vêm do próprio portal (pipeline/contratos_base.py). */
+  ficheiro_ate?: string; base_lido?: string;
+  /** Os dias por acabar de ler e quantos contratos lhes faltam (-1 quando ainda não se sabe). */
+  faltam?: Record<string, number>;
   dias: [string, number, number][];
   nomes: [string | null, string][];
   locais: string[];
   contratos: [string, string, string, number, number, number, string, string, number[], string][];
 }
-export interface Recentes { ate: string; atualizado: string; url: string; dias: [string, number, number][]; nomes: NomeRecente[]; contratos: ContratoRecente[] }
+export interface Recentes { ate: string; atualizado: string; url: string; faltam: Record<string, number>; dias: [string, number, number][]; nomes: NomeRecente[]; contratos: ContratoRecente[] }
 
-/** «Lisboa|Loures» → o código do concelho. */
+/** «Lisboa|Loures» → o código do concelho (as abreviaturas do portal: lib/locaisBase.ts). */
 export async function codigosDosLocais(locais: string[]): Promise<(string | null)[]> {
-  // Há concelhos com o mesmo nome no continente e nas ilhas (Lagoa, Calheta): o distrito ou a região desempata
-  const zona = (codigo: string) => (codigo.startsWith("3") ? "m" : codigo.startsWith("4") ? "a" : "c");
-  const porNome = new Map((await concelhos()).map((c) => [`${zona(c.codigo)}|${chaveConcelho(c.nome)}`, c.codigo]));
-  return locais.map((l) => {
-    const [distrito, nome] = l.split("|");
-    const z = /madeira/i.test(distrito) ? "m" : /a[cç]ores/i.test(distrito) ? "a" : "c";
-    return porNome.get(`${z}|${chaveConcelho(nome)}`) ?? (z === "a" && /praia da vit[oó]ria/i.test(nome) ? porNome.get("a|vila da praia da vitoria") : undefined) ?? null;
-  });
+  const indice = indiceDosConcelhos(await concelhos());
+  return locais.map((l) => codigoDoLocal(l, indice));
 }
 
 let cache: Recentes | null | undefined;
@@ -41,11 +40,15 @@ export async function dadosRecentes(): Promise<Recentes | null> {
   if (!existsSync(f)) return (cache = null);
   const d = JSON.parse(readFileSync(f, "utf-8")) as Bruto;
   const [fe, fm] = [fichasEntidades(), fichasEmpresas()];
-  const codigos = await codigosDosLocais(d.locais);
+  const indice = indiceDosConcelhos(await concelhos());
+  const codigos = d.locais.map((l) => codigoDoLocal(l, indice));
   const usos = d.contratos.reduce((m, c) => { m.e.add(c[3]); if (c[4] >= 0) m.m.add(c[4]); return m; }, { e: new Set<number>(), m: new Set<number>() });
   cache = {
-    ate: d.ate, atualizado: d.atualizado, url: d.url, dias: d.dias,
-    nomes: d.nomes.map(([k, n], i) => [k, arrumarNome(n), (k && usos.e.has(i) && fe[k] ? 1 : 0) + (k && usos.m.has(i) && fm[k] ? 2 : 0)]),
+    ate: d.ate, atualizado: [d.atualizado, d.base_lido ?? ""].sort().at(-1)!, url: d.url, dias: d.dias, faltam: d.faltam ?? {},
+    nomes: d.nomes.map(([k, n], i) => {
+      const ficha = (k && usos.e.has(i) && fe[k] ? 1 : 0) + (k && usos.m.has(i) && fm[k] ? 2 : 0), camara = codigoDaCamara(k, n, indice);
+      return camara ? [k, arrumarNome(n), ficha, camara] : [k, arrumarNome(n), ficha];
+    }),
     contratos: d.contratos.map(([id, pub, cel, e, m, v, g, o, l, cpv]) => [id, pub, cel, e, m, v, g, frase(o), l.flatMap((x) => codigos[x] ?? []), cpv]),
   };
   return cache;
@@ -65,7 +68,13 @@ export function recorte(d: Recentes, quais: ContratoRecente[]): { nomes: NomeRec
   return { contratos: quais.map((c) => { const x = [...c] as ContratoRecente; x[3] = por(c[3]); x[4] = por(c[4]); return x; }), nomes };
 }
 export const dosUltimosDias = (d: Recentes) => { const de = d.dias[0]?.[0] ?? d.ate; return d.contratos.filter((c) => c[1] >= de); };
-export const doConcelho = (d: Recentes, codigo: string) => d.contratos.filter((c) => c[8].includes(codigo));
+export const doConcelho = (d: Recentes, codigo: string) => d.contratos.filter((c) => ehDoConcelho(c, d.nomes, codigo));
+
+/** Quantos contratos destes dias faltam ler no portal (0: nenhum; -1: não se sabe). */
+export function quantosPorLer(d: Recentes): number {
+  const faltas = Object.values(d.faltam);
+  return faltas.some((x) => x < 0) ? -1 : faltas.reduce((t, x) => t + x, 0);
+}
 
 const DIA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "long" });
 export function analiseRecentes(d: Recentes, nomes: Record<string, string>): Achado[] {
@@ -74,7 +83,8 @@ export function analiseRecentes(d: Recentes, nomes: Record<string, string>): Ach
   const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
   const dia = (x: string) => DIA.format(new Date(`${x}T12:00:00Z`));
   const r: Achado[] = [];
-  r.push({ destaque: n(cs.length), texto: `De ${dia(d.dias[0][0])} a ${dia(d.ate)} foram publicados **${n(cs.length)} contratos**, no valor de ${euros(total)}.` });
+  const porLer = quantosPorLer(d);
+  r.push({ destaque: n(cs.length), texto: `De ${dia(d.dias[0][0])} a ${dia(d.ate)} foram publicados **${n(cs.length)} contratos**, no valor de ${euros(total)}${porLer ? `, sem contar com ${porLer > 0 ? `os ${n(porLer)} que falta` : "os de alguns dias que falta"} ler no portal` : ""}.` });
   const maior = [...cs].sort((a, b) => b[5] - a[5])[0];
   r.push({ destaque: euros(maior[5]), texto: `O contrato de maior valor é de **${d.nomes[maior[3]][1]}**${maior[4] >= 0 ? `, com ${d.nomes[maior[4]][1]}` : ""}: «${maior[7].replace(/[.\s]+$/, "")}».` });
   const ad = cs.filter((c) => c[6] === "a");

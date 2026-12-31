@@ -576,8 +576,13 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
         _gravar(ENTIDADES, {**base, "entidades": dict(sorted(s["entidades"].items()))})
         _gravar(EMPRESAS, {**base, "empresas": dict(sorted(s["empresas"].items()))})
         _gravar(REDE, {**base, **s["rede"]})
-        _gravar(RECENTES, {**base, **recentes.resumo()})
-        _gravar(PASTA / "natal.json", {**base, "ate": recentes.ultimo, **natal.resumo()})
+        ficheiro_ate = recentes.ultimo
+        _gravar(PASTA / "natal.json", {**base, "ate": ficheiro_ate, **natal.resumo()})
+        # Os dias que o ficheiro ainda não tem, já lidos no Portal BASE (contratos_base.py), ficam
+        guardado = json.loads(RECENTES.read_text(encoding="utf-8")) if RECENTES.exists() else {}
+        recentes.juntar_guardados(guardado, depois_de=ficheiro_ate)
+        _gravar(RECENTES, {**base, "ficheiro_ate": ficheiro_ate, **({"base_lido": guardado["base_lido"]} if guardado.get("base_lido") else {}),
+                           "faltam": {d: q for d, q in (guardado.get("faltam") or {}).items() if d > ficheiro_ate}, **recentes.resumo()})
         try:
             contratos_anuncios.recolher(cliente, PASTA, base, ligacoes, pasta_anuncios)
         except Exception as e:  # noqa: BLE001

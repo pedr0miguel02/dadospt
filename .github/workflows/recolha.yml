@@ -81,6 +81,11 @@ jobs:
           # Contratos públicos (Portal BASE, em dados.gov.pt): o IMPIC publica um ficheiro por ano,
           # atualizado todas as semanas; só se lê de novo o ano corrente e o anterior quando mudam.
           timeout -k 20 15m python -m pipeline contratos || echo "::warning::A recolha dos contratos públicos falhou; fica a versão anterior."
+          # Os contratos e os anúncios que esses ficheiros ainda não têm, lidos no próprio Portal BASE. O IMPIC só permite leituras
+          # automáticas entre as 18h e as 9h e até 2000 registos de cada vez: demora até uma hora, um pedido de cada vez, por isso
+          # corre ao lado dos passos seguintes (só ele escreve nestes ficheiros a partir daqui).
+          timeout -k 20 62m python -m pipeline contratos-base > "$RUNNER_TEMP/contratos-base.log" 2>&1 &
+          PORTAL_BASE=$!
           # Fundos europeus (PRR e Portugal 2030, em dados.gov.pt): só se lêem de novo os ficheiros que mudaram.
           timeout -k 20 12m python -m pipeline fundos || echo "::warning::A recolha dos fundos europeus falhou; fica a versão anterior."
           # Meteorologia (IPMA): avisos, perigo de incêndio e precipitação por concelho.
@@ -103,6 +108,8 @@ jobs:
           if [ "$(TZ=Europe/Lisbon date +%H)" = "06" ] || [ "$FORCAR" = "true" ]; then
             timeout -k 20 20m python -m pipeline filtros || echo "::warning::A leitura dos filtros das fontes falhou; ficam os anteriores."
           fi
+          wait "$PORTAL_BASE" || echo "::warning::A leitura dos últimos contratos no Portal BASE falhou; ficam os que já havia."
+          cat "$RUNNER_TEMP/contratos-base.log"
           # Listas que perderam muitos registos (uma fonte que passou a publicar só uma parte): ficam registadas para o «Resumo das falhas».
           python -m pipeline.encolhimentos || echo "::warning::Não foi possível comparar o tamanho das listas."
           # Sem ficheiros alterados (nenhuma fonte consultada nesta hora), o passo "gravar" nem

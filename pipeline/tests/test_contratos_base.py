@@ -1,0 +1,188 @@
+"""A leitura dos últimos contratos no Portal BASE: as regras do IMPIC, a conversão da ficha e o que fica por ler."""
+
+import json
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from pipeline import contratos_base as b
+from pipeline.contratos_recentes import Recentes, registo
+
+
+def ficha(i, dia="30-12-2026", **k):
+    return {"id": i, "publicationDate": dia, "signingDate": "18-12-2026", "executionPlace": "Portugal, Faro, Vila Real Sto Antonio",
+            "contracting": [{"nif": "506833224", "description": "Município de Vila Real de Santo António"}],
+            "contracted": [{"nif": "508426936", "description": "Fictícia, Lda."}], "cpvs": "79211000-6", "cpvsDesignation": "Serviços de contabilidade",
+            "cpvsType": "Principal", "initialContractualPrice": "36.000,50 €", "contractingProcedureType": "Ajuste Direto Regime Geral",
+            "objectBriefDescription": "Certificação de contas", **k}
+
+
+class Relogio:
+    def __init__(self, t):
+        self.t = t
+
+    def __call__(self):
+        return self.t
+
+
+class Falso:
+    """Um portal de brincar: {dia: [ids]}. `recusar`: os números dos pedidos a que a firewall responde com uma página."""
+
+    def __init__(self, dias, relogio, recusar=()):
+        self.dias, self.relogio, self.recusar, self.n = dias, relogio, set(recusar), 0
+
+    def obter(self, url, formulario=None, **_):
+        self.n += 1
+        self.relogio.t += timedelta(seconds=0.5)
+        if self.n in self.recusar:
+            return type("R", (), {"texto": "<HTML><TITLE>Firewall Alert</TITLE></HTML>"})
+        if formulario["type"] == "detail_contratos":
+            i = int(formulario["id"])
+            dia = next(d for d, l in self.dias.items() if i in l)
+            r = ficha(i, "-".join(reversed(dia.split("-"))))
+        else:
+            dia = formulario["query"][-10:]
+            l, p = self.dias.get(dia, []), int(formulario["page"])
+            r = {"total": len(l), "items": [{"id": i} for i in l[p * b.POR_PAGINA:(p + 1) * b.POR_PAGINA]]}
+        return type("R", (), {"texto": json.dumps(r)})
+
+
+def preparar(tmp_path, dias, quando="2026-12-30T20:00:00+00:00", recusar=(), minutos=55):
+    r = Recentes()
+    r.juntar_registo(registo(b.como_no_ficheiro(ficha(1, "28-12-2026"))))
+    s = tmp_path / "recentes.json"
+    if not s.exists():
+        s.write_text(json.dumps({"fonte": "x", "url": "y", "atualizado": "2026-12-29T00:00:00Z", **r.resumo()}), encoding="utf-8")
+    relogio, pausas = Relogio(datetime.fromisoformat(quando)), []
+
+    def dormir(x):
+        pausas.append(x)
+        relogio.t += timedelta(seconds=x)
+
+    f = Falso(dias, relogio, recusar)
+    return s, b.Portal(f, relogio, dormir, minutos), f, pausas
+
+
+def test_so_fora_do_horario_das_pessoas():
+    for hora, sim in ((8, True), (9, False), (13, False), (17, False), (18, True), (23, True), (0, True)):
+        assert b.permitido(datetime(2026, 12, 30, hora, 0, tzinfo=timezone.utc)) is sim
+    assert not b.permitido(datetime(2026, 12, 30, 8, 56, tzinfo=timezone.utc))
+    # No verão, Lisboa está uma hora à frente do UTC
+    assert not b.permitido(datetime(2026, 7, 1, 8, 0, tzinfo=timezone.utc)) and b.permitido(datetime(2026, 7, 1, 17, 0, tzinfo=timezone.utc))
+
+
+def test_de_dia_nao_faz_nenhum_pedido(tmp_path):
+    s, portal, f, _ = preparar(tmp_path, {"2026-12-30": [2, 3]}, quando="2026-12-30T11:00:00+00:00")
+    assert b.recolher(portal, s) is False and f.n == 0
+
+
+def test_conversao():
+    r = registo(b.como_no_ficheiro(ficha(7)))
+    assert r == ("2026-12-30", "7", "2026-12-18", ("506833224", "Município de Vila Real de Santo António"), ("508426936", "Fictícia, Lda."),
+                 36000, "a", "Certificação de contas", ["Faro|Vila Real Sto Antonio"], "79")
+    pessoa = registo(b.como_no_ficheiro(ficha(8, contracted=[{"nif": "-", "description": "Maria Fictícia"}], objectBriefDescription="Avença com Maria Fictícia")))
+    assert pessoa[4] == -1 and pessoa[7] == "Serviços de contabilidade" and "Maria" not in str(pessoa)
+    assert registo(b.como_no_ficheiro(ficha(9, contracted=[{"nif": "IE1234567X", "description": "John Fictional"}])))[4] == -3
+    dois = registo(b.como_no_ficheiro(ficha(10, executionPlace="Portugal, Lisboa, Loures<BR/>Portugal, Santarém, Tomar<BR/>Portugal", cpvs="72267000-4 | 45000000-7",
+                                            cpvsDesignation="Reparação | Construção", cpvsType="Suplementar | Principal")))
+    assert dois[8] == ["Lisboa|Loures", "Santarém|Tomar"] and dois[9] == "45"
+
+
+def test_le_os_dias_que_faltam_e_so_o_que_e_novo(tmp_path):
+    dias = {"2026-12-30": list(range(200, 320)), "2026-12-29": [100, 101]}
+    s, portal, f, pausas = preparar(tmp_path, dias)
+    assert b.recolher(portal, s) is True
+    d = json.loads(s.read_text(encoding="utf-8"))
+    assert d["ate"] == "2026-12-30" and d["ficheiro_ate"] == "2026-12-28" and d["faltam"] == {}
+    assert {x[0]: x[1] for x in d["dias"]} == {"2026-12-28": 1, "2026-12-29": 2, "2026-12-30": 120}
+    assert min(pausas) >= 0 and f.n == 3 + 1 + 122  # três páginas do dia 30, uma do dia 29 e as 122 fichas
+    # À segunda vez, só pergunta quantos há em cada dia
+    dias["2026-12-30"].insert(0, 999)
+    s, portal, f, _ = preparar(tmp_path, dias, quando="2026-12-30T22:00:00+00:00")
+    assert b.recolher(portal, s) is True and f.n == 3
+    assert json.loads(s.read_text(encoding="utf-8"))["contratos"][0][0] == "999"
+
+
+def test_o_limite_por_sessao_e_o_que_fica_por_ler(tmp_path):
+    s, portal, f, _ = preparar(tmp_path, {"2026-12-30": list(range(200, 230)), "2026-12-29": [100, 101]})
+    b.recolher(portal, s, maximo=20)
+    d = json.loads(s.read_text(encoding="utf-8"))
+    assert d["faltam"] == {"2026-12-29": 2, "2026-12-30": 10}
+    s, portal, f, _ = preparar(tmp_path, {"2026-12-30": list(range(200, 230)), "2026-12-29": [100, 101]})
+    b.recolher(portal, s, maximo=20)
+    assert json.loads(s.read_text(encoding="utf-8"))["faltam"] == {}
+
+
+def test_recusas(tmp_path):
+    dias = {"2026-12-30": [200, 201, 202]}
+    s, portal, f, pausas = preparar(tmp_path, dias, recusar=(3,))
+    assert b.recolher(portal, s) and b.ESPERA in pausas and json.loads(s.read_text(encoding="utf-8"))["faltam"] == {}
+    outro = tmp_path / "b"
+    outro.mkdir()
+    s, portal, f, _ = preparar(outro, dias, recusar=(3, 4))
+    assert b.recolher(portal, s) and f.n == 4  # à segunda recusa seguida, para
+    assert json.loads(s.read_text(encoding="utf-8"))["faltam"] == {"2026-12-29": -1, "2026-12-30": 2}
+    mais = tmp_path / "c"
+    mais.mkdir()
+    s, portal, f, _ = preparar(mais, dias, recusar=(1, 2))
+    with pytest.raises(RuntimeError):
+        b.recolher(portal, s)
+
+
+def test_os_contratos_do_portal_sobrevivem_a_um_ficheiro_novo():
+    guardado = Recentes()
+    for i, dia in ((1, "28-12-2026"), (2, "29-12-2026"), (3, "30-12-2026")):
+        guardado.juntar_registo(registo(b.como_no_ficheiro(ficha(i, dia))))
+    novo = Recentes()
+    novo.juntar_registo(registo(b.como_no_ficheiro(ficha(2, "29-12-2026"))))
+    novo.juntar_guardados(guardado.resumo(), depois_de=novo.ultimo)
+    assert [c[0] for c in novo.resumo()["contratos"]] == ["3", "2"]
+
+
+def test_camara_sem_concelho_no_local_e_nomes_cortados():
+    r = Recentes()
+    for i in range(40):
+        r.juntar_registo(registo(b.como_no_ficheiro(ficha(i + 1, "01-02-2026", executionPlace="Portugal"))))
+    r.juntar_registo(registo(b.como_no_ficheiro(ficha(99, contracted=[{"nif": "508426936", "description": "ictícia, Lda."}]))))
+    d = r.resumo()
+    assert len(d["contratos"]) == 25  # os últimos da câmara, mesmo sem concelho no local de execução
+    assert d["nomes"][1] == ["508426936", "Fictícia, Lda."]
+
+
+def test_descansa_antes_do_limite_da_firewall(tmp_path):
+    s, portal, f, pausas = preparar(tmp_path, {"2026-12-30": list(range(1000, 1000 + 2 * b.LOTE))})
+    b.recolher(portal, s)
+    assert pausas.count(b.DESCANSO) == 2 and json.loads(s.read_text(encoding="utf-8"))["faltam"] == {}
+
+
+def test_anuncios_de_concursos(tmp_path):
+    velho = {"n": "10/2026", "p": "2026-12-20", "l": "2027-01-10", "e": ["506833224", "Município de Vila Real de Santo António"], "o": "Obra na escola", "t": "o", "v": 100.0,
+             "c": [], "m": "Concurso público", "k": [["Preço", 100.0]], "nl": 0, "d": None, "s": "https://exemplo.pt/pecas/1"}
+    s = tmp_path / "concursos.json"
+    s.write_text(json.dumps({"ate": "2026-12-28", "abertos": [velho], "regioes": {"506833224": "Algarve"}}), encoding="utf-8")
+    comum = {"drPublicationDate": "29-12-2026", "modelType": "Concurso público", "contractType": "Empreitadas de obras públicas", "cpvs": "45000000-7, Construção<BR/>71000000-8, Arquitetura",
+             "contractingEntities": [{"nif": "506833224", "description": "Município de Vila Real de Santo António"}], "reference": "https://files.diariodarepublica.pt/x.pdf"}
+    fichas = {
+        1: {**comum, "announcementNumber": "11/2026", "contractDesignation": "OBRA NA ESCOLA", "basePrice": "1.200,50 €", "contractingProcedureUrl": "https://exemplo.pt/pecas/1", "type": "Anúncio de Alteração"},
+        2: {**comum, "announcementNumber": "12/2026", "contractDesignation": "Outra obra", "basePrice": "0,00 €", "type": "Anúncio de concurso urgente"},
+    }
+    linhas = [{"id": 1, "type": "Anúncio de Alteração", "proposalDeadline": "20-01-2027"}, {"id": 2, "type": "Anúncio de concurso urgente", "proposalDeadline": "31-12-2026"},
+              {"id": 3, "type": "Anúncio de procedimento", "proposalDeadline": "29-12-2026"}]
+    relogio, pedidas = Relogio(datetime(2026, 12, 30, 20, 0, tzinfo=timezone.utc)), []
+
+    class Anuncios:
+        def obter(self, url, formulario=None, **_):
+            if formulario["type"] == "detail_anuncios":
+                pedidas.append(int(formulario["id"]))
+                return type("R", (), {"texto": json.dumps(fichas[int(formulario["id"])])})
+            do_dia = linhas if formulario["query"].endswith("2026-12-29") else []
+            return type("R", (), {"texto": json.dumps({"total": len(do_dia), "items": do_dia})})
+
+    portal = b.Portal(Anuncios(), relogio, lambda x: None)
+    assert b.recolher_anuncios(portal, s) == 2 and pedidas == [1, 2]  # o que já acabou não se abre
+    d = json.loads(s.read_text(encoding="utf-8"))
+    assert [x["n"] for x in d["abertos"]] == ["12/2026", "11/2026"] and d["ate"] == "2026-12-29" and d["ficheiro_ate"] == "2026-12-28"
+    novo = d["abertos"][1]
+    assert novo["a"] == ["10/2026", "2026-12-20"] and novo["v"] == 1200.5 and novo["r"] == "Algarve" and novo["t"] == "o" and novo["b"] == 1
+    assert novo["c"] == [["45000000-7", "Construção"], ["71000000-8", "Arquitetura"]] and d["abertos"][0]["v"] is None and d["abertos"][0]["u"] == 1
+    assert b.recolher_anuncios(b.Portal(Anuncios(), relogio, lambda x: None), s) == 0 and pedidas == [1, 2]

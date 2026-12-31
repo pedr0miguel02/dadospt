@@ -16,7 +16,7 @@ import { centro } from "@/lib/desenho";
 import { euros } from "@/lib/euros";
 import { DIVISOES, GRUPOS } from "@/lib/lupaTipos";
 import { geometria as carregar, type Geometria } from "@/lib/mapaTerritorio";
-import type { ContratoRecente, NomeRecente } from "@/lib/recentesTipos";
+import { concelhosDe, ehDoConcelho, type ContratoRecente, type NomeRecente } from "@/lib/recentesTipos";
 
 import "@/components/graficos/graficos.css";
 import { Linhas } from "./Linhas";
@@ -32,7 +32,7 @@ const limpar = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerC
 const PASSO = 20;
 const MINIMOS: [string, string][] = [["20", "20 mil € ou mais"], ["75", "75 mil € ou mais"], ["250", "250 mil € ou mais"], ["1000", "1 M€ ou mais"], ["5000", "5 M€ ou mais"]];
 
-export function Recentes({ inicial, dias, concelhos }: { inicial: Pacote; dias: [string, number, number][]; concelhos: ConcelhoRecente[] }) {
+export function Recentes({ inicial, dias, faltam, concelhos }: { inicial: Pacote; dias: [string, number, number][]; faltam: Record<string, number>; concelhos: ConcelhoRecente[] }) {
   const [tudo, setTudo] = useState<Pacote | null>(null);
   const [doLocal, setDoLocal] = useState<{ codigo: string; p: Pacote } | null>(null);
   const [erro, setErro] = useState(false);
@@ -68,7 +68,7 @@ export function Recentes({ inicial, dias, concelhos }: { inicial: Pacote; dias: 
     guardarEndereco(u);
   }, [concelhos]);
 
-  const base: Pacote = codigo && doLocal?.codigo === codigo ? doLocal.p : codigo && tudo ? { nomes: tudo.nomes, contratos: tudo.contratos.filter((c) => c[8].includes(codigo)) } : tudo ?? inicial;
+  const base: Pacote = codigo && doLocal?.codigo === codigo ? doLocal.p : codigo && tudo ? { nomes: tudo.nomes, contratos: tudo.contratos.filter((c) => ehDoConcelho(c, tudo.nomes, codigo)) } : tudo ?? inicial;
   const pesquisa = useMemo(() => base.nomes.map((x) => limpar(x[1])), [base]);
   const { lista, contas, areas } = useMemo(() => {
     const partes = limpar(texto.trim()).split(/\s+/).filter(Boolean);
@@ -85,7 +85,7 @@ export function Recentes({ inicial, dias, concelhos }: { inicial: Pacote; dias: 
   // Quantos contratos há em cada concelho, com os mesmos filtros (menos o do concelho)
   const porConcelho = useMemo(() => {
     const m = new Map<string, number>();
-    for (const c of tudo?.contratos ?? []) if ((!dia || c[1] === dia) && (!tipo || c[6] === tipo) && (!area || c[9] === area) && (!minimo || c[5] >= Number(minimo) * 1000)) for (const l of c[8]) m.set(l, (m.get(l) ?? 0) + 1);
+    for (const c of tudo?.contratos ?? []) if ((!dia || c[1] === dia) && (!tipo || c[6] === tipo) && (!area || c[9] === area) && (!minimo || c[5] >= Number(minimo) * 1000)) for (const l of concelhosDe(c, tudo!.nomes)) m.set(l, (m.get(l) ?? 0) + 1);
     return m;
   }, [tudo, dia, tipo, area, minimo]);
   const recomecar = () => setQuantos(12);
@@ -103,6 +103,9 @@ export function Recentes({ inicial, dias, concelhos }: { inicial: Pacote; dias: 
   const soma = lista.reduce((t, c) => t + c[5], 0);
   const maxDia = Math.max(...dias.map((d) => d[2]), 1);
   const a = passa ?? codigo;
+  // Um dia que ainda não se acabou de ler no portal não pode parecer completo
+  const incompletos = Object.entries(faltam).map(([d, q]) => `${LONGO.format(data(d)).replace(/^[^,]+, /, "")}${q > 0 ? ` (faltam ${n(q)})` : ""}`);
+  const porLer = incompletos.length ? `Por acabar de ler: ${incompletos.join(", ").replace(/, ([^,]*)$/, " e $1")}.` : "";
   const escolhido = codigo ? mapaDe[codigo] : null;
   return (
     <div className="rct">
@@ -117,7 +120,7 @@ export function Recentes({ inicial, dias, concelhos }: { inicial: Pacote; dias: 
           </li>
         ))}
       </ol>
-      <p className="crc-legenda-dias">O número é o de contratos publicados nesse dia; o tamanho do círculo é o valor. Escolha um dia para ver apenas esses contratos.</p>
+      <p className="crc-legenda-dias">O número é o de contratos publicados nesse dia; o tamanho do círculo é o valor. Escolha um dia para ver apenas esses contratos.{porLer && <> {porLer}</>}</p>
 
       <div className="crc-corpo">
         <div className="crc-mapa">
@@ -129,7 +132,7 @@ export function Recentes({ inicial, dias, concelhos }: { inicial: Pacote; dias: 
               <g className="crc-pontos">{centros.filter((f) => porConcelho.get(f.codigo)).sort((x, y) => porConcelho.get(y.codigo)! - porConcelho.get(x.codigo)!).map((f) => <circle key={f.codigo} cx={f.c[0]} cy={f.c[1]} r={Math.max(Math.sqrt(porConcelho.get(f.codigo)! / maxC) * 26, 1.1)} className={f.codigo === a ? "ativo" : undefined} />)}</g>
             </MapaZoom>
           ) : <div className="crc-mapa-espera" />}
-          <p className="crc-mapa-nota" aria-live="polite">{a ? <><b>{mapaDe[a]?.nome}</b>: {n(porConcelho.get(a) ?? 0)} {porConcelho.get(a) === 1 ? "contrato" : "contratos"} {dia ? "nesse dia" : `em ${dias.length} dias`}</> : "Toque num concelho para ver os contratos aí executados."}</p>
+          <p className="crc-mapa-nota" aria-live="polite">{a ? <><b>{mapaDe[a]?.nome}</b>: {n(porConcelho.get(a) ?? 0)} {porConcelho.get(a) === 1 ? "contrato" : "contratos"} {dia ? "nesse dia" : `em ${dias.length} dias`}</> : "Toque num concelho para ver os contratos aí executados e os da câmara municipal."}</p>
         </div>
 
         <div className="crc-lado">

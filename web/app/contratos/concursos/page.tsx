@@ -50,7 +50,7 @@ export default function PaginaConcursos() {
           <IconeTema tema="concursos" tamanho={72} classe="tema-icone" />
           <h1>Concursos públicos abertos</h1>
           <p className="tema-resumo">Concursos do Estado, das câmaras, dos hospitais e das empresas públicas que ainda aceitam propostas, com o objeto, o preço base, o prazo, os critérios de escolha e os lotes.</p>
-          <p className="parlamento-nota">Anúncios do Diário da República até {dataLonga(d.ate)}. O IMPIC atualiza o ficheiro cerca de duas vezes por semana. Valores sem IVA, lidos a {dataHora(d.atualizado)}.</p>
+          <p className="parlamento-nota">Anúncios do Diário da República até {dataLonga(d.ate)}, lidos a {dataHora(d.atualizado)}. Valores sem IVA.</p>
         </header>
 
         <section className="parlamento-seccao" aria-labelledby="co-abertos">

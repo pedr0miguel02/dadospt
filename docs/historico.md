@@ -18,6 +18,20 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 31 de dezembro de 2026: contratos públicos em dia e concelhos que faltavam no mapa
+
+- **O que falhou.** «Contratos recentes» só lia o ficheiro que o IMPIC publica em dados.gov.pt. O último ia até 26 de dezembro, e desde as 11h35 de dia 30 o dados.gov.pt não respondia. Faltavam mais de cinco mil contratos, de 27 a 31 de dezembro. O «Resumo das falhas»
+  não avisou porque comparava a hora da leitura, com 21 dias de folga, e não o último dia com contratos. Passa a comparar esse dia (`ate`): dois dias nos contratos, cinco nos concursos.
+- **Leitura no Portal BASE** (`pipeline/pipeline/contratos_base.py`, comando `contratos-base`). Lê no próprio portal os contratos publicados depois do último dia do ficheiro e os anúncios de concursos que ainda aceitam propostas. Cumpre as regras de uso do
+  IMPIC: nenhum pedido entre as 9h e as 18h, no máximo 1900 registos por sessão (o limite é 2000), um pedido de cada vez. A firewall do portal recusa a partir de 230 pedidos seguidos (estado 999): há uma pausa de dois minutos a cada 200. À segunda recusa
+  seguida, para. Corre nas recolhas das 19h17 e das 6h17, ao lado dos outros passos. Em «faltam» fica o que não coube, e a página diz que dias estão por acabar de ler. Quando chega um ficheiro novo, ficam só os dias que ele não tem.
+- **Primeira leitura** (31 de dezembro, das 5h50 às 8h55, em quatro sessões): 4305 contratos e 221 concursos abertos. Ficaram 917 contratos de dias 27 e 28 para a recolha das 19h17.
+- **Conferência.** 70 contratos lidos no portal e no ficheiro: data, valor, procedimento, objeto e local iguais em todos. O número de contratos por dia no portal e no ficheiro também é o mesmo (de 17 a 26 de dezembro, diferenças de três ou menos).
+- **Mapa.** O portal abrevia o nome de alguns concelhos («Vila Real Sto Antonio», «Fig. Castelo Rodrigo») e cinco ficavam sem contratos no mapa, nas páginas dos concelhos, nas alterações e no Natal: Vila Real de Santo António, Santa Marta de Penaguião,
+  Freixo de Espada à Cinta, Figueira de Castelo Rodrigo e Calheta de São Jorge. A comparação está em `web/lib/locaisBase.ts` e `testes/contratos-recentes.test.mjs` falha se algum local de algum ficheiro ficar sem concelho.
+- **Contratos das câmaras.** Muitas câmaras indicam só «Portugal» como local. Ao escolher um concelho, aparecem também os contratos da câmara municipal (pelo nome e pelo NIF).
+- **Nomes.** Cada entidade fica com o nome mais usado nos contratos: havia nomes cortados na fonte («ortugal, Lda.»).
+
 ## 31 de dezembro de 2026: revisão das páginas novas
 
 - **Lugar de Portugal na comparação europeia**: a eletricidade dizia «17.º valor mais alto entre 27 países» e é o 18.º. O preço da Dinamarca é 0,2375 €, que a página escreve 0,238, mas a conta do lugar arredondava-o para 0,237, igual ao de
@@ -1131,7 +1145,7 @@ A primeira recolha automática depois da ampliação mostrou três avisos, e uma
 
 - `pipeline/contratos_recentes.py` escreve `data/contratos/recentes.json` na mesma passagem pelos ZIP que faz «Contratos à lupa»:
   todos os contratos publicados nos últimos dez dias do ficheiro e os últimos 25 com local de execução em cada concelho. O
-  ficheiro do IMPIC muda cerca de duas vezes por semana. Quando o contrato é com uma pessoa singular, sai a descrição do CPV em vez
+  ficheiro do IMPIC muda cerca de duas vezes por semana; os dias que lhe faltam vêm do portal (31 de dezembro). Quando o contrato é com uma pessoa singular, sai a descrição do CPV em vez
   do objeto, porque há entidades que lá escrevem o nome da pessoa.
 - `/contratos/recentes`: a fita dos dias, o mapa dos concelhos, a procura e os filtros. Os dados vêm de
   `/dados/contratos/recentes.json` e de `/dados/contratos/concelho-CCCC.json`. O endereço guarda o concelho (`?concelho=braga`).

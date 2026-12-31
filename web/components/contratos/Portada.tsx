@@ -10,7 +10,7 @@ import { hojeLisboa } from "@/lib/concursosTipos";
 import type { AnoContratos, DadosContratos } from "@/lib/contratos";
 import { dadosLupa } from "@/lib/lupa";
 import { dadosNatal, somaEpoca } from "@/lib/natal";
-import { dadosRecentes } from "@/lib/recentes";
+import { dadosRecentes, quantosPorLer } from "@/lib/recentes";
 
 import "./portada.css";
 import { porExtenso } from "@/lib/euros";
@@ -96,7 +96,7 @@ export async function PortasContratos() {
       {r && (
         <Link href="/contratos/recentes" className="ctq-largo">
           <header><IconeTema tema="recentes" tamanho={54} /><h2>Contratos recentes</h2></header>
-          <p><b>{n(nDias)}</b> contratos publicados {periodo}, no valor de {curto(vDias)}.</p>
+          <p><b>{n(nDias)}</b> contratos publicados {periodo}, no valor de {curto(vDias)}{quantosPorLer(r) ? ", com alguns dias por acabar de ler" : ""}.</p>
           <div className="ctq-dias" aria-hidden="true">{r.dias.map((x, k) => <span key={x[0]} style={css({ "--h": x[1] / maxDia, "--i": k })}><i /><small>{DIA[new Date(`${x[0]}T12:00:00Z`).getUTCDay()]}</small></span>)}</div>
         </Link>
       )}

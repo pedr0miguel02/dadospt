@@ -46,15 +46,15 @@ export default async function ContratosRecentes() {
           <IconeTema tema="recentes" tamanho={72} classe="tema-icone" />
           <h1>Contratos públicos recentes</h1>
           <p className="tema-resumo">Contratos publicados nos últimos dias por serviços do Estado, câmaras, hospitais e escolas, com o objeto, a empresa, o valor e o concelho de execução.</p>
-          <p className="parlamento-nota">Contratos publicados no Portal BASE até {dataLonga(d.ate)}. O IMPIC atualiza o ficheiro cerca de duas vezes por semana. Valores sem IVA, lidos a {dataHora(d.atualizado)}.</p>
+          <p className="parlamento-nota">Contratos publicados no Portal BASE até {dataLonga(d.ate)}, lidos a {dataHora(d.atualizado)}. O site lê o portal ao fim da tarde e de manhã cedo, porque o IMPIC reserva o horário das 9h às 18h para as pesquisas das pessoas. Os contratos publicados entretanto estão no <a href="https://www.base.gov.pt/Base4/pt/pesquisa/?type=contratos" rel="noopener">Portal BASE</a>. Valores sem IVA.</p>
         </header>
 
         <section className="parlamento-seccao" aria-labelledby="crc-lista">
           <TituloSeccao id="crc-lista">
             Contratos por dia e por concelho
-            <Info sobre="a lista"><Ler>Na linha de dias, cada círculo é um dia e o tamanho é o valor dos contratos publicados. No mapa, cada círculo é um concelho. Escolha um dia ou um concelho para ver os contratos na lista.</Ler>Todos os contratos publicados nos últimos {d.dias.length} dias do ficheiro do IMPIC. Ao escolher um concelho, são apresentados também os anteriores, até aos últimos 25 publicados. O concelho é o do local de execução que a entidade registou, e não o da sede da entidade contratante; os contratos registados só com «Portugal» não têm concelho. A data é a de publicação no BASE. Quando o contrato é com uma pessoa singular, o nome não aparece e, em vez do texto do contrato, está a descrição do tipo de compra.</Info>
+            <Info sobre="a lista"><Ler>Na linha de dias, cada círculo é um dia e o tamanho é o valor dos contratos publicados. No mapa, cada círculo é um concelho. Escolha um dia ou um concelho para ver os contratos na lista.</Ler>Todos os contratos publicados nos últimos {d.dias.length} dias. Ao escolher um concelho, são apresentados os contratos com esse local de execução e os da câmara municipal, incluindo os anteriores, até aos últimos 25 de cada. O local é o que a entidade registou; muitos contratos têm apenas «Portugal» e, se não forem de uma câmara, não aparecem em nenhum concelho. A data é a de publicação no BASE. Quando o contrato é com uma pessoa singular, o nome não aparece e, em vez do texto do contrato, está a descrição do tipo de compra.</Info>
           </TituloSeccao>
-          <Recentes inicial={recorte(d, dosUltimosDias(d).slice(0, 12))} dias={d.dias} concelhos={lista.map((c) => ({ codigo: c.codigo, nome: c.nome, slug: c.slug, grupo: nomeGrupo(c) }))} />
+          <Recentes inicial={recorte(d, dosUltimosDias(d).slice(0, 12))} dias={d.dias} faltam={d.faltam} concelhos={lista.map((c) => ({ codigo: c.codigo, nome: c.nome, slug: c.slug, grupo: nomeGrupo(c) }))} />
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="crc-analise">
@@ -65,7 +65,7 @@ export default async function ContratosRecentes() {
 
         <p className="parlamento-fonte">
           <span>
-            Fonte: <a href={d.url} rel="noopener">IMPIC, contratos públicos do Portal BASE, em dados.gov.pt</a>. Cada linha abre o contrato no BASE; o
+            Fonte: <a href="https://www.base.gov.pt" rel="noopener">IMPIC, Portal BASE</a>: o <a href={d.url} rel="noopener">ficheiro publicado em dados.gov.pt</a> e, para os dias que ainda não tem, o próprio portal. Cada linha abre o contrato no BASE; o
             nome de uma entidade ou de uma empresa abre a sua ficha em <Link href="/contratos/lupa">Análise de contratos</Link>. Os totais de cada
             ano estão em <Link href="/contratos">Contratos públicos</Link>.
           </span>

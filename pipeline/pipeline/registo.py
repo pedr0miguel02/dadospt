@@ -13,6 +13,8 @@ Saída: data/recolhas.json: {recolha: {"descricao", "sucesso", "falha_desde"?, "
 from __future__ import annotations
 
 import json
+import tempfile
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -25,6 +27,7 @@ PASSOS = {
     "parlamento-europeu": "Parlamento Europeu (eurodeputados e votações)",
     "organizacoes": "NATO e ONU",
     "contratos": "Contratos públicos (Portal BASE)",
+    "contratos-base": "Contratos dos últimos dias (Portal BASE)",
     "fundos": "Fundos europeus: PRR e Portugal 2030 (dados.gov.pt)",
     "meteorologia": "Meteorologia (IPMA)",
     "financas-locais": "Finanças das câmaras (DGAL)",
@@ -38,6 +41,24 @@ PASSOS = {
 
 def regista(nome: str, descricao: str, erro: str | None = None, ficheiro: Path | None = None, agora: datetime | None = None) -> None:
     ficheiro = ficheiro or FICHEIRO
+    with _um_de_cada_vez(ficheiro):
+        _regista(nome, descricao, erro, ficheiro, agora)
+
+
+@contextmanager
+def _um_de_cada_vez(ficheiro: Path):
+    """Há passos da recolha que correm ao mesmo tempo (contratos-base): sem isto, um apagava o registo do outro."""
+    try:
+        import fcntl
+    except ImportError:  # no Windows não há; aí os passos correm um de cada vez
+        yield
+        return
+    with open(Path(tempfile.gettempdir()) / f"{ficheiro.name}.tranca", "w") as t:
+        fcntl.flock(t, fcntl.LOCK_EX)
+        yield
+
+
+def _regista(nome: str, descricao: str, erro: str | None, ficheiro: Path, agora: datetime | None) -> None:
     hora = (agora or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%MZ")
     try:
         tudo = json.loads(ficheiro.read_text(encoding="utf-8"))

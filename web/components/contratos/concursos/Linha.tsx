@@ -65,6 +65,7 @@ export function Linha({ c, hoje, esconder }: { c: Concurso; hoje: string; escond
               {ls && ls.length > 8 && !todos && <button type="button" className="co-mais-lotes" onClick={() => setTodos(true)}>Ver os {ls.length.toLocaleString("pt-PT", { useGrouping: "always" })} lotes</button>}
             </div>
           )}
+          {c.b && <p className="co-aviso">Anúncio lido no Portal BASE, que não indica os critérios de escolha nem os lotes. Estão no anúncio do Diário da República.</p>}
           <p className="co-ligacoes">
             {c.d && <a href={c.d} rel="noopener">Anúncio no Diário da República</a>}
             {c.s && <a href={c.s} rel="noopener nofollow">Peças do procedimento</a>}

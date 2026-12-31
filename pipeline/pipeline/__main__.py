@@ -12,6 +12,7 @@
     python -m pipeline parlamento [--forcar]    # composição do Parlamento e votações (dados abertos da AR)
     python -m pipeline parlamento-europeu [--forcar]  # eurodeputados portugueses e votações nominais (dados abertos do PE)
     python -m pipeline contratos [--forcar]     # contratos públicos do Portal BASE (dados.gov.pt), em totais por ano
+    python -m pipeline contratos-base           # contratos publicados depois do último ficheiro, lidos no Portal BASE
     python -m pipeline fundos [--forcar]        # fundos europeus: PRR e Portugal 2030 (dados.gov.pt), em totais
     python -m pipeline meteorologia             # IPMA: avisos, risco de incêndio, precipitação por concelho; Lua (USNO)
     python -m pipeline financas-locais [--forcar]  # DGAL: dívida, prazo de pagamentos, contas, trabalhadores e FFD
@@ -105,6 +106,7 @@ def main(argv: list[str] | None = None) -> int:
     og.add_argument("--forcar", action="store_true", help="verifica já, mesmo que a última verificação seja recente")
     ct = sub.add_parser("contratos", help="contratos públicos do Portal BASE (dados.gov.pt), em totais por ano")
     ct.add_argument("--forcar", action="store_true", help="lê de novo todos os anos, mesmo os que não mudaram")
+    sub.add_parser("contratos-base", help="contratos publicados depois do último ficheiro do IMPIC, lidos no Portal BASE (só entre as 18h e as 9h)")
     fu = sub.add_parser("fundos", help="fundos europeus: PRR e Portugal 2030 (dados.gov.pt), em totais")
     fu.add_argument("--forcar", action="store_true", help="lê de novo os ficheiros, mesmo que não tenham mudado")
     sub.add_parser("meteorologia", help="IPMA: avisos, risco de incêndio, precipitação por concelho; Lua (USNO)")
@@ -174,6 +176,11 @@ def main(argv: list[str] | None = None) -> int:
         recolher_contratos(forcar=args.forcar)
         from .contratos_lupa import recolher as recolher_lupa
         recolher_lupa(forcar=args.forcar)
+        return 0
+
+    if args.comando == "contratos-base":
+        from .contratos_base import sessao as sessao_do_portal
+        sessao_do_portal()
         return 0
 
     if args.comando == "fundos":
