@@ -9,7 +9,7 @@ import { ficheiroBandeira, larguraBandeira } from "@/lib/bandeiras";
 import Link from "@/components/Ligacao";
 import { useEffect, useState } from "react";
 
-import { valorComUnidade } from "@/lib/formato";
+import { arredondar, valorComUnidade } from "@/lib/formato";
 import { desenharRanking } from "@/lib/imagemRanking";
 import { periodoLongo } from "@/lib/periodos";
 import { minuscula, semJuntor } from "@/lib/texto";
@@ -71,7 +71,7 @@ export function RankingEuropa({ indicadores }: { indicadores: Indicador[] }) {
   const ordem = [...ind.paises].sort((a, b) => b.valor - a.valor);
   const porCodigo = new Map(ind.paises.map((p) => [p.codigo, p]));
   const paisesSemMedias = ordem.filter((p) => !/^(EU|EA)/.test(p.codigo));
-  const arred = (v: number) => Number(v.toFixed(ind.casas));
+  const arred = (v: number) => arredondar(v, ind.casas);
   const vPT = arred(porCodigo.get("PT")?.valor ?? 0);
   const lugarSemMedias = 1 + paisesSemMedias.filter((p) => arred(p.valor) > vPT).length;
   const empatados = paisesSemMedias.filter((p) => p.codigo !== "PT" && arred(p.valor) === vPT).map((p) => p.nome);

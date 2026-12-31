@@ -111,3 +111,29 @@ def test_os_concelhos_guardados_batem_certo_com_as_regioes():
         v, total = [x[i][0] for x in c["concelhos"].values()], next(x["total"] for x in d["anos"] if x["ano"] == a)
         # O que falta para o total são os números confidenciais, todos pequenos
         assert v.count(s.TAPADO) <= total - sum(x for x in v if x > 0) <= 2 * v.count(s.TAPADO)
+
+
+_TEXTO = """Comparando estes dados com a população residente em Portugal continental1 verifica-se que a proporção de pessoas em situação de sem-abrigo por
+1 000 residentes é de 1,41‰. O Alentejo, o Algarve e a AML são as regiões que registaram as proporções mais elevadas, com, respetivamente,
+
+1 INE, Estimativas anuais da população residente, Data de divulgação: 18-jun-2025.
+4,45‰, 2,55‰ e 1,57‰. Inversamente, as regiões Norte e Centro são as que registam as proporções mais baixas, respetivamente, 0,79‰ e 1,01‰ pessoas em
+situação de sem-abrigo por 1 000 residentes. Importa realçar que, em 2024, 1 345 pessoas - das quais 332 pessoas do sexo feminino - deixaram a situação
+de sem-abrigo e obtiveram uma habitação permanente, com especial enfoque para o Norte."""
+
+
+def test_le_no_texto_as_pessoas_por_mil_residentes_e_as_que_passaram_a_ter_casa():
+    quadro = [[2915, 0, 0], [2365, 0, 0], [4704, 0, 0], [3234, 0, 0], [1258, 0, 0], [14476, 0, 0]]
+    assert s.ler_por_mil(_TEXTO, quadro) == {"continente": 1.41, "norte": 0.79, "centro": 1.01, "aml": 1.57, "alentejo": 4.45, "algarve": 2.55}
+    assert s.ler_saidas(_TEXTO, 2024) == 1345 and s.ler_saidas(_TEXTO, 2025) is None
+    # Com duas regiões trocadas, a população não bate certo e não se aceita
+    assert s.ler_por_mil(_TEXTO.replace("O Alentejo, o Algarve", "O Algarve, o Alentejo"), quadro) is None
+
+
+def test_por_mil_e_saidas_guardados():
+    d = json.loads(s.SAIDA.read_text(encoding="utf-8"))["anos"]
+    assert [a["saidas"] for a in d[:7]] == [232, 350, 485, 713, 717, 987, 1345]
+    assert [a["porMil"] and a["porMil"]["continente"] for a in d[:7]] == [None, None, 0.84, 0.97, 1.08, 1.29, 1.41]
+    for a in d:
+        if a["porMil"]:
+            assert s.populacoes_certas(a["porMil"], [*(a["regioes"][r] for r in s.REGIOES), [a["total"]]]), a["ano"]

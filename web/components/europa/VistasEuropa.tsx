@@ -12,7 +12,7 @@ import { Seletor } from "@/components/Seletor";
 import { ficheiroBandeira, larguraBandeira } from "@/lib/bandeiras";
 import { enxame } from "@/lib/desenho";
 import type { HistoriaEuropeia } from "@/lib/dados";
-import { partesDoValor, valorComUnidade } from "@/lib/formato";
+import { arredondar, partesDoValor, valorComUnidade } from "@/lib/formato";
 import { EUROPA_ALTURA, EUROPA_LARGURA, PAISES_MAPA } from "@/lib/mapaEuropa";
 import { PAISES_UE, paisPorCodigo } from "@/lib/paisesUE";
 import { periodoLongo } from "@/lib/periodos";
@@ -150,7 +150,7 @@ export function VistasEuropa({ i }: { i: IndicadorVista }) {
   const ordem = useMemo(() => [...i.paises].sort((a, b) => b.valor - a.valor), [i]);
   const lugares = new Map<string, number>();
   let conta = 0;
-  for (const p of ordem) if (!media(p.codigo)) { conta++; const igual = ordem.find((q) => !media(q.codigo) && Number(q.valor.toFixed(i.casas)) === Number(p.valor.toFixed(i.casas))); lugares.set(p.codigo, igual && lugares.has(igual.codigo) ? lugares.get(igual.codigo)! : conta); }
+  for (const p of ordem) if (!media(p.codigo)) { conta++; const igual = ordem.find((q) => !media(q.codigo) && arredondar(q.valor, i.casas) === arredondar(p.valor, i.casas)); lugares.set(p.codigo, igual && lugares.has(igual.codigo) ? lugares.get(igual.codigo)! : conta); }
   return (
     <div className="ve">
       <div data-sem-imagem=""><Seletor legenda="Ver" valor={vista} opcoes={[{ valor: "regua", rotulo: "Régua" }, { valor: "mapa", rotulo: "Mapa" }, { valor: "tempo", rotulo: "Evolução" }]} onMudar={setVista} /></div>

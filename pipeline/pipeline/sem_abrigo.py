@@ -5,14 +5,15 @@ situação a 31 de dezembro. Não há API: cada ano sai um relatório em PDF, a 
 Os relatórios já publicados estão em RELATORIOS; os novos procuram-se na página inicial da ENIPSSA. De cada um lê-se o quadro por região, que só
 se aceita se as cinco regiões somarem o total e se, em cada linha, sem teto e sem casa somarem a primeira coluna, e quantos concelhos responderam.
 
-O que o relatório diz em texto corrido (respostas excluídas, concelhos que não contaram toda a gente) está em NOTAS, copiado à mão: ver
-catalogo/atualizacoes-manuais.json. Também à mão: SAIDAS, as pessoas que passaram a ter habitação permanente em cada ano (nos relatórios de 2019
-a 2021 vem só nos «Quadros», em imagem de gráfico).
+Do texto do relatório leem-se também a variação nos concelhos comparáveis, as pessoas que passaram a ter habitação permanente e as pessoas por mil
+residentes. Nos relatórios em que isso só vem em gráfico ou noutro documento (até 2021), os valores estão em SAIDAS e POR_MIL. À mão ficam as NOTAS:
+que concelhos não responderam ou não contaram toda a gente (ver catalogo/atualizacoes-manuais.json).
 Saída: data/temas/sem-abrigo.json. A série do indicador lê este ficheiro (adapters/enipssa.py).
 
 Por concelho: a ENIPSSA publica também, em Excel, os «Dados» de cada ano com os 278 concelhos (total, sem teto e sem casa). Os números mais
 pequenos vêm tapados («…», dado confidencial) e há concelhos sem valor («x»). Só se aceita o ficheiro se os concelhos com número somarem, em cada
-região, um pouco menos do que o relatório diz, na medida dos que estão tapados. Saída: data/temas/sem-abrigo-concelhos.json.
+região, um pouco menos do que o relatório diz, na medida dos que estão tapados. A ENIPSSA não costuma pôr estes ficheiros na página inicial: se não
+houver ligação, junta-se o endereço a DADOS, à mão. Saída: data/temas/sem-abrigo-concelhos.json.
 """
 
 from __future__ import annotations
@@ -53,7 +54,6 @@ DADOS: dict[int, str] = {
     2023: _DADOS + "2023+-+Dados/ecfece17-0e1d-4423-8714-9a5137b369ed",
     2024: _DADOS + "2024+-+Dados/4255db4a-3c5f-4242-a271-3b7305011753",
 }
-DOCUMENTACAO = "https://www.enipssa.pt/documentacao"
 SAIDA_CONCELHOS = SAIDA.with_name("sem-abrigo-concelhos.json")
 TAPADO, SEM_VALOR = -1, -2  # «…» (dado confidencial) e «x» (valor não disponível)
 CONCELHOS = 278
@@ -70,9 +70,13 @@ NOTAS: dict[int, dict] = {
 }
 # A variação nos concelhos com resposta nos dois anos (total, sem teto, sem casa), em percentagem. No relatório de 2019 vem sem os valores
 VARIACAO: dict[int, tuple[int, int, int]] = {2019: (21, 20, 22)}
-SAIDAS: dict[int, int] = {2018: 232, 2019: 350, 2020: 485, 2021: 713, 2022: 717, 2023: 987, 2024: 1345}
-# Pessoas em situação de sem-abrigo por mil residentes, calculadas pela ENIPSSA com a população do INE
-POR_MIL: dict[int, dict[str, float]] = {2024: {"continente": 1.41, "norte": 0.79, "centro": 1.01, "aml": 1.57, "alentejo": 4.45, "algarve": 2.55}}
+# Pessoas que passaram a ter habitação permanente: 2018 no relatório; 2019 a 2021 nos «Quadros» de cada ano
+SAIDAS: dict[int, int] = {2018: 232, 2019: 350, 2020: 485, 2021: 713}
+# Pessoas em situação de sem-abrigo por mil residentes, calculadas pela ENIPSSA com a população do INE. Em 2020 e 2021 vêm num gráfico
+POR_MIL: dict[int, dict[str, float]] = {
+    2020: {"continente": 0.84, "norte": 0.45, "centro": 0.31, "aml": 1.67, "alentejo": 0.74, "algarve": 1.39},
+    2021: {"continente": 0.97, "norte": 0.56, "centro": 0.54, "aml": 1.57, "alentejo": 1.74, "algarve": 1.45},
+}
 
 _NUMERO = re.compile(r"(?<![\d,.])\d{1,3}(?:[ .]\d{3})+(?![\d,])|(?<![\d,.])\d+(?![\d,])")
 _COM_SINAL = re.compile(r"(?:[-–−] ?)?(?<![\d,.])\d+(?![\d,])")
@@ -118,6 +122,38 @@ def ler_variacao(texto: str, total: int) -> list[int] | None:
     return None
 
 
+def ler_saidas(texto: str, ano: int) -> int | None:
+    """As pessoas que nesse ano deixaram a situação de sem-abrigo e obtiveram uma habitação permanente."""
+    m = re.search(rf"em {ano}, (\d[\d .]*?) pessoas(?: - [^-]*? -)? deixaram a situação de sem-abrigo e obtiveram uma habitação permanente", re.sub(r" -(?=\w)", "-", " ".join(texto.split())))
+    return int(re.sub(r"\D", "", m[1])) if m else None
+
+
+def ler_por_mil(texto: str, quadro: list[list[int]]) -> dict[str, float] | None:
+    """As pessoas por mil residentes no continente e em cada região, do parágrafo que compara com a população do INE.
+
+    O texto diz primeiro as três regiões com mais e depois as duas com menos, pela ordem dos valores. Só se aceita se a população que resulta de
+    cada valor for a de uma região portuguesa: assim, uma troca de regiões não passa."""
+    t = " ".join(re.sub(r"Área Metropolitana de Lisboa(?: \(AML\))?", "AML", " ".join(texto.split())).split())
+    m = re.search(r"por 1 ?000 residentes é de (\d,\d+) ?‰?\. ?(.{40,900}?) por 1 ?000 residentes", t)
+    if not m:
+        return None
+    nomes = [n.lower() for n in re.findall(r"\b(Norte|Centro|AML|Alentejo|Algarve)\b", m[2])]
+    valores = [float(v.replace(",", ".")) for v in re.findall(r"(?<!\d)\d,\d+", m[2])]
+    if sorted(nomes) != sorted(REGIOES) or len(valores) != 5:
+        return None
+    por = {"continente": float(m[1].replace(",", ".")), **dict(zip(nomes, valores, strict=True))}
+    return {k: por[k] for k in ("continente", *REGIOES)} if populacoes_certas(por, quadro) else None
+
+
+# A população de cada região em 2021 (Censos), em milhares: uma medida larga, só para conferir a que região pertence cada valor
+_POPULACAO = {"norte": 3587, "centro": 2227, "aml": 2871, "alentejo": 705, "algarve": 467, "continente": 9857}
+
+
+def populacoes_certas(por: dict[str, float], quadro: list[list[int]]) -> bool:
+    totais = dict(zip((*REGIOES, "continente"), (x[0] for x in quadro), strict=True))
+    return all(0.93 < totais[k] / v / _POPULACAO[k] < 1.12 for k, v in por.items())
+
+
 def ler_relatorio(texto: str, ano: int) -> dict:
     if not re.search(rf"31[ .]+(?:de )?dez(?:embro)?(?:[ .]+de)?[ .]*{ano}", texto, re.I):
         raise ValueError(f"sem-abrigo: o relatório não é o de {ano}")
@@ -130,7 +166,7 @@ def ler_relatorio(texto: str, ano: int) -> dict:
     return {
         "ano": ano, "total": q[5][0], "semTeto": q[5][1], "semCasa": q[5][2],
         "respostas": int(m[1]), "contadas": int(m[1]) - nota.get("excluidas", 0), "nota": nota.get("texto"),
-        "variacao": list(variacao) if variacao else None, "saidas": SAIDAS.get(ano), "porMil": POR_MIL.get(ano),
+        "variacao": list(variacao) if variacao else None, "saidas": ler_saidas(texto, ano) or SAIDAS.get(ano), "porMil": ler_por_mil(texto, q) or POR_MIL.get(ano),
         "regioes": dict(zip(REGIOES, q[:5], strict=True)),
     }
 
@@ -206,7 +242,7 @@ def ler_concelhos(conteudo: bytes, ano: int, regioes: dict[str, list[int]]) -> d
 
 
 def novos_dados(pagina: str) -> dict[int, str]:
-    """Os ficheiros «Dados» com ligação na página da documentação: ano → endereço."""
+    """Os ficheiros «Dados» com ligação na página inicial da ENIPSSA: ano → endereço."""
     achados: dict[int, str] = {}
     for destino in re.findall(r'href="([^"]+)"', pagina):
         url = re.sub(r"^(?:https?://www\.enipssa\.pt)?/", "https://www.enipssa.pt/", html.unescape(destino))
@@ -216,16 +252,16 @@ def novos_dados(pagina: str) -> dict[int, str]:
     return achados
 
 
-def recolher_concelhos(anos: list[dict], cliente: Cliente, forcar: bool = False) -> bool:
+def recolher_concelhos(anos: list[dict], cliente: Cliente, pagina: str, forcar: bool = False) -> bool:
     velho = json.loads(SAIDA_CONCELHOS.read_text(encoding="utf-8")) if SAIDA_CONCELHOS.exists() and not forcar else {"anos": [], "concelhos": {}}
     ja = {a: {c: v[i] for c, v in velho["concelhos"].items()} for i, a in enumerate(velho["anos"])}
     regioes = {a["ano"]: a["regioes"] for a in anos}
-    ligacoes = {**novos_dados(cliente.obter(DOCUMENTACAO).texto), **DADOS}
+    ligacoes = {**novos_dados(pagina), **{int(a): u for a, u in velho.get("ficheiros", {}).items()}, **DADOS}
     for ano, url in sorted(ligacoes.items()):
         if ano not in ja and ano in regioes:
             ja[ano] = ler_concelhos(cliente.obter(url).conteudo, ano, regioes[ano])
     com = sorted(ja)
-    return guardar(SAIDA_CONCELHOS, {"fonte": "ENIPSSA, Inquérito de Caracterização das Pessoas em Situação de Sem-Abrigo (Dados)", "pagina": DOCUMENTACAO, "anos": com,
+    return guardar(SAIDA_CONCELHOS, {"fonte": "ENIPSSA, Inquérito de Caracterização das Pessoas em Situação de Sem-Abrigo (Dados)", "ficheiros": {str(a): ligacoes[a] for a in com}, "anos": com,
                                      "concelhos": {c: [ja[a][c] for a in com] for c in sorted(ja[com[-1]])}}, conferir_concelhos)
 
 
@@ -239,7 +275,8 @@ def recolher(forcar: bool = False, http: Cliente | None = None) -> bool:
         return False
     guardados = {a["ano"]: a for a in json.loads(SAIDA.read_text(encoding="utf-8"))["anos"]} if SAIDA.exists() and not forcar else {}
     cliente = http or Cliente()
-    ligacoes = {**novos(cliente.obter(PAGINA).texto), **RELATORIOS}
+    pagina = cliente.obter(PAGINA).texto
+    ligacoes = {**novos(pagina), **RELATORIOS}
     for ano, url in sorted(ligacoes.items()):
         if ano not in guardados:
             r = cliente.obter(url)
@@ -247,4 +284,4 @@ def recolher(forcar: bool = False, http: Cliente | None = None) -> bool:
             guardados[ano] = {**ler_relatorio(texto_do_pdf(r.conteudo), ano), "publicado": parsedate_to_datetime(posto).date().isoformat() if posto else None, "url": url}
     mudou = guardar(SAIDA, {"fonte": "ENIPSSA, Inquérito de Caracterização das Pessoas em Situação de Sem-Abrigo", "pagina": PAGINA, "concelhos": CONCELHOS,
                             "anos": [guardados[a] for a in sorted(guardados)]}, conferir)
-    return recolher_concelhos([guardados[a] for a in sorted(guardados)], cliente, forcar) or mudou
+    return recolher_concelhos([guardados[a] for a in sorted(guardados)], cliente, pagina, forcar) or mudou

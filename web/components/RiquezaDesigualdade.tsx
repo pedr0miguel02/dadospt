@@ -12,7 +12,7 @@ import Link from "@/components/Ligacao";
 import { useEffect, useRef, useState } from "react";
 
 import type { DispersaoEuropa, PontoDispersao } from "@/lib/dados";
-import { numero } from "@/lib/formato";
+import { arredondar, numero } from "@/lib/formato";
 import { desenharDispersao } from "@/lib/imagemRanking";
 
 import { ListaPendente } from "./ListaPendente";
@@ -102,7 +102,7 @@ export function RiquezaDesigualdade({ dados }: { dados: DispersaoEuropa }) {
   const ordem = [...ano.pontos].sort((a, b) => (a.codigo === "PT" ? 1 : b.codigo === "PT" ? -1 : 0));
   const sel = ativo ? ano.pontos.find((p) => p.codigo === ativo) ?? null : null;
   const lado = (v: number, ref: number, casas: number) => {
-    const a = Number(v.toFixed(casas)), b = Number(ref.toFixed(casas));
+    const a = arredondar(v, casas), b = arredondar(ref, casas);
     return a > b ? "acima" : a < b ? "abaixo" : "ao nível";
   };
   const ueP = ano.ue.pib, ueT = ano.ue.topo;

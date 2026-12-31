@@ -2,7 +2,7 @@
  * As manchetes da abertura: uma frase curta por indicador, escrita por regras fixas a partir do último valor (nada é
  * gerado por IA). O valor vem à parte, para a página o pôr a azul. Corre também no navegador, com os valores em tempo real.
  */
-import { numero, partesDoValor } from "./formato";
+import { arredondar, numero, partesDoValor } from "./formato";
 import { fraseDeContexto } from "./frases";
 import { periodoLongo } from "./periodos";
 import type { Ponto, SerieCliente } from "./tipos";
@@ -26,7 +26,7 @@ export function manchete(slug: string, s: SerieCliente): Manchete {
   const frase = fraseDeContexto(s, variacaoSerie(s));
   const apoio = u ? `${maiuscula(periodoLongo(u[0], s.freq))}${u[2] ? ", valor provisório" : ""}. ${frase ?? ""}`.trim() : "";
   // Um valor que arredonda a zero pede outra frase
-  const zero = Number(v.toFixed(s.casas)) === 0;
+  const zero = arredondar(v, s.casas) === 0;
   switch (slug) {
     case "inflacao":
       return zero ? { antes: "Os preços estão", valor: "iguais", depois: "aos de há um ano", apoio } : { antes: v > 0 ? "Os preços subiram" : "Os preços desceram", valor: `${n(Math.abs(v))}${NB}%`, depois: "num ano", apoio };

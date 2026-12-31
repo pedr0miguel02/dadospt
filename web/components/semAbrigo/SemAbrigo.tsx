@@ -69,7 +69,7 @@ function Anos({ anos, valores, k, aoEscolher }: { anos: number[]; valores: Tres[
 }
 
 /** Os concelhos com mais pessoas no ano escolhido; os outros abrem-se com o botão. */
-function Lista({ lista, ano, pagina, escolhido, aoEscolher }: { pagina: string; lista: { i: number; nome: string; v: Tres }[]; ano: number; escolhido: number | null; aoEscolher: (i: number) => void }) {
+function Lista({ lista, ano, ficheiro, escolhido, aoEscolher }: { ficheiro: string; lista: { i: number; nome: string; v: Tres }[]; ano: number; escolhido: number | null; aoEscolher: (i: number) => void }) {
   const [tudo, setTudo] = useState(false), com = lista.filter((x) => x.v[0] > 0).sort((a, b) => b.v[0] - a.v[0] || a.nome.localeCompare(b.nome, "pt")), max = com[0]?.v[0] ?? 1, conta = (q: (v: Tres) => boolean) => lista.filter((x) => q(x.v)).length;
   const [zero, tapado, falta] = [conta((v) => v[0] === 0), conta((v) => v[0] === TAPADO), conta((v) => v[0] === FALTA)];
   return (
@@ -81,7 +81,7 @@ function Lista({ lista, ano, pagina, escolhido, aoEscolher }: { pagina: string; 
         ))}
       </ol>
       <p><button type="button" className="sab-mais" onClick={() => setTudo(!tudo)}>{tudo ? "Ver só os primeiros" : `Ver os ${com.length} concelhos com número divulgado`}</button>
-        {zero} concelhos não registaram ninguém{tapado > 0 && <> e em {tapado} o número é confidencial, porque a ENIPSSA não divulga os mais pequenos</>}{falta > 0 && <>. {falta === 1 ? "Um concelho não tem" : `${falta} concelhos não têm`} valor</>}. <a href={pagina} target="_blank" rel="noreferrer">Dados por concelho (ENIPSSA)</a></p>
+        {zero} concelhos não registaram ninguém{tapado > 0 && <> e em {tapado} o número é confidencial, porque a ENIPSSA não divulga os mais pequenos</>}{falta > 0 && <>. {falta === 1 ? "Um concelho não tem" : `${falta} concelhos não têm`} valor</>}. <a href={ficheiro} target="_blank" rel="noreferrer">Dados de {ano} por concelho (Excel)</a></p>
     </div>
   );
 }
@@ -154,7 +154,7 @@ export function SemAbrigo({ d, concelhos, formas }: { d: DadosSemAbrigo; concelh
         <Anos anos={d.anos.map((x) => x.ano)} valores={valores} k={k} aoEscolher={escolher} />
       </div>
 
-      {porConcelho && kc >= 0 && <Lista lista={mapa.map((g, i) => ({ i, nome: g.nome, v: serie[i][k] }))} ano={a.ano} pagina={concelhos!.pagina} escolhido={r} aoEscolher={(i) => setR(i === r ? null : i)} />}
+      {porConcelho && kc >= 0 && <Lista lista={mapa.map((g, i) => ({ i, nome: g.nome, v: serie[i][k] }))} ano={a.ano} ficheiro={concelhos!.ficheiros[a.ano]} escolhido={r} aoEscolher={(i) => setR(i === r ? null : i)} />}
 
       <div className="sab-notas">
         <div><b>{n0(a.contadas)} de {n0(d.concelhos)}</b><p>concelhos do continente contados. {a.nota} <a href={a.url} target="_blank" rel="noreferrer">Relatório de {a.ano} (PDF)</a></p></div>

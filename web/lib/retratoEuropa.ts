@@ -1,4 +1,5 @@
 /** O lugar de Portugal em todos os indicadores europeus que têm um lado melhor, hoje e há dez anos. Só na compilação. */
+import { arredondar } from "./formato";
 import "server-only";
 
 import type { Achado } from "@/components/Analise";
@@ -11,7 +12,7 @@ import { minuscula, semJuntor } from "./texto";
 const eMedia = (c: string) => /^(EU|EA)/.test(c);
 /** O lugar contado do melhor para o pior; valores iguais (como se mostram) ficam a par. */
 function lugar(valores: Map<string, number>, casas: number, menos: boolean): { lugar: number; de: number } | null {
-  const v = [...valores].filter(([c]) => !eMedia(c)).map(([c, x]) => [c, Number(x.toFixed(casas))] as const);
+  const v = [...valores].filter(([c]) => !eMedia(c)).map(([c, x]) => [c, arredondar(x, casas)] as const);
   const pt = v.find(([c]) => c === "PT")?.[1];
   if (pt === undefined || v.length < 18) return null;
   return { lugar: 1 + v.filter(([, x]) => (menos ? x < pt : x > pt)).length, de: v.length };

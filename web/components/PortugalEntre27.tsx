@@ -13,7 +13,7 @@
 import Link from "@/components/Ligacao";
 import { useEffect, useRef, useState } from "react";
 
-import { partesDoValor, valorComUnidade } from "@/lib/formato";
+import { arredondar, partesDoValor, valorComUnidade } from "@/lib/formato";
 import { minuscula } from "@/lib/texto";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
@@ -83,7 +83,7 @@ function Eixo({ l, r }: { l: LinhaUE; r: number }) {
     e.preventDefault();
   };
 
-  const arred = (v: number) => Number(v.toFixed(l.casas));
+  const arred = (v: number) => arredondar(v, l.casas);
   const lugarDe = (v: number) => 1 + l.paises.filter((q) => arred(q.valor) > arred(v)).length;
 
   return (
@@ -156,7 +156,7 @@ export function PortugalEntre27({ linhas, titulo = "Portugal entre os 27" }: { l
       <ol className="ue27-lista">
         {linhas.map((l, r) => {
           const pt = l.paises.find((p) => p.codigo === "PT")!;
-          const arred = (v: number) => Number(v.toFixed(l.casas));
+          const arred = (v: number) => arredondar(v, l.casas);
           const lugar = 1 + l.paises.filter((q) => arred(q.valor) > arred(pt.valor)).length;
           return (
             <li key={l.slug} className="ue27-linha">

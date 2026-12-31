@@ -4,7 +4,7 @@
  * contradiz o número ao lado. Corre no browser, para acompanhar o período escolhido.
  */
 import { emPeriodo, periodoLongo, POR_ANO } from "./periodos";
-import { numero, unidadeCurta, valorComUnidade } from "./formato";
+import { arredondar, numero, unidadeCurta, valorComUnidade } from "./formato";
 import type { Frequencia, Ponto, SerieCliente } from "./tipos";
 import type { Variacao } from "./variacao";
 
@@ -21,11 +21,11 @@ type Modelo = (s: SerieCliente, v: Variacao) => string | null;
 
 const ESPECIFICAS: Record<string, Modelo> = {
   "pt.precos.ipc.homologa": (s, v) => {
-    const a = Number((v.atual[1] as number).toFixed(1));
+    const a = arredondar(v.atual[1] as number, 1);
     const ant = emRelacaoA(s.freq, v.homologa, v);
     if (a < 0) return "Os preços estão, em média, mais baixos do que há um ano.";
     if (a === 0) return "Os preços estão, em média, iguais aos de há um ano.";
-    if (Number((v.anterior[1] as number).toFixed(1)) <= 0) return "Os preços voltaram a estar, em média, mais altos do que há um ano.";
+    if (arredondar(v.anterior[1] as number, 1) <= 0) return "Os preços voltaram a estar, em média, mais altos do que há um ano.";
     if (v.direcao === "desce") return `Os preços continuam a subir, mas a um ritmo mais lento do que ${ant}.`;
     if (v.direcao === "sobe") return `Os preços estão a subir a um ritmo mais rápido do que ${ant}.`;
     return `Os preços sobem ao mesmo ritmo que ${ant}.`;
@@ -37,8 +37,8 @@ const ESPECIFICAS: Record<string, Modelo> = {
     return `A proporção de pessoas à procura de emprego não mudou face ${ant.replace(/^no /, "ao ").replace(/^em /, "a ")}.`;
   },
   "pt.economia.pib.real.homologa": (_s, v) => {
-    const a = Number((v.atual[1] as number).toFixed(1));
-    const b = Number((v.anterior[1] as number).toFixed(1));
+    const a = arredondar(v.atual[1] as number, 1);
+    const b = arredondar(v.anterior[1] as number, 1);
     if (a === 0) return "A economia produziu o mesmo que há um ano.";
     const base = a > 0 ? `A economia produziu ${numero(a, 1)} % mais do que há um ano` : `A economia produziu ${numero(-a, 1)} % menos do que há um ano`;
     if (v.direcao === "estavel") return `${base}.`;
@@ -49,8 +49,8 @@ const ESPECIFICAS: Record<string, Modelo> = {
   },
   // Diz o facto (mais caras ou mais baratas num ano), qual era a taxa antes e o ritmo.
   "pt.habitacao.precos.homologa": (s, v) => {
-    const a = Number((v.atual[1] as number).toFixed(1));
-    const b = Number((v.anterior[1] as number).toFixed(1));
+    const a = arredondar(v.atual[1] as number, 1);
+    const b = arredondar(v.anterior[1] as number, 1);
     const agora = a > 0 ? `As casas ficaram ${numero(a, 1)} % mais caras num ano.`
       : a < 0 ? `As casas ficaram ${numero(-a, 1)} % mais baratas num ano.`
       : "As casas custam, em média, o mesmo que há um ano.";
@@ -179,7 +179,7 @@ export function notaEvolucao(c: Contexto): string[] {
 
   // 1. Do início ao fim do período
   const subiu = vf > vi;
-  const igual = Number(vf.toFixed(s.casas)) === Number(vi.toFixed(s.casas));
+  const igual = arredondar(vf, s.casas) === arredondar(vi, s.casas);
   frases.push(
     igual
       ? `Entre ${art(ini[0])} e ${art(fim[0])}, o valor inicial e o final coincidem (${fmt(vf)}).`
@@ -231,7 +231,7 @@ export function notaEvolucao(c: Contexto): string[] {
   if (s.referencia && s.tipo !== "indice") {
     const d = vf - s.referencia.valor;
     const rot = s.referencia.rotulo.replace(/^./, (x) => x.toLowerCase());
-    if (Number(d.toFixed(s.casas)) === 0) frases.push(`Está na linha de referência do gráfico: ${rot}.`);
+    if (arredondar(d, s.casas) === 0) frases.push(`Está na linha de referência do gráfico: ${rot}.`);
     else frases.push(`Está ${numero(Math.abs(d), s.casas)} ${palavraDiferenca(s.unidade)} ${d > 0 ? "acima" : "abaixo"} da linha de referência do gráfico: ${rot}.`);
   }
 
@@ -248,7 +248,7 @@ export function notaEvolucao(c: Contexto): string[] {
     const va = alvo[1] as number;
     const unidadeDif = s.tipo === "taxa" ? `${numero(Math.abs(va - vc), s.casas)} ${palavraDiferenca(s.unidade)}` : `${numero(Math.abs((va - vc) / vc) * 100, 0)} %`;
     const media = comp.rotulo === "União Europeia" ? "média da União Europeia" : comp.rotulo === "Zona Euro" ? "média da Zona Euro" : null;
-    if (Number((va - vc).toFixed(s.casas)) === 0) {
+    if (arredondar(va - vc, s.casas) === 0) {
       frases.push(`${maiuscula(emPeriodo(alvo[0], freq))}, ${quem} estava ao nível ${media ? `da ${media}` : `de ${comp.rotulo}`} (${fmt(vc)}).`);
     } else {
       frases.push(`${maiuscula(emPeriodo(alvo[0], freq))}, ${quem} estava ${unidadeDif} ${va > vc ? "acima" : "abaixo"} ${media ? `da ${media}` : `de ${comp.rotulo}`} (${fmt(vc)}).`);
@@ -317,7 +317,7 @@ export function figurasEvolucao(c: Contexto, variacao: (ini: Ponto, fim: Ponto) 
     const va = alvo[1] as number;
     const dif = va - vc;
     const nome = comp.rotulo === "União Europeia" ? "média da UE" : comp.rotulo === "Zona Euro" ? "média da Zona Euro" : comp.rotulo;
-    const valor = Number(dif.toFixed(s.casas)) === 0
+    const valor = arredondar(dif, s.casas) === 0
       ? "Igual"
       : s.tipo === "taxa"
         ? `${dif > 0 ? "+" : "−"}${numero(Math.abs(dif), s.casas)} ${palavraDiferenca(s.unidade).replace("pontos percentuais", "p.p.")}`
@@ -332,7 +332,7 @@ export function figurasEvolucao(c: Contexto, variacao: (ini: Ponto, fim: Ponto) 
     const rot = s.referencia.rotulo.replace(/^./, (x) => x.toUpperCase());
     figuras.push({
       rotulo: "Face à referência",
-      valor: Number(d.toFixed(s.casas)) === 0 ? "Igual" : `${d > 0 ? "+" : "−"}${numero(Math.abs(d), s.casas)} ${palavraDiferenca(s.unidade).replace("pontos percentuais", "p.p.")}`,
+      valor: arredondar(d, s.casas) === 0 ? "Igual" : `${d > 0 ? "+" : "−"}${numero(Math.abs(d), s.casas)} ${palavraDiferenca(s.unidade).replace("pontos percentuais", "p.p.")}`,
       detalhe: rot,
     });
   }

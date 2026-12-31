@@ -13,6 +13,7 @@ import { Seletor } from "@/components/Seletor";
 import type { IndicadorEuropeu } from "@/lib/dados";
 import { nomeGeo } from "@/lib/eurostat";
 import { lerEurostat, PAISES, type Escolhas, type Lida } from "@/lib/filtrosLer";
+import { minuscula } from "@/lib/texto";
 import { porEscalao, type FiltroFonte, type FiltrosIndicador } from "@/lib/filtrosTipos";
 
 import { baseDe, EVENTO_ESCOLHAS } from "./EvolucaoFiltros";
@@ -88,7 +89,7 @@ export function EuropaFiltros({ base, dados, children }: {
   const escolher = (id: string, cod: string) => setEscolhas((e) => ({ ...e, [id]: cod }));
   const curto = (f: FiltroFonte) => f.categorias.length <= 4 && f.categorias.reduce((s, c) => s + c.nome.length, 0) <= 46;
   const deLa = mudados.length > 0 && lido !== null;
-  const escolha = deLa ? mudados.map((f) => nomeEntrePaises(f, escolhas[f.id], f.categorias.find((c) => c.cod === escolhas[f.id])?.nome ?? "")).join(", ") : null;
+  const escolha = deLa ? mudados.map((f, i) => { const n = nomeEntrePaises(f, escolhas[f.id], f.categorias.find((c) => c.cod === escolhas[f.id])?.nome ?? ""); return i ? minuscula(n) : n; }).join(", ") : null;
 
   return (
     <div className="efi efi-ue">

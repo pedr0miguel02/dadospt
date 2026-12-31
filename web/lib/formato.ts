@@ -20,6 +20,15 @@ export function casasPadrao(unidade: string, tipo: TipoValor, casasCatalogo?: nu
   return 1;
 }
 
+/**
+ * O valor arredondado tal como aparece escrito. `toFixed` arredonda o número guardado em binário (0,2375 passa a 0,237), e a página
+ * escreve 0,238: para ordenar, comparar ou dizer que dois valores são iguais, usa-se sempre esta função.
+ */
+export function arredondar(valor: number, casas = 0): number {
+  const v = Number(`${Math.round(Number(`${Math.abs(valor)}e${casas}`))}e-${casas}`);
+  return Number.isNaN(v) ? Number(valor.toFixed(casas)) : valor < 0 && v !== 0 ? -v : v;
+}
+
 export function numero(valor: number, casas = 1): string {
   const texto = new Intl.NumberFormat("pt-PT", {
     minimumFractionDigits: casas,
@@ -28,13 +37,13 @@ export function numero(valor: number, casas = 1): string {
   })
     .format(Math.abs(valor))
     .replace(/ |\s/g, ESPACO);
-  return (Number(valor.toFixed(casas)) < 0 ? MENOS : "") + texto;
+  return (arredondar(valor, casas) < 0 ? MENOS : "") + texto;
 }
 
 /** Número com sinal explícito (+1,2 / −0,4), para variações. */
 export function numeroComSinal(valor: number, casas = 1): string {
   const n = numero(valor, casas);
-  return Number(valor.toFixed(casas)) > 0 ? `+${n}` : n;
+  return arredondar(valor, casas) > 0 ? `+${n}` : n;
 }
 
 interface Partes {

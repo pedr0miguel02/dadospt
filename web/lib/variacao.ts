@@ -2,6 +2,7 @@
  * Variação do último valor e o seu significado ("melhorou", "piorou").
  * Taxas variam em pontos percentuais; níveis e índices em %.
  */
+import { arredondar } from "./formato";
 import { anterior, POR_ANO } from "./periodos";
 import type { Frequencia, Polaridade, Ponto, SerieCliente, TipoValor } from "./tipos";
 
@@ -62,7 +63,7 @@ export function variacaoDe(pontos: Ponto[], o: Opcoes): Variacao | null {
   if (unidade === "%" && b === 0) return null;
   const diferenca = unidade === "%" ? ((a - b) / Math.abs(b)) * 100 : a - b;
   const casas = unidade === "%" ? 1 : o.casas;
-  const arred = Number(diferenca.toFixed(casas));
+  const arred = arredondar(diferenca, casas);
   const direcao: Direcao = arred > 0 ? "sobe" : arred < 0 ? "desce" : "estavel";
   // Quebra de série entre os dois valores: mostra-se a diferença, mas sem juízo.
   const antPer = ant[0];

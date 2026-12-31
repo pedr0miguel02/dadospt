@@ -18,6 +18,16 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 31 de dezembro de 2026: revisão das páginas novas
+
+- **Lugar de Portugal na comparação europeia**: a eletricidade dizia «17.º valor mais alto entre 27 países» e é o 18.º. O preço da Dinamarca é 0,2375 €, que a página escreve 0,238, mas a conta do lugar arredondava-o para 0,237, igual ao de
+  Portugal: `toFixed` arredonda o número em binário. As comparações entre valores arredondados passam todas por `arredondar` (`web/lib/formato.ts`), que arredonda como se escreve. Conferidos 208 indicadores com países: era o único errado.
+- **Eletricidade**: os valores de cada escalão e de cada opção de impostos foram comparados com os do Eurostat, país a país. O escalão da página é o de 2500 a 4999 kWh, como na fonte (dizia «2 500 a 5 000»).
+- **Pessoas em situação de sem-abrigo**: relidos os sete relatórios e os «Quadros» de 2019 a 2021. Juntaram-se as pessoas por mil residentes de 2020 a 2023 (só havia 2024) e a legenda do gráfico passou a dizer «Portugal continental».
+  A ligação dos dados por concelho abre o Excel do ano escolhido. Dos relatórios novos leem-se sozinhas as pessoas por mil residentes e as que passaram a ter habitação permanente; à mão ficam a nota sobre os concelhos e, se a ENIPSSA
+  não o puser na página inicial, o endereço do Excel com os concelhos.
+- **O que se atualiza à mão** (`catalogo/atualizacoes-manuais.json`): faltavam a Defesa e os metros da União Europeia.
+
 ## 31 de dezembro de 2026: blocos das regiões e dos concelhos nas pessoas em situação de sem-abrigo e dois acertos na eletricidade
 
 - **«Por região e por concelho»** (antes «Por ano e por região») passou a ser o continente em cinco blocos a três dimensões (`components/semAbrigo/Blocos.tsx`): a altura é o número de pessoas, com as pessoas sem casa em baixo e as pessoas sem teto por cima. Projeção
@@ -36,7 +46,7 @@ Contacto do projeto: lusometropt@outlook.pt (em
 
 - **Indicador «Pessoas em situação de sem-abrigo»** (`pt.protecao-social.sem-abrigo`, mais as séries sem teto e sem casa): lido nos relatórios anuais em PDF da ENIPSSA, de 2018 a 2024. `pipeline/pipeline/sem_abrigo.py` lê o
   quadro por região e a variação nos concelhos com resposta nos dois anos, confirma as somas (teto + casa = total; regiões = continente) e recusa o relatório se não baterem certo. Procura de três em três dias um relatório novo na página da
-  ENIPSSA. À mão, por estarem em texto corrido ou em gráficos: notas sobre os concelhos, pessoas que passaram a ter habitação permanente e valores por mil residentes (lembrete em `catalogo/atualizacoes-manuais.json`). O valor de 2017
+  ENIPSSA. À mão, por estar em texto corrido: a nota sobre os concelhos (lembrete em `catalogo/atualizacoes-manuais.json`). O valor de 2017
   fica de fora: vem de outro inquérito. A variação de um ano para o outro que se destaca é a da ENIPSSA, nos concelhos comparáveis, porque o número de concelhos com resposta muda.
 - **Comparação europeia com filtros** (`components/porDentro/EuropaFiltros.tsx`): nos indicadores do Eurostat com filtros e média da União, a lista dos países aceita as mesmas categorias do gráfico da evolução. Na eletricidade e no
   gás conta muito: no 1.º semestre de 2026, Portugal está abaixo da média entre 2500 e 4999 kWh por ano e acima dela com menos de 1000 kWh. A escolha pode ir no endereço (`?ue-nrg_cons=KWH_LT1000`). O browser lê os

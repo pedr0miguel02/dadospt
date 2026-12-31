@@ -38,9 +38,9 @@
   },
   {
    "rever": "2027-01-11",
-   "que": "Pessoas em situação de sem-abrigo de 2025: nota sobre os concelhos (NOTAS), saídas para habitação permanente (SAIDAS) e pessoas por mil residentes (POR_MIL). Os totais e as regiões leem-se sozinhos",
+   "que": "Pessoas em situação de sem-abrigo de 2025: nota sobre os concelhos que não responderam ou não contaram toda a gente (NOTAS) e endereço do Excel «Dados» com os concelhos (DADOS). O resto do relatório lê-se sozinho; se as pessoas por mil residentes ou as que passaram a ter casa vierem vazias, é porque o texto mudou (POR_MIL, SAIDAS)",
    "onde": "pipeline/pipeline/sem_abrigo.py",
-   "fonte": "ENIPSSA, Síntese de resultados",
+   "fonte": "ENIPSSA, Síntese de resultados e Dados",
    "periodicidade": "anual, em dezembro"
   },
   {
@@ -144,7 +144,7 @@
   {
    "rever": "2027-06-30",
    "que": "Metro e ferrovia: ver se abriram linhas ou troços novos e se mudaram as extensões oficiais",
-   "onde": "catalogo/extensoes-oficiais.json, catalogo/ferrovia-trocos.json",
+   "onde": "catalogo/extensoes-oficiais.json, catalogo/ferrovia-trocos.json, pipeline/pipeline/viagens_metros.json",
    "fonte": "Autoridade da Mobilidade e dos Transportes e Infraestruturas de Portugal",
    "periodicidade": "anual, e quando abrir uma linha"
   },
@@ -154,6 +154,13 @@
    "onde": "web/lib/luzHoras.ts",
    "fonte": "ERSE, Diretiva n.º 3/2026",
    "periodicidade": "uma vez"
+  },
+  {
+   "rever": "2027-07-20",
+   "que": "Defesa: militares, horas de voo, forças no estrangeiro e meios de 2026 (relatórios anuais dos ramos e do Estado-Maior-General), armas declaradas à ONU e revisão da Lei de Programação Militar",
+   "onde": "web/lib/defesa.ts, web/lib/defesaMapa.ts",
+   "fonte": "Marinha, Exército, Força Aérea, EMGFA, Nações Unidas (UNROCA) e Diário da República",
+   "periodicidade": "anual, no verão, quando saem os relatórios do ano anterior"
   },
   {
    "rever": "2027-09-07",
@@ -175,6 +182,13 @@
    "onde": "web/lib/edificios.ts",
    "fonte": "Tribunal de Justiça da União Europeia",
    "periodicidade": "de três em três anos"
+  },
+  {
+   "rever": "2027-10-15",
+   "que": "Metros da União Europeia: passageiros de 2026, extensão, estações e linhas novas das 40 redes",
+   "onde": "data/transportes/metros.json",
+   "fonte": "Empresas de metro e entidades públicas de cada cidade",
+   "periodicidade": "anual, no segundo semestre"
   },
   {
    "rever": "2027-11-02",

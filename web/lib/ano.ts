@@ -11,7 +11,7 @@ import { hojeLisboa } from "./calendario";
 import { indicadoresEuropeus, paginaPorSlug, paginas, type Pagina } from "./dados";
 import { nacionais, type TipoNacional } from "./eleicoes";
 import { candidaturas, participacao, sobreValidos } from "./eleicoesCalc";
-import { casasPadrao } from "./formato";
+import { arredondar, casasPadrao } from "./formato";
 import { compararNomes } from "./ordem";
 import { PAISES_UE } from "./paisesUE";
 import { dadosParlamento } from "./parlamento";
@@ -151,7 +151,7 @@ function recordes(ano: number): { maximos: Recorde[]; minimos: Recorde[] } {
     const minAno = doAno.reduce((x, y) => (y.valor < x.valor ? y : x));
     const casas = base.casas;
     // Diferenças que desaparecem no arredondamento do site não contam como recorde
-    const r = (v: number) => Number(v.toFixed(casas));
+    const r = (v: number) => arredondar(v, casas);
     if (r(maxAno.valor) > r(maxAntes.valor)) {
       maximos.push({ ...base, valor: maxAno.valor, periodo: periodoLongo(maxAno.periodo, freq), antes: { valor: maxAntes.valor, periodo: periodoLongo(maxAntes.periodo, freq) } });
     }

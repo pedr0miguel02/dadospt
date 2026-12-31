@@ -13,6 +13,6 @@ export function dadosSemAbrigo(): DadosSemAbrigo | null {
 export function concelhosSemAbrigo(): ConcelhosSemAbrigo | null {
   const f = path.join(pastaDados(), "temas", "sem-abrigo-concelhos.json");
   if (!existsSync(f)) return null;
-  const { pagina, anos, concelhos } = JSON.parse(readFileSync(f, "utf-8")) as ConcelhosSemAbrigo;
-  return { pagina, anos, concelhos };
+  const { ficheiros, anos, concelhos } = JSON.parse(readFileSync(f, "utf-8")) as ConcelhosSemAbrigo;
+  return { ficheiros, anos, concelhos };
 }

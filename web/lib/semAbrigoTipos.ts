@@ -23,4 +23,4 @@ export interface AnoSemAbrigo {
 export interface DadosSemAbrigo { concelhos: number; anos: AnoSemAbrigo[] }
 export const REGIOES_SEM_ABRIGO: [RegiaoSemAbrigo, string][] = [["norte", "Norte"], ["centro", "Centro"], ["aml", "Área Metropolitana de Lisboa"], ["alentejo", "Alentejo"], ["algarve", "Algarve"]];
 /** Cada concelho em cada ano: total, sem teto e sem casa. −1 é um número que a ENIPSSA não divulga por ser pequeno; −2, um concelho sem valor. */
-export interface ConcelhosSemAbrigo { /** A página da ENIPSSA com os ficheiros. */ pagina: string; anos: number[]; concelhos: Record<string, [number, number, number][]> }
+export interface ConcelhosSemAbrigo { /** O ficheiro Excel da ENIPSSA de cada ano. */ ficheiros: Record<string, string>; anos: number[]; concelhos: Record<string, [number, number, number][]> }

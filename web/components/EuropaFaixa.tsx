@@ -8,7 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import Link from "@/components/Ligacao";
-import { partesDoValor } from "@/lib/formato";
+import { arredondar, partesDoValor } from "@/lib/formato";
 import { paisPorCodigo } from "@/lib/paisesUE";
 
 import type { IndicadorEuropeu } from "@/lib/dados";
@@ -74,7 +74,7 @@ function FaixaDeUm({ ind, aqui = false, escolha = null, endereco = "" }: {
   const pt = paises.find((p) => p.codigo === "PT");
   if (!pt || paises.length < 10) return null;
 
-  const arred = (v: number) => Number(v.toFixed(ind.casas));
+  const arred = (v: number) => arredondar(v, ind.casas);
   const lugar = 1 + paises.filter((p) => arred(p.valor) > arred(pt.valor)).length;
   const fmt = (v: number) => valorComUnidade(v, ind.unidade, ind.casas);
   const posicao =
