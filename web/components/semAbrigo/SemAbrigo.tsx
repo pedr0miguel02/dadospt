@@ -1,123 +1,167 @@
 "use client";
 
 /**
- * As pessoas em situação de sem-abrigo em cada inquérito da ENIPSSA. Cada ano é uma parede de azulejos, um por cada cem pessoas: os
- * escuros são pessoas sem teto e os claros pessoas sem casa. Ao escolher um ano, ao lado ficam as regiões e o que é preciso saber sobre
- * essa contagem: quantos concelhos entraram, quais ficaram de fora e a variação só nos concelhos comparáveis.
+ * As pessoas em situação de sem-abrigo em cada inquérito da ENIPSSA: o continente em blocos, por região ou por concelho, com a altura a dar o
+ * número de pessoas, e por baixo a linha dos anos, que serve para ver a evolução e para escolher o ano. Carregar num bloco troca os números e a
+ * linha dos anos pelos desse lugar. As formas dos concelhos só se carregam quando se pedem.
  */
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { ListaPendente } from "@/components/ListaPendente";
+import { Rolo } from "@/components/Rolo";
+import { Seletor } from "@/components/Seletor";
+import { useEscolhaCopiada } from "@/lib/escolhaCopiada";
 import { numero, numeroComSinal } from "@/lib/formato";
-import { REGIOES_SEM_ABRIGO, type AnoSemAbrigo, type DadosSemAbrigo } from "@/lib/semAbrigoTipos";
+import { REGIOES_SEM_ABRIGO, type ConcelhosSemAbrigo, type DadosSemAbrigo } from "@/lib/semAbrigoTipos";
+import { useAnimado } from "@/lib/useAnimado";
+import { useLargura } from "@/lib/useLargura";
 
+import { Blocos, type Altura, type Regiao } from "./Blocos";
+import { Plano } from "./Plano";
 import "./semAbrigo.css";
 
-const NB = "\u00a0";
-const LADO = 8, PASSO = 10;
+const NB = "\u00a0", TAPADO = -1, FALTA = -2;
+type Tres = [total: number, teto: number, casa: number];
+/** O número, ou reticências quando a ENIPSSA o tapa. */
+const n0 = (v: number) => (v === TAPADO ? "…" : v === FALTA ? "–" : numero(v, 0));
 
-/** Um azulejo por cada cem pessoas, a contar de baixo: primeiro as pessoas sem casa, depois as sem teto. */
-function Parede({ a, porLinha, alto }: { a: AnoSemAbrigo; porLinha: number; alto: number }) {
-  const casa = Math.round(a.semCasa / 100), n = casa + Math.round(a.semTeto / 100);
+/** Uma curva macia que passa por todos os pontos e não inventa altos nem baixos entre eles (Fritsch-Carlson). */
+function curva(p: [number, number][]): string {
+  const n = p.length, d = p.slice(1).map((q, i) => (q[1] - p[i][1]) / (q[0] - p[i][0])), m = p.map((_, i) => (i === 0 ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i])));
+  return p.slice(1).map((q, i) => { const h = (q[0] - p[i][0]) / 3; return `C${(p[i][0] + h).toFixed(1)} ${(p[i][1] + m[i] * h).toFixed(1)} ${(q[0] - h).toFixed(1)} ${(q[1] - m[i + 1] * h).toFixed(1)} ${q[0].toFixed(1)} ${q[1].toFixed(1)}`; }).join("");
+}
+
+/** A linha dos anos: em baixo as pessoas sem casa, em cima as pessoas sem teto; uma só cor quando não se conhecem as duas partes todos os anos. */
+function Anos({ anos, valores, k, aoEscolher }: { anos: number[]; valores: Tres[]; k: number; aoEscolher: (i: number) => void }) {
+  const [ref, L] = useLargura<HTMLDivElement>(1160, 260), n = anos.length, curto = L < 620, A = curto ? 128 : 168, topo = 34, botoes = useRef<(HTMLButtonElement | null)[]>([]);
+  const partes = valores.every((v) => v[0] < 0 || (v[1] >= 0 && v[2] >= 0)), x = (i: number) => ((i + 0.5) / n) * L, max = Math.max(1, ...valores.map((v) => v[0])), y = (v: number) => A - (Math.max(0, v) / max) * (A - topo);
+  const ty = valores.map((v) => y(v[0])), cy = valores.map((v) => y(partes ? v[2] : 0)), marca = useAnimado(x(k), 380), alto = useAnimado(ty[k], 380);
+  // Onde não há valor ou ele é confidencial, a mancha interrompe-se
+  const troço = (l: number[]) => {
+    let d = "", i = 0;
+    while (i < n) {
+      if (valores[i][0] < 0) { i++; continue; }
+      let j = i; while (j + 1 < n && valores[j + 1][0] >= 0) j++;
+      const e = i === 0 ? 0 : (i / n) * L, f = j === n - 1 ? L : ((j + 1) / n) * L, p: [number, number][] = [[e, l[i]], ...Array.from({ length: j - i + 1 }, (_, q) => [x(i + q), l[i + q]] as [number, number]), [f, l[j]]];
+      d += `M${p[0].join(" ")}${curva(p)}V${A}H${e}z`; i = j + 1;
+    }
+    return d || `M0 ${A}H0z`;
+  };
+  const [cima, baixo] = [troço(ty), troço(cy)];
+  const ir = (e: React.PointerEvent) => { if (e.type === "pointermove" && !(e.buttons & 1)) return; const r = ref.current!.getBoundingClientRect(); aoEscolher(Math.max(0, Math.min(n - 1, Math.floor(((e.clientX - r.left) / r.width) * n)))); };
+  const tecla = (e: React.KeyboardEvent) => {
+    const novo = e.key === "ArrowRight" || e.key === "ArrowUp" ? k + 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? k - 1 : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : null;
+    if (novo === null) return;
+    e.preventDefault(); const i = Math.max(0, Math.min(n - 1, novo)); aoEscolher(i); botoes.current[i]?.focus();
+  };
   return (
-    <svg className="sab-parede" viewBox={`0 0 ${porLinha * PASSO - 2} ${alto * PASSO - 2}`} aria-hidden="true">
-      {Array.from({ length: n }, (_, i) => (
-        <rect key={i} x={(i % porLinha) * PASSO} y={(alto - 1 - Math.floor(i / porLinha)) * PASSO} width={LADO} height={LADO} rx="1.6"
-          data-teto={i >= casa || undefined} style={{ "--l": Math.floor(i / porLinha) } as React.CSSProperties} />
-      ))}
-    </svg>
+    <div className="sab-anos" ref={ref} onPointerDown={ir} onPointerMove={ir}>
+      <svg width={L} height={A} viewBox={`0 0 ${L} ${A}`} aria-hidden="true">
+        <path className={partes ? "sab-onda-teto" : "sab-onda-total"} style={{ d: `path("${cima}")` } as React.CSSProperties} d={cima} />
+        <path className="sab-onda-casa" style={{ d: `path("${baixo}")` } as React.CSSProperties} d={baixo} />
+        <line x1={marca} x2={marca} y1={alto} y2={A} /><circle cx={marca} cy={alto} r={curto ? 6 : 7.5} />
+      </svg>
+      <div className="sab-anos-nomes" role="radiogroup" aria-label="Ano do inquérito" onKeyDown={tecla} style={{ "--n": n } as React.CSSProperties}>
+        {anos.map((a, i) => <button key={a} ref={(el) => { botoes.current[i] = el; }} type="button" role="radio" aria-checked={i === k} tabIndex={i === k ? 0 : -1} onClick={() => aoEscolher(i)} aria-label={`${a}: ${valores[i][0] >= 0 ? `${n0(valores[i][0])} pessoas` : valores[i][0] === TAPADO ? "número confidencial" : "sem valor"}`}><b>{a}</b><span>{n0(valores[i][0])}</span></button>)}
+      </div>
+    </div>
   );
 }
 
-export function SemAbrigo({ d }: { d: DadosSemAbrigo }) {
-  const [k, setK] = useState(d.anos.length - 1);
-  const [visivel, setVisivel] = useState(false);
-  const [largo, setLargo] = useState(true);
-  const raiz = useRef<HTMLDivElement>(null), botoes = useRef<(HTMLButtonElement | null)[]>([]);
-  useEffect(() => {
-    const el = raiz.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisivel(true); io.disconnect(); } }, { threshold: 0.2 });
-    io.observe(el);
-    const ro = new ResizeObserver(() => setLargo(el.clientWidth >= 620));
-    ro.observe(el);
-    return () => { io.disconnect(); ro.disconnect(); };
-  }, []);
+/** Os concelhos com mais pessoas no ano escolhido; os outros abrem-se com o botão. */
+function Lista({ lista, ano, pagina, escolhido, aoEscolher }: { pagina: string; lista: { i: number; nome: string; v: Tres }[]; ano: number; escolhido: number | null; aoEscolher: (i: number) => void }) {
+  const [tudo, setTudo] = useState(false), com = lista.filter((x) => x.v[0] > 0).sort((a, b) => b.v[0] - a.v[0] || a.nome.localeCompare(b.nome, "pt")), max = com[0]?.v[0] ?? 1, conta = (q: (v: Tres) => boolean) => lista.filter((x) => q(x.v)).length;
+  const [zero, tapado, falta] = [conta((v) => v[0] === 0), conta((v) => v[0] === TAPADO), conta((v) => v[0] === FALTA)];
+  return (
+    <div className="sab-lista">
+      <h3>Concelhos com mais pessoas em {ano}</h3>
+      <ol data-tudo={tudo || undefined}>
+        {com.slice(0, tudo ? undefined : 12).map((x) => (
+          <li key={x.i}><button type="button" aria-pressed={x.i === escolhido} onClick={() => aoEscolher(x.i)}><span>{com.findIndex((y) => y.v[0] === x.v[0]) + 1}</span><b>{x.nome}</b><strong>{n0(x.v[0])}</strong><i aria-hidden="true" style={{ width: `${Math.max(0.6, (x.v[0] / max) * 100)}%` }} /></button></li>
+        ))}
+      </ol>
+      <p><button type="button" className="sab-mais" onClick={() => setTudo(!tudo)}>{tudo ? "Ver só os primeiros" : `Ver os ${com.length} concelhos com número divulgado`}</button>
+        {zero} concelhos não registaram ninguém{tapado > 0 && <> e em {tapado} o número é confidencial, porque a ENIPSSA não divulga os mais pequenos</>}{falta > 0 && <>. {falta === 1 ? "Um concelho não tem" : `${falta} concelhos não têm`} valor</>}. <a href={pagina} target="_blank" rel="noreferrer">Dados por concelho (ENIPSSA)</a></p>
+    </div>
+  );
+}
 
-  const a = d.anos[k];
-  const porLinha = largo ? 7 : 5;
-  const alto = Math.max(...d.anos.map((x) => Math.ceil((Math.round(x.semCasa / 100) + Math.round(x.semTeto / 100)) / porLinha)));
-  const maxRegiao = Math.max(...d.anos.flatMap((x) => Object.values(x.regioes).map((r) => r[0])));
-  const maxSaidas = Math.max(...d.anos.map((x) => x.saidas ?? 0));
-  const tecla = (e: React.KeyboardEvent) => {
-    const novo = e.key === "ArrowRight" || e.key === "ArrowDown" ? k + 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? k - 1 : e.key === "Home" ? 0 : e.key === "End" ? d.anos.length - 1 : null;
-    if (novo === null) return;
-    e.preventDefault();
-    const n = Math.max(0, Math.min(d.anos.length - 1, novo));
-    setK(n);
-    botoes.current[n]?.focus();
-  };
+export function SemAbrigo({ d, concelhos, formas }: { d: DadosSemAbrigo; concelhos: ConcelhosSemAbrigo | null; formas: Record<string, string> }) {
+  const fim = d.anos.length - 1, [k, setK] = useState(fim), [nivel, setNivel] = useState<"regioes" | "concelhos">("regioes"), [vista, setVista] = useState<"3d" | "mapa">("3d"), [sem3d, setSem3d] = useState(false), [escolhido, setR] = useState<number | null>(null), [toca, setToca] = useState(false), [mapa, setMapa] = useState<Regiao[] | null>(null), a = d.anos[k];
+  const regioes = useMemo<Regiao[]>(() => REGIOES_SEM_ABRIGO.map(([id, nome]) => ({ id, nome, curto: id === "aml" ? "A. M. Lisboa" : nome, d: formas[id], maior: Math.max(...d.anos.map((x) => x.regioes[id][0])) })), [formas, d]);
+  const base = useMemo(() => regioes.map((g) => g.d), [regioes]);
+  // O relatório de um ano pode sair antes do ficheiro com os concelhos: nesse ano, ficam sem valor
+  const kc = concelhos ? concelhos.anos.indexOf(a.ano) : -1, porConcelho = nivel === "concelhos" && !!mapa, r = nivel === "concelhos" && !porConcelho ? null : escolhido;
+  const carregar = useCallback(() => {
+    if (!concelhos) return;
+    import("@/lib/mapaConcelhos").then(({ FORMAS_CONCELHOS }) => setMapa((m) => m ?? FORMAS_CONCELHOS.filter((f) => concelhos.concelhos[f.codigo]).map((f) => ({ id: f.codigo, nome: f.nome, curto: f.nome, d: f.d, maior: Math.max(0, ...concelhos.concelhos[f.codigo].map((v) => v[0])) }))));
+  }, [concelhos]);
+  const trocar = (v: string) => { setR(null); setNivel(v as "regioes" | "concelhos"); if (v === "concelhos") { carregar(); if (kc < 0 && concelhos) setK(d.anos.findIndex((x) => x.ano === concelhos.anos.at(-1))); } };
+
+  // A imagem de partilha tirada no telemóvel abre a página noutra largura: passa-lhe o nível, o lugar, o ano e o mapa escolhidos
+  const copia = useRef<HTMLInputElement>(null);
+  useEscolhaCopiada(copia, (v) => { const [n, l, i, m] = v.split("|"); trocar(n); setVista(m as "3d" | "mapa"); setR(l === "" ? null : Number(l)); setK(Number(i)); setToca(false); });
+
+  const lugares = porConcelho ? mapa : regioes;
+  const serie = useMemo<Tres[][]>(() => (porConcelho ? mapa.map((g) => d.anos.map((x) => concelhos!.concelhos[g.id][concelhos!.anos.indexOf(x.ano)] ?? [FALTA, FALTA, FALTA])) : REGIOES_SEM_ABRIGO.map(([id]) => d.anos.map((x) => x.regioes[id]))), [porConcelho, mapa, concelhos, d]);
+  const alturas = useMemo<Altura[]>(() => serie.map((s) => { const [t, teto, casa] = s[k]; return porConcelho ? { casa: 0, teto: Math.max(0, t), estado: t === TAPADO ? "tapado" : t === FALTA ? "falta" : undefined } : { casa, teto }; }), [serie, k, porConcelho]);
+  const max = useMemo(() => Math.max(...serie.flatMap((s) => s.map((v) => v[0]))), [serie]);
+  const comNome = useMemo(() => (porConcelho ? serie.map((s, i) => [s[k][0], i]).sort((p, q) => q[0] - p[0]).slice(0, 6).map((p) => p[1]) : regioes.map((_, i) => i)), [porConcelho, serie, k, regioes]);
+
+  const deTudo = useMemo<Tres[]>(() => d.anos.map((x) => [x.total, x.semTeto, x.semCasa]), [d]), valores = r === null ? deTudo : serie[r], [total, teto, casa] = valores[k];
+  const mil = r === null ? a.porMil?.continente : porConcelho ? undefined : a.porMil?.[REGIOES_SEM_ABRIGO[r][0]], maxSaidas = Math.max(...d.anos.map((x) => x.saidas ?? 0));
+  const escolher = useCallback((i: number) => { setToca(false); setK(i); }, []);
+  useEffect(() => {
+    if (!toca) return;
+    const t = window.setTimeout(() => { if (k >= fim) setToca(false); else setK(k + 1); }, 1500);
+    return () => window.clearTimeout(t);
+  }, [toca, k, fim]);
+
+  const etiqueta = useCallback((i: number) => { const v = serie[i][k][0]; return v === TAPADO ? "confidencial" : v === FALTA ? "sem valor" : n0(v); }, [serie, k]), falhou3d = useCallback(() => { setSem3d(true); setVista("mapa"); }, []);
+  const desenho = { regioes: lugares, base, miudos: porConcelho, alturas, max, escolhida: r, aoEscolher: setR, etiqueta, comNome, rotulo: `Pessoas em situação de sem-abrigo por ${porConcelho ? "concelho" : "região"} em ${a.ano}. ${comNome.map((i) => `${lugares[i].nome}, ${n0(serie[i][k][0])}`).join("; ")}` };
 
   return (
-    <div className="sab" ref={raiz} data-visivel={visivel || undefined}>
-      <div className="sab-esquerda">
-        <p className="sab-legenda"><span><i data-teto aria-hidden="true" />Sem teto</span><span><i aria-hidden="true" />Sem casa</span><span className="sab-escala">Cada quadrado: cerca de 100 pessoas</span></p>
-        <div className="sab-anos" role="radiogroup" aria-label="Ano do inquérito" onKeyDown={tecla} style={{ "--n": d.anos.length } as React.CSSProperties}>
-          {d.anos.map((x, i) => (
-            <button key={x.ano} ref={(el) => { botoes.current[i] = el; }} type="button" role="radio" aria-checked={i === k} tabIndex={i === k ? 0 : -1} onClick={() => setK(i)}
-              aria-label={`${x.ano}: ${numero(x.total, 0)} pessoas, ${numero(x.semTeto, 0)} sem teto e ${numero(x.semCasa, 0)} sem casa`}>
-              <Parede a={x} porLinha={porLinha} alto={alto} />
-              <b>{numero(x.total, 0)}</b>
-              <span>{x.ano}</span>
-            </button>
-          ))}
+    <div className="sab">
+      <input ref={copia} type="text" name="sem-abrigo" hidden readOnly tabIndex={-1} aria-hidden="true" data-valor={`${nivel}|${r ?? ""}|${k}|${vista}`} />
+      <div className="sab-cima">
+        <div className="sab-texto">
+          <div className="sab-escolha">{concelhos && <Seletor legenda="Regiões ou concelhos" valor={nivel} onMudar={trocar} opcoes={[{ valor: "regioes", rotulo: "Regiões" }, { valor: "concelhos", rotulo: "Concelhos" }]} />}
+            <Seletor legenda="Tipo de mapa" valor={vista} onMudar={(v) => setVista(v as "3d" | "mapa")} opcoes={[{ valor: "3d", rotulo: "3D", desligado: sem3d, ajuda: sem3d ? "Este navegador não consegue mostrar o mapa em 3D" : undefined }, { valor: "mapa", rotulo: "Mapa" }]} />
+            {porConcelho && <ListaPendente rotulo="Concelho" mostrarRotulo={false} procurar valor={r === null ? "" : String(r)} vazio="Escolher concelho" onMudar={(v) => setR(Number(v))} opcoes={mapa.map((g, i) => ({ valor: String(i), rotulo: g.nome })).sort((p, q) => p.rotulo.localeCompare(q.rotulo, "pt"))} />}</div>
+          <div aria-live="polite">
+            <p className="sab-lugar">{r === null ? "Portugal continental" : lugares[r].nome}{r !== null && <button type="button" onClick={() => setR(null)}>Ver o continente</button>}</p>
+            {total >= 0 ? <p className="sab-total"><Rolo texto={n0(total)} sempre /></p> : <p className="sab-total" data-texto="">{total === TAPADO ? "Número confidencial" : "Sem valor"}</p>}
+            <p className="sab-quando">{total >= 0 ? <>{total === 1 ? "pessoa" : "pessoas"} em situação de sem-abrigo a 31 de dezembro de {a.ano}{mil !== undefined && <>, {numero(mil, 2)} por mil residentes</>}</> : total === TAPADO ? <>A ENIPSSA não divulga os números mais pequenos. Situação a 31 de dezembro de {a.ano}.</> : <>Este concelho não tem valor a 31 de dezembro de {a.ano}.</>}</p>
+            {teto >= 0 && casa >= 0 && total > 0 && <div className="sab-parte" aria-hidden="true"><i data-teto data-zero={teto === 0 || undefined} style={{ flexGrow: teto }} /><i data-zero={casa === 0 || undefined} style={{ flexGrow: casa }} /></div>}
+            {total > 0 && (teto >= 0 || casa >= 0 ? (
+              <dl>
+                <div data-teto><dt>Sem teto</dt><dd>{n0(teto)}</dd><p>Na rua, num abrigo de emergência ou noutro local precário</p></div>
+                <div><dt>Sem casa</dt><dd>{n0(casa)}</dd><p>Num alojamento temporário</p></div>
+              </dl>
+            ) : <p className="sab-aviso">A divisão entre pessoas sem teto e sem casa é confidencial neste concelho.</p>)}
+          </div>
+        </div>
+        <div>
+          {vista === "3d" ? <Blocos key={porConcelho ? "concelhos" : "regioes"} {...desenho} aoFalhar={falhou3d} /> : <Plano key={porConcelho ? "concelhos" : "regioes"} {...desenho} />}
+          {(porConcelho || vista === "mapa") && <ul className="sab-legenda" data-sem-movimento=""><li><i data-rampa />De menos a mais pessoas</li>{porConcelho && <li><i style={{ background: "var(--bl-zero)" }} />Ninguém registado</li>}{alturas.some((x) => x.estado === "tapado") && <li><i style={{ background: "var(--bl-tapado)" }} />Número confidencial</li>}{alturas.some((x) => x.estado === "falta") && <li><i style={{ background: "var(--bl-falta)" }} />Sem valor</li>}</ul>}
         </div>
       </div>
 
-      <div className="sab-ficha" aria-live="polite">
-        <h3>31 de dezembro de {a.ano}</h3>
-        <dl className="sab-valores">
-          <div><dt><i data-teto aria-hidden="true" />Sem teto</dt><dd>{numero(a.semTeto, 0)}</dd></div>
-          <div><dt><i aria-hidden="true" />Sem casa</dt><dd>{numero(a.semCasa, 0)}</dd></div>
-          <div><dt>Total</dt><dd>{numero(a.total, 0)}</dd></div>
-        </dl>
-        <ol className="sab-regioes" aria-label={`Pessoas em situação de sem-abrigo por região em ${a.ano}`}>
-          {REGIOES_SEM_ABRIGO.map(([id, nome]) => {
-            const [t, teto, casa] = a.regioes[id], mil = a.porMil?.[id];
-            return (
-              <li key={id} data-dica={`${nome}: ${numero(teto, 0)} sem teto e ${numero(casa, 0)} sem casa`}>
-                <span className="sab-regiao">{nome}{mil !== undefined && <small>{numero(mil, 2)} por mil residentes</small>}</span>
-                <b>{numero(t, 0)}</b>
-                <span className="sab-barra" aria-hidden="true"><i data-teto style={{ width: `${(teto / maxRegiao) * 100}%` }} /><i style={{ width: `${(casa / maxRegiao) * 100}%` }} /></span>
-              </li>
-            );
-          })}
-        </ol>
-        <div className="sab-contagem">
-          <p><b>{numero(a.contadas, 0)} dos {numero(d.concelhos, 0)} concelhos do continente contados.</b> {a.nota}</p>
-          {a.variacao && (
-            <p>
-              Nos concelhos com resposta em {a.ano - 1} e em {a.ano}, a ENIPSSA calculou uma variação de <b>{numeroComSinal(a.variacao[0], 0)}{NB}%</b>:{" "}
-              {numeroComSinal(a.variacao[1], 0)}{NB}% nas pessoas sem teto e {numeroComSinal(a.variacao[2], 0)}{NB}% nas pessoas sem casa.
-            </p>
-          )}
-          <p><a href={a.url} target="_blank" rel="noreferrer">Relatório de {a.ano} (PDF)</a></p>
-        </div>
+      <div className="sab-tempo">
+        <button type="button" className="sab-toca" aria-label={toca ? "Parar" : `Ver a evolução desde ${d.anos[0].ano}`} onClick={() => { if (toca) setToca(false); else { if (k >= fim) setK(0); setToca(true); } }}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">{toca ? <path d="M8.500 6.500v11M15.500 6.500v11" /> : <path d="M9 6.200v11.600L18 12z" />}</svg>
+        </button>
+        <Anos anos={d.anos.map((x) => x.ano)} valores={valores} k={k} aoEscolher={escolher} />
       </div>
 
-      {maxSaidas > 0 && (
-        <div className="sab-saidas">
-          <h3>Pessoas que passaram a ter habitação permanente</h3>
-          <ol style={{ "--n": d.anos.length } as React.CSSProperties}>
-            {d.anos.map((x, i) => (
-              <li key={x.ano} data-aqui={i === k || undefined}>
-                <div style={{ "--h": (x.saidas ?? 0) / maxSaidas } as React.CSSProperties}><i aria-hidden="true" /><b>{x.saidas === null ? "–" : numero(x.saidas, 0)}</b></div>
-                <span>{x.ano}</span>
-              </li>
-            ))}
-          </ol>
-          <p>Número de pessoas que deixaram a situação de sem-abrigo durante o ano e obtiveram uma habitação permanente.</p>
-        </div>
-      )}
+      {porConcelho && kc >= 0 && <Lista lista={mapa.map((g, i) => ({ i, nome: g.nome, v: serie[i][k] }))} ano={a.ano} pagina={concelhos!.pagina} escolhido={r} aoEscolher={(i) => setR(i === r ? null : i)} />}
+
+      <div className="sab-notas">
+        <div><b>{n0(a.contadas)} de {n0(d.concelhos)}</b><p>concelhos do continente contados. {a.nota} <a href={a.url} target="_blank" rel="noreferrer">Relatório de {a.ano} (PDF)</a></p></div>
+        <div>{a.variacao ? <><b>{numeroComSinal(a.variacao[0], 0)}{NB}%</b><p>nos concelhos com resposta em {a.ano - 1} e em {a.ano}, segundo a ENIPSSA: {numeroComSinal(a.variacao[1], 0)}{NB}% nas pessoas sem teto e {numeroComSinal(a.variacao[2], 0)}{NB}% nas pessoas sem casa</p></> : <><b>1.º ano</b><p>da série: não há variação nos concelhos comparáveis</p></>}</div>
+        <div><b>{a.saidas === null ? "–" : n0(a.saidas)}</b><p>pessoas passaram a ter habitação permanente em {a.ano}</p>
+          <span className="sab-saidas" aria-hidden="true">{d.anos.map((x, i) => <i key={x.ano} data-aqui={i === k || undefined} style={{ height: `${((x.saidas ?? 0) / maxSaidas) * 100}%` }} data-dica={`${x.ano}: ${n0(x.saidas ?? 0)} pessoas`} />)}</span></div>
+      </div>
     </div>
   );
 }

@@ -29,7 +29,7 @@ import { decisaoBcePorEntrar } from "@/lib/bce";
 import { CurvaRendimentos } from "@/components/CurvaRendimentos";
 import { QuemInscrito } from "@/components/emprego/QuemInscrito";
 import { SemAbrigo } from "@/components/semAbrigo/SemAbrigo";
-import { dadosSemAbrigo } from "@/lib/semAbrigo";
+import { concelhosSemAbrigo, dadosSemAbrigo } from "@/lib/semAbrigo";
 import { SemanasObitos } from "@/components/populacao/SemanasObitos";
 import { dadosDesempregoRegistado } from "@/lib/desempregoRegistado";
 import { ListaResumos } from "@/components/Resumos";
@@ -37,6 +37,7 @@ import { curvaRendimentos, dataDosValores, dispersaoRiquezaDesigualdade, europeu
 import { EVENTOS } from "@/lib/eventos";
 import { textoComNumeros, unidadeCurta, valorComUnidade } from "@/lib/formato";
 import { licencaDe } from "@/lib/licencas";
+import { FORMAS_NUTS2_2013 } from "@/lib/mapaNuts";
 import { MEDIDA_EUROPA } from "@/lib/medidasEuropa";
 import { dataCurta, dePeriodoA, frequenciasPossiveis, modoEm, NOMES_FREQ, NOMES_FREQ_PLURAL, periodoLongo } from "@/lib/periodos";
 import type { Agregacao, Frequencia, SerieCliente } from "@/lib/tipos";
@@ -153,7 +154,7 @@ export default async function PaginaIndicador({ params }: Params) {
     ...(porDentro ? [{ id: "por-dentro", rotulo: "Por categoria" }] : []),
     ...(distritos ? [{ id: "distritos", rotulo: "Por distrito" }] : []),
     ...(mapa ? [{ id: idMapa, rotulo: tituloMapa }] : []),
-    ...(semAbrigo ? [{ id: "inqueritos", rotulo: "Por ano e região" }] : []),
+    ...(semAbrigo ? [{ id: "inqueritos", rotulo: "Por região e concelho" }] : []),
     ...(desemprego ? [{ id: "quem", rotulo: "Perfil dos inscritos" }] : []),
     ...(semanas ? [{ id: "ano-a-ano", rotulo: "Por semana" }] : []),
     ...(pir ? [{ id: "idades", rotulo: "Idades" }] : []),
@@ -345,8 +346,8 @@ export default async function PaginaIndicador({ params }: Params) {
 
         {semAbrigo && (
           <section id="inqueritos" className="seccao-indicador" aria-labelledby="t-inqueritos">
-            <TituloSeccao id="t-inqueritos" ler={<>Cada coluna é um ano e cada quadrado representa cerca de 100 pessoas: os escuros são pessoas sem teto e os claros são pessoas sem casa. Escolha um ano para ver as regiões e saber quantos concelhos entraram na contagem. As barras das regiões usam a mesma escala em todos os anos.</>}>Por ano e por região</TituloSeccao>
-            <SemAbrigo d={semAbrigo} />
+            <TituloSeccao id="t-inqueritos" ler={<>Escolha «Regiões» ou «Concelhos» e o tipo de mapa. No mapa 3D, a altura de cada bloco é o número de pessoas em situação de sem-abrigo: nas regiões, as pessoas sem casa estão em baixo e as pessoas sem teto em cima; nos concelhos, a cor também muda com o número. No mapa plano, só a cor mostra o número. Carregue num lugar para ver só os valores dele. A linha dos anos serve para ver a evolução e para escolher o ano. As cores e as alturas têm a mesma escala em todos os anos, mas a dos concelhos é diferente da das regiões.</>}>Por região e por concelho</TituloSeccao>
+            <SemAbrigo d={semAbrigo} concelhos={concelhosSemAbrigo()} formas={Object.fromEntries([["norte", "11"], ["centro", "16"], ["aml", "17"], ["alentejo", "18"], ["algarve", "15"]].map(([id, c]) => [id, FORMAS_NUTS2_2013.find((f) => f.codigo === c)!.d]))} />
           </section>
         )}
 

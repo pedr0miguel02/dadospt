@@ -18,6 +18,20 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 31 de dezembro de 2026: blocos das regiões e dos concelhos nas pessoas em situação de sem-abrigo e dois acertos na eletricidade
+
+- **«Por região e por concelho»** (antes «Por ano e por região») passou a ser o continente em cinco blocos a três dimensões (`components/semAbrigo/Blocos.tsx`): a altura é o número de pessoas, com as pessoas sem casa em baixo e as pessoas sem teto por cima. Projeção
+  paralela, para as alturas se compararem. Roda-se a arrastar, carrega-se numa região para ver só essa, e a linha dos anos por baixo escolhe o ano. A biblioteca `three` só se carrega perto do ecrã e só se desenha quando algo muda;
+  sem WebGL aparece o mapa plano. Os contornos vêm de `lib/mapaNuts.ts` (NUTS II de 2013), simplificados em `lib/contornoBloco.ts`.
+- **Concelhos**: um botão troca as cinco regiões pelos 278 concelhos do continente, com procura por nome, lista dos concelhos com mais pessoas e a evolução de cada um. Os valores vêm dos ficheiros Excel «Dados» que a ENIPSSA publica para cada
+  ano (2018 a 2024), lidos por `ler_concelhos` em `pipeline/pipeline/sem_abrigo.py` para `data/temas/sem-abrigo-concelhos.json`. A ENIPSSA não divulga os números mais pequenos («…») e há concelhos sem valor («x»): aparecem com esse
+  nome e nunca como zero. O ficheiro só é aceite com os 278 concelhos, as somas certas e os totais de cada região iguais aos do relatório, descontados os números confidenciais. As formas (`lib/mapaConcelhos.ts`) só se carregam ao escolher
+  «Concelhos».
+- **3D ou mapa**: outro botão troca os blocos por um mapa plano (`components/semAbrigo/Plano.tsx`), com a cor a mostrar o número e os nomes dos lugares com mais pessoas no mar e do lado de Espanha, arrumados por `lib/anotacoesMapa.ts` sem
+  taparem o mapa. Aproxima-se com `MapaZoom`, e de perto aparecem os nomes dos concelhos. É também o mapa que se mostra quando o navegador não consegue desenhar em 3D.
+- **Imagem da partilha**: `lib/capturaDom.ts` avisa as telas (evento «captura») para se redesenharem no tema claro e já paradas antes de serem copiadas.
+- **Eletricidade**: as colunas a três dimensões já não passam por cima da frase, e em «Produção mensal por fonte» o ano escolhe-se ao carregar e fica escolhido (antes só ao passar com o rato).
+
 ## 31 de dezembro de 2026: pessoas em situação de sem-abrigo e filtros na comparação europeia
 
 - **Indicador «Pessoas em situação de sem-abrigo»** (`pt.protecao-social.sem-abrigo`, mais as séries sem teto e sem casa): lido nos relatórios anuais em PDF da ENIPSSA, de 2018 a 2024. `pipeline/pipeline/sem_abrigo.py` lê o

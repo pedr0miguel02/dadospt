@@ -184,8 +184,9 @@ function Relevo({ dados, k, aoMudar }: { dados: DadosEletricidade; k: number; ao
 /** Água, vento, sol e gás ao longo do ano: uma linha por ano, na mesma escala. */
 function Estacoes({ dados, fontes, k }: { dados: DadosEletricidade; fontes: FonteEletrica[]; k: number }) {
   const anoDoMes = dados.meses[k].slice(0, 4);
-  const [sobre, setSobre] = useState<string | null>(null);
-  const ano = sobre ?? anoDoMes;
+  // O ano em que se carregou fica escolhido, até se mudar o mês da página
+  const [escolhido, setEscolhido] = useState<{ ano: string; mes: string } | null>(null);
+  const ano = escolhido?.mes === anoDoMes ? escolhido.ano : anoDoMes;
   const anos = useMemo(() => [...new Set(dados.meses.map((m) => m.slice(0, 4)))], [dados.meses]);
   const l = fontes.filter((f) => ["RA100", "RA300", "RA400", "G3000"].includes(f.id));
   const topo = Math.ceil(Math.max(...l.flatMap((f) => dados.gwh[f.id].map((v) => v ?? 0))) / 500) * 500;
@@ -198,8 +199,8 @@ function Estacoes({ dados, fontes, k }: { dados: DadosEletricidade; fontes: Font
   return (
     <section aria-labelledby="elt-estacoes">
       <TituloSeccao id="elt-estacoes">Produção mensal por fonte, em {ano}<Info sobre="as linhas"><Ler>Cada quadro é uma fonte de eletricidade, de janeiro a dezembro. A linha forte é o ano escolhido e as claras são os outros anos. Quando a linha forte está acima das outras, a produção foi superior à dos outros anos.</Ler>Uma linha por ano, de janeiro a dezembro, em gigawatts-hora e na mesma escala nos quatro quadros. A linha forte é o ano escolhido.</Info></TituloSeccao>
-      <ul className="elt-anos" onPointerLeave={() => setSobre(null)}>
-        {anos.map((a) => <li key={a}><button type="button" aria-pressed={a === ano} onPointerEnter={(e) => { if (e.pointerType === "mouse") setSobre(a); }} onClick={() => setSobre(a)}>{a}</button></li>)}
+      <ul className="elt-anos" aria-label="Escolher o ano">
+        {anos.map((a) => <li key={a}><button type="button" aria-pressed={a === ano} onClick={() => setEscolhido({ ano: a, mes: anoDoMes })}>{a}</button></li>)}
       </ul>
       <div className="elt-quadros">
         {l.map((f) => {

@@ -235,6 +235,8 @@ export async function capturar(alvo: HTMLElement, o: Opcoes): Promise<{ canvas: 
   if (temaAntes !== "light") raiz.setAttribute("data-theme", "light");
   // Para o CSS de uma secção se arrumar de outra maneira na imagem: [data-captura] .classe { … }
   raiz.setAttribute("data-captura", "");
+  // As telas com cores do tema ou com alguma coisa a mexer redesenham-se logo, já paradas (quem ouvir «captura»)
+  alvo.querySelectorAll("canvas").forEach((c) => c.dispatchEvent(new Event("captura")));
   try {
     const caixa = alvo.getBoundingClientRect();
     let extra = 0;

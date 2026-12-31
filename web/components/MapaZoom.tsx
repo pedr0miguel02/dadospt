@@ -48,6 +48,7 @@ export function MapaZoom({
   maxFoco = 5,
   lugares,
   classeCaixa,
+  porCima,
   children,
   ...svg
 }: {
@@ -59,6 +60,8 @@ export function MapaZoom({
   maxFoco?: number;
   lugares?: Lugar[];
   classeCaixa?: string;
+  /** O que se desenha por cima dos nomes dos lugares. */
+  porCima?: React.ReactNode;
   children: React.ReactNode;
 } & Omit<React.SVGProps<SVGSVGElement>, "viewBox" | "ref" | "children">) {
   const chaveVista = typeof vista === "string" ? vista : vista.join(" ");
@@ -491,6 +494,7 @@ export function MapaZoom({
               ))}
             </g>
           )}
+          {porCima}
         </svg>
         <div className="mapa-zoom-botoes" role="group" aria-label="Aproximar ou afastar o mapa">
           {estado.zoom && (

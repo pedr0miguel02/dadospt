@@ -60,3 +60,54 @@ def test_os_dados_guardados_estao_certos_e_o_adaptador_le_os():
     t = enipssa.obter(None, {}, Contexto(pasta_catalogo=raiz / "catalogo"))
     v = {(x.dimensoes["situacao"], x.periodo_bruto): x.valor for x in t.linhas}
     assert v[("sem-teto", "2024")] + v[("sem-casa", "2024")] == v[("total", "2024")] == 14476
+
+
+class _Livro:
+    """Um ficheiro com uma folha de concelhos feita à medida."""
+
+    def __init__(self, linhas):
+        self.folhas, self._l = ["Notas", "2024_Concelhos"], linhas
+
+    def linhas(self, _folha):
+        return [["NUT II", "Concelho", "PSSA", "PST", "PSC"], *self._l]
+
+
+def _concelhos(monkeypatch, **trocas):
+    guardados = json.loads(s.SAIDA_CONCELHOS.read_text(encoding="utf-8"))
+    # A região de cada concelho não importa para a leitura: põem-se todos no Norte e o total esperado é a soma
+    nomes, linhas, tapado = s.concelhos_referencia(), [], [0, 0, 0]
+    for c, v in guardados["concelhos"].items():
+        tres = trocas.get(nomes[c], v[-1])
+        linhas.append(["Norte", nomes[c], *("…" if x == s.TAPADO else "x" if x == s.SEM_VALOR else float(x) for x in tres)])
+        tapado = [t + (x == s.TAPADO) for t, x in zip(tapado, tres, strict=True)]
+    monkeypatch.setattr(s, "Livro", lambda _b: _Livro(linhas))
+    norte = [sum(max(0, v[-1][i]) for v in guardados["concelhos"].values()) + tapado[i] for i in range(3)]
+    return s.ler_concelhos(b"", 2024, {r: norte if r == "norte" else [0, 0, 0] for r in s.REGIOES})
+
+
+def test_le_os_concelhos_e_distingue_zero_confidencial_e_sem_valor(monkeypatch):
+    d = _concelhos(monkeypatch)
+    assert len(d) == 278 and d["1106"] == [3122, 439, 2683]
+    assert d["0210"] == [634, s.TAPADO, s.TAPADO]  # Moura: o total é público, a divisão é confidencial
+    assert sum(v[0] == 0 for v in d.values()) == 93 and sum(v[0] == s.TAPADO for v in d.values()) == 40
+
+
+def test_recusa_concelhos_que_nao_somam(monkeypatch):
+    with pytest.raises(ValueError, match="não somam o total"):
+        _concelhos(monkeypatch, Lisboa=[3122, 440, 2683])
+    with pytest.raises(ValueError, match="não batem certo"):
+        _concelhos(monkeypatch, Lisboa=[2122, 439, 1683])
+
+
+def test_procura_ficheiros_de_dados_novos_so_no_site_da_enipssa():
+    certo = s._D + "Inqu%C3%A9rito+31+dezembro+2025+-+Dados.xlsx"
+    assert s.novos_dados(f'<a href="{certo}">Dados</a><a href="https://exemplo.pt/dezembro+2026+-+Dados.xlsx">Dados</a>') == {2025: certo}
+
+
+def test_os_concelhos_guardados_batem_certo_com_as_regioes():
+    c, d = (json.loads(f.read_text(encoding="utf-8")) for f in (s.SAIDA_CONCELHOS, s.SAIDA))
+    s.conferir_concelhos(c)
+    for i, a in enumerate(c["anos"]):
+        v, total = [x[i][0] for x in c["concelhos"].values()], next(x["total"] for x in d["anos"] if x["ano"] == a)
+        # O que falta para o total são os números confidenciais, todos pequenos
+        assert v.count(s.TAPADO) <= total - sum(x for x in v if x > 0) <= 2 * v.count(s.TAPADO)
