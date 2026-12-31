@@ -2,7 +2,7 @@
 /** O botão da política de privacidade que apaga o que o site guardou neste navegador. O pedido para não contar as visitas mantém-se. */
 import { useEffect, useState } from "react";
 
-const LOCAIS = ["tema", "lusometro-favoritos", "lusometro-concelhos", "lusometro:tempo-lugar"], SESSAO = ["intro", "versao-recarregada"];
+const LOCAIS = ["tema", "lusometro-favoritos", "lusometro-concelhos", "lusometro:tempo-lugar"], SESSAO = ["intro", "versao-recarregada", "convite-cafe"];
 
 export function ApagarDados() {
   const [n, setN] = useState<number | null>(null), [feito, setFeito] = useState(false);

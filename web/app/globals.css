@@ -3215,3 +3215,58 @@ body:has(.mnv-barra) .caminho-linha:has(> .caminho > a[href="/"]:only-child) + .
 
 /* Na imagem de partilha o título vai por cima do desenho: numa secção a cores, o lugar dele dentro da secção fechava-se em vazio */
 [data-captura] [data-fundo] > h2.titulo-partilhavel:first-child { display: none; }
+
+/* O convite para oferecer um café (components/convite/ConviteCafe.tsx), uma vez por sessão: no computador, um cartão no canto
+   inferior direito; no telemóvel, uma janela ao centro */
+.cvt { max-width: none; padding: 0; overflow: hidden auto; color: var(--tinta); background: var(--superficie); border: 0; box-shadow: 0 30px 70px -24px rgba(4, 16, 48, 0.5), 0 0 0 1px rgba(16, 40, 96, 0.08); }
+.cvt[data-canto] { position: fixed; inset: auto 24px 24px auto; z-index: 90; width: 508px; max-height: calc(100dvh - 48px); margin: 0; border-radius: 24px; }
+.cvt:not([data-canto]) { width: calc(100vw - 24px); max-width: 420px; max-height: calc(100dvh - 32px); margin: auto; border-radius: 26px; }
+.cvt::backdrop { background: rgba(6, 16, 38, 0.55); }
+.cvt-corpo { position: relative; display: grid; grid-template-columns: 204px minmax(0, 1fr); outline: none; }
+.cvt-imagem { position: relative; overflow: hidden; background: #2458cf; }
+/* As duas imagens têm o mesmo enquadramento: o quadrado fica sempre centrado no painel */
+.cvt-imagem img { position: absolute; top: 50%; left: 51%; width: auto; max-width: none; height: 100%; aspect-ratio: 1; translate: -50% -50%; }
+.cvt-lado { display: flex; flex-direction: column; padding: 24px 24px 12px; }
+.cvt-lado h2 { margin: 0 32px 8px 0; font-size: 1.44rem; font-weight: 650; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+.cvt-lado p { margin: 0 0 20px; color: var(--tinta-2); font-size: 0.97rem; line-height: 1.46; text-wrap: pretty; }
+.cvt-sim { display: block; padding: 12px 20px; color: #fff; font-weight: 600; text-align: center; text-decoration: none; background: #1158de; border-radius: 999px; }
+.cvt-sim:hover { color: #fff; text-decoration: none; background: #0d49bd; }
+.cvt-nao { align-self: center; margin-top: 2px; padding: 9px 20px; color: var(--tinta-2); font: inherit; background: none; border: 0; border-radius: 999px; cursor: pointer; }
+.cvt-nao:hover { color: var(--tinta); }
+.cvt-fechar { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: var(--tinta-2); background: none; border: 0; border-radius: 50%; cursor: pointer; }
+.cvt-fechar:hover { color: var(--tinta); background: var(--superficie-2); }
+.cvt-fumo i { position: absolute; top: 50%; left: 45%; width: 24%; aspect-ratio: 1; margin: -8% 0 0 -12%; pointer-events: none; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)); border-radius: 50%; opacity: 0; }
+.cvt[data-canto] .cvt-fumo i { width: 38%; margin-left: -19%; }
+.cvt:not([data-canto]) .cvt-corpo { grid-template-columns: minmax(0, 1fr); }
+.cvt:not([data-canto]) .cvt-imagem { aspect-ratio: 366 / 258; }
+.cvt:not([data-canto]) .cvt-imagem img { top: 49%; left: 50%; width: 100%; height: auto; }
+.cvt:not([data-canto]) .cvt-lado { padding: 24px 24px 14px; text-align: center; }
+.cvt:not([data-canto]) .cvt-lado h2 { margin: 0 0 10px; font-size: 1.62rem; }
+.cvt:not([data-canto]) .cvt-lado p { margin-bottom: 20px; font-size: 1rem; line-height: 1.5; text-wrap: balance; }
+.cvt:not([data-canto]) .cvt-sim { padding: 15px 22px; font-size: 1.06rem; }
+.cvt:not([data-canto]) .cvt-nao { margin-top: 6px; padding: 11px 20px; }
+.cvt:not([data-canto]) .cvt-fechar { top: 14px; right: 14px; width: 40px; height: 40px; color: #fff; background: rgba(8, 26, 74, 0.35); }
+/* Quem encolhe a janela do computador, ou a tem muito baixa, fica só com o texto */
+@media (max-width: 540px) { .cvt[data-canto] { right: 12px; bottom: 12px; width: calc(100vw - 24px); } }
+@media (max-width: 460px) { .cvt[data-canto] .cvt-corpo { grid-template-columns: minmax(0, 1fr); } .cvt[data-canto] .cvt-imagem { display: none; } }
+@media (max-height: 600px) { .cvt:not([data-canto]) .cvt-imagem { display: none; } .cvt:not([data-canto]) .cvt-fechar { color: var(--tinta-2); background: none; } .cvt:not([data-canto]) .cvt-lado h2 { margin-inline: 34px; } }
+@media print { .cvt { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .cvt { animation: cvt-entra 0.6s var(--saida) backwards; }
+  .cvt[data-canto] { transform-origin: 100% 100%; }
+  .cvt::backdrop { animation: cvt-fundo 0.4s ease backwards; }
+  .cvt[data-a-sair] { opacity: 0; scale: 0.975; transition: opacity 0.18s ease, scale 0.2s ease; }
+  .cvt[data-a-sair]::backdrop { opacity: 0; transition: opacity 0.2s ease; }
+  .cvt-chavena { animation: cvt-chavena 1.5s var(--saida) backwards; }
+  .cvt-grao { transform-origin: 72% 28%; animation: cvt-grao 0.75s 0.6s cubic-bezier(0.3, 1.35, 0.5, 1) backwards; }
+  .cvt-fumo i { animation: cvt-fumo 6.5s 1.2s ease-out infinite; }
+  .cvt-fumo i:nth-child(2) { left: 52%; animation-delay: 3.3s; }
+  .cvt-fumo i:nth-child(3) { left: 40%; animation-delay: 5.2s; }
+  .cvt-sim, .cvt-nao, .cvt-fechar { transition: background 0.2s ease, color 0.2s ease, scale 0.15s ease; }
+  .cvt-sim:active, .cvt-nao:active, .cvt-fechar:active { scale: 0.98; }
+}
+@keyframes cvt-entra { from { opacity: 0; translate: 0 26px; scale: 0.965; } }
+@keyframes cvt-fundo { from { opacity: 0; } }
+@keyframes cvt-chavena { from { scale: 1.12; rotate: -7deg; } }
+@keyframes cvt-grao { from { opacity: 0; translate: -46% -62%; scale: 1.7; rotate: -95deg; } }
+@keyframes cvt-fumo { 0% { opacity: 0; scale: 0.5; } 30% { opacity: 0.55; } 100% { opacity: 0; scale: 1.9; translate: 8% -34%; } }

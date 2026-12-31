@@ -131,9 +131,9 @@ export default function Privacidade() {
             &ldquo;Os meus indicadores&rdquo; e &ldquo;Os meus concelhos&rdquo;, o lugar escolhido no mapa do tempo e, se for pedido, a indicação de que as
             visitas não devem ser contadas nas estatísticas (ponto 4) são guardadas no armazenamento local do navegador
             (localStorage); o navegador guarda também, só até ser fechado (sessionStorage), a indicação de que a
-            animação de abertura já foi vista e, depois de uma atualização do site, a de que a página já foi recarregada
+            animação de abertura e o convite para oferecer um café já foram vistos, para não se repetirem, e, depois de uma atualização do site, a de que a página já foi recarregada
             para a mostrar. Esta informação fica apenas no dispositivo do utilizador, não é transmitida ao
-            servidor, é estritamente necessária às funcionalidades pedidas e pode ser apagada a qualquer momento nas definições
+            servidor, serve apenas para estas funcionalidades e pode ser apagada a qualquer momento nas definições
             do navegador ou com o botão abaixo, que mantém apenas o pedido para não contar as visitas. Como nada do que é guardado
             serve para seguir quem visita, a lei não exige um aviso de consentimento de cookies.
           </p>

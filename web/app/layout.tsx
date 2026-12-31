@@ -7,6 +7,7 @@ import { AncoraFirme } from "@/components/AncoraFirme";
 import { AtualizarVersao } from "@/components/AtualizarVersao";
 import type { Metadata, Viewport } from "next";
 
+import { ConviteCafe } from "@/components/convite/ConviteCafe";
 import { Dica } from "@/components/Dica";
 import { Movimento } from "@/components/Movimento";
 import { Cabecalho, Rodape } from "@/components/Moldura";
@@ -59,6 +60,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Estatisticas />
         <AtualizarVersao />
         <Dica />
+        <ConviteCafe />
         <Movimento />
         <AncoraFirme />
       </body>

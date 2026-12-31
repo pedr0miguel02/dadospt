@@ -18,6 +18,12 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 31 de dezembro de 2026: convite para oferecer um café
+
+- Uma vez por sessão, ao fim de oito segundos (`web/components/convite/ConviteCafe.tsx`): no computador, um cartão no canto inferior direito, que não tapa a página nem lhe tira o foco; no telemóvel, uma janela ao centro. A imagem é o símbolo do site em café: a chávena vista de cima é o aro do «ó» e o grão que cai ao lado é o acento, nas medidas e na inclinação de `components/Marca.tsx`.
+- Não aparece durante a abertura, com outra janela aberta nem enquanto se escreve. No telemóvel, quem chega de um motor de pesquisa só a vê na página seguinte. As duas imagens (42 kB) só se pedem quando vai aparecer.
+- A indicação de que já apareceu fica em `sessionStorage`; os separadores abertos avisam-se por `BroadcastChannel`. A política de privacidade refere-o. O estilo está em `globals.css` para não juntar um pedido a cada página.
+
 ## 31 de dezembro de 2026: contratos públicos em dia e concelhos que faltavam no mapa
 
 - **O que falhou.** «Contratos recentes» só lia o ficheiro que o IMPIC publica em dados.gov.pt. O último ia até 26 de dezembro, e desde as 11h35 de dia 30 o dados.gov.pt não respondia. Faltavam mais de cinco mil contratos, de 27 a 31 de dezembro. O «Resumo das falhas»
