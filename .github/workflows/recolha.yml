@@ -30,8 +30,11 @@ jobs:
       codigo: ${{ steps.pipeline.outputs.codigo }}
       mudou: ${{ steps.pipeline.outputs.mudou }}
     steps:
+      # A ponta do ramo, e não a versão do momento em que a recolha foi pedida: quando duas se pedem quase ao mesmo tempo, a segunda
+      # espera pela primeira e tem de partir do que ela gravou (a 31 de dezembro de 2026 perdeu-se uma recolha por isto).
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          ref: ${{ github.ref_name }}
           persist-credentials: false
 
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
@@ -82,7 +85,7 @@ jobs:
           # atualizado todas as semanas; só se lê de novo o ano corrente e o anterior quando mudam.
           timeout -k 20 15m python -m pipeline contratos || echo "::warning::A recolha dos contratos públicos falhou; fica a versão anterior."
           # Os contratos e os anúncios que esses ficheiros ainda não têm, lidos no próprio Portal BASE. O IMPIC só permite leituras
-          # automáticas entre as 18h e as 9h e até 2000 registos de cada vez: demora até uma hora, um pedido de cada vez, por isso
+          # automáticas entre as 18h e as 9h e até 2000 registos de cada vez: demora uns dez minutos, um pedido de cada vez, por isso
           # corre ao lado dos passos seguintes (só ele escreve nestes ficheiros a partir daqui).
           timeout -k 20 62m python -m pipeline contratos-base > "$RUNNER_TEMP/contratos-base.log" 2>&1 &
           PORTAL_BASE=$!
@@ -172,6 +175,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:

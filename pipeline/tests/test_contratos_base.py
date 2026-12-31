@@ -1,5 +1,7 @@
 """A leitura dos últimos contratos no Portal BASE: as regras do IMPIC, a conversão da ficha e o que fica por ler."""
 
+import csv
+import io
 import json
 from datetime import datetime, timedelta, timezone
 
@@ -25,25 +27,53 @@ class Relogio:
         return self.t
 
 
+COLUNAS = ["Objeto do Contrato", "Tipo de Procedimento", "CPV", "CPV Tipo ", "CPV Designação", "Entidade(s) Adjudicante(s)", "Entidade(s) Adjudicatária(s)",
+           "Preço Contratual", "Data de Publicação", "Data de Celebração do Contrato", "Local de Execução"]
+
+
+def no_csv(d):
+    gente = lambda l: "<BR/>".join(x["description"] + ("" if x["nif"] == "-" else f" ({x['nif']})") for x in l)  # noqa: E731
+    return dict(zip(COLUNAS, [d["objectBriefDescription"], d["contractingProcedureType"], d["cpvs"], d["cpvsType"], d["cpvsDesignation"], gente(d["contracting"]),
+                              gente(d["contracted"]), d["initialContractualPrice"], d["publicationDate"], d["signingDate"], d["executionPlace"]]))
+
+
+def escrever(linhas):
+    f = io.StringIO()
+    w = csv.DictWriter(f, COLUNAS, delimiter=";")
+    w.writeheader()
+    w.writerows(linhas)
+    return "\ufeff" + f.getvalue()
+
+
 class Falso:
-    """Um portal de brincar: {dia: [ids]}. `recusar`: os números dos pedidos a que a firewall responde com uma página."""
+    """Um portal de brincar: {dia: [ids]}, com o preço igual ao número do contrato. `recusar`: os pedidos a que a firewall responde com um aviso."""
 
     def __init__(self, dias, relogio, recusar=()):
-        self.dias, self.relogio, self.recusar, self.n = dias, relogio, set(recusar), 0
+        self.dias, self.relogio, self.recusar, self.n, self.tipos = dias, relogio, set(recusar), 0, []
 
-    def obter(self, url, formulario=None, **_):
+    def ficha(self, i, dia):
+        return ficha(i, "-".join(reversed(dia.split("-"))), initialContractualPrice=f"{i},50 €")
+
+    def obter(self, url, formulario=None, params=None, **_):
         self.n += 1
         self.relogio.t += timedelta(seconds=0.5)
+        pedido = formulario or params
+        self.tipos.append(pedido["type"])
         if self.n in self.recusar:
             return type("R", (), {"texto": "<HTML><TITLE>Firewall Alert</TITLE></HTML>"})
-        if formulario["type"] == "detail_contratos":
-            i = int(formulario["id"])
-            dia = next(d for d, l in self.dias.items() if i in l)
-            r = ficha(i, "-".join(reversed(dia.split("-"))))
+        if pedido["type"] == "detail_contratos":
+            i = int(pedido["id"])
+            r = self.ficha(i, next(d for d, l in self.dias.items() if i in l))
+        elif pedido["type"] == "csv_contratos":
+            dia = pedido["desdedatapublicacao"]
+            l = [i for i in self.dias.get(dia, []) if int(pedido["desdeprecocontrato"]) <= i + 0.5 <= int(pedido["ateprecocontrato"])]
+            return type("R", (), {"texto": escrever([no_csv(self.ficha(i, dia)) for i in l[: b.POR_EXPORTACAO]])})
         else:
-            dia = formulario["query"][-10:]
-            l, p = self.dias.get(dia, []), int(formulario["page"])
-            r = {"total": len(l), "items": [{"id": i} for i in l[p * b.POR_PAGINA:(p + 1) * b.POR_PAGINA]]}
+            dia = pedido["query"][-10:]
+            l, p = self.dias.get(dia, []), int(pedido["page"])
+            fichas = [self.ficha(i, dia) for i in l[p * b.POR_PAGINA:(p + 1) * b.POR_PAGINA]]
+            r = {"total": len(l), "items": [{**{k: f[k] for k in ("id", "objectBriefDescription", "initialContractualPrice", "signingDate")},
+                                             "contracting": f["contracting"][0]["description"]} for f in fichas]}
         return type("R", (), {"texto": json.dumps(r)})
 
 
@@ -95,22 +125,32 @@ def test_le_os_dias_que_faltam_e_so_o_que_e_novo(tmp_path):
     d = json.loads(s.read_text(encoding="utf-8"))
     assert d["ate"] == "2026-12-30" and d["ficheiro_ate"] == "2026-12-28" and d["faltam"] == {}
     assert {x[0]: x[1] for x in d["dias"]} == {"2026-12-28": 1, "2026-12-29": 2, "2026-12-30": 120}
-    assert min(pausas) >= 0 and f.n == 3 + 1 + 122  # três páginas do dia 30, uma do dia 29 e as 122 fichas
+    # Dia 30: três páginas da lista e uma exportação. Dia 29: uma página e, como são só dois, a ficha de cada um
+    assert min(pausas) >= 0 and f.tipos == ["search_contratos"] * 3 + ["csv_contratos", "search_contratos"] + ["detail_contratos"] * 2
     # À segunda vez, só pergunta quantos há em cada dia
     dias["2026-12-30"].insert(0, 999)
     s, portal, f, _ = preparar(tmp_path, dias, quando="2026-12-30T22:00:00+00:00")
-    assert b.recolher(portal, s) is True and f.n == 3
+    assert b.recolher(portal, s) is True and f.tipos.count("detail_contratos") == 1 and "csv_contratos" not in f.tipos
     assert json.loads(s.read_text(encoding="utf-8"))["contratos"][0][0] == "999"
 
 
 def test_o_limite_por_sessao_e_o_que_fica_por_ler(tmp_path):
-    s, portal, f, _ = preparar(tmp_path, {"2026-12-30": list(range(200, 230)), "2026-12-29": [100, 101]})
-    b.recolher(portal, s, maximo=20)
+    dias = {"2026-12-30": list(range(1000, 1600)), "2026-12-29": [100, 101]}
+    s, portal, f, _ = preparar(tmp_path, dias)
+    b.recolher(portal, s, maximo=300)
     d = json.loads(s.read_text(encoding="utf-8"))
-    assert d["faltam"] == {"2026-12-29": 2, "2026-12-30": 10}
-    s, portal, f, _ = preparar(tmp_path, {"2026-12-30": list(range(200, 230)), "2026-12-29": [100, 101]})
-    b.recolher(portal, s, maximo=20)
-    assert json.loads(s.read_text(encoding="utf-8"))["faltam"] == {}
+    assert d["faltam"] == {"2026-12-30": 326} and portal.registos <= 300  # uma exportação de 250, 24 fichas e as duas do dia 29
+    s, portal, f, _ = preparar(tmp_path, dias)
+    b.recolher(portal, s)
+    assert json.loads(s.read_text(encoding="utf-8"))["faltam"] == {} and f.tipos.count("csv_contratos") == 2
+
+
+def test_nunca_chega_ao_limite_da_firewall(tmp_path):
+    s, portal, f, _ = preparar(tmp_path, {"2026-12-30": list(range(1000, 4000))})
+    portal.maximo_de_pedidos = 40
+    b.recolher(portal, s, maximo=10_000)
+    assert f.n == 40 and b.PEDIDOS < 230
+    assert json.loads(s.read_text(encoding="utf-8"))["faltam"]["2026-12-30"] == 3000
 
 
 def test_recusas(tmp_path):
@@ -127,6 +167,35 @@ def test_recusas(tmp_path):
     s, portal, f, _ = preparar(mais, dias, recusar=(1, 2))
     with pytest.raises(RuntimeError):
         b.recolher(portal, s)
+
+
+def test_intervalos_de_preco():
+    precos = [float(x) for x in range(1, 1001)]
+    r = b.intervalos(precos, precos)
+    assert all(sum(de <= p <= ate for p in precos) <= b.POR_EXPORTACAO for de, ate in r) and all(any(de <= p <= ate for de, ate in r) for p in precos)
+    assert len(r) == 4 and b.intervalos(precos, [10.5, 20.0]) == [(10, 20)]
+    assert b.intervalos([5.0] * 300 + [9.0], [5.0] * 300 + [9.0]) == [(9, 9)]  # trezentos com o mesmo preço não cabem numa exportação
+
+
+def test_a_exportacao_e_a_ficha_dao_o_mesmo():
+    casos = [ficha(7), ficha(8, contracted=[{"nif": "-", "description": "Maria Fictícia"}]), ficha(9, contracted=[{"nif": "48082845800020", "description": "Fictive SA"}]),
+             ficha(10, contracted=[{"nif": "508426936", "description": "Um (Portugal), Lda."}, {"nif": "500000000", "description": "Dois, S.A."}],
+                   executionPlace="Portugal, Lisboa, Loures<BR/>Portugal, Santarém, Tomar")]
+    for f in casos:
+        x = next(csv.DictReader(io.StringIO(escrever([no_csv(f)]).lstrip("\ufeff")), delimiter=";"))
+        assert registo(b.como_no_ficheiro(b.como_na_ficha(x, str(f["id"])))) == registo(b.como_no_ficheiro(f))
+
+
+def test_ligar_so_quando_ha_certeza():
+    def par(i, **k):
+        f = ficha(i, **k)
+        return {**{c: f[c] for c in ("id", "objectBriefDescription", "initialContractualPrice", "signingDate")}, "contracting": f["contracting"][0]["description"]}, no_csv(f)
+    pares = [par(1), par(2, objectBriefDescription="Outra coisa"), par(3, initialContractualPrice="9,00 €")]
+    lista, exp = [p[0] for p in pares], [p[1] for p in pares]
+    assert list(b.ligar(lista, exp)) == ["1", "2", "3"]
+    trocado = b.ligar(lista, exp[::-1])
+    assert trocado["2"]["Objeto do Contrato"] == "Outra coisa" and trocado["3"]["Preço Contratual"] == "9,00 €"
+    assert set(b.ligar(lista, exp[:2])) == {"1", "2"}
 
 
 def test_os_contratos_do_portal_sobrevivem_a_um_ficheiro_novo():
@@ -147,12 +216,6 @@ def test_camara_sem_concelho_no_local_e_nomes_cortados():
     d = r.resumo()
     assert len(d["contratos"]) == 25  # os últimos da câmara, mesmo sem concelho no local de execução
     assert d["nomes"][1] == ["508426936", "Fictícia, Lda."]
-
-
-def test_descansa_antes_do_limite_da_firewall(tmp_path):
-    s, portal, f, pausas = preparar(tmp_path, {"2026-12-30": list(range(1000, 1000 + 2 * b.LOTE))})
-    b.recolher(portal, s)
-    assert pausas.count(b.DESCANSO) == 2 and json.loads(s.read_text(encoding="utf-8"))["faltam"] == {}
 
 
 def test_anuncios_de_concursos(tmp_path):
