@@ -21,7 +21,7 @@ Contacto do projeto: lusometropt@outlook.pt (em
 ## 31 de dezembro de 2026: pessoas em situação de sem-abrigo e filtros na comparação europeia
 
 - **Indicador «Pessoas em situação de sem-abrigo»** (`pt.protecao-social.sem-abrigo`, mais as séries sem teto e sem casa): lido nos relatórios anuais em PDF da ENIPSSA, de 2018 a 2024. `pipeline/pipeline/sem_abrigo.py` lê o
-  quadro por região e a variação nos concelhos com resposta nos dois anos, confirma as somas (teto + casa = total; regiões = continente) e recusa o relatório se não baterem certo. Procura todos os dias um relatório novo na página da
+  quadro por região e a variação nos concelhos com resposta nos dois anos, confirma as somas (teto + casa = total; regiões = continente) e recusa o relatório se não baterem certo. Procura de três em três dias um relatório novo na página da
   ENIPSSA. À mão, por estarem em texto corrido ou em gráficos: notas sobre os concelhos, pessoas que passaram a ter habitação permanente e valores por mil residentes (lembrete em `catalogo/atualizacoes-manuais.json`). O valor de 2017
   fica de fora: vem de outro inquérito. A variação de um ano para o outro que se destaca é a da ENIPSSA, nos concelhos comparáveis, porque o número de concelhos com resposta muda.
 - **Comparação europeia com filtros** (`components/porDentro/EuropaFiltros.tsx`): nos indicadores do Eurostat com filtros e média da União, a lista dos países aceita as mesmas categorias do gráfico da evolução. Na eletricidade e no
