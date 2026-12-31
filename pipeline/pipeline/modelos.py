@@ -57,7 +57,7 @@ class Rigido(BaseModel):
 class Fonte(Rigido):
     """Onde e como ir buscar a série."""
 
-    adaptador: Literal["ine", "bpstat", "eurostat", "bce", "ocde", "petroleo", "sns", "manual", "derivada", "bancomundial", "iefp"]
+    adaptador: Literal["ine", "bpstat", "eurostat", "bce", "ocde", "petroleo", "sns", "manual", "derivada", "bancomundial", "iefp", "enipssa"]
     entidade: str                     # nome a mostrar: "INE", "Banco de Portugal"...
     parametros: dict[str, Any]        # o pedido à fonte (código da série, filtros)
     seletor: dict[str, str] = Field(default_factory=dict)  # escolhe a série na resposta

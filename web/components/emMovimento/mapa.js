@@ -2,14 +2,33 @@
 import { BASE } from "./ligacao.js";
 import { LETRA } from "./dom.js";
 const Z2 = 2;
-/* ---------- mosaicos: um ficheiro por quadrado, comprimido (web/scripts/mapa-base.mjs) ---------- */
+/* ---------- mosaicos: em blocos de vizinhos, cada um comprimido (web/scripts/mapa-base.mjs) ---------- */
 let indice = null;
-async function mosaico({ url }, { signal } = {}) {
-  const [, camada, chave] = url.match(/^mosaico:\/\/(\w+)\/(\d+\/\d+\/\d+)$/);
-  if (!indice.existem[camada].has(chave)) return { data: new Uint8Array(0) };
-  const r = await fetch(`${BASE}gerado/${indice.mosaicos}/${camada}/${chave}.bin`, { signal });
-  if (!r.ok) throw new Error(`mosaico ${camada}/${chave}: ${r.status}`);
-  return { data: new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()) };
+const BLOCOS = new Map(),
+  ABERTOS = 24;
+async function descarrega(nome) {
+  const r = await fetch(`${BASE}gerado/${indice.mosaicos}/${nome}.bin`);
+  if (!r.ok) throw new Error(`bloco ${nome}: ${r.status}`);
+  const b = await r.arrayBuffer(),
+    n = new DataView(b).getUint32(0, true),
+    onde = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n)));
+  return new Map(Object.entries(onde).map(([chave, [inicio, tamanho]]) => [chave, new Uint8Array(b, 4 + n + inicio, tamanho)]));
+}
+/** Um bloco serve vários mosaicos: só se pede uma vez e ficam à mão os últimos usados. Se falhar, tenta-se mais uma vez. */
+function bloco(nome) {
+  const p = BLOCOS.get(nome) ?? descarrega(nome).catch(() => new Promise((k) => setTimeout(k, 1500)).then(() => descarrega(nome)));
+  BLOCOS.delete(nome);
+  BLOCOS.set(nome, p);
+  p.catch(() => BLOCOS.delete(nome));
+  if (BLOCOS.size > ABERTOS) BLOCOS.delete(BLOCOS.keys().next().value);
+  return p;
+}
+async function mosaico({ url }) {
+  const chave = url.slice("mosaico://".length),
+    nome = indice.blocos.get(chave);
+  if (!nome) return { data: new Uint8Array(0) };
+  const dados = (await bloco(nome)).get(chave);
+  return { data: new Uint8Array(await new Response(new Blob([dados]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()) };
 }
 /* ---------- letras: cada bloco de 256 letras é desenhado aqui, com a letra do site ---------- */
 const vi = (o, n) => {

@@ -103,6 +103,7 @@ RECOLHAS = {
     "sondagens": "Sondagens políticas depositadas (ERC)",
     "donos_media": "Donos dos órgãos de comunicação social: registos, participações e contas (ERC)",
     "empresas_estado": "Empresas do Estado: contas de cada uma, esforço do Estado e participações (CFP e Entidade do Tesouro e Finanças)",
+    "sem_abrigo": "Pessoas em situação de sem-abrigo no continente (ENIPSSA)",
     "greves": "Greves: avisos prévios e serviços mínimos (DGERT)",
     "rendimentos": "Rendimento declarado e IRS por concelho e freguesia (INE, com dados da AT)",
     "casamentos": "Casamentos e divórcios (INE)",

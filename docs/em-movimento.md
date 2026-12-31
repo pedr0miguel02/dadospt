@@ -13,15 +13,17 @@ Mapa dos transportes públicos em direto, com itinerários. Nenhuma fonte pede c
 | Avisos das empresas | TML, plataforma GO | `web/api/avisos.mjs`, por `/fonte/avisos.json` |
 | Greves | Metro de Lisboa, Metro do Porto e Conselho Económico e Social; acertos à mão em `data/transportes/greves.json` | `greves_transportes.py` → `indice.json` (campo `greves`) |
 | Freguesias | Direção-Geral do Território (CAOP 2025) | dentro de `web/mapa-base/sitios.bin` |
-| Mapa de fundo, ruas a pé, prédios, nomes de sítios, desenho das linhas de metro | OpenStreetMap (ODbL), pelos mosaicos do OpenFreeMap (esquema OpenMapTiles) | `web/mapa-base/*.bin`, `web/public/em-movimento/` |
+| Mapa de fundo, ruas a pé, prédios, nomes de sítios, desenho das linhas de metro | OpenStreetMap (ODbL), pelos mosaicos do OpenFreeMap (esquema OpenMapTiles) | `web/mapa-base/*.bin`, `web/mapa-base/redes.json` |
 
 A CP e o Metro do Porto não publicam a posição dos comboios: circulam pelo horário. O Metro de Lisboa e a Fertagus passam também a circular pelo horário se as
 posições faltarem. O crédito ao OpenStreetMap tem de estar sempre visível no mapa.
 
 ## Como funciona
 
-- **Posições**: pedidas de 15 em 15 segundos por zona à vista (30 com o país inteiro), só com a página aberta e à frente. Depois de vinte minutos sem ninguém mexer, fica em
-  pausa. A CDN guarda cada resposta 14 segundos: haja uma pessoa ou mil, cada fonte recebe o mesmo número de pedidos.
+- **Posições**: pedidas de 20 em 20 segundos por zona à vista (30 com o país inteiro ou depois de três minutos sem ninguém mexer), só com a página aberta e à frente. Ao fim de
+  quinze minutos sem ninguém mexer, fica em pausa. A CDN guarda cada resposta 19 segundos: haja uma pessoa ou mil, cada fonte recebe o mesmo número de pedidos.
+- **Poucos pedidos por visita**: o plano gratuito do alojamento tem um limite mensal de pedidos à CDN. Por isso os mosaicos vêm em blocos de vizinhos com até 400 KB (`juntarMosaicos`, em
+  `web/scripts/mapa-base.mjs`), com um bloco só para o que se vê ao abrir em Lisboa e outro para o Porto, e as redes de metro e de comboio vêm dentro do índice do mapa.
 - **Encostar ao percurso** (`motor.js`, `situa`): o código da viagem (24 bits, `codigo()` em `veiculos.mjs` e em `viagens.py`) diz o percurso. Sem ele, escolhe-se o percurso da
   linha que melhor explica as últimas posições. Os que não encostam a nenhum mostram-se na posição GPS.
 - **Movimento** (`vivo.js`): cada veículo é mostrado com o atraso com que as suas posições chegam (12 a 90 segundos), medido um a um, para nunca recuar nem saltar.

@@ -1,9 +1,10 @@
 // Prepara os ficheiros do mapa «Em movimento» antes de compilar ou de abrir o site em desenvolvimento.
 //
 // O mapa de fundo está guardado em seis pacotes (web/mapa-base/*.bin): um índice em JSON e os mosaicos, já comprimidos, uns a
-// seguir aos outros. Aqui cada mosaico passa a um ficheiro, para o browser só pedir os que estão à vista. Os ficheiros ficam
-// em public/em-movimento/gerado, em pastas com a soma de verificação do conteúdo no nome: assim podem ficar guardados no
-// browser para sempre. O índice (public/em-movimento/indice.json) diz que pastas usar e que mosaicos existem.
+// seguir aos outros. Aqui juntam-se em blocos de mosaicos vizinhos: com um ficheiro por mosaico, cada visita fazia dezenas de
+// pedidos, e o alojamento tem um limite mensal de pedidos. Os ficheiros ficam em public/em-movimento/gerado, em pastas com a
+// soma de verificação do conteúdo no nome: assim podem ficar guardados no browser para sempre. O índice
+// (public/em-movimento/indice.json) diz que pastas usar e em que bloco está cada mosaico, e traz as redes de metro e de comboio.
 //
 // O mesmo se faz às ruas: os nomes, para a pesquisa, ficam num ficheiro por zona; e por onde se pode andar a pé, para os
 // itinerários, em quadrados de cerca de sete quilómetros. Cada visita só descarrega os da zona que usa.
@@ -33,6 +34,50 @@ export function abrirPacote(bytes) {
   return Object.entries(indice).map(([chave, [inicio, tamanho]]) => {
     if (!/^\d+\/\d+\/\d+$/.test(chave) || base + inicio + tamanho > bytes.length) throw new Error(`mosaico inválido: ${chave}`);
     return [chave, bytes.subarray(base + inicio, base + inicio + tamanho)];
+  });
+}
+
+/** O que o mapa mostra ao abrir em Lisboa e no Porto (VISTAS, em components/emMovimento/nucleo.js): primeiro o que cabe num telemóvel e
+ *  depois o que os ecrãs largos veem dos lados. [bloco, camada, zoom, x de–a, y de–a] */
+const ABERTURAS = [
+  ["abertura-lx", "pais", 8, 121, 121, 98, 98],
+  ["abertura-lx", "reg", 12, 1943, 1944, 1568, 1570],
+  ["abertura-lx-lados", "reg", 12, 1941, 1946, 1567, 1571],
+  ["abertura-po", "pais", 8, 121, 121, 95, 95],
+  ["abertura-po", "reg", 12, 1949, 1950, 1532, 1534],
+  ["abertura-po-lados", "reg", 12, 1947, 1952, 1531, 1535],
+];
+/** Tamanho máximo de um bloco e quantos níveis de zoom acima começa: três níveis são 8 × 8 mosaicos. */
+const LIMITE = 4e5,
+  NIVEIS = 3;
+/** Junta os mosaicos ("camada/z/x/y" → bytes) em blocos de vizinhos do mesmo zoom. Um bloco grande de mais divide-se em quatro. */
+export function juntarMosaicos(mosaicos, limite = LIMITE) {
+  const blocos = new Map(),
+    livres = new Map([...mosaicos].map(([chave, dados]) => [chave, { chave, dados, l: chave.split("/")[0], n: chave.split("/").slice(1).map(Number) }]));
+  const poe = (nome, L) => blocos.set(nome, [...(blocos.get(nome) ?? []), ...L]);
+  for (const [nome, l, z, x0, x1, y0, y1] of ABERTURAS) {
+    const L = [...livres.values()].filter((m) => m.l === l && m.n[0] === z && m.n[1] >= x0 && m.n[1] <= x1 && m.n[2] >= y0 && m.n[2] <= y1);
+    for (const m of L) livres.delete(m.chave);
+    if (L.length) poe(nome, L);
+  }
+  const divide = (L, z, nivel) => {
+    for (const g of Object.values(Object.groupBy(L, (m) => `${m.n[1] >> (z - nivel)}-${m.n[2] >> (z - nivel)}`))) {
+      if (nivel < z && g.reduce((s, m) => s + m.dados.length, 0) > limite) divide(g, z, nivel + 1);
+      else poe(`${g[0].l}-${z}-${nivel}-${g[0].n[1] >> (z - nivel)}-${g[0].n[2] >> (z - nivel)}`, g);
+    }
+  };
+  for (const g of Object.values(Object.groupBy(livres.values(), (m) => `${m.l}/${m.n[0]}`))) divide(g, g[0].n[0], Math.max(0, g[0].n[0] - NIVEIS));
+  return [...blocos].map(([nome, L]) => {
+    const onde = {};
+    let o = 0;
+    for (const m of L) {
+      onde[m.chave] = [o, m.dados.length];
+      o += m.dados.length;
+    }
+    const cab = Buffer.from(JSON.stringify(onde)),
+      n = Buffer.alloc(4);
+    n.writeUInt32LE(cab.length);
+    return [nome, L.map((m) => m.chave), Buffer.concat([n, cab, ...L.map((m) => m.dados)])];
   });
 }
 
@@ -108,10 +153,11 @@ export function preparar() {
   const pacotes = nomes.map((f) => readFileSync(join(WEB, "mapa-base", f)));
   const motor = readFileSync(join(WEB, "components", "emMovimento", "motor.js"));
   const leitor = readFileSync(join(WEB, "node_modules", "maplibre-gl", "dist", "maplibre-gl-csp-worker.js"));
-  const mosaicos = soma(...pacotes),
+  const mosaicos = soma(...pacotes, readFileSync(new URL(import.meta.url))),
     programas = soma(motor, leitor);
   rmSync(GERADO, { recursive: true, force: true });
-  const existem = { pais: [], reg: [], cid: [] },
+  const todos = new Map(),
+    blocos = {},
     ruas = [];
   const grava = (caminho, dados) => {
     const f = join(GERADO, mosaicos, caminho);
@@ -133,19 +179,21 @@ export function preparar() {
       return;
     }
     const camada = nome.replace(/(-\w+)?\.bin$/, "");
-    for (const [chave, dados] of abrirPacote(pacotes[i])) {
-      grava(`${camada}/${chave}.bin`, dados);
-      existem[camada].push(chave);
-    }
+    for (const [chave, dados] of abrirPacote(pacotes[i])) todos.set(`${camada}/${chave}`, dados);
   });
+  for (const [nome, chaves, dados] of juntarMosaicos(todos)) {
+    grava(`${nome}.bin`, dados);
+    blocos[nome] = chaves;
+  }
   mkdirSync(join(GERADO, programas), { recursive: true });
   writeFileSync(join(GERADO, programas, "motor.js"), motor);
   writeFileSync(join(GERADO, programas, "leitor.js"), leitor);
-  writeFileSync(join(DESTINO, "indice.json"), JSON.stringify({ mosaicos, programas, existem, ruas }));
-  return { ...existem, ruas };
+  const redes = JSON.parse(readFileSync(join(WEB, "mapa-base", "redes.json"), "utf8"));
+  writeFileSync(join(DESTINO, "indice.json"), JSON.stringify({ mosaicos, programas, blocos, ruas, redes }));
+  return { mosaicos: todos.size, blocos: Object.keys(blocos).length, ruas: ruas.length };
 }
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
-  const { ruas, ...e } = preparar();
-  console.log(`Mapa «Em movimento»: ${Object.values(e).reduce((s, l) => s + l.length, 0)} mosaicos e ${ruas.length} quadrados de ruas preparados.`);
+  const { mosaicos, blocos, ruas } = preparar();
+  console.log(`Mapa «Em movimento»: ${mosaicos} mosaicos em ${blocos} blocos e ${ruas} quadrados de ruas preparados.`);
 }

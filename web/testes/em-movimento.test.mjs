@@ -8,7 +8,7 @@ import { GET as horarios } from "../api/horarios.mjs";
 import { GET as veiculos, codigo, lerCarris, lerHub, lerStcp } from "../api/veiculos.mjs";
 import * as hora from "../components/emMovimento/relogio.js";
 import { Frota } from "../components/emMovimento/vivo.js";
-import { abrirPacote, dividirRuas, dividirSitios } from "../scripts/mapa-base.mjs";
+import { abrirPacote, dividirRuas, dividirSitios, juntarMosaicos } from "../scripts/mapa-base.mjs";
 
 const original = globalThis.fetch;
 afterEach(() => { globalThis.fetch = original; });
@@ -23,7 +23,7 @@ test("posições: a zona tem de existir e não se aceita mais nada no endereço"
   assert.equal(n, 0);
   const r = await veiculos(pedido("/api/veiculos?z=ma"));
   assert.equal(r.status, 200);
-  assert.match(r.headers.get("CDN-Cache-Control"), /s-maxage=14/);
+  assert.match(r.headers.get("CDN-Cache-Control"), /s-maxage=19/);
   assert.equal(n, 1);
 });
 
@@ -132,6 +132,20 @@ test("pacotes do mapa de fundo: só mosaicos com a morada certa", () => {
   assert.deepEqual(abrirPacote(faz({ "4/7/6": [0, 2] }, Buffer.from("ab"))).map(([k, b]) => [k, b.toString()]), [["4/7/6", "ab"]]);
   assert.throws(() => abrirPacote(faz({ "../x": [0, 2] }, Buffer.from("ab"))));
   assert.throws(() => abrirPacote(faz({ "4/7/6": [0, 9] }, Buffer.from("ab"))));
+});
+
+test("mosaicos: juntam-se em blocos de vizinhos, sem perder nem repetir nenhum, e o que se vê ao abrir em Lisboa vem num só", () => {
+  const M = new Map([["pais/8/121/98", "p"], ["reg/12/1943/1569", "a"], ["reg/12/1944/1568", "b"], ["reg/12/1942/1569", "c"], ["reg/12/2000/1600", "dd"], ["reg/12/2001/1601", "ee"], ["cid/13/4000/3200", "f"]].map(([k, v]) => [k, Buffer.from(v)]));
+  const B = juntarMosaicos(M, 100), nomes = B.map(([nome]) => nome), iguais = B.flatMap(([, chaves, dados]) => {
+    const n = dados.readUInt32LE(0), onde = JSON.parse(dados.subarray(4, 4 + n));
+    assert.deepEqual(Object.keys(onde), chaves);
+    return chaves.map((k) => [k, dados.subarray(4 + n + onde[k][0], 4 + n + onde[k][0] + onde[k][1]).toString()]);
+  });
+  assert.deepEqual(iguais.sort(), [...M].map(([k, v]) => [k, v.toString()]).sort());
+  assert.deepEqual(B.find(([nome]) => nome === "abertura-lx")[1], ["pais/8/121/98", "reg/12/1943/1569", "reg/12/1944/1568"]);
+  assert.equal(new Set(nomes).size, nomes.length);
+  assert.equal(B.length, 4); // abertura, lados, o par de vizinhos e o de outra camada
+  assert.equal(juntarMosaicos(M, 2).length, 5); // com um limite pequeno, os vizinhos separam-se
 });
 
 test("ruas: os nomes dividem-se por zona e os quadros a pé em quadrados, sem perder nenhum", () => {

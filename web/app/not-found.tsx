@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { CaixaProcura } from "@/components/CaixaProcura";
+import { CaixaProcura } from "@/components/Procurar";
 import { IconeTema } from "@/components/IconeTema";
 import Link from "@/components/Ligacao";
 import { Pagina } from "@/components/Pagina";

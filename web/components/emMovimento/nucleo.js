@@ -9,11 +9,12 @@ import { Camada, EMPRESAS, descodifica, entre, latDe, lonDe } from "./veiculos.j
 import { Frota, chaveDe } from "./vivo.js";
 
 const ml = maplibre.default ?? maplibre;
-/** Segundos entre dois pedidos de posições: com uma zona à vista e com o país inteiro. */
-const RITMO = 15,
-  RITMO_PAIS = 30;
+/** Segundos entre dois pedidos de posições: com uma zona à vista; e com o país inteiro ou há três minutos sem ninguém mexer no mapa. */
+const RITMO = 20,
+  RITMO_LENTO = 30,
+  SOSSEGO = 3 * 60;
 /** Sem ninguém a mexer no mapa durante este tempo, deixam de se pedir posições até alguém voltar a tocar-lhe. */
-const PAUSA = 20 * 60;
+const PAUSA = 15 * 60;
 /** Zonas com posições em direto: latitude, longitude e meio lado, em graus. */
 const ZONAS = { lx: [38.73, -9.14, 0.42], po: [41.16, -8.62, 0.42], ma: [32.72, -16.95, 0.5], at: [41.6, -7.56, 0.42] };
 /** As empresas de cada zona. A CP passa em todas menos na Madeira. */
@@ -74,7 +75,8 @@ export function monta(raiz) {
   };
   async function arranca() {
     passoDaBarra(0.12);
-    const [indice, r] = await Promise.all([abreIndice(), json(`${BASE}redes.json`)]);
+    const indice = await abreIndice(),
+      r = indice.redes;
     if (morto) return;
     passoDaBarra(0.4);
     ml.setWorkerUrl(`${BASE}gerado/${indice.programas}/leitor.js`);
@@ -338,7 +340,7 @@ export function monta(raiz) {
       comHorarios = abreHorarios();
     }
     const L = zonasAVista(),
-      ritmo = (map.getZoom() < 8 ? RITMO_PAIS : RITMO) * 1000;
+      ritmo = (map.getZoom() < 8 || agora - mexeu > SOSSEGO * 1000 ? RITMO_LENTO : RITMO) * 1000;
     for (const z of L) {
       const e = Z[z];
       if (!e.pendente && agora - e.pedido > (e.erro ? ritmo * 2 : ritmo)) pedePosicoes(z);

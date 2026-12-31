@@ -39,6 +39,7 @@ export const FONTES_OFICIAIS: FonteOficial[] = [
   { id: "Infarmed", nome: "Autoridade Nacional do Medicamento e Produtos de Saúde (Infarmed)", url: "https://www.infarmed.pt", grupo: "estatistica", texto: "Ensaios clínicos desde 2006 e notificações de reações adversas a medicamentos." },
   { id: "DGEEC", nome: "Direção-Geral de Estatísticas da Educação e Ciência (InfoEscolas e Infocursos)", url: "https://infoescolas.medu.pt", grupo: "estatistica", texto: "Resultados de cada escola e alunos, notas e desemprego de cada curso superior." },
   { id: "IEFP", nome: "Instituto do Emprego e Formação Profissional (IEFP)", url: "https://www.iefp.pt/estatisticas", grupo: "estatistica", texto: "Desemprego registado nos centros de emprego, no país e em cada concelho." },
+  { id: "ENIPSSA", nome: "Estratégia Nacional para a Integração das Pessoas em Situação de Sem-Abrigo (ENIPSSA)", url: "https://www.enipssa.pt", grupo: "estatistica", texto: "Pessoas em situação de sem-abrigo no continente, por ano e por região." },
 
   // Política, Estado e autarquias
   { id: "AR", nome: "Assembleia da República", url: "https://www.parlamento.pt", grupo: "estado", texto: "Deputados, iniciativas, votações e agenda do Parlamento, e as votações do Orçamento do Estado." },

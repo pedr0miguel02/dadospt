@@ -161,7 +161,7 @@ def _resumo_dimensoes(tabela: Tabela, maximo: int = 8) -> dict[str, list[str]]:
 
 
 def obter_adaptador(nome: str) -> Adaptador:
-    from . import bancomundial, bce, bpstat, derivada, eurostat, iefp, ine, manual, ocde, petroleo, sns
+    from . import bancomundial, bce, bpstat, derivada, enipssa, eurostat, iefp, ine, manual, ocde, petroleo, sns
 
     return {
         "ine": ine.obter,
@@ -175,4 +175,5 @@ def obter_adaptador(nome: str) -> Adaptador:
         "derivada": derivada.obter,
         "bancomundial": bancomundial.obter,
         "iefp": iefp.obter,
+        "enipssa": enipssa.obter,
     }[nome]

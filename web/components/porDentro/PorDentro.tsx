@@ -8,7 +8,7 @@ import { useState } from "react";
 
 import { Homem, Mulher } from "@/components/Pictogramas";
 import { numero } from "@/lib/formato";
-import type { FiltroFonte, FiltrosIndicador } from "@/lib/filtrosTipos";
+import { porEscalao, type FiltroFonte, type FiltrosIndicador } from "@/lib/filtrosTipos";
 
 import { baseDe, EVENTO_FILTRO } from "./EvolucaoFiltros";
 import "./porDentro.css";
@@ -83,26 +83,30 @@ function ParSexo({ linhas, total, fmt, unidade, casas, onEscolher }: { linhas: {
   );
 }
 
-function Bloco({ d, f, unidade, casas, taxa }: { d: FiltrosIndicador; f: FiltroFonte; unidade: string; casas: number; taxa: boolean }) {
+/** Nestes filtros, a categoria do indicador é uma como as outras e não o total: entra na lista. */
+const SEM_TOTAL = new Set(["nrg_cons", "tax"]);
+
+function Bloco({ d, f, unidade, casas, taxa, comUE }: { d: FiltrosIndicador; f: FiltroFonte; unidade: string; casas: number; taxa: boolean; comUE: boolean }) {
   const [tudo, setTudo] = useState(false);
   const base = baseDe(d, f);
   const valores = f.ultimo!.valores;
   const iBase = f.categorias.findIndex((c) => c.cod === base);
   const total = valores[iBase] as number;
   const minNivel = Math.min(...f.categorias.filter((c, i) => i !== iBase && valores[i] !== null).map((c) => c.nivel ?? 0));
-  let linhas = f.categorias
-    .map((c, i) => ({ ...c, v: valores[i], i }))
-    .filter((c): c is typeof c & { v: number } => c.i !== iBase && c.v !== null && (c.nivel ?? 0) <= minNivel);
-  if (linhas.length < 2) linhas = f.categorias.map((c, i) => ({ ...c, v: valores[i], i })).filter((c): c is typeof c & { v: number } => c.i !== iBase && c.v !== null);
+  const ue = comUE ? f.ultimo!.ue ?? null : null;
+  const comBase = SEM_TOTAL.has(f.id);
+  let linhas = porEscalao(f, f.categorias.map((c, i) => ({ ...c, v: valores[i], ue: ue?.[i] ?? null, i })))
+    .filter((c): c is typeof c & { v: number } => (comBase || c.i !== iBase) && c.v !== null && (c.nivel ?? 0) <= minNivel);
+  if (linhas.length < 2) linhas = f.categorias.map((c, i) => ({ ...c, v: valores[i], ue: ue?.[i] ?? null, i })).filter((c): c is typeof c & { v: number } => c.i !== iBase && c.v !== null);
   if (!linhas.length) return null;
   if (/^idade|etário/i.test(f.nome)) linhas = seguidas(linhas);
   // Se o indicador é só uma parte (os de fora da UE, um grupo de idades), o total não entra na lista das partes
-  const partes = linhas.filter((l) => !/^(total|tod[oa]s?)\b/i.test(l.nome));
+  const partes = comBase ? [] : linhas.filter((l) => !/^(total|tod[oa]s?)\b/i.test(l.nome));
   if (partes.length > 1) linhas = partes;
   // Os países vão do que tem mais para o que tem menos
   if (/nacionalidade|naturalidade|^país/i.test(f.nome)) linhas = linhas.map((l) => ({ ...l, grupo: undefined }));
   if (!COM_ORDEM.test(f.nome) && !linhas.some((l) => l.grupo)) linhas = [...linhas].sort((a, b) => b.v - a.v);
-  const todos = [...linhas.map((l) => l.v), ...(taxa ? [total] : [])];
+  const todos = [...linhas.map((l) => l.v), ...linhas.flatMap((l) => (l.ue === null ? [] : [l.ue])), ...(taxa ? [total] : [])];
   const max = Math.max(...todos, 0), min = Math.min(...todos, 0);
   // Quantidades que são partes do total: a barra mede-se contra a maior categoria e não contra o total
   const x = (v: number) => ((v - min) / (max - min || 1)) * 100;
@@ -125,13 +129,14 @@ function Bloco({ d, f, unidade, casas, taxa }: { d: FiltrosIndicador; f: FiltroF
           {mostradas.map((l, k) => (
             <li key={l.cod}>
               {l.grupo && l.grupo !== mostradas[k - 1]?.grupo && <p className="pdt-grupo">{l.grupo}</p>}
-              <button type="button" onClick={() => mandar(f.id, l.cod)} data-dica={`${l.nome}: ${numero(l.v, casas)} ${unidade}`}>
+              <button type="button" onClick={() => mandar(f.id, l.cod)} data-dica={`${l.nome}: ${numero(l.v, casas)} ${unidade}${l.ue === null ? "" : `. Média da UE: ${numero(l.ue, casas)} ${unidade}`}`}>
                 <span className="pdt-nome">{l.nome}</span>
                 <span className="pdt-trilho" aria-hidden="true">
                   <span className="pdt-barra" style={{ left: `${x(Math.min(l.v, 0))}%`, width: `${Math.max(0.6, x(Math.max(l.v, 0)) - x(Math.min(l.v, 0)))}%` }} data-acima={taxa ? l.v >= total || undefined : undefined} />
                   {taxa && <span className="pdt-total" style={{ left: `${x(total)}%` }} />}
+                  {l.ue !== null && <span className="pdt-ue" style={{ left: `clamp(5.5px, ${x(l.ue)}%, calc(100% - 5.5px))` }} />}
                 </span>
-                <span className="pdt-valor">{fmt(l.v)}</span>
+                <span className="pdt-valor">{l.ue !== null && <small>UE {fmt(l.ue)}</small>}{fmt(l.v)}</span>
               </button>
             </li>
           ))}
@@ -139,6 +144,7 @@ function Bloco({ d, f, unidade, casas, taxa }: { d: FiltrosIndicador; f: FiltroF
       )}
       <footer>
         {taxa && !sexo && <span className="pdt-chave"><i aria-hidden="true" />{f.categorias[iBase]?.nome}: {fmt(total)}</span>}
+        {!sexo && linhas.some((l) => l.ue !== null) && <span className="pdt-chave"><i className="pdt-ue" aria-hidden="true" />Média da União Europeia</span>}
         {sexo && <span className="pdt-chave">Total: {fmt(total)}</span>}
         {linhas.length > limite && <button type="button" className="pdt-mais" onClick={() => setTudo((t) => !t)}>{tudo ? "Mostrar menos" : `Ver as ${linhas.length} categorias`}</button>}
         <span className="pdt-periodo">{unidade && !/^[%‰]$/.test(unidade) ? `${unidade.charAt(0).toUpperCase()}${unidade.slice(1)}, ` : ""}{f.ultimo!.periodo}</span>
@@ -147,12 +153,16 @@ function Bloco({ d, f, unidade, casas, taxa }: { d: FiltrosIndicador; f: FiltroF
   );
 }
 
-export function PorDentro({ dados, unidade, casas, taxa }: { dados: FiltrosIndicador; unidade: string; casas: number; taxa: boolean }) {
+export function PorDentro({ dados, unidade, casas, taxa, comUE = false }: {
+  dados: FiltrosIndicador; unidade: string; casas: number; taxa: boolean;
+  /** Assinala em cada categoria a média da União Europeia (só onde a página já faz essa comparação). */
+  comUE?: boolean;
+}) {
   const com = dados.filtros.filter((f) => f.ultimo && f.ultimo.valores.filter((v) => v !== null).length > 1 && f.ultimo.valores[f.categorias.findIndex((c) => c.cod === baseDe(dados, f))] !== null);
   if (!com.length) return null;
   return (
     <div className="pdt" data-n={Math.min(3, com.length)}>
-      {com.map((f) => <Bloco key={f.id} d={dados} f={f} unidade={unidade} casas={casas} taxa={taxa} />)}
+      {com.map((f) => <Bloco key={f.id} d={dados} f={f} unidade={unidade} casas={casas} taxa={taxa} comUE={comUE} />)}
     </div>
   );
 }

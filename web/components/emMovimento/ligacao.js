@@ -1,13 +1,13 @@
 // A ligação ao programa que corre à parte (motor.js) e às funções do site que entregam as posições, os horários e os avisos.
 export const BASE = "/em-movimento/";
 let indice = null;
-/** Que mosaicos existem e em que pastas estão (web/scripts/mapa-base.mjs). */
+/** Em que pastas estão os ficheiros do mapa, em que bloco está cada mosaico e as redes de metro e de comboio (web/scripts/mapa-base.mjs). */
 export async function abreIndice() {
   if (!indice) {
     const r = await fetch(`${BASE}indice.json`);
     if (!r.ok) throw new Error(`índice: ${r.status}`);
     const d = await r.json();
-    indice = { ...d, existem: Object.fromEntries(Object.entries(d.existem).map(([k, l]) => [k, new Set(l)])) };
+    indice = { ...d, blocos: new Map(Object.entries(d.blocos).flatMap(([nome, L]) => L.map((chave) => [chave, nome]))) };
   }
   return indice;
 }

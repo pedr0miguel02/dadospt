@@ -12,7 +12,7 @@ import type { Ponto } from "./tipos";
 
 type Cru = Record<string, {
   dataset?: string; fixos?: Record<string, string>; escala?: number; varcd?: string; base?: Record<string, string>; territorio?: number;
-  filtros: { id?: string; num?: number; nome: string; categorias: (string | number)[][]; periodo?: string; valores?: (number | null)[] }[];
+  filtros: { id?: string; num?: number; nome: string; categorias: (string | number)[][]; periodo?: string; valores?: (number | null)[]; ue?: (number | null)[] }[];
 }>;
 
 type Ficheiro = "eurostat" | "eurostat-base" | "ine" | "bportugal";
@@ -27,6 +27,8 @@ function ler(nome: Ficheiro): Cru {
 
 const textoEU = (p: string) => { const f = frequenciaDoPeriodo(p); return f ? periodoLongo(p, f) : p; };
 
+const naEscala = (valores: (number | null)[], escala = 1) => valores.map((v) => (v === null ? null : v * escala));
+
 function doEurostat(eu: Cru[string]): FiltrosIndicador {
   return {
     origem: { tipo: "eurostat", dataset: eu.dataset!, fixos: eu.fixos ?? {}, escala: eu.escala ?? 1 },
@@ -36,7 +38,7 @@ function doEurostat(eu: Cru[string]): FiltrosIndicador {
         const nome = String(c[1]);
         return { cod: String(c[0]), nome: nome.startsWith("@") ? nomeGeo(nome.slice(1)) : nome, ...(c[2] ? { grupo: String(c[2]) } : {}) };
       }),
-      ...(f.periodo && f.valores ? { ultimo: { periodo: textoEU(f.periodo), valores: f.valores.map((v) => (v === null ? null : v * (eu.escala ?? 1))) } } : {}),
+      ...(f.periodo && f.valores ? { ultimo: { periodo: textoEU(f.periodo), valores: naEscala(f.valores, eu.escala), ...(f.ue ? { ue: naEscala(f.ue, eu.escala) } : {}) } } : {}),
     })),
   };
 }

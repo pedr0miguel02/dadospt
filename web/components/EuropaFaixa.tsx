@@ -16,7 +16,9 @@ import { valorComUnidade } from "@/lib/formato";
 import { desenharRanking } from "@/lib/imagemRanking";
 import { emPeriodo } from "@/lib/periodos";
 import { minuscula, semJuntor } from "@/lib/texto";
+import type { FiltrosIndicador } from "@/lib/filtrosTipos";
 
+import { EuropaFiltros } from "./porDentro/EuropaFiltros";
 import { Partilhar } from "./Partilhar";
 import { Bandeira } from "./RankingEuropa";
 
@@ -27,8 +29,10 @@ const ALTURA = 32;
  * capita, «Em € PPC» mostra o ordenamento nessa medida). Se a vista não tem
  * comparação europeia, fica a do gráfico principal.
  */
-export function EuropaFaixa({ todos, soNestaPagina = false }: {
+export function EuropaFaixa({ todos, filtros = null, soNestaPagina = false }: {
   todos: IndicadorEuropeu[];
+  /** As categorias que o Eurostat publica para este indicador: a comparação passa a poder fazer-se em cada uma. */
+  filtros?: FiltrosIndicador | null;
   /** Indicador sem lugar na página da Europa (ex.: os do Eurostat sem página própria): a lista
    *  ordenada fica aqui e a partilha leva a esta página. */
   soNestaPagina?: boolean;
@@ -42,10 +46,17 @@ export function EuropaFaixa({ todos, soNestaPagina = false }: {
     return () => window.removeEventListener("lusometro:vista", mudou);
   }, []);
   const ind = todos.find((i) => i.vista === vista) ?? todos[0];
+  if (filtros?.origem.tipo === "eurostat" && ind.vista === 0 && ind.ambito === "UE") {
+    return <EuropaFiltros key="filtros" base={ind} dados={filtros}>{(i, escolha, endereco) => <FaixaDeUm ind={i} escolha={escolha} endereco={endereco} />}</EuropaFiltros>;
+  }
   return <FaixaDeUm key={ind.vista} ind={ind} aqui={soNestaPagina} />;
 }
 
-function FaixaDeUm({ ind, aqui = false }: { ind: IndicadorEuropeu; aqui?: boolean }) {
+function FaixaDeUm({ ind, aqui = false, escolha = null, endereco = "" }: {
+  ind: IndicadorEuropeu; aqui?: boolean;
+  /** A categoria escolhida nos filtros («Menos de 1000 kWh por ano») e o que juntar ao endereço da partilha. */
+  escolha?: string | null; endereco?: string;
+}) {
   // As barras crescem quando a lista aparece no ecrã (uma vez)
   const lista = useRef<HTMLOListElement>(null);
   const [visivel, setVisivel] = useState(false);
@@ -79,7 +90,7 @@ function FaixaDeUm({ ind, aqui = false }: { ind: IndicadorEuropeu; aqui?: boolea
   const zero = escala(0);
   const unidade = ind.unidade.replace(/^euros\b/, "€").replace(/^./, (c) => c.toUpperCase());
 
-  const frase = `${emPeriodo(ind.periodo, ind.freq).replace(/^./, (c) => c.toUpperCase())}, Portugal registou ${fmt(pt.valor)}, ${posicao} entre ${paises.length} países${
+  const frase = `${emPeriodo(ind.periodo, ind.freq).replace(/^./, (c) => c.toUpperCase())}${escolha ? ` (${minuscula(escolha)})` : ""}, Portugal registou ${fmt(pt.valor)}, ${posicao} entre ${paises.length} países${
     face && ue ? `, ${face} ${daMedia} (${fmt(ue.valor)})` : ""}.`;
   // A imagem leva todos os países ordenados, como a página Europa.
   const imagem = () => desenharRanking({
@@ -128,10 +139,10 @@ function FaixaDeUm({ ind, aqui = false }: { ind: IndicadorEuropeu; aqui?: boolea
       <div className="europa-ligacao">
         <span />
         <Partilhar
-          ligacao={() => (aqui ? `${window.location.href.split("#")[0]}#europa` : `${window.location.origin}/indicadores/${ind.slug}${ind.vista ? `?vista=${ind.vista}` : ""}#europa`)}
+          ligacao={() => (aqui ? `${window.location.href.split("#")[0]}#europa` : `${window.location.origin}/indicadores/${ind.slug}${ind.vista ? `?vista=${ind.vista}` : endereco ? `?${endereco}` : ""}#europa`)}
           imagem={imagem}
           nomeFicheiro={() => `lusometro-europa-${ind.slug}-${ind.periodo.replace(/[^0-9a-z]+/gi, "-").toLowerCase()}.png`}
-          titulo={`${semJuntor(ind.nome)}: Portugal e os outros países`}
+          titulo={`${semJuntor(ind.nome)}${escolha ? ` (${minuscula(escolha)})` : ""}: Portugal e os outros países`}
         />
       </div>
     </div>

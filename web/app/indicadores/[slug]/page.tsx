@@ -28,6 +28,8 @@ import { DecisaoBce } from "@/components/banca/DecisaoBce";
 import { decisaoBcePorEntrar } from "@/lib/bce";
 import { CurvaRendimentos } from "@/components/CurvaRendimentos";
 import { QuemInscrito } from "@/components/emprego/QuemInscrito";
+import { SemAbrigo } from "@/components/semAbrigo/SemAbrigo";
+import { dadosSemAbrigo } from "@/lib/semAbrigo";
 import { SemanasObitos } from "@/components/populacao/SemanasObitos";
 import { dadosDesempregoRegistado } from "@/lib/desempregoRegistado";
 import { ListaResumos } from "@/components/Resumos";
@@ -106,6 +108,7 @@ export default async function PaginaIndicador({ params }: Params) {
   const relacionados = paginas().filter((x) => x.ficheiro.tema === f.tema && x.slug !== slug).slice(0, 8).map((x) => resumo(x));
   const pir = slug === "populacao" ? piramide() : null;
   const curva = slug === "curva-rendimentos" ? curvaRendimentos() : null;
+  const semAbrigo = slug === "pessoas-em-situacao-de-sem-abrigo" ? dadosSemAbrigo() : null;
   const desemprego = slug === "desemprego-registado" ? await dadosDesempregoRegistado() : null;
   const semanas = slug === "obitos-por-semana"
     ? p.pontos.filter((x) => x[1] !== null).map((x) => [x[0], x[1] as number] as [string, number])
@@ -150,6 +153,7 @@ export default async function PaginaIndicador({ params }: Params) {
     ...(porDentro ? [{ id: "por-dentro", rotulo: "Por categoria" }] : []),
     ...(distritos ? [{ id: "distritos", rotulo: "Por distrito" }] : []),
     ...(mapa ? [{ id: idMapa, rotulo: tituloMapa }] : []),
+    ...(semAbrigo ? [{ id: "inqueritos", rotulo: "Por ano e região" }] : []),
     ...(desemprego ? [{ id: "quem", rotulo: "Perfil dos inscritos" }] : []),
     ...(semanas ? [{ id: "ano-a-ano", rotulo: "Por semana" }] : []),
     ...(pir ? [{ id: "idades", rotulo: "Idades" }] : []),
@@ -251,10 +255,10 @@ export default async function PaginaIndicador({ params }: Params) {
           <section id="por-dentro" className="seccao-indicador" aria-labelledby="t-por-dentro">
             <TituloSeccao id="t-por-dentro">
               Último valor por categoria
-              <Info sobre="estas divisões"><Ler>Cada barra é uma categoria e o comprimento é o valor dela. O traço preto é o valor total: as barras que o ultrapassam estão acima da média.</Ler>O valor mais recente de cada categoria que a fonte publica. Escolha uma categoria para ver a sua evolução no gráfico principal.
+              <Info sobre="estas divisões"><Ler>Cada barra é uma categoria e o comprimento é o valor dela. O traço preto é o valor total: as barras que o ultrapassam estão acima da média.{eur?.referencia && eur.ambito === "UE" && <> O círculo é a média da União Europeia nessa categoria.</>}</Ler>O valor mais recente de cada categoria que a fonte publica. Escolha uma categoria para ver a sua evolução no gráfico principal.
               </Info>
             </TituloSeccao>
-            <PorDentro dados={filtros} unidade={unidadeCurta(p.unidade)} casas={p.casas} taxa={!["", "nivel"].includes(p.tipo) || /^%|‰/.test(p.unidade)} />
+            <PorDentro dados={filtros} comUE={!!eur?.referencia && eur.vista === 0 && eur.ambito === "UE"} unidade={unidadeCurta(p.unidade)} casas={p.casas} taxa={!["", "nivel"].includes(p.tipo) || /^%|‰/.test(p.unidade)} />
           </section>
         )}
 
@@ -339,6 +343,13 @@ export default async function PaginaIndicador({ params }: Params) {
           </section>
         )}
 
+        {semAbrigo && (
+          <section id="inqueritos" className="seccao-indicador" aria-labelledby="t-inqueritos">
+            <TituloSeccao id="t-inqueritos" ler={<>Cada coluna é um ano e cada quadrado representa cerca de 100 pessoas: os escuros são pessoas sem teto e os claros são pessoas sem casa. Escolha um ano para ver as regiões e saber quantos concelhos entraram na contagem. As barras das regiões usam a mesma escala em todos os anos.</>}>Por ano e por região</TituloSeccao>
+            <SemAbrigo d={semAbrigo} />
+          </section>
+        )}
+
         {desemprego && (
           <section id="quem" className="seccao-indicador" aria-labelledby="t-quem">
             <TituloSeccao id="t-quem" ler={<>As cem figuras representam todos os inscritos e a cor distingue os grupos escolhidos nos botões. As barras são os motivos das inscrições do último mês. A linha é o número de inscritos desde 2013.</>}>Perfil dos inscritos</TituloSeccao>
@@ -364,7 +375,7 @@ export default async function PaginaIndicador({ params }: Params) {
         {eur && (
           <section id="europa" className="seccao-indicador" aria-labelledby="t-europa">
             <TituloSeccao id="t-europa" ler={<>Cada barra é um país, por ordem. A de cor mais forte é a de Portugal e a tracejada a média da União Europeia.</>}>{eur.ambito === "UE" ? "Na União Europeia" : "Na Zona Euro"}</TituloSeccao>
-            <EuropaFaixa todos={europeus} />
+            <EuropaFaixa todos={europeus} filtros={filtros} />
             {dispersaoDesde && (
               <p className="ligacao-dispersao">
                 <Link href="/europa#pib-e-desigualdade">PIB per capita e desigualdade nos países da UE</Link>: cada país

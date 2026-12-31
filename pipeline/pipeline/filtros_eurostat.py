@@ -341,11 +341,33 @@ def _primeiro(v):
     return v[0] if isinstance(v, list) else v
 
 
-def _tabela(cliente: Cliente, dataset: str, filtros: dict, base: bool = False, especial: dict | None = None) -> dict:
+def _tabela(cliente: Cliente, dataset: str, filtros: dict, base: bool = False, especial: dict | None = None, geo: str = "PT") -> dict:
     fixos = {k: str(_primeiro(v)) for k, v in filtros.items() if not divide(k, dataset, base) and k != "geo" and k not in (especial or {})}
-    params = {"format": "JSON", "lang": "en", "geo": "PT", "lastTimePeriod": "6", **fixos}
+    params = {"format": "JSON", "lang": "en", "geo": geo, "lastTimePeriod": "6", **fixos}
     r = cliente.obter(URL + dataset, params=params, tamanho_maximo=60_000_000)
     return json.loads(r.texto)
+
+
+def com_media_ue(j: dict, dims: list[dict], filtros: dict) -> None:
+    """Junta a cada filtro o valor da União Europeia em cada categoria, no mesmo período («ue»), quando o Eurostat o publica."""
+    ids, tamanhos, valores = j["id"], j["size"], j.get("value", {})
+    v = {int(k): x for k, x in valores.items()} if isinstance(valores, dict) else dict(enumerate(valores))
+    bases = {d["id"]: d["categorias"][0][0] for d in dims}
+    for d in dims:
+        linha = []
+        for c in d["categorias"]:
+            k = 0
+            for dim, n in zip(ids, tamanhos, strict=True):
+                indice = j["dimension"][dim]["category"]["index"]
+                cod = c[0] if dim == d["id"] else d["periodo"] if dim == "time" else "EU27_2020" if dim == "geo" else bases.get(dim) or str(_primeiro(filtros.get(dim, ""))) or None
+                i = indice.get(cod, 0 if n == 1 and dim not in ("time", "geo", d["id"]) else None)
+                if i is None:
+                    k = None
+                    break
+                k = k * n + i
+            linha.append(None if k is None else v.get(k))
+        if linha[0] is not None and sum(x is not None for x in linha) > 1:
+            d["ue"] = linha
 
 
 def filtros_de(j: dict, filtros: dict, dataset: str = "", da_base: bool = False, especial: dict | None = None) -> list[dict]:
@@ -494,6 +516,8 @@ def atualizar(cliente: Cliente | None = None) -> bool:
         try:
             esp = ESPECIAIS.get(s["slug"])
             dims = filtros_de(_tabela(cliente, p["dataset"], p["filtros"], especial=esp), p["filtros"], p["dataset"], especial=esp)
+            if dims and "EU27_2020" in (base.get("variantes") or {}).get("valores", {}):  # só onde a página já compara Portugal com a média da UE
+                com_media_ue(_tabela(cliente, p["dataset"], p["filtros"], especial=esp, geo="EU27_2020"), dims, p["filtros"])
         except Exception as e:  # noqa: BLE001 - fica o que havia
             falhas.append(f"{s['slug']}: {e}"[:160])
             if s["slug"] in antes:

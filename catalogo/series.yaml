@@ -10214,7 +10214,9 @@ series:
     como_ler: >-
       O preço unitário permite estimar a fatura: a 0,24 € por kWh, um consumo de 250 kWh num mês
       custa cerca de 60 €, impostos incluídos. O preço do 2.º semestre é habitualmente mais alto
-      do que o do 1.º, por isso cada semestre compara-se com o mesmo semestre do ano anterior.
+      do que o do 1.º, por isso cada semestre compara-se com o mesmo semestre do ano anterior. O preço por kWh
+      depende também do consumo e é mais alto para quem gasta pouco: nos filtros estão os outros escalões, com a
+      comparação entre os países em cada um.
     tema: energia-e-ambiente
     unidade: euros por kWh
     casas: 3
@@ -10246,7 +10248,8 @@ series:
       O preço refere-se a uma unidade de energia (kWh) e não ao volume de gás: a 0,12 € por kWh,
       um consumo de 500 kWh custa cerca de 60 €, impostos incluídos. O preço do 2.º semestre é
       habitualmente mais alto do que o do 1.º, por isso cada semestre compara-se com o mesmo
-      semestre do ano anterior.
+      semestre do ano anterior. O preço por kWh depende também do consumo e é mais alto para quem gasta pouco:
+      nos filtros estão os outros escalões, com a comparação entre os países em cada um.
     tema: energia-e-ambiente
     unidade: euros por kWh
     casas: 3
@@ -14958,6 +14961,41 @@ series:
       anteriores:
         - {varcd: "0008339", dimensoes: {}}
         - {varcd: "0004155", dimensoes: {}}
+    por_confirmar: false
+
+  - id: pt.protecao-social.sem-abrigo
+    slug: pessoas-em-situacao-de-sem-abrigo
+    nome: "Pessoas em situação de sem-abrigo"
+    pergunta: "Quantas pessoas estão em situação de sem-abrigo?"
+    explicacao: >-
+      Número de pessoas em situação de sem-abrigo no continente, a 31 de dezembro de cada ano. Inclui as pessoas
+      sem teto, que vivem na rua, num abrigo de emergência ou noutro local precário, e as pessoas sem casa, que
+      estão num alojamento temporário.
+    como_ler: >-
+      Os valores vêm de um inquérito aos 278 concelhos do continente: não incluem os Açores nem a Madeira. A
+      ENIPSSA recomenda precaução ao comparar os anos, porque nem sempre respondem todos os concelhos e parte da
+      subida pode dever-se a uma contagem mais completa.
+    tema: protecao-social
+    unidade: "pessoas"
+    casas: 0
+    tipo_valor: nivel
+    frequencia: anual
+    polaridade: neutra
+    atraso_tipico_dias: 390
+    validacao: {minimo: 1000, maximo: 60000}
+    fonte:
+      adaptador: enipssa
+      entidade: "ENIPSSA"
+      citacao: "Estratégia Nacional para a Integração das Pessoas em Situação de Sem-Abrigo, Inquérito de Caracterização das Pessoas em Situação de Sem-Abrigo, síntese de resultados de cada ano, total do continente (quadro 1)"
+      parametros: {}
+      seletor: {situacao: total}
+      url_publica: https://www.enipssa.pt/enipssa
+    variantes:
+      dimensao: situacao
+      titulo: "Situação"
+      valores: {sem-teto: "Sem teto", sem-casa: "Sem casa"}
+      parte_do_total: true
+      nome: "Pessoas em situação de sem-abrigo: {rotulo}"
     por_confirmar: false
 
   - id: pt.emprego.tempo-parcial

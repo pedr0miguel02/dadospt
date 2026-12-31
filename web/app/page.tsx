@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/Ligacao";
 
-import { CaixaProcura } from "@/components/CaixaProcura";
+import { CaixaProcura } from "@/components/Procurar";
 import { MeusConcelhos } from "@/components/MeusConcelhos";
 import { MeusIndicadores } from "@/components/MeusIndicadores";
 import { Pagina } from "@/components/Pagina";

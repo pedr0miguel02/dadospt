@@ -128,7 +128,7 @@ export function Procurar() {
         setAberto(true);
       }
     };
-    // A caixa da página inicial (components/CaixaProcura.tsx) abre esta mesma procura.
+    // A caixa da página inicial (CaixaProcura) abre esta mesma procura.
     const abrir = () => setAberto(true);
     window.addEventListener("keydown", f);
     window.addEventListener("lusometro:procurar", abrir);
@@ -233,5 +233,24 @@ export function Procurar() {
         </form>
       </dialog>
     </>
+  );
+}
+
+/**
+ * Caixa de procura da página inicial: parece um campo de texto e abre a procura do cabeçalho, para quem
+ * chega pela primeira vez saber logo que pode escrever o que procura (um indicador, um concelho, um simulador).
+ * Fica neste ficheiro, que todas as páginas já descarregam, para não ser mais um pedido em cada visita.
+ */
+export function CaixaProcura() {
+  const abrir = () => window.dispatchEvent(new CustomEvent("lusometro:procurar"));
+  return (
+    <button type="button" className="caixa-procura" onClick={abrir} aria-haspopup="dialog">
+      <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+      <span className="caixa-procura-texto">Procurar um indicador ou um concelho</span>
+      <kbd aria-hidden="true">/</kbd>
+    </button>
   );
 }

@@ -2,7 +2,7 @@
  * Posições dos transportes públicos em direto, por zona, com cópia na CDN da Vercel (mapa «Em movimento»).
  *
  * Junta as posições que as empresas publicam e devolve só o que o mapa usa. A plataforma GO, da TML, envia meio megabyte sem
- * compressão para a Área Metropolitana de Lisboa: aqui fica em menos de trinta quilobytes. A CDN guarda a resposta quinze segundos,
+ * compressão para a Área Metropolitana de Lisboa: aqui fica em menos de trinta quilobytes. A CDN guarda a resposta vinte segundos,
  * por isso cada fonte recebe no máximo um pedido nesse intervalo, haja uma pessoa ou mil a ver o mapa.
  *
  *   lx  Carris Metropolitana, Metro de Lisboa, Fertagus, Transtejo Soflusa e MobiCascais (GO), e Carris
@@ -126,6 +126,6 @@ export async function GET(pedido) {
   const agora = Date.now(), lidos = await Promise.allSettled(ZONAS[z].map(([, ler]) => ler(agora))), falhas = ZONAS[z].filter((_, i) => lidos[i].status === "rejected").map(([n]) => n);
   if (falhas.length === lidos.length) return erro(502);
   return new Response(JSON.stringify({ t: agora, falhas, v: lidos.flatMap((r) => (r.status === "fulfilled" ? r.value : [])) }), {
-    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=5", "CDN-Cache-Control": "public, s-maxage=14, stale-while-revalidate=15", "X-Robots-Tag": "noindex" },
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=5", "CDN-Cache-Control": "public, s-maxage=19, stale-while-revalidate=20", "X-Robots-Tag": "noindex" },
   });
 }

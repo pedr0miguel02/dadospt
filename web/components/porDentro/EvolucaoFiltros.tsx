@@ -12,7 +12,7 @@ import { Info } from "@/components/Info";
 import { ListaPendente, type OpcaoLista } from "@/components/ListaPendente";
 import { Seletor } from "@/components/Seletor";
 import { nomeGeo } from "@/lib/eurostat";
-import type { FiltroFonte, FiltrosIndicador } from "@/lib/filtrosTipos";
+import { porEscalao, type FiltroFonte, type FiltrosIndicador } from "@/lib/filtrosTipos";
 import { fatorINE, lerBportugal, lerEurostat, lerINE, metadadosINE, PAISES, type Escolhas, type Lida } from "@/lib/filtrosLer";
 import type { Dimensao } from "@/lib/ine";
 import type { GrupoCliente, SerieCliente, VistaCliente } from "@/lib/tipos";
@@ -25,6 +25,8 @@ const AO_LADO = 5; // linhas ligadas ao comparar; as outras ficam nos botões ou
 const MAX_LADO = 40;
 
 export const EVENTO_FILTRO = "lusometro:filtro";
+/** As escolhas mudaram: a comparação entre países (EuropaFiltros) passa a mostrar a mesma categoria. */
+export const EVENTO_ESCOLHAS = "lusometro:escolhas";
 
 export function baseDe(d: FiltrosIndicador, f: FiltroFonte): string {
   return d.origem.tipo === "ine" ? d.origem.base[f.id] ?? f.categorias[0].cod : f.categorias[0].cod;
@@ -87,6 +89,8 @@ export function EvolucaoFiltros({ dados, nome, ...explorador }: Props) {
     obs.observe(raiz.current);
     return () => obs.disconnect();
   }, [ine]);
+
+  useEffect(() => { window.dispatchEvent(new CustomEvent<Escolhas>(EVENTO_ESCOLHAS, { detail: escolhas })); }, [escolhas]);
 
   const nomeDe = useCallback((id: string, cod: string) => {
     if (id === "2" && ine) return territorio?.categorias.find((c) => c.cod === cod)?.nome ?? (cod === "PT" ? "Portugal" : cod);
@@ -160,7 +164,7 @@ export function EvolucaoFiltros({ dados, nome, ...explorador }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chave, tentativa]);
 
-  const opcoes = (f: FiltroFonte): OpcaoLista[] => f.categorias.map((c) => ({ valor: c.cod, rotulo: `${"\u2002".repeat(c.nivel ?? 0)}${c.nome}`, grupo: c.grupo }));
+  const opcoes = (f: FiltroFonte): OpcaoLista[] => porEscalao(f, f.categorias).map((c) => ({ valor: c.cod, rotulo: `${"\u2002".repeat(c.nivel ?? 0)}${c.nome}`, grupo: c.grupo }));
   const opcoesTerritorio: OpcaoLista[] = territorio
     ? territorio.categorias.map((c) => ({ valor: c.cod, rotulo: c.nome, grupo: nivelDe(c.cod) }))
     : [{ valor: escolhas["2"] ?? "PT", rotulo: escolhas["2"] === "PT" || !escolhas["2"] ? "Portugal" : "A carregar…" }];
@@ -195,7 +199,7 @@ export function EvolucaoFiltros({ dados, nome, ...explorador }: Props) {
               </button>
             </div>
           ))}
-          {mudado && <button type="button" className="efi-repor" onClick={() => { setLado(null); setEscolhas(omissao); }}>Voltar ao total</button>}
+          {mudado && <button type="button" className="efi-repor" onClick={() => { setLado(null); setEscolhas(omissao); }}>{dados.filtros.some((f) => f.id === "nrg_cons") ? "Repor os filtros" : "Voltar ao total"}</button>}
         </div>
       </div>
       {estado === "erro" && (

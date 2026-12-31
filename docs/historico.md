@@ -18,6 +18,29 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 31 de dezembro de 2026: pessoas em situação de sem-abrigo e filtros na comparação europeia
+
+- **Indicador «Pessoas em situação de sem-abrigo»** (`pt.protecao-social.sem-abrigo`, mais as séries sem teto e sem casa): lido nos relatórios anuais em PDF da ENIPSSA, de 2018 a 2024. `pipeline/pipeline/sem_abrigo.py` lê o
+  quadro por região e a variação nos concelhos com resposta nos dois anos, confirma as somas (teto + casa = total; regiões = continente) e recusa o relatório se não baterem certo. Procura todos os dias um relatório novo na página da
+  ENIPSSA. À mão, por estarem em texto corrido ou em gráficos: notas sobre os concelhos, pessoas que passaram a ter habitação permanente e valores por mil residentes (lembrete em `catalogo/atualizacoes-manuais.json`). O valor de 2017
+  fica de fora: vem de outro inquérito. A variação de um ano para o outro que se destaca é a da ENIPSSA, nos concelhos comparáveis, porque o número de concelhos com resposta muda.
+- **Comparação europeia com filtros** (`components/porDentro/EuropaFiltros.tsx`): nos indicadores do Eurostat com filtros e média da União, a lista dos países aceita as mesmas categorias do gráfico da evolução. Na eletricidade e no
+  gás conta muito: no 1.º semestre de 2026, Portugal está abaixo da média entre 2500 e 4999 kWh por ano e acima dela com menos de 1000 kWh. A escolha pode ir no endereço (`?ue-nrg_cons=KWH_LT1000`). O browser lê os
+  valores diretamente no Eurostat, por isso não há mais pedidos à Vercel.
+- **Média da União por categoria** em «Último valor por categoria»: `filtros_eurostat.py` guarda o valor de `EU27_2020` ao lado do de Portugal, só onde a página já compara com a média da União.
+
+## 31 de dezembro de 2026: menos pedidos por visita
+
+O plano gratuito da Vercel inclui um milhão de pedidos à CDN em cada 30 dias. A 30 de dezembro houve 46 mil num só dia: a partir das 22h, sobretudo pessoas no «Em movimento»; antes disso, sobretudo robôs.
+
+- **Mapa em blocos** (`juntarMosaicos`, em `web/scripts/mapa-base.mjs`): 921 mosaicos passaram a 120 blocos. A mesma visita de teste (abrir, aproximar, arrastar, afastar, ir ao Porto) passou de 98 para 22 pedidos de
+  mosaicos num computador e de 68 para 15 num telemóvel; ao todo, de 141 para 61 e de 109 para 52. O mapa fica igual.
+- **Posições** de 20 em 20 segundos (eram 15), de 30 em 30 ao fim de três minutos sem ninguém mexer, e pausa aos quinze minutos (eram vinte).
+- **Ícones e manifesto** guardados no browser (não tinham regra e eram pedidos outra vez em cada página).
+- **`robots.txt`**: os endereços com «?» deixam de ser percorridos (menos por quem mostra o cartão de uma ligação partilhada) e ficam de fora as recolhas em massa. Só o cumpre quem quer: os robôs que se fazem passar por
+  pessoas travam-se na firewall da Vercel (Bot Protection), que se liga no painel e cujos bloqueios não contam para o limite.
+- Experimentado e sem efeito: `experimental.turbopackChunking` para juntar os programas das páginas (de 13,3 para 12,9 ficheiros por página, em média).
+
 ## 30 de dezembro de 2026: revisão do «Em movimento», greves, radares e portagens
 
 - **Paragens no sítio certo**: a distância de cada paragem ao longo do percurso contava a partir do ponto seguinte do desenho. Nas retas compridas dos comboios o erro passava de cinco quilómetros. Corrigido em
