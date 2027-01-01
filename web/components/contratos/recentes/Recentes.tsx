@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * Os contratos acabados de publicar: uma fita com os dias, um mapa com os concelhos onde se executam e a lista, com filtros. Ao
- * escolher um concelho, a lista passa a ter também os contratos mais antigos dele (os últimos 25 publicados). O endereço guarda
- * o concelho (?concelho=braga), para se poder partilhar.
+ * Os contratos dos últimos dias: uma fita com os dias, um mapa com os concelhos onde se executam e a lista, com filtros. Escolhe-se um
+ * município e se se querem ver todos os contratos no concelho ou só os da câmara; a lista completa da câmara está na página do município.
+ * O endereço guarda as duas escolhas (?concelho=braga&quem=camara), para se poderem partilhar.
  */
 import { enderecoAtual, guardarEndereco } from "@/lib/endereco";
-import { emLugar } from "@/lib/lugares";
+import { deLugar, emLugar } from "@/lib/lugares";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { EscolherPais, type OpcaoPais } from "@/components/EscolherPais";
@@ -16,25 +16,28 @@ import { centro } from "@/lib/desenho";
 import { euros } from "@/lib/euros";
 import { DIVISOES, GRUPOS } from "@/lib/lupaTipos";
 import { geometria as carregar, type Geometria } from "@/lib/mapaTerritorio";
-import { concelhosDe, ehDoConcelho, type ContratoRecente, type NomeRecente } from "@/lib/recentesTipos";
+import { pedirJson } from "@/lib/pedirJson";
+import { concelhosDe, ehDoConcelho, filtrarContratos, type PacoteContratos } from "@/lib/recentesTipos";
 
 import "@/components/graficos/graficos.css";
 import { Linhas } from "./Linhas";
 
 export interface ConcelhoRecente { codigo: string; nome: string; slug: string; grupo: string }
-interface Pacote { nomes: NomeRecente[]; contratos: ContratoRecente[] }
-const TEXTOS = { placeholder: "Todos os concelhos", abrir: "Abrir a lista de concelhos", fechar: "Fechar a lista de concelhos", vazio: "Nenhum concelho com esse nome." };
+type Pacote = PacoteContratos;
+const TEXTOS = { placeholder: "Escreva o nome do município", abrir: "Abrir a lista de concelhos", fechar: "Fechar a lista de concelhos", vazio: "Nenhum concelho com esse nome." };
 const SEMANA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", weekday: "short" });
 const LONGO = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
 const data = (d: string) => new Date(`${d}T12:00:00Z`);
 const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
-const limpar = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const PASSO = 20;
 const MINIMOS: [string, string][] = [["20", "20 mil € ou mais"], ["75", "75 mil € ou mais"], ["250", "250 mil € ou mais"], ["1000", "1 M€ ou mais"], ["5000", "5 M€ ou mais"]];
 
-export function Recentes({ inicial, dias, faltam, concelhos }: { inicial: Pacote; dias: [string, number, number][]; faltam: Record<string, number>; concelhos: ConcelhoRecente[] }) {
+export function Recentes({ inicial, dias, faltam, concelhos, historico }: {
+  inicial: Pacote; dias: [string, number, number][]; faltam: Record<string, number>; concelhos: ConcelhoRecente[];
+  /** O ano a partir do qual a página do município tem todos os contratos da câmara (null: ainda só tem os últimos dias). */
+  historico: number | null;
+}) {
   const [tudo, setTudo] = useState<Pacote | null>(null);
-  const [doLocal, setDoLocal] = useState<{ codigo: string; p: Pacote } | null>(null);
   const [erro, setErro] = useState(false);
   const [codigo, setCodigo] = useState("");
   const [dia, setDia] = useState<string | null>(null);
@@ -43,23 +46,23 @@ export function Recentes({ inicial, dias, faltam, concelhos }: { inicial: Pacote
   const [texto, setTexto] = useState("");
   const [area, setArea] = useState("");
   const [minimo, setMinimo] = useState("");
+  const [camaras, setCamaras] = useState(false);
   const [quantos, setQuantos] = useState(12);
   const [geo, setGeo] = useState<Geometria | null>(null);
   const [passa, setPassa] = useState<string | null>(null);
   const mapaDe = useMemo(() => Object.fromEntries(concelhos.map((c) => [c.codigo, { nome: c.nome, slug: c.slug }])), [concelhos]);
+  const ler = useCallback(() => {
+    setErro(false);
+    pedirJson<Pacote>("/dados/contratos/recentes.json").then(setTudo).catch(() => setErro(true));
+  }, []);
   useEffect(() => {
-    fetch("/dados/contratos/recentes.json").then((r) => (r.ok ? r.json() : Promise.reject())).then(setTudo).catch(() => setErro(true));
+    ler();
     carregar("concelho", null, false).then(setGeo);
-    const s = new URLSearchParams(window.location.search).get("concelho");
+    const p = new URLSearchParams(window.location.search), s = p.get("concelho");
+    if (p.get("quem") === "camara") setCamaras(true);
     const c = s && concelhos.find((x) => x.slug === s);
     if (c) setCodigo(c.codigo);
-  }, [concelhos]);
-  useEffect(() => {
-    if (!codigo) return;
-    let vivo = true;
-    fetch(`/dados/contratos/concelho-${codigo}.json`).then((r) => (r.ok ? r.json() : Promise.reject())).then((p: Pacote) => { if (vivo) setDoLocal({ codigo, p }); }).catch(() => { if (vivo) setErro(true); });
-    return () => { vivo = false; };
-  }, [codigo]);
+  }, [concelhos, ler]);
   const escolher = useCallback((c: string) => {
     setCodigo(c); setQuantos(12); setDia(null);
     const u = enderecoAtual();
@@ -68,26 +71,23 @@ export function Recentes({ inicial, dias, faltam, concelhos }: { inicial: Pacote
     guardarEndereco(u);
   }, [concelhos]);
 
-  const base: Pacote = codigo && doLocal?.codigo === codigo ? doLocal.p : codigo && tudo ? { nomes: tudo.nomes, contratos: tudo.contratos.filter((c) => ehDoConcelho(c, tudo.nomes, codigo)) } : tudo ?? inicial;
-  const pesquisa = useMemo(() => base.nomes.map((x) => limpar(x[1])), [base]);
-  const { lista, contas, areas } = useMemo(() => {
-    const partes = limpar(texto.trim()).split(/\s+/).filter(Boolean);
-    const passaTexto = (c: ContratoRecente) => partes.every((p) => limpar(c[7]).includes(p) || pesquisa[c[3]].includes(p) || (c[4] >= 0 && pesquisa[c[4]].includes(p)) || base.nomes[c[3]][0] === p || (c[4] >= 0 && base.nomes[c[4]][0] === p));
-    const comFiltros = (c: ContratoRecente) => (!dia || c[1] === dia) && (!minimo || c[5] >= Number(minimo) * 1000) && (!partes.length || passaTexto(c));
-    const areas = new Map<string, number>();
-    for (const c of base.contratos) if (comFiltros(c) && (!tipo || c[6] === tipo)) areas.set(c[9], (areas.get(c[9]) ?? 0) + 1);
-    const semTipo = base.contratos.filter((c) => comFiltros(c) && (!area || c[9] === area));
-    const contas: Record<string, number> = {};
-    for (const c of semTipo) contas[c[6]] = (contas[c[6]] ?? 0) + 1;
-    const lista = tipo ? semTipo.filter((c) => c[6] === tipo) : semTipo;
-    return { lista: ordem === "valor" ? [...lista].sort((a, b) => b[5] - a[5]) : lista, contas, areas };
-  }, [base, pesquisa, texto, tipo, dia, ordem, area, minimo]);
+  const quem = (so: boolean) => {
+    setCamaras(so); setQuantos(12);
+    const u = enderecoAtual();
+    if (so) u.searchParams.set("quem", "camara"); else u.searchParams.delete("quem");
+    guardarEndereco(u);
+  };
+
+  const base: Pacote = tudo ?? inicial;
+  // Com um concelho escolhido, «a câmara» é a desse concelho: as de outros concelhos também podem lá ter contratos
+  const doMunicipio = useMemo(() => (codigo ? { nomes: base.nomes, contratos: base.contratos.filter((c) => (camaras ? base.nomes[c[3]][3] === codigo : ehDoConcelho(c, base.nomes, codigo))) } : base), [base, camaras, codigo]);
+  const { lista, contas, areas } = useMemo(() => filtrarContratos(doMunicipio, { texto, tipo, area, minimo, dia, ordem, camaras }), [doMunicipio, texto, tipo, area, minimo, dia, ordem, camaras]);
   // Quantos contratos há em cada concelho, com os mesmos filtros (menos o do concelho)
   const porConcelho = useMemo(() => {
     const m = new Map<string, number>();
-    for (const c of tudo?.contratos ?? []) if ((!dia || c[1] === dia) && (!tipo || c[6] === tipo) && (!area || c[9] === area) && (!minimo || c[5] >= Number(minimo) * 1000)) for (const l of concelhosDe(c, tudo!.nomes)) m.set(l, (m.get(l) ?? 0) + 1);
+    for (const c of tudo?.contratos ?? []) if ((!camaras || tudo!.nomes[c[3]][3]) && (!dia || c[1] === dia) && (!tipo || c[6] === tipo) && (!area || c[9] === area) && (!minimo || c[5] >= Number(minimo) * 1000)) for (const l of camaras ? [tudo!.nomes[c[3]][3]!] : concelhosDe(c, tudo!.nomes)) m.set(l, (m.get(l) ?? 0) + 1);
     return m;
-  }, [tudo, dia, tipo, area, minimo]);
+  }, [tudo, dia, tipo, area, minimo, camaras]);
   const recomecar = () => setQuantos(12);
   const escolhidos: Escolhido[] = [
     ...(texto ? [{ chave: "texto", texto: `«${texto}»`, tirar: () => { setTexto(""); recomecar(); } }] : []),
@@ -99,22 +99,47 @@ export function Recentes({ inicial, dias, faltam, concelhos }: { inicial: Pacote
   const limparTudo = () => { setTexto(""); setDia(null); setTipo(""); setArea(""); setMinimo(""); recomecar(); };
   const maxC = Math.max(...porConcelho.values(), 1);
   const centros = useMemo(() => geo?.formas.map((f) => ({ ...f, c: centro(f.d) })) ?? [], [geo]);
-  const opcoes: OpcaoPais[] = useMemo(() => [{ valor: "", rotulo: "Todos os concelhos", grupo: "Portugal" }, ...concelhos.map((c) => ({ valor: c.codigo, rotulo: c.nome, grupo: c.grupo }))], [concelhos]);
+  const opcoes: OpcaoPais[] = useMemo(() => [...(codigo ? [{ valor: "", rotulo: "Todo o país", grupo: "Portugal" }] : []), ...concelhos.map((c) => ({ valor: c.codigo, rotulo: c.nome, grupo: c.grupo }))], [concelhos, codigo]);
+  // Com um município ou só com as câmaras, os dias contam apenas esses contratos
+  const diasVistos = useMemo(() => {
+    if (!tudo || (!codigo && !camaras)) return dias;
+    const m = new Map(dias.map(([d]) => [d, [0, 0]]));
+    for (const c of tudo.contratos) { const x = m.get(c[1]), casa = tudo.nomes[c[3]][3]; if (x && (camaras ? casa && (!codigo || casa === codigo) : ehDoConcelho(c, tudo.nomes, codigo))) { x[0]++; x[1] += c[5]; } }
+    return dias.map(([d]) => [d, ...m.get(d)!] as [string, number, number]);
+  }, [tudo, dias, codigo, camaras]);
   const soma = lista.reduce((t, c) => t + c[5], 0);
-  const maxDia = Math.max(...dias.map((d) => d[2]), 1);
+  const maxDia = Math.max(...diasVistos.map((d) => d[2]), 1), desde = dias[0]?.[0];
   const a = passa ?? codigo;
+  // Enquanto os contratos destes dias não chegam, uma escolha não tem contagens: nunca se diz que não há contratos sem os ter lido
+  const porLerEscolha = !tudo && !!(codigo || camaras || dia);
   // Um dia que ainda não se acabou de ler no portal não pode parecer completo
   const incompletos = Object.entries(faltam).map(([d, q]) => `${LONGO.format(data(d)).replace(/^[^,]+, /, "")}${q > 0 ? ` (faltam ${n(q)})` : ""}`);
   const porLer = incompletos.length ? `Por acabar de ler: ${incompletos.join(", ").replace(/, ([^,]*)$/, " e $1")}.` : "";
   const escolhido = codigo ? mapaDe[codigo] : null;
   return (
-    <div className="rct">
+    <div className="rct" data-municipio={codigo ? "" : undefined}>
+      <div className="crc-escolha" data-sem-imagem="">
+        <EscolherPais key={codigo} opcoes={opcoes} valor={codigo} onEscolher={escolher} rotulo="Município" textos={TEXTOS} classe="escolher-coluna" />
+        <div className="crc-quem-contrata" role="group" aria-labelledby="crc-quem-contrata">
+          <span id="crc-quem-contrata">Quem contrata</span>
+          <div className="crc-opcoes">
+            <button type="button" aria-pressed={!camaras} onClick={() => quem(false)}>{codigo ? "Todos no concelho" : "Todas as entidades"}</button>
+            <button type="button" aria-pressed={camaras} onClick={() => quem(true)}>{codigo ? "Só a Câmara" : "Só as câmaras"}</button>
+          </div>
+        </div>
+      </div>
+      {escolhido && camaras && (
+        <a className="crc-todos" href={`/concelhos/${escolhido.slug}#contratos-da-camara`}>
+          <span>{historico ? `Ver todos os contratos da Câmara Municipal ${deLugar(escolhido.nome)} desde ${historico}` : `Contratos da Câmara Municipal ${deLugar(escolhido.nome)} na página do município`}<small>{historico ? "Na página do município, com pesquisa por ano, empresa e valor" : "Com os totais de cada ano desde 2012"}</small></span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h13M11 4.5l5.5 5.5-5.5 5.5" /></svg>
+        </a>
+      )}
       <ol className="crc-dias" aria-label="Dias de publicação">
-        {dias.map(([d, q, v]) => (
+        {diasVistos.map(([d, q, v]) => (
           <li key={d}>
             <button type="button" aria-pressed={dia === d} onClick={() => { setDia(dia === d ? null : d); setQuantos(12); }}>
-              <span className="crc-bola" aria-hidden="true"><i style={{ width: `${Math.sqrt(v / maxDia) * 100}%` }} /></span>
-              <b>{n(q)}<span className="sr-only"> contratos, {euros(v)},</span></b>
+              <span className="crc-bola" aria-hidden="true"><i style={{ width: `${porLerEscolha && (codigo || camaras) ? 0 : Math.sqrt(v / maxDia) * 100}%` }} /></span>
+              <b>{porLerEscolha && (codigo || camaras) ? "…" : <>{n(q)}<span className="sr-only"> contratos, {euros(v)},</span></>}</b>
               <small>{SEMANA.format(data(d)).replace(".", "")} {Number(d.slice(8))}</small>
             </button>
           </li>
@@ -124,15 +149,14 @@ export function Recentes({ inicial, dias, faltam, concelhos }: { inicial: Pacote
 
       <div className="crc-corpo">
         <div className="crc-mapa">
-          <div data-sem-imagem=""><EscolherPais key={codigo} opcoes={opcoes} valor={codigo} onEscolher={escolher} rotulo="Concelho" textos={TEXTOS} classe="escolher-coluna" /></div>
           {geo ? (
             <MapaZoom vista={geo.vista as [number, number, number, number]} max={10} role="group" aria-label="Contratos por concelho de execução">
               {geo.caixas.map((x) => <rect key={x.codigo} x={x.caixa[0]} y={x.caixa[1]} width={x.caixa[2]} height={x.caixa[3]} rx={8} className="crc-caixa" />)}
               {centros.map((f) => <path key={f.codigo} d={f.d} fillRule="evenodd" className={`crc-area${f.codigo === a ? " ativa" : ""}`} onPointerEnter={(ev) => { if (ev.pointerType === "mouse") setPassa(f.codigo); }} onPointerLeave={() => setPassa(null)} onClick={() => escolher(codigo === f.codigo ? "" : f.codigo)} />)}
-              <g className="crc-pontos">{centros.filter((f) => porConcelho.get(f.codigo)).sort((x, y) => porConcelho.get(y.codigo)! - porConcelho.get(x.codigo)!).map((f) => <circle key={f.codigo} cx={f.c[0]} cy={f.c[1]} r={Math.max(Math.sqrt(porConcelho.get(f.codigo)! / maxC) * 26, 1.1)} className={f.codigo === a ? "ativo" : undefined} />)}</g>
+              <g className="crc-pontos">{centros.filter((f) => porConcelho.get(f.codigo)).sort((x, y) => porConcelho.get(y.codigo)! - porConcelho.get(x.codigo)!).map((f) => <circle key={f.codigo} cx={f.c[0]} cy={f.c[1]} r={Math.max(Math.sqrt(porConcelho.get(f.codigo)! / maxC) * (camaras ? 9 : 26), 1.1)} className={f.codigo === a ? "ativo" : undefined} />)}</g>
             </MapaZoom>
           ) : <div className="crc-mapa-espera" />}
-          <p className="crc-mapa-nota" aria-live="polite">{a ? <><b>{mapaDe[a]?.nome}</b>: {n(porConcelho.get(a) ?? 0)} {porConcelho.get(a) === 1 ? "contrato" : "contratos"} {dia ? "nesse dia" : `em ${dias.length} dias`}</> : "Toque num concelho para ver os contratos aí executados e os da câmara municipal."}</p>
+          <p className="crc-mapa-nota" aria-live="polite">{a && !tudo ? <b>{mapaDe[a]?.nome}</b> : a ? <><b>{mapaDe[a]?.nome}</b>: {n(porConcelho.get(a) ?? 0)} {porConcelho.get(a) === 1 ? "contrato" : "contratos"} {dia ? "nesse dia" : `em ${dias.length} dias`}</> : camaras ? "Toque num concelho para ver os contratos da câmara municipal." : "Toque num concelho para ver os contratos aí executados e os da câmara municipal."}</p>
         </div>
 
         <div className="crc-lado">
@@ -146,9 +170,9 @@ export function Recentes({ inicial, dias, faltam, concelhos }: { inicial: Pacote
             <CampoEscolha rotulo="Valor" valor={minimo} opcoes={[{ valor: "", rotulo: "Qualquer" }, ...MINIMOS.map(([valor, rotulo]) => ({ valor, rotulo }))]} aoMudar={(v) => { setMinimo(v); recomecar(); }} />
           </PainelFiltros>
           <p className="crc-conta" aria-live="polite">
-            {tudo || codigo ? <><b>{n(lista.length)} {lista.length === 1 ? "contrato" : "contratos"}</b>, {euros(soma)}{escolhido && <> {emLugar(escolhido.nome)}</>}{dia && <>, publicados {LONGO.format(data(dia))}</>}{codigo && !dia && base.contratos.length > 0 && <>, publicados desde {LONGO.format(data(base.contratos[base.contratos.length - 1][1])).replace(/^[^,]+, /, "")} de {base.contratos[base.contratos.length - 1][1].slice(0, 4)}</>}</> : erro ? "Não foi possível carregar todos os contratos; são mostrados os mais recentes." : "A carregar os contratos dos últimos dias…"}
+            {tudo ? <><b>{n(lista.length)} {lista.length === 1 ? "contrato" : "contratos"}</b>{escolhido ? <> {camaras ? `da Câmara Municipal ${deLugar(escolhido.nome)}` : emLugar(escolhido.nome)}</> : camaras && <> de câmaras municipais</>}{lista.length > 0 && <>, no valor de {euros(soma)}</>}{dia ? <>, publicados {LONGO.format(data(dia))}</> : desde && <>, publicados desde {LONGO.format(data(desde)).replace(/^[^,]+, /, "")}</>}</> : erro ? <>Não foi possível carregar todos os contratos destes dias. <button type="button" className="crc-tentar" onClick={ler}>Tentar novamente</button></> : "A carregar os contratos dos últimos dias…"}
           </p>
-          {lista.length > 0 ? <Linhas contratos={lista.slice(0, quantos)} nomes={base.nomes} concelhos={mapaDe} esconder={codigo || undefined} /> : <p className="crc-vazio">Nenhum contrato com estes filtros.</p>}
+          {porLerEscolha ? (erro ? null : <ol className="crc-lista crc-espera" aria-hidden="true">{[0, 1, 2, 3].map((k) => <li key={k}><i /><i /><i /></li>)}</ol>) : lista.length > 0 ? <Linhas contratos={lista.slice(0, quantos)} nomes={base.nomes} concelhos={mapaDe} esconder={codigo || undefined} semEntidade={!!codigo && camaras} anoAtual={dias.at(-1)?.[0].slice(0, 4)} /> : <p className="crc-vazio">{codigo && !escolhidos.length ? (camaras ? "Esta câmara não publicou contratos nos últimos dias." : "Não foram publicados contratos neste concelho nos últimos dias.") : "Nenhum contrato com estes filtros."}</p>}
           {lista.length > quantos && <button type="button" className="crc-mais" onClick={() => setQuantos(quantos + PASSO)} data-sem-imagem="">Ver mais {n(Math.min(PASSO, lista.length - quantos))}</button>}
         </div>
       </div>

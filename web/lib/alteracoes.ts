@@ -9,15 +9,22 @@ import type { Achado } from "@/components/Analise";
 import { MOTIVOS, type ContratoAlterado, type LinhaAlteracao, type PacoteAlteracoes, type ResumoAlteracoes } from "./alteracoesTipos";
 import { arrumarNome } from "./contratos";
 import { euros, percentagem } from "./euros";
+import { codigoDaCamara, indiceDosConcelhos } from "./locaisBase";
 import { fichasEmpresas, fichasEntidades } from "./lupa";
 import { codigosDosLocais, frase } from "./recentes";
 import type { NomeRecente } from "./recentesTipos";
+import { concelhos } from "./territorio";
 
 const PASTA = path.join(process.cwd(), "..", "data", "contratos");
 /** Os nomes arrumados e a indicação de quem tem ficha em «Contratos à lupa» (1 como entidade, 2 como empresa). */
 function nomes(lista: [string | null, string][], ent: Set<number>, emp: Set<number>): NomeRecente[] {
   const [fe, fm] = [fichasEntidades(), fichasEmpresas()];
   return lista.map(([k, n], i) => [k, arrumarNome(n), (k && ent.has(i) && fe[k] ? 1 : 0) + (k && emp.has(i) && fm[k] ? 2 : 0)]);
+}
+/** As câmaras municipais ficam com o código do concelho, para ligarem à lista dos contratos delas. */
+async function comCamaras(lista: NomeRecente[]): Promise<NomeRecente[]> {
+  const indice = indiceDosConcelhos(await concelhos());
+  return lista.map((x) => { const c = codigoDaCamara(x[0], x[1], indice); return c ? [x[0], x[1], x[2], c] : x; });
 }
 
 let cache: ResumoAlteracoes | null | undefined;
@@ -40,7 +47,7 @@ export async function trimestreAlteracoes(t: string): Promise<PacoteAlteracoes> 
   const d = JSON.parse(readFileSync(path.join(PASTA, `alteracoes-${t}.json`), "utf-8")) as { nomes: [string | null, string][]; linhas: Bruta[]; locais: string[]; fundamentos: [string, string][]; atos: string[] };
   const codigos = await codigosDosLocais(d.locais);
   return {
-    nomes: nomes(d.nomes, new Set(d.linhas.map((l) => l[3] as number)), new Set(d.linhas.map((l) => l[4] as number))),
+    nomes: await comCamaras(nomes(d.nomes, new Set(d.linhas.map((l) => l[3] as number)), new Set(d.linhas.map((l) => l[4] as number)))),
     linhas: d.linhas.map((l) => { const x = [...l] as unknown as LinhaAlteracao; x[5] = frase(x[5]); x[14] = (l[14] as number[]).flatMap((k) => codigos[k] ?? []); return x; }),
     fundamentos: d.fundamentos, atos: d.atos,
   };

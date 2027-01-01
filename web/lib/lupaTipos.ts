@@ -1,4 +1,6 @@
 /** Os tipos de «Contratos à lupa» (data/contratos/lupa*.json, pipeline/contratos_lupa.py), sem ficheiros: servem no navegador. */
+import type { SinaisFicha } from "./sinaisTipos";
+
 export type Par = [number, number];
 export interface Quem { nif: string | null; nome: string }
 export type Tipo = "bens" | "obras";
@@ -17,14 +19,17 @@ export interface AnoLupa {
   dias: number[];
   atrasos: number[];
   atraso_mediano: number | null;
+  /** Consultas prévias com 1, 2, … 9 e 10 ou mais respostas; publicados fora do prazo e depois de terminados: [quantos, de quantos]. */
+  respostas: number[]; tarde: Par; fim: Par;
   cpv: Record<string, Par>;
   fecho: { igual: number; menos: number; mais: number; fora: number; contratado: number; efetivo: number };
   fluxos: (Quem & { valor: number; empresas: (Quem & { valor: number })[]; outras: number })[];
 }
-export interface ParLupa { entidade: Quem; empresa: Quem; n: number; valor: number; de: string; ate: string; ids: string[] }
-export interface Repetido { entidade: Quem; empresa: Quem; dia: string; valor: number; acumulado: number; limite: number; consulta: boolean; id: string; objeto: string }
-export interface Seguido { entidade: Quem; empresa: Quem; valor: number; limite: number; contratos: [string, number, string, string][] }
-export interface Acima { entidade: Quem; empresa: Quem | null; contratado: number; efetivo: number; dia: string; id: string; objeto: string; causa: string; obra: boolean }
+/** Nos casos que passam um limite da lei fica só a entidade, que é quem decide: o nome da empresa está no contrato. */
+export interface ParLupa { entidade: Quem; n: number; valor: number; de: string; ate: string; ids: string[] }
+export interface Repetido { entidade: Quem; dia: string; valor: number; acumulado: number; limite: number; consulta: boolean; id: string; objeto: string }
+export interface Seguido { entidade: Quem; valor: number; limite: number; contratos: [string, number, string, string][] }
+export interface Acima { entidade: Quem; contratado: number; efetivo: number; dia: string; id: string; objeto: string; causa: string; obra: boolean }
 export interface Lupa {
   fonte: string; url: string; atualizado: string; publicados_ate: string | null;
   anos: AnoLupa[];
@@ -36,14 +41,26 @@ export interface Lupa {
     so_um: (Quem & { um: number; concursos: number })[];
   };
 }
+/** [ano, contratos, valor] */
+export type AnoFicha = [number, number, number];
+/** [NIF ou null, nome, vezes que concorreram juntas, ganhas por esta, ganhas pela outra] */
+export type Concorrente = [string | null, string, number, number, number];
+/** Nas câmaras: a: [ano, contratos, valor, valor por ajuste direto] e p: [data da eleição, sigla, nome, cor, cor no tema escuro] da lista que a venceu. */
+export interface Governo { ate?: string; a: [number, number, number, number][]; p: [string, string, string, string, string][] }
 /** Uma entidade nos últimos três anos (as chaves são curtas para o ficheiro ser leve; ver o pipeline). */
 export interface FichaEntidade {
+  /** Nas câmaras municipais, a lista de todos os contratos delas, na página do concelho. */
+  h?: string;
+  /** Os sinais de alerta (lib/sinais.ts) e, nas câmaras, quem a presidia. */
+  sn?: SinaisFicha; gov?: Governo;
+  /** Os contratos de cada ano desde 2012 (nas câmaras, estão em «gov»). */
+  hi?: AnoFicha[];
   n: string; t: Par; g: Record<string, Par>; c: Par; l: Par; r: number; s: number; d: number | null; f: Par; v: number;
   a: [number, number, number, number, number][]; e: [string, string | null, number, number][];
   /** As empresas que mais receberam em todos os procedimentos (e: só por ajuste direto e consulta prévia) e quantas foram ao todo. */
   p: [string, string | null, number, number, string][]; q: number;
 }
-export interface FichaEmpresa { n: string; t: Par; g: Record<string, Par>; q: number; /** A divisão do CPV em que mais recebeu. */ x: string; a: [number, number, number][]; e: [string, string | null, number, number][] }
+export interface FichaEmpresa { hi?: AnoFicha[]; n: string; t: Par; g: Record<string, Par>; q: number; /** A divisão do CPV em que mais recebeu. */ x: string; a: [number, number, number][]; e: [string, string | null, number, number][] }
 
 export const urlBase = (id: string) => `https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=${encodeURIComponent(id)}`;
 

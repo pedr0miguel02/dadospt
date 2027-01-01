@@ -1,62 +1,64 @@
 "use client";
 
 /**
- * A procura de uma entidade pública ou de uma empresa: a ficha com o que contratou (ou ganhou) nos últimos três anos e, nas
- * entidades, os sinais ao lado do valor de todo o país. As fichas vêm em partes (/dados/contratos/…) e só se pede a precisa.
+ * A procura de uma entidade pública ou de uma empresa: a ficha com o que contratou (ou ganhou) nos últimos três anos, os sinais de
+ * alerta ao lado das semelhantes e, nas câmaras, quem as presidia em cada ano. As fichas vêm em partes (/dados/contratos/…) e só se pede a precisa.
  * O endereço guarda a escolha (?nif=…), para se poder partilhar.
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 
+import { ComoLer } from "@/components/Info";
 import { enderecoAtual, guardarEndereco } from "@/lib/endereco";
 import { cemPartes } from "@/lib/desenho";
 import { euros, percentagem } from "@/lib/euros";
 import { FATIAS, fatiaDe, GRUPOS, type FichaEmpresa, type FichaEntidade } from "@/lib/lupaTipos";
 
+import type { MaisCamara } from "@/lib/mandatosTipos";
+import { pedirJson } from "@/lib/pedirJson";
+import type { Grupos } from "@/lib/sinaisTipos";
+import { CONTACTO } from "@/lib/site";
+
+import { Anos } from "./Anos";
+import { CamarasEmpresa } from "./CamarasEmpresa";
+import { Concorre } from "./Concorre";
+import { Governo } from "./Governo";
+import { useMais, type MaisEmpresa } from "./mais";
+import { Mandatos } from "./Mandatos";
+import { EleicoesDaCamara } from "./partidos/GraficoCamara";
 import { RedeFicha } from "./RedeFicha";
+import { Sinais } from "./Sinais";
 
 type Linha = [string, string, number];
 interface Indice { e: Linha[]; m: Linha[] }
-export interface Referencia { perto: number; um: number; mais: number; dias: number }
-type Aberta = { t: "e"; k: string; f: FichaEntidade } | { t: "m"; k: string; f: FichaEmpresa };
+type Aberta = ({ t: "e"; f: FichaEntidade } | { t: "m"; f: FichaEmpresa }) & { k: string; grupos: Grupos };
 
 const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 const limpar = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-
-/** Uma régua de 0 % até ao maior dos dois valores: o ponto é a entidade, o traço é o país. */
-function Regua({ nome, valor, pais, texto, nota }: { nome: string; valor: number; pais: number | null; texto: string; nota: string }) {
-  // Uma contagem não se compara com o país: mostra-se um ponto por caso
-  if (pais === null) return (
-    <li className={valor > 0 ? "acima" : undefined}>
-      <span className="ex-sinal-nome">{nome}</span>
-      <b>{texto}</b>
-      {valor > 0 && <span className="lp-pontos-lista ex-casos" aria-hidden="true">{Array.from({ length: Math.min(valor, 120) }, (_, i) => <i key={i} />)}</span>}
-      <small>{nota}</small>
-    </li>
-  );
-  const max = Math.max(valor, pais, 0.001) * 1.12;
-  return (
-    <li className={valor > pais * 1.25 ? "acima" : undefined}>
-      <span className="ex-sinal-nome">{nome}</span>
-      <b>{texto}</b>
-      <span className="ex-regua" aria-hidden="true"><i className="ex-pais" style={{ left: `${(pais / max) * 100}%` }} /><i className="ex-ponto" style={{ left: `${(valor / max) * 100}%` }} /></span>
-      <small>{nota}</small>
-    </li>
-  );
-}
 
 function Quadrados({ g }: { g: Record<string, [number, number]> }) {
   const total = Object.values(g).reduce((t, v) => t + v[1], 0);
   const cem = cemPartes(GRUPOS.map((x) => g[x.chave]?.[1] ?? 0));
   return (
     <div className="ex-cem">
-      <p>De cada 100 € contratados</p>
+      <p>De cada 100 € contratados<ComoLer>Cada quadrado é 1 € em cada 100 € e a cor indica o tipo de procedimento. O número à direita é o de contratos.</ComoLer></p>
       <div className="cc-grelha" aria-hidden="true">{GRUPOS.flatMap((x, i) => Array.from({ length: cem[i] }, (_, k) => <i key={`${x.chave}${k}`} className={`gc-${x.cor}`} />))}</div>
       <ul className="ex-legenda">{GRUPOS.filter((x) => g[x.chave]).map((x) => <li key={x.chave}><span className={`gc-ponto gc-${x.cor}`} />{x.nome}<b>{percentagem((g[x.chave][1] / Math.max(total, 1)) * 100)}</b><small>{n(g[x.chave][0])}</small></li>)}</ul>
     </div>
   );
 }
 
-export function Explorador({ referencia, desde }: { referencia: Referencia; desde: string }) {
+/** O que se junta à ficha de uma empresa: as câmaras que a contrataram e com quem concorre. */
+function DaEmpresa({ k, desde, onAbrir }: { k: string; desde: string; onAbrir: (t: "e" | "m", k: string) => void }) {
+  const d = useMais<MaisEmpresa>("m", k);
+  return <>{d?.cam && <CamarasEmpresa d={d.cam} />}{d?.par && <Concorre lista={d.par} desde={desde} onAbrir={onAbrir} />}</>;
+}
+/** E à de uma câmara: as empresas de cada mandato. */
+function DaCamara({ k, onAbrir }: { k: string; onAbrir: (t: "e" | "m", k: string) => void }) {
+  const d = useMais<MaisCamara>("e", k);
+  return d && <><Mandatos lista={d.m} desde={2012} onAbrir={onAbrir} />{d.el && <EleicoesDaCamara d={d.el} mandatos={d.m} />}</>;
+}
+
+export function Explorador({ desde, ano, ate }: { desde: string; ano: string; ate: string | null }) {
   const id = useId();
   const [indice, setIndice] = useState<Indice | null>(null);
   const [texto, setTexto] = useState("");
@@ -65,7 +67,7 @@ export function Explorador({ referencia, desde }: { referencia: Referencia; desd
   const [ficha, setFicha] = useState<Aberta | null>(null);
   const [erro, setErro] = useState(false);
   const pedido = useRef<Promise<Indice> | null>(null);
-  const raiz = useRef<HTMLDivElement>(null);
+  const caixa = useRef<HTMLDivElement>(null), rolarAte = useRef(false);
 
   const pedirIndice = useCallback(() => {
     pedido.current ??= fetch("/dados/contratos/indice.json").then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).then((x: Indice) => { setIndice(x); return x; }).catch((e) => { pedido.current = null; setErro(true); throw e; });
@@ -73,16 +75,16 @@ export function Explorador({ referencia, desde }: { referencia: Referencia; desd
   }, []);
   const abrir = useCallback((t: "e" | "m", k: string, rolar = false) => {
     setErro(false);
-    fetch(`/dados/contratos/${t}-${fatiaDe(k, FATIAS[t])}.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).then((d) => {
+    pedirJson<Record<string, unknown>>(`/dados/contratos/${t}-${fatiaDe(k, FATIAS[t])}.json`).then((d) => {
       if (!d[k]) return;
-      setFicha({ t, k, f: d[k] } as Aberta);
+      rolarAte.current = rolar;
+      setFicha({ t, k, f: d[k], grupos: d["*"] ?? {} } as Aberta);
       setTexto("");
       setAberto(false);
       const u = enderecoAtual();
       u.searchParams.set("nif", k);
       if (t === "m") u.searchParams.set("empresa", "1"); else u.searchParams.delete("empresa");
       guardarEndereco(u);
-      if (rolar) raiz.current?.scrollIntoView({ block: "start" });
     }).catch(() => setErro(true));
   }, []);
   useEffect(() => {
@@ -97,6 +99,9 @@ export function Explorador({ referencia, desde }: { referencia: Referencia; desd
     return () => window.removeEventListener("lupa:abrir", ouvir);
   }, [abrir]);
 
+  // Um nome numa lista mais abaixo abre a ficha, que está no topo da página
+  useEffect(() => { if (ficha && rolarAte.current) { rolarAte.current = false; caixa.current?.scrollIntoView({ block: "start" }); } }, [ficha]);
+
   const achados = useMemo(() => {
     const q = limpar(texto.trim());
     if (!indice || q.length < 2) return [];
@@ -107,8 +112,8 @@ export function Explorador({ referencia, desde }: { referencia: Referencia; desd
   const mostrar = aberto && texto.trim().length > 1;
   const f = ficha?.f;
   return (
-    <div className="ex" ref={raiz}>
-      <div className="ex-procura" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setAberto(false); }}>
+    <div className="ex">
+      <div className="ex-procura" id="lp-ficha" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setAberto(false); }}>
         <label htmlFor={id}>Procurar uma entidade pública ou uma empresa</label>
         <input
           id={id} type="search" role="combobox" aria-expanded={mostrar} aria-controls={`${id}-lista`} aria-autocomplete="list" autoComplete="off"
@@ -136,27 +141,21 @@ export function Explorador({ referencia, desde }: { referencia: Referencia; desd
       {!f && <p className="ex-dica">Por exemplo: {([["501413197", "Universidade do Porto"], ["500051070", "Município de Lisboa"], ["503933813", "Infraestruturas de Portugal"]] as const).map(([k, t], i) => <span key={k}>{i > 0 && ", "}<button type="button" onClick={() => abrir("e", k)}>{t}</button></span>)}.</p>}
       {erro && f === undefined && <p className="ex-dica" role="alert">Não foi possível abrir essa ficha.</p>}
       {ficha && f && (
-        <div className="ex-ficha" aria-live="polite">
-          <header>
+        <div className="ex-ficha" ref={caixa}>
+          <header aria-live="polite">
             <h3>{f.n}</h3>
-            <p>{ficha.t === "e" ? "Contratou" : "Ganhou"} <b>{euros(f.t[1])}</b> em <b>{n(f.t[0])}</b> contratos desde {desde}{ficha.t === "m" && <>, com <b>{n(ficha.f.q)}</b> {ficha.f.q === 1 ? "entidade pública" : "entidades públicas"}</>}. {/^\d{9}$/.test(ficha.k) && <>NIF {ficha.k}.</>}</p>
-            {/^\d{9}$/.test(ficha.k) && <p className="ex-ligacoes" data-sem-imagem=""><a href={`/contratos/alteracoes?q=${ficha.k}&periodo=12#al-procurar`}>Alterações aos contratos</a>{ficha.t === "e" && <a href={`/contratos/concursos?q=${ficha.k}`}>Concursos abertos</a>}</p>}
+            <p>{ficha.t === "e" ? "Contratou" : "Ganhou"} <b>{euros(f.t[1])}</b> em <b>{n(f.t[0])}</b> contratos celebrados desde {desde}{ate && <> e publicados até {ate}</>}{ficha.t === "m" && <>, com <b>{n(ficha.f.q)}</b> {ficha.f.q === 1 ? "entidade pública" : "entidades públicas"}</>}. {/^\d{9}$/.test(ficha.k) && <>NIF {ficha.k}.</>}</p>
+            {/^\d{9}$/.test(ficha.k) && <p className="ex-ligacoes" data-sem-imagem="">{ficha.t === "e" && ficha.f.h && <a href={ficha.f.h}>Contratos da câmara, um a um</a>}<a href={`/contratos/alteracoes?q=${ficha.k}&periodo=12#al-procurar`}>Alterações aos contratos</a>{ficha.t === "e" && <a href={`/contratos/concursos?q=${ficha.k}`}>Concursos abertos</a>}</p>}
             <p className="ex-anos">{f.a.map((x) => <span key={x[0]}><b>{x[0]}</b>{euros(x[2])}<small>{n(x[1])} contratos</small></span>)}</p>
           </header>
+          {ficha.t === "e" && <Sinais key={`s${ficha.k}`} chave={ficha.k} f={ficha.f} grupos={ficha.grupos} desde={desde} ano={ano} />}
+          {ficha.t === "e" && ficha.f.gov && <><Governo key={`g${ficha.k}`} dados={ficha.f.gov} /><DaCamara key={`c${ficha.k}`} k={ficha.k} onAbrir={(t, k) => abrir(t, k, true)} /></>}
+          {f.hi && <Anos key={`a${ficha.t}${ficha.k}`} anos={f.hi} empresa={ficha.t === "m"} ate={ate} />}
+          {ficha.t === "m" && <DaEmpresa key={`d${ficha.k}`} k={ficha.k} desde={desde} onAbrir={(t, k) => abrir(t, k, true)} />}
           <div className="ex-corpo">
             <Quadrados g={f.g} />
-            {ficha.t === "e" && (
-              <ul className="ex-sinais" aria-label="Indicadores, comparados com os do país">
-                {ficha.f.l[1] >= 10 && <Regua nome="Valor próximo do limite legal" valor={(ficha.f.l[0] / ficha.f.l[1]) * 100} pais={referencia.perto} texto={percentagem((ficha.f.l[0] / ficha.f.l[1]) * 100)} nota={`dos ${n(ficha.f.l[1])} ajustes diretos pelo valor ficaram nos últimos 5 % antes do limite; no país, ${percentagem(referencia.perto)}`} />}
-                {ficha.f.c[1] >= 5 && <Regua nome="Concursos com um só concorrente" valor={(ficha.f.c[0] / ficha.f.c[1]) * 100} pais={referencia.um} texto={percentagem((ficha.f.c[0] / ficha.f.c[1]) * 100)} nota={`${n(ficha.f.c[0])} de ${n(ficha.f.c[1])} concursos; no país, ${percentagem(referencia.um)}`} />}
-                {ficha.f.l[1] >= 10 && <Regua nome="Limite da empresa já atingido" valor={ficha.f.r} pais={null} texto={n(ficha.f.r)} nota="contratos deste ano, escolhidos pelo valor, com empresas que já tinham somado o limite" />}
-                <Regua nome="Compras seguidas em 30 dias" valor={ficha.f.s} pais={null} texto={n(ficha.f.s)} nota="casos em que os ajustes diretos do mesmo tipo à mesma empresa somam o limite" />
-                {ficha.f.f[1] >= 10 && <Regua nome="Custo final superior ao contratado" valor={(ficha.f.f[0] / ficha.f.f[1]) * 100} pais={referencia.mais} texto={percentagem((ficha.f.f[0] / ficha.f.f[1]) * 100)} nota={`${n(ficha.f.f[0])} dos ${n(ficha.f.f[1])} contratos fechados; no país, ${percentagem(referencia.mais)}`} />}
-                {ficha.f.d !== null && <Regua nome="Dias até publicar no BASE" valor={ficha.f.d} pais={referencia.dias} texto={`${n(Math.round(ficha.f.d))}`} nota={`valor mediano; no país, ${n(Math.round(referencia.dias))}`} />}
-              </ul>
-            )}
             <div className="ex-topo">
-              <p>{ficha.t === "e" ? "Empresas com mais valor por ajuste direto e consulta prévia" : "Entidades que mais a contrataram"}</p>
+              <p>{ficha.t === "e" ? "Empresas com mais valor por ajuste direto e consulta prévia" : "Entidades que mais a contrataram"}<ComoLer>A área de cada círculo é o valor dos contratos. A maior serve de medida às outras.</ComoLer></p>
               <ol>
                 {f.e.map(([nome, k, q, v]) => (
                   <li key={nome}>
@@ -168,6 +167,7 @@ export function Explorador({ referencia, desde }: { referencia: Referencia; desd
             </div>
           </div>
           <RedeFicha key={`${ficha.t}${ficha.k}`} ficha={ficha} onAbrir={(t, k) => abrir(t, k, true)} />
+          <p className="ex-erro" data-sem-imagem=""><b>Encontrou um erro nesta ficha?</b> Escreva para <a href={`mailto:${CONTACTO}?subject=${encodeURIComponent(`Erro na ficha de ${f.n}${/^\d{9}$/.test(ficha.k) ? ` (NIF ${ficha.k})` : ""}`)}`}>{CONTACTO}</a>, com o número do contrato. Os valores são os que as entidades públicas registaram no BASE: quando o erro está no registo, só a entidade o pode corrigir.</p>
         </div>
       )}
     </div>

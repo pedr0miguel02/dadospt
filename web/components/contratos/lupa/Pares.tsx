@@ -40,17 +40,17 @@ export function Pares({ pares, limite }: { pares: ParLupa[]; limite: number }) {
   return (
     <div className="prs">
       <div ref={caixa} className="prs-desenho">
-        <svg width={L} height={A} viewBox={`0 0 ${L} ${A}`} role="img" aria-label={`${pares.length} pares de entidade e empresa, pelo número de ajustes diretos e pela soma`} onPointerMove={mover} onPointerDown={mover}>
+        <svg width={L} height={A} viewBox={`0 0 ${L} ${A}`} role="img" aria-label={`${pares.length} casos da mesma entidade com a mesma empresa, pelo número de ajustes diretos e pela soma`} onPointerMove={mover} onPointerDown={mover}>
           {[1000, 10000, 100000, 1000000].filter((v) => v > v0 && v < v1).map((v) => <g key={v} className="bm-marca"><line x1={E} x2={L - D} y1={y(v)} y2={y(v)} /><text x={E - 8} y={y(v) + 4} textAnchor="end">{euros(v)}</text></g>)}
           {[4, 6, 10, 15, 20, 30, 40, 60].filter((v) => v > n0 && v < n1).map((v) => <text key={v} x={x(v)} y={A - B + 18} textAnchor="middle" className="prs-eixo">{v}</text>)}
-          <text x={(E + L) / 2} y={A - 4} textAnchor="middle" className="prs-eixo">Ajustes diretos do mesmo par</text>
+          <text x={(E + L) / 2} y={A - 4} textAnchor="middle" className="prs-eixo">Ajustes diretos à mesma empresa</text>
           <line x1={E} x2={L - D} y1={y(limite)} y2={y(limite)} className="prs-limite" />
           {pontos.map((q) => <circle key={q.k} cx={q.cx} cy={q.cy} r={q.k === i ? 9 : 6} className={`prs-ponto${q.p.valor >= limite ? " acima" : ""}${q.k === i ? " ativo" : ""}`} />)}
         </svg>
       </div>
       <div className="prs-ficha" aria-live="polite">
         <p className="prs-numeros"><b>{n(a.n)}</b> contratos, <b>{euros(a.valor)}</b></p>
-        <p className="prs-quem"><strong>{a.entidade.nome}</strong><span>contratou</span><strong>{a.empresa.nome}</strong></p>
+        <p className="prs-quem"><strong>{a.entidade.nome}</strong><span>com a mesma empresa</span></p>
         <p className="prs-quando">Por ajuste direto em função do valor, de {mes(a.de)} a {mes(a.ate)}.</p>
         <p className="prs-ligacoes" data-sem-imagem="">Os últimos no BASE: {a.ids.map((id, k) => <a key={id} href={urlBase(id)} rel="noopener">{k + 1}</a>)}</p>
       </div>

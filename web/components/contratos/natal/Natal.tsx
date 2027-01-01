@@ -12,6 +12,7 @@ import { Info, Ler } from "@/components/Info";
 import { MapaZoom } from "@/components/MapaZoom";
 import { Rolo } from "@/components/Rolo";
 import { TituloSeccao } from "@/components/TituloSeccao";
+import { deLugar } from "@/lib/lugares";
 import { euros, porExtenso } from "@/lib/euros";
 import { urlBase } from "@/lib/lupaTipos";
 import { geometria, type Geometria } from "@/lib/mapaTerritorio";
@@ -24,16 +25,16 @@ import { Fachada } from "./Fachada";
 import { ListaEscolha } from "@/components/ListaEscolha";
 
 const n0 = (v: number) => v.toLocaleString("pt-PT", { maximumFractionDigits: 0, useGrouping: "always" }), certo = (v: number) => (v < 100_000 ? `${n0(v)} €` : euros(v)), qs = (n: number) => `${n0(n)} ${n === 1 ? "contrato" : "contratos"}`;
-const DIA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }), dia = (d: string) => DIA.format(new Date(`${d}T12:00:00Z`));
+const DIA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "2-digit", month: "2-digit", year: "numeric" }), dia = (d: string) => DIA.format(new Date(`${d}T12:00:00Z`));
 const quem = (e: ContratoNatal[6]) => (e === -1 ? "Pessoa singular" : e === -2 ? "Várias empresas" : e === -3 ? "Fornecedor de outro país" : e);
 const curto = (t: string, n: number) => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t), LUGARES = new Map(ROTULOS_CONCELHOS.map((r) => [r[0], [r[2], r[3]] as const]));
 /** Raio da lâmpada no mapa: a área é proporcional ao valor, com a mesma escala em todas as épocas. */
 const raio = (v: number) => Math.min(17, Math.sqrt(v / 1_000_000) * 13);
 const NADA: ContratoNatal[] = [];
 
-export function Natal({ epocas, totais, inicial, desde, nomes, dias, comDia, ate }: { epocas: number[]; totais: [number, number][][]; inicial: EpocaNatal; desde: PaisNatal["desde"]; nomes: [string, string][]; dias: Record<string, [number, number]>; comDia: number; ate: string }) {
+export function Natal({ epocas, totais, inicial, desde, nomes, dias, comDia, ate }: { epocas: number[]; totais: [number, number][][]; inicial: EpocaNatal; desde: PaisNatal["desde"]; nomes: [string, string, string][]; dias: Record<string, [number, number]>; comDia: number; ate: string }) {
   const u = epocas.length - 1, [k, setK] = useState(u), [lugar, setLugar] = useState("PT"), [cat, setCat] = useState<number | null>(null), [eleito, setEleito] = useState<string | null>(null), [pais, setPais] = useState<PaisNatal["epocas"] | null>(null), [geo, setGeo] = useState<Geometria | null>(null), [fichas, setFichas] = useState<Record<string, ContratoNatal[]>>({}), [quantos, setQuantos] = useState(6);
-  const nome = useMemo(() => new Map(nomes), [nomes]), ano = epocas[k], e = pais?.[ano] ?? (k === u ? inicial : null);
+  const nome = useMemo(() => new Map(nomes.map((x) => [x[0], x[1]])), [nomes]), slug = nomes.find((x) => x[0] === lugar)?.[2], ano = epocas[k], e = pais?.[ano] ?? (k === u ? inicial : null);
   useEffect(() => { let vivo = true; void geometria("concelho", null, false).then((g) => { if (vivo) setGeo(g); }); fetch("/dados/natal/pais.json").then((r) => r.json()).then((d: PaisNatal) => { if (vivo) setPais(d.epocas); }).catch(() => {}); return () => { vivo = false; }; }, []);
   useEffect(() => { if (lugar === "PT" || fichas[lugar]) return; let vivo = true; fetch(`/dados/natal/${lugar}.json`).then((r) => (r.ok ? r.json() : [])).then((d: ContratoNatal[]) => { if (vivo) setFichas((f) => ({ ...f, [lugar]: d })); }).catch(() => {}); return () => { vivo = false; }; }, [lugar, fichas]);
   const escolher = useCallback((c: string) => { setLugar((l) => (l === c ? "PT" : c)); setEleito(null); setQuantos(6); }, []), epoca = useCallback((i: number) => { setK(i); setEleito(null); setQuantos(6); }, []);
@@ -88,6 +89,7 @@ export function Natal({ epocas, totais, inicial, desde, nomes, dias, comDia, ate
             <h3>{cat === null ? "Maiores contratos" : CATEGORIAS_NATAL[cat].nome}<span>{sitio}, Natal de {ano}</span></h3>
             <ol>{lista.slice(0, quantos).map((c) => <li key={c[0]} className={c[0] === eleito ? "eleito" : undefined}><Luz c={c[3]} /><div><a href={urlBase(c[0])} rel="noopener">{c[7] || `${CATEGORIAS_NATAL[c[3]].nome}: contrato com uma pessoa singular`}</a><p>{c[5]}<svg viewBox="0 0 16 10" width="16" height="10" role="img" aria-label="contratou"><path d="M0 5h13M9.5 1.5 13 5l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>{quem(c[6])}</p></div><b>{certo(c[4])}</b></li>)}</ol>
             {lista.length > quantos && <button type="button" onClick={() => setQuantos(quantos + 16)}>Mostrar mais {n0(Math.min(16, lista.length - quantos))}</button>}
+            {slug && <p className="nat-camara"><a href={`/concelhos/${slug}#contratos-da-camara`}>Contratos da Câmara Municipal {deLugar(sitio)}, um a um</a></p>}
           </div>
         )}
       </section>

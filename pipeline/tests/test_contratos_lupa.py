@@ -82,6 +82,16 @@ def test_ano():
     assert sum(r["dias"]) == 4 and len(r["dias"]) == 365 and r["dias"][31] == 3
 
 
+def test_ano_respostas_e_publicacao():
+    a = l.Ano(2026)
+    consulta = {"tipoprocedimento": "Consulta Prévia", "idprocedimento": "c1"}
+    a.juntar(contrato(1, "2026-02-02", 900, **consulta, concorrentes=["a"], dataPublicacao="2026-03-02", prazoExecucao=30))  # vinte dias úteis, certos
+    a.juntar(contrato(2, "2026-02-02", 900, **consulta, concorrentes=["a"], dataPublicacao="2026-03-03", prazoExecucao=10))
+    a.juntar(contrato(3, "2026-02-02", 900, tipoprocedimento="Consulta Prévia", concorrentes=["a", "b", "c"]))
+    r = a.resumo()
+    assert r["respostas"][:3] == [1, 0, 1] and r["tarde"] == [1, 3] and r["fim"] == [1, 2] and r["concursos"] == 0
+
+
 def test_pessoas_singulares_sem_nome():
     a = l.Ano(2026)
     pessoa = [{"nifEntContrato": "211111110", "descEntContrato": "Maria Fictícia"}]

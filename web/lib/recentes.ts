@@ -42,22 +42,26 @@ export async function dadosRecentes(): Promise<Recentes | null> {
   const [fe, fm] = [fichasEntidades(), fichasEmpresas()];
   const indice = indiceDosConcelhos(await concelhos());
   const codigos = d.locais.map((l) => codigoDoLocal(l, indice));
+  const nomeDoConcelho = new Map((await concelhos()).map((c) => [c.codigo, c.nome])), camaras = d.nomes.map(([k, n]) => codigoDaCamara(k, n, indice));
   const usos = d.contratos.reduce((m, c) => { m.e.add(c[3]); if (c[4] >= 0) m.m.add(c[4]); return m; }, { e: new Set<number>(), m: new Set<number>() });
   cache = {
     ate: d.ate, atualizado: [d.atualizado, d.base_lido ?? ""].sort().at(-1)!, url: d.url, dias: d.dias, faltam: d.faltam ?? {},
     nomes: d.nomes.map(([k, n], i) => {
-      const ficha = (k && usos.e.has(i) && fe[k] ? 1 : 0) + (k && usos.m.has(i) && fm[k] ? 2 : 0), camara = codigoDaCamara(k, n, indice);
+      const ficha = (k && usos.e.has(i) && fe[k] ? 1 : 0) + (k && usos.m.has(i) && fm[k] ? 2 : 0), camara = camaras[i];
       return camara ? [k, arrumarNome(n), ficha, camara] : [k, arrumarNome(n), ficha];
     }),
-    contratos: d.contratos.map(([id, pub, cel, e, m, v, g, o, l, cpv]) => [id, pub, cel, e, m, v, g, frase(o), l.flatMap((x) => codigos[x] ?? []), cpv]),
+    contratos: d.contratos.map(([id, pub, cel, e, m, v, g, o, l, cpv]) => [id, pub, cel, e, m, v, g, frase(o, nomeDoConcelho.get(camaras[e] ?? "")), l.flatMap((x) => codigos[x] ?? []), cpv]),
   };
   return cache;
 }
-/** O objeto sem tudo em maiúsculas. */
-export function frase(t: string): string {
+/** O objeto sem tudo em maiúsculas. `lugar`: o nome do município que contrata, que fica com maiúsculas («carnaval de Loulé»). */
+export function frase(t: string, lugar?: string): string {
   const letras = t.replace(/[^\p{L}]/gu, "");
   if (letras.length < 8 || letras !== letras.toUpperCase()) return t;
-  return t.toLowerCase().replace(/^\P{L}*\p{L}/u, (c) => c.toUpperCase());
+  const r = t.toLowerCase().replace(/^\P{L}*\p{L}/u, (c) => c.toUpperCase());
+  if (!lugar) return r;
+  const nome = lugar.replace(/\s*\(.*\)$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return r.replace(new RegExp(`(?<=(?:^|[^\\p{L}])(?:d[eoa]s?|em|n[oa]s?|concelho|município|vila|cidade)\\s)${nome}(?![\\p{L}])`, "giu"), lugar.replace(/\s*\(.*\)$/, ""));
 }
 
 /** Só alguns contratos, com a lista de nomes reduzida aos que lá aparecem. */

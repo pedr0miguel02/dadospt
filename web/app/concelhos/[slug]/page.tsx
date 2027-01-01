@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import "@/components/eleicoes/eleicoes.css";
 import { HistoricoCamara } from "@/components/eleicoes/HistoricoCamara";
 import { ContratosCamara } from "@/components/contratos/ContratosCamara";
+import { ANCORA_CAMARA } from "@/lib/camaras";
 import { RecentesConcelho } from "@/components/contratos/recentes/RecentesConcelho";
 import { FinancasCamara } from "@/components/autarquias/FinancasCamara";
 import { FundosConcelho } from "@/components/fundos/FundosConcelho";
@@ -81,7 +82,7 @@ export default async function PaginaConcelho({ params }: Params) {
   const energia = energiaDoConcelho(c.codigo), solo = soloDoConcelho(c.codigo), escolas = escolasEm(c.codigo), outros = outrosDados(c.codigo);
   const indice = ([
     [analise.length > 2, "analise", "Resultados"], [valores.length > 0, `perfil-${porTema(valores)[0]?.tema}`, "Indicadores"], [true, "ele-historico-titulo", "Eleições"], [true, "cm-camara-titulo", "Contas da câmara"],
-    [true, "ct-camara-titulo", "Contratos"], [fundosDoConcelho(c.codigo), "fu-concelho-titulo", "Fundos europeus"], [energia, "eletricidade-concelho", "Eletricidade"], [solo, "solo-concelho", "Solo"], [true, "mt-concelho-titulo", "Meteorologia"],
+    [true, ANCORA_CAMARA, "Contratos"], [fundosDoConcelho(c.codigo), "fu-concelho-titulo", "Fundos europeus"], [energia, "eletricidade-concelho", "Eletricidade"], [solo, "solo-concelho", "Solo"], [true, "mt-concelho-titulo", "Meteorologia"],
     [escolas, "escolas-concelho", "Escolas"], [c.distrito < "20", "creches-concelho", "Creches e lares"], [servicosDoConcelho(c.codigo).length, "svc-titulo", "Atendimento"], [outros.length, "outros-dados", "Outros dados"],
   ] as [unknown, string, string][]).flatMap(([ha, id, rotulo]) => (ha ? [{ id, rotulo }] : []));
   return (

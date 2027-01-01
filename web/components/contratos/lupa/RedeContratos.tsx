@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Seletor } from "@/components/Seletor";
 import { euros, percentagem } from "@/lib/euros";
 import { RAMOS, ramoDe, type Rede as Dados } from "@/lib/lupaTipos";
+import { pedirJson } from "@/lib/pedirJson";
 
 import { Rede, type Lig, type No } from "./Rede";
 
@@ -18,7 +19,7 @@ export function RedeContratos({ entidades, cada }: { entidades: number; cada: nu
   const [passa, setPassa] = useState<number | null>(null);
   const [fixo, setFixo] = useState<number | null>(null);
   const [ramo, setRamo] = useState<number | null>(null);
-  useEffect(() => { fetch("/dados/contratos/rede.json").then((r) => (r.ok ? r.json() : Promise.reject())).then(setD).catch(() => setErro(true)); }, []);
+  useEffect(() => { pedirJson<Dados>("/dados/contratos/rede.json").then(setD).catch(() => setErro(true)); }, []);
   const m = d?.[modo] ?? null;
   const { nos, ligs } = useMemo(() => {
     if (!m) return { nos: [] as No[], ligs: [] as Lig[] };

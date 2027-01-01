@@ -23,7 +23,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 NOME = "encolhimentos"
 MINIMO, PARTE, DIAS = 40, 0.6, 8
 # Listas que sobem e descem por natureza: avisos em vigor, concursos abertos, contratos recentes, postos com preço, agenda
-NORMAIS = ("data/estado.json", "data/recolhas.json", "data/meteorologia/", "data/contratos/concursos.json", "data/contratos/recentes.json", "data/contratos/novos.json", "data/contratos/totais-ficheiro.json", "data/parlamento/agenda.json")
+NORMAIS = ("data/estado.json", "data/recolhas.json", "data/meteorologia/", "data/contratos/concursos.json", "data/contratos/recentes.json", "data/contratos/novos.json", "data/contratos/totais-ficheiro.json", "data/contratos/camaras-novos.json", "data/contratos/dia-", "data/contratos/base-", "data/contratos/provas.json", "data/contratos/fundo.json", "data/parlamento/agenda.json")
 
 
 def tamanhos(dados: object, caminho: str = "", fundo: int = 2) -> dict[str, int]:

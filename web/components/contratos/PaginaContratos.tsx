@@ -6,6 +6,7 @@ import Link from "@/components/Ligacao";
 
 import { IconeTema } from "@/components/IconeTema";
 import { Info, Ler } from "@/components/Info";
+import { listasDasCamaras } from "@/lib/camaras";
 import { TabelaMunicipios, type LinhaMunicipio } from "@/components/contratos/TabelaMunicipios";
 import { AnoEmGrande, PortasContratos } from "@/components/contratos/Portada";
 import { QuemPagaAQuem } from "@/components/contratos/lupa/QuemPagaAQuem";
@@ -42,14 +43,14 @@ const dataCurta = (iso: string) => {
   return `${d} ${MESES[m - 1].slice(0, 3)}. ${a}`;
 };
 
-export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos; a: AnoContratos; concelhos: Concelho[] }) {
+export async function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos; a: AnoContratos; concelhos: Concelho[] }) {
   const ultimo = dados.anos[dados.anos.length - 1].ano;
   const cartao = cartaoContratos(a.ano === ultimo ? undefined : a.ano);
   const grupos = GRUPOS_PROCEDIMENTO.map((g) => {
     const ps = a.procedimentos.filter((p) => grupoDoProcedimento(p.nome) === g.chave);
     return { ...g, n: ps.reduce((s, p) => s + p.n, 0), valor: ps.reduce((s, p) => s + p.valor, 0) };
   });
-  const lupa = dadosLupa();
+  const lupa = dadosLupa(), listas = await listasDasCamaras();
   const doAno = lupa?.anos.find((x) => x.ano === a.ano);
   const porDivisao = dados.anos.filter((x) => x.ano <= a.ano).flatMap((x) => { const v = x.cpv ?? lupa?.anos.find((y) => y.ano === x.ano)?.cpv; return v ? [{ ano: x.ano, valores: v }] : []; });
   const maxEnt = Math.max(...a.entidades.map((e) => e.valor), 1);
@@ -139,7 +140,7 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
           <ol className="ct-ranking">
             {a.entidades.map((e) => (
               <li key={e.nif ?? e.nome}>
-                <span className="ct-ranking-nome">{e.nome}<small>{n(e.n)} {e.n === 1 ? "contrato" : "contratos"}, {pctTxt(e.ajuste_valor ?? 0, e.valor)} do valor em ajuste direto</small></span>
+                <span className="ct-ranking-nome">{e.nif && listas.has(e.nif) ? <Link href={listas.get(e.nif)!}>{e.nome}</Link> : e.nome}<small>{n(e.n)} {e.n === 1 ? "contrato" : "contratos"}, {pctTxt(e.ajuste_valor ?? 0, e.valor)} do valor em ajuste direto</small></span>
                 <span className="ct-bola" aria-hidden="true"><i style={{ width: `${Math.sqrt(e.valor / maxEnt) * 100}%` }} /></span>
                 <span className="ct-ranking-valor">{eurosCurto(e.valor)}</span>
               </li>
@@ -192,7 +193,7 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
         <TituloSeccao id="ct-camaras">
           Câmaras municipais
           <Info sobre="as câmaras"><Ler>Cada barra é uma câmara e o comprimento é o valor dos contratos. A última coluna é a parte por ajuste direto. Pode ordenar por outra medida ou procurar um concelho.</Ler>Os contratos em que a entidade que contrata é o município. Não incluem as empresas municipais, os serviços municipalizados e
-            as freguesias, que registam os seus contratos em nome próprio.
+            as freguesias, que registam os seus contratos em nome próprio. O nome de cada câmara abre a lista dos contratos dela.
           </Info>
         </TituloSeccao>
         <TabelaMunicipios linhas={linhas} />

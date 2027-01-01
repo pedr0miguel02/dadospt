@@ -1,3 +1,4 @@
+import { primeiroAno } from "@/lib/camaras";
 import { IconeTema } from "@/components/IconeTema";
 import { deLugar } from "@/lib/lugares";
 import type { Metadata } from "next";
@@ -51,14 +52,14 @@ export default async function ContratosRecentes() {
 
         <section className="parlamento-seccao" aria-labelledby="crc-lista">
           <TituloSeccao id="crc-lista">
-            Contratos por dia e por concelho
-            <Info sobre="a lista"><Ler>Na linha de dias, cada círculo é um dia e o tamanho é o valor dos contratos publicados. No mapa, cada círculo é um concelho. Escolha um dia ou um concelho para ver os contratos na lista.</Ler>Todos os contratos publicados nos últimos {d.dias.length} dias. Ao escolher um concelho, são apresentados os contratos com esse local de execução e os da câmara municipal, incluindo os anteriores, até aos últimos 25 de cada. O local é o que a entidade registou; muitos contratos têm apenas «Portugal» e, se não forem de uma câmara, não aparecem em nenhum concelho. A data é a de publicação no BASE. Quando o contrato é com uma pessoa singular, o nome não aparece e, em vez do texto do contrato, está a descrição do tipo de compra.</Info>
+            Contratos por dia e por município
+            <Info sobre="a lista"><Ler>Na linha de dias, cada círculo é um dia e o tamanho é o valor dos contratos publicados. No mapa, cada círculo é um concelho. Escolha um dia ou um concelho para ver os contratos na lista.</Ler>Todos os contratos publicados nos últimos {d.dias.length} dias. Ao escolher um município, são apresentados os contratos com esse local de execução e os da câmara municipal, ou só estes. Os da câmara de outras datas estão na página do município. O local é o que a entidade registou; muitos contratos têm apenas «Portugal» e, se não forem de uma câmara, não aparecem em nenhum concelho. A data é a de publicação no BASE. Quando o contrato é com uma pessoa singular, o nome não aparece e, em vez do texto do contrato, está a descrição do tipo de compra.</Info>
           </TituloSeccao>
-          <Recentes inicial={recorte(d, dosUltimosDias(d).slice(0, 12))} dias={d.dias} faltam={d.faltam} concelhos={lista.map((c) => ({ codigo: c.codigo, nome: c.nome, slug: c.slug, grupo: nomeGrupo(c) }))} />
+          <Recentes inicial={recorte(d, dosUltimosDias(d).slice(0, 12))} dias={d.dias} faltam={d.faltam} historico={primeiroAno()} concelhos={lista.map((c) => ({ codigo: c.codigo, nome: c.nome, slug: c.slug, grupo: nomeGrupo(c) }))} />
         </section>
 
         <section className="parlamento-seccao" aria-labelledby="crc-analise">
-          <TituloSeccao id="crc-analise">Principais resultados<Info sobre="esta análise">Textos gerados automaticamente a partir dos registos do BASE, com regras fixas. São atualizadas com cada novo ficheiro.</Info></TituloSeccao>
+          <TituloSeccao id="crc-analise">Principais resultados<Info sobre="esta análise">Textos gerados automaticamente a partir dos registos do BASE, com regras fixas. São atualizados todos os dias.</Info></TituloSeccao>
           <Analise itens={analiseRecentes(d, Object.fromEntries(lista.map((c) => [c.codigo, c.nome])))} />
           <p className="parlamento-nota">Fonte: IMPIC, Portal BASE.</p>
         </section>

@@ -27,14 +27,17 @@ class Relogio:
         return self.t
 
 
+OUTRAS = {"Fundamentação": "contractFundamentationType", "Regime": "regime", "Prazo de Execução": "executionDeadline", "Valor Estimado Procedimento": "estimatedBasePrice",
+          "Preço Total Efetivo": "totalEffectivePrice", "Causas das Alterações ao Preço": "causesPriceChange", "Ligação para Peças do Procedimento": "contractingProcedureUrl"}
 COLUNAS = ["Objeto do Contrato", "Tipo de Procedimento", "CPV", "CPV Tipo ", "CPV Designação", "Entidade(s) Adjudicante(s)", "Entidade(s) Adjudicatária(s)",
-           "Preço Contratual", "Data de Publicação", "Data de Celebração do Contrato", "Local de Execução"]
+           "Preço Contratual", "Data de Publicação", "Data de Celebração do Contrato", "Local de Execução", *OUTRAS]
 
 
 def no_csv(d):
     gente = lambda l: ", ".join(x["description"] + ("" if x["nif"] == "-" else f" ({x['nif']})") for x in l)  # noqa: E731
     return dict(zip(COLUNAS, [d["objectBriefDescription"], d["contractingProcedureType"], d["cpvs"], d["cpvsType"], d["cpvsDesignation"], gente(d["contracting"]),
-                              gente(d["contracted"]), d["initialContractualPrice"], d["publicationDate"], d["signingDate"], d["executionPlace"]]))
+                              gente(d["contracted"]), d["initialContractualPrice"], d["publicationDate"], d["signingDate"], d["executionPlace"],
+                              *(d.get(k) or "" for k in OUTRAS.values())]))
 
 
 def escrever(linhas):
@@ -288,10 +291,42 @@ def test_contas_do_ano_com_o_que_ja_se_tinha_nos_recentes(tmp_path):
     s, portal, f, _ = preparar(tmp_path, dias, quando="2026-12-31T20:00:00+00:00")
     b.recolher(portal, s)
     n = json.loads((tmp_path / "novos.json").read_text(encoding="utf-8"))
-    assert n["faltam"] == {} and n["ate"] == "2026-12-30" and len(n["contratos"]) == 42 and n["contratos"][0][3] == 100.5
+    novos = t.Novos.abrir(tmp_path, "2026-12-28")
+    assert n["faltam"] == {} and n["ate"] == novos.analise_ate() == "2026-12-30" and "contratos" not in n
+    assert {d: len(v) for d, v in novos.dias.items()} == {"2026-12-29": 40, "2026-12-30": 2} and novos.dias["2026-12-29"]["100"][3] == 100.5
     s, portal, f, _ = preparar(tmp_path, dias, quando="2026-12-31T21:00:00+00:00")
     assert b.recolher(portal, s) is False and f.n == 3  # uma pergunta por dia, e mais nada
     assert json.loads(s.read_text(encoding="utf-8"))["faltam"] == {}
+
+
+def test_o_que_a_analise_precisa_dos_contratos_novos(tmp_path):
+    from pipeline import contratos_totais as t
+    from pipeline.contratos_lupa import CONCS, CONVS, NCON, PROC, linha
+
+    s, portal, f, _ = preparar(tmp_path, {"2026-12-30": list(range(200, 240))})
+    b.recolher(portal, s)
+    (tmp_path / t.FICHEIRO).write_text(json.dumps({"ate": "2026-12-29", "anos": {}}), encoding="utf-8")
+    # Um dia lido pela versão anterior, que só guardava os totais
+    antigos = [t.linha(b.como_no_ficheiro(ficha(i))) for i in range(200, 240)]
+    (tmp_path / "novos.json").write_text(json.dumps({"depois_de": "2026-12-29", "ate": "2026-12-30", "faltam": {}, "vistos": ["2026-12-30"], "contratos": antigos}), encoding="utf-8")
+    velho = t.Novos.abrir(tmp_path, "2026-12-29")
+    assert velho.ate() == "2026-12-30" and velho.analise_ate() == "2026-12-29" and velho.incompletos() == ["2026-12-30"]
+    s, portal, f, _ = preparar(tmp_path, {"2026-12-30": list(range(200, 240))})
+    normal, lotes = f.ficha, {"contractingProcedureType": "Concurso público", "contractingProcedureUrl": "https://exemplo.pt/pecas/1", "contractFundamentationType": "Artigo 20.º, n.º 1, alínea b)", "executionDeadline": "30 dias"}
+    f.ficha = lambda i, dia: {**normal(i, dia), **(lotes if i in (210, 211) else {"contractingProcedureType": "Consulta Prévia"} if i == 212 else {}),
+                              **({"contestants": [{"nif": "508426936", "description": "Fictícia, Lda."}, {"nif": "-", "description": "Maria Fictícia"}], "invitees": []} if i != 212 else {"contestants": [], "invitees": [{"nif": "508426936", "description": "Fictícia, Lda."}]})}
+    assert b.recolher(portal, s)
+    # Uma exportação para o dia todo e uma ficha por procedimento: os dois lotes são o mesmo concurso
+    assert f.tipos.count("csv_contratos") == 1 and f.tipos.count("detail_contratos") == 2
+    n = t.Novos.abrir(tmp_path, "2026-12-29")
+    assert n.analise_ate() == "2026-12-30" and not n.por_abrir() and not n.incompletos()
+    a, c = (linha(n.fichas["2026-12-30"][str(i)], {}) for i in (210, 212))
+    assert a[NCON] == 2 and a[CONCS] == ("508426936",) and a[PROC] == linha(n.fichas["2026-12-30"]["211"], {})[PROC] and c[NCON] == 0 and c[CONVS] == ("508426936",)
+    assert "Maria" not in (tmp_path / "dia-2026-12-30.json").read_text(encoding="utf-8")
+    # Quando o ficheiro do IMPIC chega a esse dia, o que se leu no portal sai
+    (tmp_path / t.FICHEIRO).write_text(json.dumps({"ate": "2026-12-30", "anos": {}}), encoding="utf-8")
+    t.Novos.abrir(tmp_path, "2026-12-30").gravar(tmp_path)
+    assert not list(tmp_path.glob("dia-*.json"))
 
 
 def test_contratos_de_natal(tmp_path):

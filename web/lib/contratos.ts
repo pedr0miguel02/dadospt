@@ -7,7 +7,10 @@ import "server-only";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
+import { chaveNome, chavesDoMunicipio, compativel } from "./nomesMunicipios";
 import { semQuebraNoHifen } from "./texto";
+
+export { chaveConcelho, chaveNome, chavesDoMunicipio, encontrarConcelho } from "./nomesMunicipios";
 
 export interface Soma { n: number; valor: number }
 export interface EntidadeContratos extends Soma { nif: string | null; nome: string; ajuste_n?: number; ajuste_valor?: number }
@@ -69,7 +72,7 @@ export function dadosContratos(): DadosContratos | null {
 
 /** Os nomes como as entidades os escrevem, mas sem tudo em maiúsculas nem prefixos como "1 - ". */
 export function arrumarNome(t: string): string {
-  let s = t.replace(/^\d+\s*-\s*/u, "").replace(/\s+/g, " ").replace(/ ,/g, ",").trim();
+  let s = t.replace(/^\d+\s*-\s*/u, "").replace(/ [?] /g, " - ").replace(/\s+/g, " ").replace(/ ,/g, ",").trim();
   const letras = s.replace(/[^\p{L}]/gu, "");
   if (letras.length > 3 && letras === letras.toUpperCase()) {
     const pequenas = new Set(["de", "da", "do", "das", "dos", "e", "a", "o", "em"]);
@@ -96,34 +99,6 @@ export const GRUPOS_PROCEDIMENTO = [
   { chave: "acordo", nome: "Acordos-quadro", nota: "compras ao abrigo de acordos já concursados" },
   { chave: "outros", nome: "Outros", nota: "contratação excluída, setores especiais, negociação e outros" },
 ] as const;
-
-/** Chave de comparação dos nomes dos concelhos (a mesma do pipeline). */
-export const chaveConcelho = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
-
-/** O nome do município como chave: sem acentos, sem "(Açores)" nem " - São Jorge" (há dois Lagoa e dois
- *  Calheta: a região, pela NUTS II do município, desempata). */
-export const chaveNome = (nome: string) => chaveConcelho(nome.replace(/^\s*-\s*/, "").replace(/\s*\(.*\)$/, "").replace(/\s+-\s+.*$/, ""));
-const regiaoDe = (nuts: string) => (nuts === "PT20" ? "20" : nuts === "PT30" ? "30" : nuts.length >= 4 ? "continente" : "");
-function compativel(c: { distrito: string }, nuts: string): boolean {
-  const r = regiaoDe(nuts);
-  if (!r) return true;
-  return r === "continente" ? c.distrito !== "20" && c.distrito !== "30" : c.distrito === r;
-}
-
-/** As chaves possíveis de um município: "calheta - sao jorge" pode ser "Calheta de São Jorge" ou "Calheta". */
-export function chavesDoMunicipio(nome: string): string[] {
-  const limpo = nome.replace(/^\s*-\s*/, "").replace(/\s*\(.*\)$/, "");
-  return [...new Set([chaveConcelho(limpo.replace(/\s+-\s+/, " de ")), chaveNome(limpo)])];
-}
-
-/** O concelho do site de um município dos contratos. */
-export function encontrarConcelho<T extends { nome: string; distrito: string }>(m: { nome: string; nuts: string }, concelhos: T[]): T | undefined {
-  for (const k of chavesDoMunicipio(m.nome)) {
-    const c = concelhos.filter((x) => chaveNome(x.nome) === k).find((x) => compativel(x, m.nuts));
-    if (c) return c;
-  }
-  return undefined;
-}
 
 /** Os contratos da câmara municipal de um concelho, ano a ano. */
 export function contratosDoConcelho(c: { nome: string; distrito: string }): { ano: number; n: number; valor: number; ajuste_valor: number; ate?: string }[] {

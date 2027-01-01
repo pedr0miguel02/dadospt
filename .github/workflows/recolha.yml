@@ -82,12 +82,12 @@ jobs:
           # dos votos da Assembleia Geral (centenas de MB) só se descarrega quando a biblioteca da ONU publica uma edição nova.
           timeout -k 20 15m python -m pipeline organizacoes || echo "::warning::A recolha dos dados da NATO e da ONU falhou; fica a versão anterior."
           # Contratos públicos (Portal BASE, em dados.gov.pt): o IMPIC publica um ficheiro por ano,
-          # atualizado todas as semanas; só se lê de novo o ano corrente e o anterior quando mudam.
-          timeout -k 20 15m python -m pipeline contratos || echo "::warning::A recolha dos contratos públicos falhou; fica a versão anterior."
+          # atualizado todas as semanas; só se leem de novo os três últimos anos, e quando mudam.
+          timeout -k 20 35m python -m pipeline contratos || echo "::warning::A recolha dos contratos públicos falhou; fica a versão anterior."
           # Os contratos e os anúncios que esses ficheiros ainda não têm, lidos no próprio Portal BASE. O IMPIC só permite leituras
-          # automáticas entre as 18h e as 9h e até 2000 registos de cada vez: demora uns dez minutos, um pedido de cada vez, por isso
-          # corre ao lado dos passos seguintes (só ele escreve nestes ficheiros a partir daqui).
-          timeout -k 20 62m python -m pipeline contratos-base > "$RUNNER_TEMP/contratos-base.log" 2>&1 &
+          # automáticas entre as 18h e as 9h e até 2000 registos de cada vez: demora até uma hora, um pedido de cada vez, por isso
+          # corre ao lado dos passos seguintes (só ele escreve nestes ficheiros a partir daqui). No fim refaz a análise dos contratos.
+          timeout -k 20 70m python -m pipeline contratos-base > "$RUNNER_TEMP/contratos-base.log" 2>&1 &
           PORTAL_BASE=$!
           # Fundos europeus (PRR e Portugal 2030, em dados.gov.pt): só se lêem de novo os ficheiros que mudaram.
           timeout -k 20 12m python -m pipeline fundos || echo "::warning::A recolha dos fundos europeus falhou; fica a versão anterior."
@@ -200,7 +200,7 @@ jobs:
           # O estado.json tem uma linha por série e cresce com o catálogo: tem um limite próprio, maior.
           # Um ficheiro que chegue a 80 % do limite dá um aviso, antes de poder parar a gravação.
           for p in pathlib.Path(".").rglob("*.json"):
-              limite = 25_000_000 if p.name == "estado.json" and len(p.parts) == 1 else 5_000_000
+              limite = 25_000_000 if p.name == "estado.json" and len(p.parts) == 1 else 8_000_000 if p.parts[0] == "contratos" else 5_000_000
               tamanho = p.stat().st_size
               if tamanho > limite:
                   sys.exit(f"{p}: ficheiro demasiado grande")
@@ -235,6 +235,10 @@ jobs:
           if [ -d "$NOVOS/parlamento" ]; then mkdir -p data/parlamento && cp "$NOVOS"/parlamento/*.json data/parlamento/; fi
           if [ -d "$NOVOS/parlamento/fotos" ]; then mkdir -p data/parlamento/fotos && cp "$NOVOS"/parlamento/fotos/*.webp data/parlamento/fotos/; fi
           if [ -d "$NOVOS/contratos" ]; then mkdir -p data/contratos && cp "$NOVOS"/contratos/*.json data/contratos/; fi
+          # Os dias que o ficheiro do IMPIC já inclui e os anos que saíram da análise deixam de ter ficheiro próprio
+          if ls "$NOVOS"/contratos/base-*.json > /dev/null 2>&1; then
+            for f in data/contratos/base-*.json data/contratos/dia-*.json; do [ -e "$NOVOS/contratos/${f##*/}" ] || rm -f "$f"; done
+          fi
           if [ -d "$NOVOS/fundos" ]; then mkdir -p data/fundos && cp "$NOVOS"/fundos/*.json data/fundos/; fi
           if [ -d "$NOVOS/meteorologia" ]; then mkdir -p data/meteorologia && cp "$NOVOS"/meteorologia/*.json data/meteorologia/; fi
           if [ -d "$NOVOS/autarquias" ]; then mkdir -p data/autarquias && cp "$NOVOS"/autarquias/*.json data/autarquias/; fi

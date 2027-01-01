@@ -16,7 +16,7 @@ export function Seguidos({ casos }: { casos: Seguido[] }) {
         const d0 = data(c.contratos[0][0]).getTime();
         return (
           <li key={c.contratos[0][2]}>
-            <div className="sg-quem"><b>{c.entidade.nome}</b><span>{c.empresa.nome}</span><small>{c.contratos[0][3]}</small></div>
+            <div className="sg-quem"><b>{c.entidade.nome}</b><small>{c.contratos[0][3]}</small></div>
             <div className="sg-pista">
               <span className="sg-fio" aria-hidden="true" />
               {c.contratos.map(([dia, v, id, objeto], k) => {

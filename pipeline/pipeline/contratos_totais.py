@@ -11,7 +11,10 @@ As listas das entidades e das empresas com mais valor precisam das contas de tod
 as que passam de um décimo do valor da 15.ª; das outras sabe-se que ficam abaixo desse corte. Se uma delas puder ter entrado nas quinze
 primeiras, a lista não é certa: fica a do ficheiro, com a data dele em «topo_ate».
 
-novos.json não tem nomes de pessoas singulares. Cada contrato é [número no BASE, publicação, assinatura, valor, procedimento, tipos, NIF e nome
+Os contratos novos guardam-se por dia de publicação, em dia-<data>.json, e novos.json só diz até onde se leu e o que falta. Cada dia tem os
+mesmos contratos de duas maneiras: «totais», para estas contas, e «fichas», com o que a análise precisa (o formato de contratos_estado.py).
+
+Não há nomes de pessoas singulares. Em «totais», cada contrato é [número no BASE, publicação, assinatura, valor, procedimento, tipos, NIF e nome
 da entidade, vencedores (-1 pessoa singular, -3 fornecedor de outro país sem forma jurídica no nome, ou [NIF, nome, 1 se for de outro país]),
 divisão do CPV, objeto (só nos maiores)].
 """
@@ -228,25 +231,71 @@ def ano_de(r: list) -> int:
     return int((r[2] or r[1])[:4])
 
 
+DIA = "dia-"
+
+
 class Novos:
-    """data/contratos/novos.json: os contratos publicados depois de `depois_de`, o último dia do ficheiro."""
+    """data/contratos/novos.json e dia-*.json: os contratos publicados depois de `depois_de`, o último dia do ficheiro."""
 
     def __init__(self, d: dict | None, depois_de: str):
         self.depois_de = depois_de
         self.dias: dict[str, dict[str, list]] = defaultdict(dict)
+        self.fichas: dict[str, dict[str, dict]] = defaultdict(dict)
         for r in (d or {}).get("contratos") or []:
             if r[1] > depois_de:
                 self.dias[r[1]][r[0]] = r
         self.faltam: dict[str, int] = {k: v for k, v in ((d or {}).get("faltam") or {}).items() if k > depois_de}
         self.vistos: set[str] = {k for k in (d or {}).get("vistos") or [] if k > depois_de}
 
-    def tem(self, dia: str, ident: str) -> bool:
-        return ident in (self.dias.get(dia) or {})
+    @classmethod
+    def abrir(cls, pasta: Path, depois_de: str) -> Novos:
+        from .contratos_estado import contrato as da_ficha
+
+        n = cls(ler(pasta / NOVOS), depois_de)
+        for f in sorted(pasta.glob(f"{DIA}20*.json")):
+            dia = f.name[len(DIA):-5]
+            if dia > depois_de:
+                d = ler(f)
+                n.dias[dia] |= {r[0]: r for r in d["totais"]}
+                n.fichas[dia] = {r[0]: da_ficha(r, d["nomes"], d["textos"]) for r in d["fichas"]}
+        return n
+
+    def gravar(self, pasta: Path) -> None:
+        from .contratos_estado import Tabelas, compactar
+        from .parlamento import _gravar
+
+        _gravar(pasta / NOVOS, {k: v for k, v in self.resumo().items() if k != "contratos"})
+        for dia, rs in self.dias.items():
+            t = Tabelas()
+            fichas = [compactar(c, t) for _, c in sorted((self.fichas.get(dia) or {}).items())]
+            d, f = {"dia": dia, "totais": [r for _, r in sorted(rs.items())], "fichas": fichas, "nomes": t.nomes, "textos": t.textos}, pasta / f"{DIA}{dia}.json"
+            if rs and d != ler(f):
+                _gravar(f, d)
+        for f in pasta.glob(f"{DIA}20*.json"):
+            if f.name[len(DIA):-5] not in self.dias:
+                f.unlink()
 
     def juntar(self, dia: str, c: dict) -> None:
         r = linha(c)
         r[1] = dia
         self.dias[dia][r[0]] = r
+        if "fundamentacao" in c:
+            self.fichas[dia][r[0]] = {**c, "dataPublicacao": dia}
+
+    def analise_ate(self) -> str:
+        """O último dia, sem falhas para trás, em que se tem de todos os contratos o que a análise precisa."""
+        d, fim = date.fromisoformat(self.depois_de), self.ate()
+        while (seguinte := (d + timedelta(days=1)).isoformat()) <= fim and set(self.dias.get(seguinte) or {}) <= set(self.fichas.get(seguinte) or {}):
+            d += timedelta(days=1)
+        return d.isoformat()
+
+    def incompletos(self) -> list[str]:
+        """Os dias com contratos de que só se têm os totais, do mais antigo para o mais recente: a análise só avança com os dias seguidos."""
+        return [d for d in sorted(self.dias) if set(self.dias[d]) - set(self.fichas.get(d) or {})]
+
+    def por_abrir(self) -> list[tuple[str, str]]:
+        """Os concursos e as consultas prévias de que ainda não se sabe quem concorreu, do mais recente para o mais antigo."""
+        return [(d, i) for d in sorted(self.fichas, reverse=True) for i, c in sorted(self.fichas[d].items(), reverse=True) if c.get("porAbrir")]
 
     def por_ler(self, hoje: str) -> list[str]:
         """Os dias que ainda não se leram até ao fim, do mais antigo para o mais recente. O próprio dia e a véspera confirmam-se sempre."""
@@ -295,7 +344,7 @@ def completar(pasta: Path | None = None) -> bool:
     d = ler(destino)
     if not d or not f:
         return False
-    novos = Novos(ler(pasta / NOVOS), f["ate"])
+    novos = Novos.abrir(pasta, f["ate"])
     ate = novos.ate()
     linhas = [r for dia, v in novos.dias.items() if dia <= ate for r in v.values()]
     por_ano = {a["ano"]: a for a in d["anos"]}

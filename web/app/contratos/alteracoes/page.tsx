@@ -37,7 +37,7 @@ export default async function PaginaAlteracoes() {
   const cartao = cartaoAlteracoes();
   const lista = await concelhos();
   const grupo = (c: { codigo: string; distrito: string }) => (c.codigo.startsWith("3") ? "Madeira" : c.codigo.startsWith("4") ? "Açores" : DISTRITOS.find((x) => x.codigo === c.distrito)?.nome ?? "");
-  const opcoes = lista.map((c) => ({ codigo: c.codigo, nome: c.nome, grupo: grupo(c) })).sort((a, b) => a.grupo.localeCompare(b.grupo, "pt") || a.nome.localeCompare(b.nome, "pt"));
+  const opcoes = lista.map((c) => ({ codigo: c.codigo, nome: c.nome, slug: c.slug, grupo: grupo(c) })).sort((a, b) => a.grupo.localeCompare(b.grupo, "pt") || a.nome.localeCompare(b.nome, "pt"));
   const periodo = `${dataLonga(d.desde)} a ${dataLonga(d.ate)}`;
   return (
     <Pagina>

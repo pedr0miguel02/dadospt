@@ -10,6 +10,9 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
+
+import { comprimido } from "../lib/comprimidos.mjs";
 
 const SAIDA = new URL("../out/", import.meta.url).pathname;
 
@@ -51,6 +54,25 @@ console.log(`Depois da compilação: ${apagados} ficheiros de pré-carregamento 
     }
   }
   console.log(`Depois da compilação: ${n} ficheiros de navegação de territórios, câmaras e indicadores apagados (${Math.round(b / 1e6)} MB).`);
+}
+
+// Os ficheiros de dados mais pesados ficam só comprimidos (lib/comprimidos.mjs): o navegador descomprime-os (lib/pedirJson.ts)
+{
+  let n = 0, antes = 0, depois = 0;
+  const comprimir = (pasta) => {
+    for (const nome of readdirSync(pasta, { withFileTypes: true })) {
+      const caminho = join(pasta, nome.name);
+      if (nome.isDirectory()) { comprimir(caminho); continue; }
+      if (nome.name.endsWith(".gz") || !comprimido(`/${caminho.slice(SAIDA.length)}`)) continue;
+      const b = readFileSync(caminho), gz = gzipSync(b, { level: 9 });
+      writeFileSync(`${caminho}.gz`, gz);
+      rmSync(caminho);
+      n++; antes += b.length; depois += gz.length;
+    }
+  };
+  comprimir(join(SAIDA, "dados"));
+  if (!n) throw new Error("nenhum ficheiro de dados para comprimir: o site pede-os comprimidos (lib/comprimidos.mjs)");
+  console.log(`Depois da compilação: ${n} ficheiros de dados comprimidos (de ${Math.round(antes / 1e6)} MB para ${Math.round(depois / 1e6)} MB).`);
 }
 
 // Cópias guardadas dos indicadores do INE (pipeline/pipeline/resumos_ine.py): data/ine/<código>.json

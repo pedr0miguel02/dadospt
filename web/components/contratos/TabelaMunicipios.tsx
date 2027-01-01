@@ -49,7 +49,7 @@ export function TabelaMunicipios({ linhas }: { linhas: LinhaMunicipio[] }) {
       <ol className="ct-mun-lista">
         {visiveis.map((l) => (
           <li key={l.nome}>
-            <span className="ct-mun-nome">{l.slug ? <Link href={`/concelhos/${l.slug}`}>{l.nome}</Link> : l.nome}</span>
+            <span className="ct-mun-nome">{l.slug ? <Link href={`/concelhos/${l.slug}#contratos-da-camara`}>{l.nome}</Link> : l.nome}</span>
             <span className="ct-mun-barra" aria-hidden="true"><span style={{ width: `${(l.valor / max) * 100}%` }} /></span>
             <span className="ct-mun-valor">{euros(l.valor)}</span>
             <span className="ct-mun-n">{l.n.toLocaleString("pt-PT", { useGrouping: "always" })} contratos</span>

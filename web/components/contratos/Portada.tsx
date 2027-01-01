@@ -8,6 +8,7 @@ import { dadosAlteracoes } from "@/lib/alteracoes";
 import { dadosConcursos } from "@/lib/concursos";
 import { hojeLisboa } from "@/lib/concursosTipos";
 import type { AnoContratos, DadosContratos } from "@/lib/contratos";
+import { periodos } from "@/lib/limites";
 import { dadosLupa } from "@/lib/lupa";
 import { dadosNatal, somaEpoca } from "@/lib/natal";
 import { dadosRecentes, quantosPorLer } from "@/lib/recentes";
@@ -81,7 +82,7 @@ export async function PortasContratos() {
   const hoje = hojeLisboa(), abertos = c?.abertos.filter((x) => x.l >= hoje) ?? [];
   const tipos = [["o", "Obras", "var(--mz-azul)"], ["b", "Bens", "var(--mz-coral)"], ["s", "Serviços", "var(--mz-verde)"], ["", "Outros", "var(--mz-cinza)"]].map(([t, nome, cor]) => ({ nome, cor, n: abertos.filter((x) => (t ? x.t === t : !"obs".includes(x.t))).length })).filter((t) => t.n > 0);
   const maxDia = Math.max(...(r?.dias.map((d) => d[1]) ?? [1])), nDias = r?.dias.reduce((s, d) => s + d[1], 0) ?? 0, vDias = r?.dias.reduce((s, d) => s + d[2], 0) ?? 0;
-  const ultima = lu?.anos[lu.anos.length - 1], hist = ultima?.limites.bens.slice(4, 30) ?? [], maxH = Math.max(...hist, 1);
+  const ultima = lu?.anos.findLast((a) => periodos(a)[0].bens.reduce((t, x) => t + x, 0) >= 5000), escada = ultima && periodos(ultima)[0], teto = (escada?.limite.bens ?? 20000) / 1000, desde = teto - 15, hist = escada?.bens.slice(desde, teto + 5) ?? [], maxH = Math.max(...hist, 1);
   const epoca = na ? na.epocas[na.epocas.length - 1] : 0, natal = na ? somaEpoca(na.totais[na.totais.length - 1]) : [0, 0];
   const d = al?.doze, dMax = d ? Math.max(d.sobe, d.igual, d.desce) : 1;
   const de = r?.dias[0]?.[0] ?? "", ate = r?.dias[r.dias.length - 1]?.[0] ?? "";
@@ -109,11 +110,11 @@ export async function PortasContratos() {
           <div className="ctq-setas" aria-hidden="true">{([["Subiram", d.sobe, "var(--mz-coral)"], ["Iguais", d.igual, "var(--mz-cinza)"], ["Desceram", d.desce, "var(--mz-verde)"]] as const).map(([t, v, cor]) => <span key={t}><em>{t}</em><i style={css({ "--w": v / dMax, "--c": cor })} /><strong>{n(v)}</strong></span>)}</div>
         </Link>
       )}
-      {ultima && (
+      {ultima && escada && (
         <Link href="/contratos/lupa">
           <header><IconeTema tema="lupa" tamanho={54} /><h2>Análise de contratos</h2></header>
-          <p><b>{n(ultima.limites.bens[19] ?? 0)}</b> ajustes diretos de {ultima.ano} tiveram um valor entre 19 e 20 mil euros, próximo do limite legal.</p>
-          <div className="ctq-hist" aria-hidden="true">{hist.map((v, k) => <i key={k} style={css({ "--h": v / maxH, "--i": k })} data-limite={k + 4 === 19 || undefined} />)}</div>
+          <p><b>{n(escada.bens[teto - 1] ?? 0)}</b> ajustes diretos de {ultima.ano}{escada.nota && ", até setembro,"} tiveram um valor entre {teto - 1} e {teto} mil euros, próximo do limite legal.</p>
+          <div className="ctq-hist" aria-hidden="true">{hist.map((v, k) => <i key={k} style={css({ "--h": v / maxH, "--i": k })} data-limite={k + desde === teto - 1 || undefined} />)}</div>
         </Link>
       )}
       {na && (

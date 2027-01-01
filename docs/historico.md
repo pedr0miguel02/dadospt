@@ -18,6 +18,40 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 1 de janeiro de 2027: análise dos contratos por entidade e por empresa, refeita todos os dias
+
+- **O estado passou a estar no repositório.** Os contratos dos três anos em análise ficam um a um em `data/contratos/base-<ano>-<mês><a|b>.json` (uma quinzena de assinaturas por ficheiro, `pipeline/pipeline/contratos_estado.py`), sem nomes de pessoas singulares. Os que o ficheiro do IMPIC
+  ainda não tem ficam em `dia-<data>.json`, lidos no Portal BASE. `contratos_lupa.analisar` refaz a análise inteira a partir dos dois em cerca de dois minutos, no fim de cada leitura (`contratos-base`): deixou de depender do dia em que sai o ficheiro. Lida assim, a análise é igual,
+  número a número, à que se fazia diretamente do ficheiro. Só avança até ao último dia com todas as fichas abertas: a página indica-o.
+- **O que o portal dá.** A exportação tem a fundamentação, o regime, o prazo e o preço efetivo, e a ficha tem os concorrentes e as convidadas. Conferido em 22 de dezembro de 2026 com o ficheiro do IMPIC: iguais. O «Valor estimado» não é o preço-base em muitos contratos e não se usa.
+- **Sinais** (`contratos_sinais.py`, `contratos_fundo.py`, `web/lib/sinaisTipos.ts`). Dezassete, em cinco áreas: procedimento, concorrência, concentração, preço e execução, e publicação. As percentagens comparam-se com as entidades do mesmo tipo; os
+  casos contam-se a partir do primeiro. Cada sinal traz a regra, o que o pode explicar, a lei e os contratos em causa (`provas.json`).
+- **Os sinais são só das entidades públicas.** São elas que têm de cumprir o Código dos Contratos Públicos. As empresas não têm sinais, e as secções sobre limites legais, os ficheiros `sinais.json` e `provas.json` e as listas de `lupa.json` não dizem o nome de nenhuma (há um teste que o confirma).
+- **Regras para não assinalar sem razão.** Só ficam assinaladas as que estão entre os 10 % mais altos do grupo, com pelo menos três casos e um limite inferior do intervalo de Wilson (95 %) acima da mediana. Há um mínimo de contratos, e um grupo com menos de 30 compara-se com o conjunto de todas.
+  Não existe uma nota final nem uma classificação geral, por decisão: juntar sinais com pesos seria uma opinião, e não um dado.
+- **Lei confirmada no texto em vigor** (Decreto-Lei n.º 177/2026, que republica o CCP): artigos 17.º-B, 19.º a 27.º, 112.º a 114.º, 127.º, 135.º e 312.º. O prazo de 20 dias úteis para publicar está na Portaria n.º 318-B/2023. A gestão limitada das câmaras depois das eleições está na Lei n.º 47/2005.
+- **Empresas.** Cada ficha tem os contratos por ano desde 2012, as câmaras que a contrataram, com o partido de cada uma no dia da assinatura (mapa e número de câmaras por partido), com quem concorre e quem ganha. São os factos do BASE, sem comparação com um valor esperado.
+- **Partidos** (`contratos_mandatos.py`, `web/lib/mandatosCalc.ts`). O partido é o da lista mais votada para a câmara na eleição anterior à assinatura; até 30 dias depois de uma eleição, o contrato conta para o executivo anterior. Uma coligação conta no partido que a lidera. A mesma regra serve para todos:
+  - *Empresas e partidos.* Compara-se o número de mandatos de cada partido com o que seria de esperar pela região e pelo tipo de compra. Contam as que têm dez ou mais câmaras, cinco do partido e um desvio de três desvios-padrão. Das 2309 empresas com dez ou mais câmaras são 7, e só por coincidência seriam de esperar cerca de 7: no conjunto do país não há inclinação. A página dá o total e não diz quais são.
+  - *Câmaras.* O partido nunca explica mais de 8 % da variação entre câmaras, em quatro medidas e cinco mandatos (`pesoDoPartido`).
+  - *Mudança de partido.* As empresas novas recebem 47 % do valor sem concurso no primeiro ano quando o partido muda (176 casos) e 41 % quando se mantém (679). Um grupo de cidadãos depois de outro só conta quando a sigla mostra que é o mesmo.
+  - *Calendário.* Nos 30 dias depois de cada eleição, as câmaras assinam menos de metade dos contratos.
+- **Câmara a câmara nas eleições.** Cada câmara compara-se consigo própria nos anos sem eleições (`web/lib/voltaCamara.ts`), ao ritmo dos cinco meses que acabam um mês antes da eleição, com cinco ou mais contratos por mês e sete ou mais anos para comparar. No mês antes da eleição de 2013, 31 de 126 câmaras assinaram mais do que em qualquer desses anos, quando por coincidência seriam 12; em 2017 foram 29 de 187 (18), em 2021 20 de 186 (18) e em 2025 16 de 195 (19). A página diz sempre quantas seriam por acaso. Um período só conta 60 dias depois de acabar, quando faltam publicar menos de 3 % dos contratos.
+- **Ano novo.** Um ano só aparece nas contas a partir de mil contratos. Experimentado com 34 mil contratos inventados de 2027: a janela passa a 2025-2027 e 2024 vai para o histórico. Corrigiu-se o que parava ou ficava errado: a análise por mandatos esperava pelo ficheiro anual (`contratos_mandatos.gravar`), e os ajustes diretos de 2027 em diante vêm todos em `limites_nova` (`web/lib/limites.ts`). Os prazos de publicação só contam um ano três meses depois de ele acabar, porque antes disso faltam os contratos publicados com mais atraso.
+- **Conferência.** Os sinais do Município de Vila do Conde e os concorrentes de uma empresa foram contados à parte, diretamente nos registos originais do IMPIC, com outro código: resultados iguais.
+- **Tamanho da publicação.** Os ficheiros de dados mais pesados publicam-se só comprimidos (`web/lib/comprimidos.mjs`, `web/lib/pedirJson.ts`): os contratos de cada câmara, as fichas, as alterações e os resultados das eleições por concelho e por freguesia. O navegador descomprime-os.
+- **Erros.** Cada ficha tem o endereço para avisar de um erro. Quando o erro está no registo do BASE, só a entidade o pode corrigir.
+
+## 1 de janeiro de 2027: os contratos de cada câmara, um a um
+
+- **Onde estão.** A secção «Contratos públicos da Câmara Municipal» de cada concelho (`/concelhos/…#contratos-da-camara`) passa a ter a lista dos contratos da câmara, com procura, ano, procedimento, objeto e valor (`web/components/contratos/ListaDaCamara.tsx`). Não há página nova:
+  as tabelas de `/contratos`, a análise, as alterações, os concursos, o Natal e os contratos recentes ligam a essa secção.
+- **Contratos recentes.** No cimo escolhe-se o município e quem contrata: todas as entidades ou só a câmara. O endereço guarda as duas escolhas (`?concelho=loule&quem=camara`). A lista só tem os dias lidos até ao fim; antes juntava os últimos 25 contratos de cada concelho, que não eram todos.
+- **De onde vêm** (`pipeline/pipeline/contratos_camaras.py`). Dos ficheiros anuais do IMPIC, desde 2012 (cerca de 588 mil contratos), e do Portal BASE nos dias que o último ficheiro ainda não tem. Cada câmara tem dois ficheiros: `camara-<NIF>.json` (últimos três anos) e
+  `camara-<NIF>-antes.json` (os outros, que o navegador só pede quando são precisos). O dados.gov.pt não responde aos servidores desde 30 de dezembro: a primeira leitura foi feita com os ficheiros descarregados por um computador pessoal.
+- **Alterações a contratos.** «Mesmo preço» passou a «Preço sem alteração», e cada linha diz «Preço subiu» ou «Preço desceu», o motivo e os prazos por extenso.
+- **Erro corrigido: o Corvo.** O IMPIC escreve «Município - Vila do Corvo», que não se ligava ao concelho: a página do Corvo e a tabela de `/contratos` não tinham os contratos da câmara. Um teste confirma agora os 308 concelhos em todos os anos.
+
 ## 31 de dezembro de 2026: convite para oferecer um café
 
 - Uma vez por sessão, ao fim de oito segundos (`web/components/convite/ConviteCafe.tsx`): no computador, um cartão no canto inferior direito, que não tapa a página nem lhe tira o foco; no telemóvel, uma janela ao centro. A imagem é o símbolo do site em café: a chávena vista de cima é o aro do «ó» e o grão que cai ao lado é o acento, nas medidas e na inclinação de `components/Marca.tsx`.
@@ -52,7 +86,7 @@ Contacto do projeto: lusometropt@outlook.pt (em
   IMPIC: nenhum pedido entre as 9h e as 18h, no máximo 1900 registos por sessão (o limite é 2000), um pedido de cada vez. Os contratos vêm do botão «Exportar resultados» do portal (CSV, até 250 por pedido), por intervalos de preço, e ligam-se à lista da
   pesquisa pela ordem, com confirmação. Corre nas recolhas das 19h17 e das 6h17, ao lado dos outros passos. Em «faltam» fica o que não coube, e a página diz que dias estão por acabar de ler. Quando chega um ficheiro novo, ficam só os dias que ele não tem.
 - **Primeira noite no GitHub.** A versão inicial abria a ficha de cada contrato. A firewall do portal deixa de responder ao pedido 230 (estado 999) e a leitura das 19h17 ficou a meio, com 849 contratos por ler. Com a exportação, os 851 que faltavam leram-se
-  em 53 pedidos e oito minutos. Há um limite de 210 pedidos por sessão.
+  em 53 pedidos e oito minutos. Há um limite de 200 pedidos por sessão (ao 210.º o portal recusa).
 - **Recolha perdida.** Duas recolhas pedidas com minutos de diferença: a segunda esperava pela primeira, mas partia da versão do momento em que foi pedida e não conseguia gravar. O `checkout` passa a usar a ponta do ramo.
 - **Primeira leitura** (31 de dezembro, das 5h50 às 8h55, em quatro sessões): 4305 contratos e 221 concursos abertos. Ficaram 917 contratos de dias 27 e 28, lidos à noite.
 - **Conferência.** 70 contratos lidos no portal e no ficheiro: data, valor, procedimento, objeto e local iguais em todos. O número de contratos por dia no portal e no ficheiro também é o mesmo (de 17 a 26 de dezembro, diferenças de três ou menos).

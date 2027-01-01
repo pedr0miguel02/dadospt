@@ -9,15 +9,19 @@ import { MOTIVOS, type LinhaAlteracao, type PacoteAlteracoes } from "@/lib/alter
 import { TIPOS, tipoDe } from "@/lib/concursosTipos";
 import { euros, percentagem } from "@/lib/euros";
 import { urlBase } from "@/lib/lupaTipos";
+import { pedirJson } from "@/lib/pedirJson";
 
 interface Item { l: LinhaAlteracao; p: PacoteAlteracoes; texto: string; g: string }
-export interface OpcaoConcelho { codigo: string; nome: string; grupo: string }
+export interface OpcaoConcelho { codigo: string; nome: string; slug: string; grupo: string }
 const INICIO = { q: "", ordem: "recentes", periodo: "3", desde: "", ate: "", motivo: "", ato: "", variacao: "", tipo: "", concelho: "", sobe: "", duvida: "" };
 const ORDENS = [{ valor: "recentes", rotulo: "Mais recentes" }, { valor: "euros", rotulo: "Maior aumento (€)" }, { valor: "pct", rotulo: "Maior aumento (%)" }, { valor: "desce", rotulo: "Maior redução (€)" }, { valor: "preco", rotulo: "Maior preço" }, { valor: "vezes", rotulo: "Mais vezes alterado" }];
 const PERIODOS = [{ valor: "3", rotulo: "Últimos 3 meses" }, { valor: "12", rotulo: "Últimos 12 meses" }, { valor: "tudo", rotulo: "Desde 2024" }, { valor: "datas", rotulo: "Escolher datas" }];
 const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
+/** «de X para Y»: por extenso quando os dois, arredondados, ficavam iguais. */
+const dePara = (a: number, b: number) => { const [x, y] = [valor(a), valor(b)]; return x !== y ? `de ${x} para ${y}` : `de ${inteiro(a)} para ${inteiro(b)}`; };
+const inteiro = (v: number) => `${v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 0 })} €`;
 const valor = (v: number) => (Math.abs(v) < 1_000_000 ? `${v.toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 0 })} €` : euros(v));
-const CURTO = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
+const CURTO = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "2-digit", month: "2-digit", year: "numeric" });
 const dia = (d: string) => CURTO.format(new Date(`${d}T12:00:00Z`)).replace(/ de /g, " ").replace(".", "");
 const menosMeses = (d: string, m: number) => { const x = new Date(`${d}T12:00:00Z`); x.setUTCMonth(x.getUTCMonth() - m); return x.toISOString().slice(0, 10); };
 const trimestre = (d: string) => `${d.slice(0, 4)}-t${Math.ceil(Number(d.slice(5, 7)) / 3)}`;
@@ -35,7 +39,7 @@ export function Procurar({ trimestres, ate, concelhos }: { trimestres: [string, 
     for (const t of precisos) {
       if (pedidos.current.has(t)) continue;
       pedidos.current.add(t);
-      fetch(`/dados/contratos/alteracoes-${t}.json`).then((r) => (r.ok ? r.json() : Promise.reject())).then((p: PacoteAlteracoes) => {
+      pedirJson<PacoteAlteracoes>(`/dados/contratos/alteracoes-${t}.json`).then((p) => {
         const alvo = p.nomes.map((x) => limparTexto(`${x[1]} ${x[0] ?? ""}`));
         setPacotes((x) => ({ ...x, [t]: p.linhas.map((l) => ({ l, p, g: p.fundamentos[l[12]][1], texto: `${limparTexto(l[5])} ${alvo[l[3]]} ${l[4] >= 0 ? alvo[l[4]] : ""} ${l[0]} cpv${l[15]}` })) }));
       }).catch(() => { pedidos.current.delete(t); setErro(true); });
@@ -75,7 +79,7 @@ export function Procurar({ trimestres, ate, concelhos }: { trimestres: [string, 
   const escolhidos: Escolhido[] = ativos.filter((k) => k !== "ordem" && !(k === "periodo" && f.periodo === "datas" && (f.desde || f.ate)) && nomes[k]).map((k) => ({ chave: k, texto: nomes[k]!, tirar: () => ver({ [k]: INICIO[k] }) }));
   const certas = lista.filter((i) => !i.l[17]);
   const mais = certas.reduce((t, i) => t + Math.max(i.l[8] - i.l[7], 0), 0);
-  const nomeC = useMemo(() => new Map(concelhos.map((c) => [c.codigo, c.nome])), [concelhos]);
+  const nomeC = useMemo(() => new Map(concelhos.map((c) => [c.codigo, c.nome])), [concelhos]), slugs = useMemo(() => new Map(concelhos.map((c) => [c.codigo, c.slug])), [concelhos]);
   return (
     <div className="ap">
       <PainelFiltros
@@ -106,16 +110,16 @@ export function Procurar({ trimestres, ate, concelhos }: { trimestres: [string, 
                 <time dateTime={l[1]}>{dia(l[1])}</time>
                 <div className="crc-texto">
                   <a className="crc-objeto" href={urlBase(l[0])} rel="noopener">{l[5] || "Sem descrição"}</a>
-                  <p className="al-quem">{e[2] & 1 ? <a href={`/contratos/lupa?nif=${e[0]}`}>{e[1]}</a> : e[1]}, com {m ? (m[2] & 2 ? <a href={`/contratos/lupa?nif=${m[0]}&empresa=1`}>{m[1]}</a> : m[1]) : l[4] === -1 ? "pessoa singular" : l[4] === -3 ? "fornecedor de outro país" : "várias empresas"}</p>
+                  <p className="al-quem">{e[3] && slugs.get(e[3]) ? <a href={`/concelhos/${slugs.get(e[3])}#contratos-da-camara`}>{e[1]}</a> : e[2] & 1 ? <a href={`/contratos/lupa?nif=${e[0]}`}>{e[1]}</a> : e[1]}, com {m ? (m[2] & 2 ? <a href={`/contratos/lupa?nif=${m[0]}&empresa=1`}>{m[1]}</a> : m[1]) : l[4] === -1 ? "pessoa singular" : l[4] === -3 ? "fornecedor de outro país" : "várias empresas"}</p>
                   <p className="crc-notas">
-                    <span title={p.fundamentos[l[12]][0]}><i className={`gc-ponto gc-${MOTIVOS[g].cor}`} />{MOTIVOS[g].nome}</span>
-                    <span>{l[11]}.ª alteração</span>
-                    {prazo && <span>prazo de {n(l[9]!)} para {n(l[10]!)} dias</span>}
+                    <span title={p.fundamentos[l[12]][0]}><i className={`gc-ponto gc-${MOTIVOS[g].cor}`} />Motivo: {MOTIVOS[g].nome.replace(/^\p{Lu}(?=\p{Ll})/u, (x) => x.toLowerCase())}</span>
+                    {prazo && <span className="al-prazo">Prazo: de {n(l[9]!)} para {n(l[10]!)} dias</span>}
+                    <span>{l[11]}.ª alteração ao contrato</span>
                     {l[14].length > 0 && <span>{l[14].length > 3 ? `${l[14].length} concelhos` : l[14].map((x) => nomeC.get(x)).join(", ")}</span>}
                   </p>
                 </div>
                 <div className="al-preco">
-                  {l[17] ? <><b className="al-duvida">por confirmar</b><small>registado: {valor(l[8])}, antes {valor(l[7])}</small></> : dif === 0 ? <><b className="al-igual">mesmo preço</b><small>{valor(l[8])}</small></> : <><b className={dif > 0 ? "al-sobe" : "al-desce"}>{dif > 0 ? "+" : "−"}{valor(Math.abs(dif))}</b><small>{dif > 0 ? "+" : "−"}{percentagem(Math.abs(dif / l[7]) * 100)}, de {valor(l[7])} para {valor(l[8])}</small></>}
+                  {l[17] ? <><b className="al-duvida">Preço por confirmar</b><small>registado {valor(l[8])}, antes {valor(l[7])}</small></> : dif === 0 ? <><b className="al-igual">Preço sem alteração</b><small>continua em {valor(l[8])}</small></> : <><b className={dif > 0 ? "al-sobe" : "al-desce"}>Preço {dif > 0 ? "subiu" : "desceu"} {valor(Math.abs(dif))}</b><small>{dif > 0 ? "+" : "−"}{percentagem(Math.abs(dif / l[7]) * 100)}, {dePara(l[7], l[8])}</small></>}
                 </div>
               </li>
             );

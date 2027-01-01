@@ -25,6 +25,7 @@ import {
 import { corVar, partido } from "@/lib/partidos";
 import { naEuropa, nomePais } from "@/lib/paisesMundo";
 
+import { pedirJson } from "@/lib/pedirJson";
 import { useAnimado } from "@/lib/useAnimado";
 
 import { ListaPendente, type OpcaoLista } from "../ListaPendente";
@@ -126,8 +127,8 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
     const falta = precisos.filter((id) => !porConcelho[id]);
     if (!falta.length) return;
     let vivo = true;
-    Promise.all(falta.map((id) => fetch(`/dados/eleicoes/${tipo}/${id}`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })))
-      .then((ds: { concelhos: PorConcelho }[]) => {
+    Promise.all(falta.map((id) => pedirJson<{ concelhos: PorConcelho }>(`/dados/eleicoes/${tipo}/${id}`)))
+      .then((ds) => {
         if (!vivo) return;
         setPorConcelho((p) => { const n = { ...p }; falta.forEach((id, k) => { n[id] = ds[k].concelhos; }); return n; });
         setErro(false);
@@ -142,9 +143,8 @@ export function VistaNacional({ tipo, eleicoes, concelhos, fonte, comFreguesias 
   useEffect(() => {
     if (!chaveFreg || porFreg[chaveFreg]) return;
     let vivo = true;
-    fetch(`/dados/eleicoes/freguesias/${tipo}/${chaveFreg}`)
-      .then((r) => (r.ok ? r.json() : {}))
-      .then((d: PorFreguesia) => { if (vivo) setPorFreg((p) => ({ ...p, [chaveFreg]: d })); })
+    pedirJson<PorFreguesia>(`/dados/eleicoes/freguesias/${tipo}/${chaveFreg}`)
+      .then((d) => { if (vivo) setPorFreg((p) => ({ ...p, [chaveFreg]: d })); })
       .catch(() => { if (vivo) setPorFreg((p) => ({ ...p, [chaveFreg]: {} })); });
     return () => { vivo = false; };
   }, [chaveFreg, porFreg, tipo]);

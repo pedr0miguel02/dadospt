@@ -217,6 +217,32 @@ def desfecho(por_ano: dict[int, list[dict]], lig: Ligacoes, ate: str) -> dict:
     return {"curvas": curvas, "concorrentes": [[k, len(v), *quart(v)] for k, v in sorted(por_conc.items()) if len(v) >= 100]}
 
 
+CASOS_CURTOS = 8
+
+
+def prazos_curtos(por_ano: dict[int, list[dict]]) -> tuple[dict[str, list[int]], dict[str, list[list]]]:
+    """{NIF: [concursos com o prazo mínimo para concorrer, concursos]}, nos anúncios de concursos públicos, e os últimos desses anúncios de cada
+    entidade que tenha pelo menos três: [número, publicação, dias, objeto, ligação para o Diário da República]. O mínimo é de 6 dias (14 nas obras) a
+    contar do envio do anúncio (artigo 135.º do CCP); como só se conhece a data da publicação, dá-se um dia de folga."""
+    from .contratos_fundo import curto
+    from .contratos_lupa import _nome
+
+    res: dict[str, list[int]] = defaultdict(lambda: [0, 0])
+    casos: dict[str, list[list]] = defaultdict(list)
+    for v in por_ano.values():
+        for x in v:
+            pub, fim, nif = _dia(x.get("dataPublicacao")), _dia(x.get("DataLimitePropostas")), str(x.get("nifEntidade") or "")
+            if x.get("tipoActo") != "Anúncio de procedimento" or not (x.get("modeloAnuncio") or "").startswith("Concurso público") or not pub or not fim or len(nif) != 9:
+                continue
+            dias = (date.fromisoformat(fim) - date.fromisoformat(pub)).days
+            if 0 <= dias <= 365:
+                res[nif][1] += 1
+                if dias <= (15 if tipo(x) == "o" else 7):
+                    res[nif][0] += 1
+                    casos[nif].append([x.get("nAnuncio") or "", pub, dias, curto(_nome(x.get("descricaoAnuncio"))), _url(x.get("url"), "files.diariodarepublica.pt", "dre.pt", "diariodarepublica.pt")])
+    return dict(sorted(res.items())), {k: sorted(v, key=lambda c: (c[1], c[0]), reverse=True)[:CASOS_CURTOS] for k, v in sorted(casos.items()) if len(v) >= 3}
+
+
 def recolher(cliente, pasta: Path, base: dict, lig: Ligacoes | None = None, locais: Path | None = None, hoje: str | None = None) -> None:
     from .parlamento import _gravar
 
@@ -280,6 +306,9 @@ def recolher(cliente, pasta: Path, base: dict, lig: Ligacoes | None = None, loca
     if len(novo["abertos"]) < 50:
         raise ValueError(f"concursos: só {len(novo['abertos'])} abertos")
     _gravar(saida, novo)
+    if por_ano:
+        quantos, casos = prazos_curtos(por_ano)
+        _gravar(pasta / "prazos.json", {**base, "url": PAGINA, "entidades": quantos, "casos": casos})
     _gravar(pasta / "concursos-lotes.json", {"lotes": dict(sorted(por_lotes.items()))})
     print(f"Concursos: {len(novo['abertos'])} abertos, anúncios até {ate}.")
 

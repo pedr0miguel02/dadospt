@@ -6,8 +6,10 @@
  */
 import { useEffect, useMemo, useState } from "react";
 
+import { ComoLer } from "@/components/Info";
 import { euros } from "@/lib/euros";
 import { FATIAS, fatiaDe, RAMOS, ramoDe, type FichaEmpresa, type FichaEntidade } from "@/lib/lupaTipos";
+import { pedirJson } from "@/lib/pedirJson";
 
 import { Rede, type Lig, type No } from "./Rede";
 
@@ -16,7 +18,7 @@ const n = (x: number) => x.toLocaleString("pt-PT", { useGrouping: "always" });
 const guardadas = new Map<string, Promise<Record<string, unknown>>>();
 function parte(nome: string): Promise<Record<string, unknown>> {
   let p = guardadas.get(nome);
-  if (!p) { p = fetch(`/dados/contratos/${nome}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})); guardadas.set(nome, p); }
+  if (!p) { p = pedirJson<Record<string, unknown>>(`/dados/contratos/${nome}.json`).catch(() => ({})); guardadas.set(nome, p); }
   return p;
 }
 const vizinhosDe = (t: "e" | "m", f: FichaEntidade | FichaEmpresa): [string, string | null, number, number, string?][] => (t === "e" ? (f as FichaEntidade).p : (f as FichaEmpresa).e);
@@ -61,7 +63,7 @@ export function RedeFicha({ ficha, onAbrir }: { ficha: Ficha; onAbrir: (t: "e" |
   return (
     <div className="rd-ficha">
       <p className="rd-ficha-topo">
-        <b>Rede de contratos</b>
+        <b>Rede de contratos<ComoLer>A escolhida está ao centro. Cada linha são contratos entre uma entidade e uma empresa: quanto mais grossa, maior o valor. O tamanho de cada ponto é o valor de todos os seus contratos. Toque num ponto para ver os valores e outra vez para abrir a ficha.</ComoLer></b>
         <span aria-live="polite">{no && foco !== 0
           ? <>{no.nome}: {direta ? `${euros(direta.v)} em ${n(direta.n)} ${direta.n === 1 ? "contrato" : "contratos"} com a escolhida` : "sem ligação direta entre as maiores"}</>
           : ficha.t === "e" ? "Empresas com mais valor contratado por esta entidade, em todos os procedimentos, e outras entidades com que têm contratos." : "Entidades que mais contrataram esta empresa e outras empresas contratadas por essas entidades."}</span>

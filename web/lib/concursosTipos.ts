@@ -6,6 +6,8 @@ export interface Concurso {
   p: string; l: string;
   /** [NIF, nome, 1 se tem ficha em «Contratos à lupa»] */
   e: [string, string, number];
+  /** Nas câmaras municipais, a lista de todos os contratos delas, na página do concelho. */
+  h?: string;
   /** A sub-região da entidade. */
   r?: string;
   o: string;

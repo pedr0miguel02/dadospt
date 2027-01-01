@@ -29,12 +29,13 @@ import json
 import math
 import re
 import time
+import zlib
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import contratos_totais
+from . import contratos_camaras, contratos_lupa, contratos_mandatos, contratos_totais
 from .contratos import _com_nomes_certos
 from .contratos_recentes import DIAS, Recentes, registo
 from .rede import Cliente, FonteIndisponivel, PedidoInvalido
@@ -44,7 +45,7 @@ SAIDA = Path(__file__).resolve().parents[2] / "data" / "contratos" / "recentes.j
 LISBOA = ZoneInfo("Europe/Lisbon")
 MAXIMO = 1900
 MINUTOS = 55
-PEDIDOS = 210
+PEDIDOS = 200
 PEDIDOS_ANUNCIOS = 120
 PAUSA = 1.5
 ESPERA = 180.0
@@ -91,17 +92,39 @@ def como_no_ficheiro(d: dict) -> dict:
         return r
 
     # Com vários códigos CPV, o portal diz qual é o principal: «Suplementar | Principal»
+    onde = re.split(r"\s*<br\s*/?>\s*", d.get("executionPlace") or "", flags=re.I)
     codigos, nomes, tipos = ([y.strip() for y in (d.get(k) or "").split(" | ")] for k in ("cpvs", "cpvsDesignation", "cpvsType"))
     i = tipos.index("Principal") if "Principal" in tipos and len(tipos) == len(codigos) else 0
     cpv, nome = codigos[i], nomes[i] if len(nomes) == len(codigos) else nomes[0]
+    proc, prazo = d.get("contractingProcedureType") or "", re.match(r"(\d{1,6}) dia", (d.get("executionDeadline") or "").strip())
+    # Quem concorreu e quem foi convidado só vem na ficha do contrato, e só interessa nos concursos e nas consultas prévias
+    por_abrir = "contestants" not in d and re.match(r"concurso p[úu]blico|consulta pr[ée]via", proc, re.I)
+    regiao = "PT2" if any("Região Autónoma dos Açores" in x for x in onde) else "PT3" if any("Região Autónoma da Madeira" in x for x in onde) else ""
     return _com_nomes_certos({
         "idcontrato": str(d.get("id") or ""), "dataPublicacao": _data(d.get("publicationDate")), "dataCelebracaoContrato": _data(d.get("signingDate")),
         "adjudicante": gente(d.get("contracting")), "adjudicatarios": gente(d.get("contracted"), vencedor=True),
         "precoContratual": _preco(d.get("initialContractualPrice")), "tipoprocedimento": d.get("contractingProcedureType"),
         "tipoContrato": [x.strip() for x in re.split(r"<br\s*/?>|;|\s\|\s", d.get("contractTypes") or "", flags=re.I) if x.strip()],
         "objectoContrato": d.get("objectBriefDescription"), "descContrato": d.get("description"), "CPV": [{"cpvID": cpv, "cpvdescricao": nome}] if cpv else [],
-        "localExecucao": re.split(r"\s*<br\s*/?>\s*", d.get("executionPlace") or "", flags=re.I),
+        "localExecucao": onde,
+        # O que só a análise usa (contratos_lupa.py). O preço-base fica por saber: o portal só dá um valor estimado, que em muitos contratos é outro
+        "idprocedimento": procedimento(d), "fundamentacao": d.get("contractFundamentationType") or "", "regime": d.get("regime") or "", "prazoExecucao": int(prazo[1]) if prazo else None,
+        "precoBaseProcedimento": 0.0, "PrecoTotalEfetivo": _preco(d.get("totalEffectivePrice")), "CausasAlteraPreco": d.get("causesPriceChange") or "", "regiaoDoLocal": regiao,
+        **({"porAbrir": True} if por_abrir else {
+            "concorrentes": [f"{x.get('nif') or '-'}-{x.get('description') or ''}" for x in d.get("contestants") or []],
+            "entidadesConvidadas": [{"NIPCEntidade": x.get("nif") or "", "Entidade": x.get("description") or ""} for x in d.get("invitees") or []]}),
     })
+
+
+def procedimento(d: dict) -> str:
+    """Os contratos do mesmo concurso (um por lote) têm de contar como um. O portal não dá o número do procedimento: serve a ligação para
+    as peças, que nos ficheiros do IMPIC é uma por procedimento. Como algumas entidades põem sempre a mesma morada geral, junta-se a entidade e
+    o preço-base."""
+    ligacao = (d.get("contractingProcedureUrl") or "").strip()
+    if not ligacao:
+        return f"i{d.get('id') or ''}"
+    chave = "|".join((ligacao, ((d.get("contracting") or [{}])[0].get("nif") or ""), d.get("contractingProcedureType") or "", str(_preco(d.get("estimatedBasePrice")))))
+    return f"u{zlib.crc32(chave.encode()):08x}"
 
 
 def _ler_csv(texto: str) -> list[dict]:
@@ -126,6 +149,8 @@ def como_na_ficha(x: dict, ident: str) -> dict:
         "contracting": gente(x["Entidade(s) Adjudicante(s)"]), "contracted": gente(x["Entidade(s) Adjudicatária(s)"]), "cpvs": x["CPV"],
         "cpvsDesignation": x["CPV Designação"], "cpvsType": x.get("CPV Tipo ") or x.get("CPV Tipo"), "initialContractualPrice": x["Preço Contratual"],
         "contractingProcedureType": x["Tipo de Procedimento"], "contractTypes": x.get("Tipo(s) de Contrato"), "objectBriefDescription": x["Objeto do Contrato"],
+        "contractFundamentationType": x.get("Fundamentação"), "regime": x.get("Regime"), "executionDeadline": x.get("Prazo de Execução"), "estimatedBasePrice": x.get("Valor Estimado Procedimento"),
+        "totalEffectivePrice": x.get("Preço Total Efetivo"), "causesPriceChange": x.get("Causas das Alterações ao Preço"), "contractingProcedureUrl": x.get("Ligação para Peças do Procedimento"),
     }
 
 
@@ -339,14 +364,14 @@ def recolher(portal: Portal | None = None, saida: Path | None = None, maximo: in
     base = {k: antigo[k] for k in ("fonte", "url", "atualizado") if k in antigo}
     # Os mesmos contratos, com o que os totais do ano precisam de saber (contratos_totais.py)
     contas = totais.ler(saida.parent / totais.FICHEIRO)
-    novos = totais.Novos(totais.ler(saida.parent / totais.NOVOS), contas["ate"]) if contas else None
+    novos = totais.Novos.abrir(saida.parent, contas["ate"]) if contas else None
     lidos_agora, motivo = 0, ""
 
     def guardar() -> None:
         lido = portal.relogio().astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         _gravar(saida, {**base, "ficheiro_ate": ficheiro_ate, "base_lido": lido, "faltam": dict(sorted(faltam.items())), **r.resumo()})
         if novos:
-            _gravar(saida.parent / totais.NOVOS, novos.resumo())
+            novos.gravar(saida.parent)
 
     def receber(dia: str, ficha: dict) -> bool:
         c = como_no_ficheiro(ficha)
@@ -385,16 +410,58 @@ def recolher(portal: Portal | None = None, saida: Path | None = None, maximo: in
             break
         if dia < hoje.isoformat() or novos.dias.get(dia):  # o dia de hoje só conta quando já tem contratos
             novos.vistos.add(dia)
+    # Com o que sobra da sessão, o que a análise precisa: os dias de que só se têm os totais e, depois, quem concorreu a cada concurso
+    completos = sum(map(len, novos.fichas.values())) if novos else 0
+    for dia in novos.incompletos() if novos and not motivo else []:
+        ler(dia, lambda: novos.fichas.get(dia) or {}, lambda f: receber(dia, f) or True, {})
+        if motivo:
+            break
+    completos = (sum(map(len, novos.fichas.values())) if novos else 0) - completos
+    abertos = 0
+    if novos and not motivo:
+        try:
+            abertos = abrir_concursos(portal, novos, maximo, guardar)
+        except (SessaoTerminada, FonteIndisponivel) as e:
+            motivo, abertos = str(e), getattr(e, "abertos", 0)
     print(f"Portal BASE: {lidos_agora} contratos novos em {portal.pedidos} pedidos ({portal.recusas} recusados){'; ' + motivo if motivo else ''}. Por ler: {faltam or 'nenhum'}.")
     if novos:
         print(f"Portal BASE: contas do ano com os contratos publicados até {novos.ate()}. Por ler: {novos.resumo()['faltam'] or 'nenhum'}.")
+        print(f"Portal BASE: análise com os contratos publicados até {novos.analise_ate()}. Concursos e consultas abertos agora: {abertos}; por abrir: {len(novos.por_abrir())}.")
     if motivo and portal.recusas and not lidos_agora:
         raise RuntimeError(f"Portal BASE: {motivo}")
-    if not lidos_agora and faltam == (antigo.get("faltam") or {}) and (not novos or json.dumps(novos.resumo()["faltam"]) + novos.ate() == antes):
+    if not lidos_agora and not abertos and not completos and faltam == (antigo.get("faltam") or {}) and (not novos or json.dumps(novos.resumo()["faltam"]) + novos.ate() == antes):
         print("Portal BASE: sem contratos novos.")
         return False
     guardar()
     return True
+
+
+def abrir_concursos(portal: Portal, novos, maximo: int, guardar=lambda: None) -> int:
+    """Abre a ficha dos concursos e das consultas prévias, do mais recente para o mais antigo, para saber quem concorreu e quem foi convidado.
+    Os contratos do mesmo procedimento (um por lote) têm a mesma lista: basta abrir um. Devolve quantos procedimentos abriu."""
+    n, vistos = 0, set()
+    try:
+        for dia, ident in novos.por_abrir():
+            if ident in vistos:
+                continue
+            if portal.registos >= maximo or portal.pedidos >= portal.maximo_de_pedidos:
+                break
+            c = como_no_ficheiro(portal.ficha(int(ident)))
+            proc = novos.fichas[dia][ident]["idprocedimento"]
+            novos.juntar(dia, c)
+            n += 1
+            for d, fichas in novos.fichas.items():
+                for i, x in fichas.items():
+                    if x.get("porAbrir") and proc.startswith("u") and x["idprocedimento"] == proc:
+                        del x["porAbrir"]
+                        x["concorrentes"], x["entidadesConvidadas"] = c["concorrentes"], c["entidadesConvidadas"]
+                        vistos.add(i)
+            if n % 25 == 0:
+                guardar()
+    except (SessaoTerminada, FonteIndisponivel) as e:
+        e.abertos = n  # type: ignore[union-attr]
+        raise
+    return n
 
 
 # ---- Os anúncios de concursos que o ficheiro ainda não tem ----
@@ -549,3 +616,6 @@ def sessao() -> None:
         recolher(portal)
     finally:
         contratos_totais.completar()
+        contratos_camaras.completar(SAIDA.parent)
+        contratos_lupa.analisar(SAIDA.parent)
+        contratos_mandatos.gravar(SAIDA.parent)

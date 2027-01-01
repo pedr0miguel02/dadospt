@@ -19,6 +19,7 @@ import {
   type Resultado,
 } from "@/lib/eleicoesCalc";
 import { corVar, ordemEspetro, partido } from "@/lib/partidos";
+import { pedirJson } from "@/lib/pedirJson";
 
 import { ListaPendente, type OpcaoLista } from "../ListaPendente";
 import { Seletor } from "../Seletor";
@@ -93,9 +94,8 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
     if (cache[ano]) return;
     let vivo = true;
     setErro(false);
-    fetch(`/dados/eleicoes/autarquicas/${ano}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((d: AnoAutarquicas) => { if (vivo) setCache((c) => ({ ...c, [ano]: d })); })
+    pedirJson<AnoAutarquicas>(`/dados/eleicoes/autarquicas/${ano}`)
+      .then((d) => { if (vivo) setCache((c) => ({ ...c, [ano]: d })); })
       .catch(() => { if (vivo) setErro(true); });
     return () => { vivo = false; };
   }, [ano, cache]);
@@ -110,9 +110,8 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
   useEffect(() => {
     if (!chaveFreg || freg[chaveFreg]) return;
     let vivo = true;
-    fetch(`/dados/eleicoes/freguesias/autarquicas/${chaveFreg}`)
-      .then((r) => (r.ok ? r.json() : {}))
-      .then((d: FregDistrito) => { if (vivo) setFreg((p) => ({ ...p, [chaveFreg]: d })); })
+    pedirJson<FregDistrito>(`/dados/eleicoes/freguesias/autarquicas/${chaveFreg}`)
+      .then((d) => { if (vivo) setFreg((p) => ({ ...p, [chaveFreg]: d })); })
       .catch(() => { if (vivo) setFreg((p) => ({ ...p, [chaveFreg]: {} })); });
     return () => { vivo = false; };
   }, [chaveFreg, freg]);
@@ -176,7 +175,7 @@ export function VistaAutarquicas({ inicial, anos, resumos, concelhos, distritos,
   useEffect(() => {
     if (!concelho || !anoAnt || cache[anoAnt]) return;
     let vivo = true;
-    fetch(`/dados/eleicoes/autarquicas/${anoAnt}`).then((r) => (r.ok ? r.json() : null)).then((d: AnoAutarquicas | null) => { if (vivo && d) setCache((x) => ({ ...x, [anoAnt]: d })); }).catch(() => {});
+    pedirJson<AnoAutarquicas>(`/dados/eleicoes/autarquicas/${anoAnt}`).then((d) => { if (vivo) setCache((x) => ({ ...x, [anoAnt]: d })); }).catch(() => {});
     return () => { vivo = false; };
   }, [concelho, anoAnt, cache]);
 

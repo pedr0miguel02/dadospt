@@ -29,7 +29,7 @@ export default async function ContratosNatal() {
   const d = await dadosNatal();
   if (!d || !d.n) notFound();
   const lista = await concelhos(), cartao = await cartaoNatal(), u = d.epocas.length - 1, todos = dadosContratos()?.anos ?? [];
-  const nomes = lista.filter((c) => d.porConcelho[c.codigo]).map((c) => [c.codigo, c.nome] as [string, string]).sort((a, b) => a[1].localeCompare(b[1], "pt"));
+  const nomes = lista.filter((c) => d.porConcelho[c.codigo]).map((c) => [c.codigo, c.nome, c.slug] as [string, string, string]).sort((a, b) => a[1].localeCompare(b[1], "pt"));
   const n = (v: number) => v.toLocaleString("pt-PT", { useGrouping: "always" }), [a0, a1] = [todos.find((a) => a.ano === 2012), todos.find((a) => a.ano === d.epocas[u])];
   return (
     <Pagina>

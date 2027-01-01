@@ -176,6 +176,9 @@ def main(argv: list[str] | None = None) -> int:
         recolher_contratos(forcar=args.forcar)
         from .contratos_lupa import recolher as recolher_lupa
         recolher_lupa(forcar=args.forcar)
+        from .contratos import SAIDA as SAIDA_CONTRATOS
+        from .contratos_mandatos import gravar as gravar_mandatos
+        gravar_mandatos(SAIDA_CONTRATOS.parent)
         return 0
 
     if args.comando == "contratos-base":

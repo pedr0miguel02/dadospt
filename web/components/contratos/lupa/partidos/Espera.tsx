@@ -1,0 +1,1 @@
+export const Espera = ({ erro, altura }: { erro: boolean; altura: number }) => <div className="ptd-espera" style={{ minHeight: altura }} role={erro ? "alert" : undefined}>{erro ? "Não foi possível carregar estes dados." : "A carregar…"}</div>;

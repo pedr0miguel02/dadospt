@@ -18,6 +18,7 @@ import json
 import os
 import re
 import tempfile
+import time
 import unicodedata
 import zipfile
 from datetime import datetime, timezone
@@ -32,6 +33,7 @@ PAGINA = "https://dados.gov.pt/pt/datasets/contratos-publicos-portal-base-impic-
 URL_CONTRATO = "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id={id}"
 TAMANHO_ZIP = 400 * 1024 * 1024
 TOPO = 15
+MINUTOS_HISTORICO = 8
 
 
 def _num(v) -> float:
@@ -188,8 +190,9 @@ def resumir_ano(contratos, ano: int) -> dict:
     return somar_ano(contratos, ano).resumo()
 
 
-def somar_ano(contratos, ano: int, antes_de: str = ""):
-    """`antes_de`: o dia em que o ficheiro foi feito, que pode lá estar a meio; os contratos desse dia lêem-se depois no portal."""
+def somar_ano(contratos, ano: int, antes_de: str = "", leitores: tuple = ()):
+    """`antes_de`: o dia em que o ficheiro foi feito, que pode lá estar a meio; os contratos desse dia lêem-se depois no portal.
+    `leitores`: quem mais precisa de ver os contratos (contratos_camaras.py)."""
     from .contratos_totais import Totais
 
     t = Totais(ano)
@@ -199,6 +202,8 @@ def somar_ano(contratos, ano: int, antes_de: str = ""):
             continue
         t.juntar(c)
         t.ultimo = max(t.ultimo, pub)
+        for x in leitores:
+            x.juntar(ano, c)
     return t
 
 
@@ -224,13 +229,13 @@ def recursos(cliente: Cliente) -> dict[int, dict]:
     return res
 
 
-def somar_zip(caminho: Path, ano: int, antes_de: str = ""):
+def somar_zip(caminho: Path, ano: int, antes_de: str = "", leitores: tuple = ()):
     with zipfile.ZipFile(caminho) as z:
         nomes = [n for n in z.namelist() if n.lower().endswith(".json")]
         if len(nomes) != 1:
             raise ValueError(f"{caminho.name}: esperava um JSON, há {len(nomes)}")
         with z.open(nomes[0]) as f:
-            return somar_ano(contratos_do_json(f), ano, antes_de)
+            return somar_ano(contratos_do_json(f), ano, antes_de, leitores)
 
 
 def resumir_zip(caminho: Path, ano: int) -> dict:
@@ -247,7 +252,7 @@ def _dias(antes: str | None, depois: str | None) -> int:
 def recolher(forcar: bool = False, cliente: Cliente | None = None, anos: list[int] | None = None) -> bool:
     """Atualiza data/contratos/contratos.json. Por omissão, só lê de novo o ano corrente e o anterior
     (os registos tardios entram aí); os anos mais antigos só se faltarem ou com forcar=True."""
-    from . import contratos_totais
+    from . import contratos_camaras, contratos_totais
     from .parlamento import _gravar
 
     cliente = cliente or Cliente(tempo_limite=900)
@@ -263,17 +268,26 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, anos: list[in
         # Os registos dos anos anteriores também mudam: em cada recolha, relê-se um dos que foram lidos há mais de 30 dias
         velhos = [a for a in disponiveis if a not in alvo and _dias(lidos.get(a), disponiveis[a]["atualizado"]) > 30]
         alvo += sorted(velhos, key=lambda a: lidos.get(a) or "")[:1]
+    # Os contratos de cada câmara desde 2012 precisam de todos os anos: os que ainda não se leram para isso entram aos poucos, do mais
+    # recente para o mais antigo, enquanto houver tempo nesta recolha
+    camaras = contratos_camaras.Camaras()
+    com_camaras = {int(a) for a in ((contratos_camaras.ler(SAIDA.parent / contratos_camaras.INDICE) or {}).get("anos") or {})}
+    historico = [a for a in sorted(disponiveis, reverse=True) if a not in com_camaras and a not in alvo] if not anos else []
+    comeco = time.monotonic()
     mudou = False
     guardadas: dict[int, dict] = {}
-    for ano in alvo:
+    for ano in [*alvo, *historico]:
         r = disponiveis.get(ano)
-        if not r or (not forcar and lidos.get(ano) == r["atualizado"] and ano in por_ano):
+        if not r or (not forcar and lidos.get(ano) == r["atualizado"] and ano in por_ano and ano in com_camaras):
             continue
+        if ano in historico and time.monotonic() - comeco > MINUTOS_HISTORICO * 60:
+            print(f"Contratos: os anos de {min(historico)} a {ano} das câmaras ficam para a próxima recolha.")
+            break
         with tempfile.TemporaryDirectory() as tmp:
             destino = Path(tmp) / f"contratos{ano}.zip"
             resposta = cliente.obter(r["url"], tamanho_maximo=TAMANHO_ZIP)
             destino.write_bytes(resposta.conteudo or b"")
-            contas = somar_zip(destino, ano, (r["atualizado"] or "")[:10] if ano >= ultimo - 1 else "")
+            contas = somar_zip(destino, ano, (r["atualizado"] or "")[:10] if ano >= ultimo - 1 else "", (camaras,))
         resumo = contas.resumo()
         if ano >= ultimo - 1 and contas.ultimo:
             guardadas[ano] = {"ate": contas.ultimo, "ficheiro": r["atualizado"], **contas.guardar()}
@@ -286,6 +300,7 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, anos: list[in
         lidos[ano] = r["atualizado"]
         mudou = True
         print(f"Contratos {ano}: {resumo['n']} contratos, {resumo['valor'] / 1e9:.1f} mil milhões de euros.")
+    contratos_camaras.gravar(SAIDA.parent, camaras, {a: disponiveis[a]["atualizado"] for a in camaras.anos})
     if not mudou and antigo:
         print("Contratos: sem alterações.")
         return False
@@ -301,4 +316,5 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, anos: list[in
     if guardadas:
         contratos_totais.guardar_ficheiro(SAIDA.parent, guardadas, ultimo)
         contratos_totais.completar(SAIDA.parent)
+    contratos_camaras.completar(SAIDA.parent)
     return True

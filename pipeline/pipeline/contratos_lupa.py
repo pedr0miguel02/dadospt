@@ -19,7 +19,11 @@ casos que a lei prevê, e os registos do BASE podem ter erros. Aqui só se conta
 
 Pessoas singulares nunca aparecem pelo nome (a regra de contratos.py).
 
-Saída: data/contratos/lupa.json (anos e listas), lupa-entidades.json, lupa-empresas.json, rede.json e recentes.json (os últimos três anos). Na mesma
+Os ficheiros do IMPIC leem-se em `recolher`, que guarda os contratos dos três últimos anos um a um (contratos_estado.py). As contas fazem-se em
+`analisar`, todos os dias, com esses e com os que entretanto se leram no Portal BASE (contratos_base.py).
+
+Saída: data/contratos/lupa.json (anos e listas), lupa-entidades.json, lupa-empresas.json, rede.json e recentes.json (os últimos três anos) e, com base
+nelas, sinais.json (contratos_sinais.py). Na mesma
 passagem recolhem-se os concursos (contratos_anuncios.py), as alterações a contratos (contratos_alteracoes.py) e os contratos de Natal (contratos_natal.py).
 """
 
@@ -33,12 +37,14 @@ import unicodedata
 import zipfile
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 
-from . import contratos_alteracoes, contratos_anuncios, contratos_natal
+from . import contratos_alteracoes, contratos_anuncios, contratos_estado, contratos_historico, contratos_natal
 from .contratos import PAGINA, SAIDA as SAIDA_CONTRATOS, TAMANHO_ZIP, _coletiva, _lista, _num, contratos_do_json, recursos, sem_html
 from .contratos_alteracoes import Alteracoes
 from .contratos_anuncios import Ligacoes
+from .contratos_estado import Estado
 from .contratos_recentes import Recentes
 from .rede import Cliente
 
@@ -50,7 +56,7 @@ REDE = PASTA / "rede.json"
 RECENTES = PASTA / "recentes.json"
 JANELA = 3
 NOVA_LEI = "2026-10-01"
-VERSAO = 1
+VERSAO = 2
 DEGRAUS = {"bens": (1000, 80), "obras": (2000, 80)}
 
 # (procedimento, artigo) → limite, por época
@@ -117,6 +123,11 @@ _WINDOWS = {0x80: "€", 0x85: "…", 0x91: "‘", 0x92: "’", 0x93: "“", 0x9
 _CONTROLO = {**{i: " " for i in (*range(32), *range(127, 160))}, **_WINDOWS}
 
 
+def _da_entidade(casos: list[dict]) -> list[dict]:
+    """Quem escolhe o procedimento é a entidade pública: os casos que passam um limite não levam o nome da empresa, que está no contrato."""
+    return [{k: v for k, v in c.items() if k != "empresa"} for c in casos]
+
+
 def _nome(t: str | None) -> str:
     # «LuxStar,Iluminações,Unipessoal,Lda»: falta o espaço depois da vírgula
     return re.sub(r"(?<=[^\W\d_]),(?=[^\W\d_])", ", ", re.sub(r"\s+", " ", sem_html(t).translate(_CONTROLO)).strip())
@@ -130,7 +141,7 @@ def _chave_nome(t: str) -> str:
 def nome_da_entidade(nomes: Counter) -> str:
     """O nome mais usado. Quando várias partes da mesma entidade registam contratos com o mesmo NIF ("Universidade do Porto -
     Faculdade de Engenharia", "Universidade do Porto - Reitoria"), fica o nome da entidade."""
-    mais = nomes.most_common(1)[0][0]
+    mais = max(nomes.items(), key=lambda x: (x[1], len(x[0]), x[0]))[0]
     raiz = re.split(r"\s+[-–]\s+", mais)[0]
     if raiz != mais and len(raiz) > 8 and _chave_nome(raiz) not in ("MUNICIPIO", "CAMARA MUNICIPAL"):  # «MUNICÍPIO - HORTA»
         outras = [n for n in nomes if n != mais and _chave_nome(n).startswith(_chave_nome(raiz))]
@@ -156,6 +167,35 @@ def grupo(proc: str) -> str:
     return "q" if "acordo-quadro" in t else "o"
 
 
+DIAS_UTEIS = 20  # o prazo para publicar (Portaria n.º 318-B/2023, artigo 8.º, n.º 1, alínea j))
+
+
+@lru_cache(maxsize=None)
+def feriados(ano: int) -> frozenset[date]:
+    """Os feriados nacionais, incluindo a Sexta-Feira Santa e o Corpo de Deus."""
+    a, b, c = ano % 19, ano // 100, ano % 100
+    d, e = divmod(b, 4)
+    g = (8 * b + 13) // 25
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = divmod(c, 4)
+    m = (32 + 2 * e + 2 * i - h - k) % 7
+    n = (a + 11 * h + 22 * m) // 451
+    mes, dia = divmod(h + m - 7 * n + 114, 31)
+    pascoa = date(ano, mes, dia + 1)
+    fixos = ((1, 1), (4, 25), (5, 1), (6, 10), (8, 15), (10, 5), (11, 1), (12, 1), (12, 8), (12, 25))
+    return frozenset({date(ano, x, y) for x, y in fixos} | {pascoa - timedelta(days=2), pascoa + timedelta(days=60)})
+
+
+@lru_cache(maxsize=None)
+def fim_do_prazo(celebrado: str) -> str:
+    """O último dia para publicar um contrato celebrado nesse dia."""
+    d, n = date.fromisoformat(celebrado), 0
+    while n < DIAS_UTEIS:
+        d += timedelta(days=1)
+        n += d.weekday() < 5 and d not in feriados(d.year)
+    return d.isoformat()
+
+
 ATRASOS = (7, 30, 90, 365)
 
 
@@ -171,6 +211,9 @@ class Ano:
         self.grupos: dict[str, list[float]] = defaultdict(lambda: [0, 0.0])
         self.concursos: dict[str, int] = {}
         self.todos_concursos: set[str] = set()
+        self.consultas: dict[str, int] = {}
+        self.tarde = [0, 0]  # publicados depois dos 20 dias úteis, dos que têm as duas datas
+        self.fim = [0, 0]  # publicados depois de o prazo de execução acabar, nos ajustes diretos e nas consultas prévias
         self.dias: Counter = Counter()
         self.atrasos: list[int] = []
         self.cpv: dict[str, list[float]] = defaultdict(lambda: [0, 0.0])
@@ -201,10 +244,14 @@ class Ano:
                     (self.hist_nova if (dia or pub) >= NOVA_LEI else self.hist)[tipo][k] += 1
         if "concurso público" in proc.lower():
             p = c.get("idprocedimento") or c.get("idcontrato") or ""
-            self.todos_concursos.add(p)
+            if not c.get("porAbrir"):
+                self.todos_concursos.add(p)
             q = len(_lista(c.get("concorrentes")))
             if q:
                 self.concursos[p] = max(q, self.concursos.get(p, 0))
+        if g == "c" and (q := len(_lista(c.get("concorrentes")))):
+            p = c.get("idprocedimento") or c.get("idcontrato") or ""
+            self.consultas[p] = max(q, self.consultas.get(p, 0))
         if dia[:4] == str(self.ano):
             self.dias[dia[5:10]] += 1
         if dia and pub:
@@ -212,6 +259,12 @@ class Ano:
                 d = (date.fromisoformat(pub[:10]) - date.fromisoformat(dia[:10])).days
                 if 0 <= d < 3660:
                     self.atrasos.append(d)
+                    self.tarde[1] += 1
+                    self.tarde[0] += pub[:10] > fim_do_prazo(dia[:10])
+                    prazo = c.get("prazoExecucao")
+                    if g in ("a", "c") and isinstance(prazo, int) and 0 < prazo < PRAZO_MAXIMO:
+                        self.fim[1] += 1
+                        self.fim[0] += d > prazo
             except ValueError:
                 pass
         for x in _lista(c.get("CPV"))[:1]:
@@ -260,6 +313,7 @@ class Ano:
             "limites": self.hist, **({"limites_nova": self.hist_nova} if any(map(any, self.hist_nova.values())) else {}),
             "razoes": {k: [int(a), round(b)] for k, (a, b) in sorted(self.razoes.items(), key=lambda x: -x[1][0])},
             "concorrentes": [conc[k] for k in range(1, 11)], "concursos": len(self.todos_concursos),
+            "respostas": [sum(min(q, 10) == k for q in self.consultas.values()) for k in range(1, 11)], "tarde": self.tarde, "fim": self.fim,
             "dias": por_dia,
             "atrasos": faixas, "atraso_mediano": statistics.median(self.atrasos) if self.atrasos else None,
             "cpv": {k: [int(a), round(b)] for k, (a, b) in sorted(self.cpv.items(), key=lambda x: -x[1][1])},
@@ -274,14 +328,31 @@ class Ano:
             total[a] += v
         res = []
         for a, t in total.most_common(quantas):
-            seus = sorted(((b, v) for (x, b), v in self.pares.items() if x == a and b != "singulares"), key=lambda x: -x[1])
+            seus = sorted(((b, v) for (x, b), v in self.pares.items() if x == a and b != "singulares"), key=lambda x: (-round(x[1], 2), x[0]))
             res.append({"nif": a if a.isdigit() else None, "nome": self.nome(a), "valor": round(t),
                         "empresas": [{"nif": b if b.isdigit() else None, "nome": self.nome(b), "valor": round(v)} for b, v in seus[:cada]], "outras": len(seus) - min(cada, len(seus))})
         return res
 
 
-def linha(c: dict) -> tuple | None:
-    """O que é preciso guardar de cada contrato para comparar os três últimos anos."""
+CONCORRENTE = re.compile(r"(\d{9})-(.*)$", re.S)
+
+
+def _participantes(c: dict, nomes: dict[str, str]) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """As empresas que concorreram («501442600-Nome») e as que foram convidadas, pelo NIF. Ficam de fora as pessoas singulares e as
+    empresas sem NIF português; os nomes vão para `nomes`."""
+    def uma(nif: str, nome: str) -> str | None:
+        if not nif_valido(nif) or not _coletiva(nif, nome):
+            return None
+        nomes.setdefault(nif, _nome(nome))
+        return nif
+
+    conc = (CONCORRENTE.match(x) for x in _lista(c.get("concorrentes")) if isinstance(x, str))
+    conv = (x for x in _lista(c.get("entidadesConvidadas")) if isinstance(x, dict))
+    return (tuple(sorted({k for m in conc if m and (k := uma(m[1], m[2]))})), tuple(sorted({k for x in conv if (k := uma((x.get("NIPCEntidade") or "").strip(), x.get("Entidade") or ""))})))
+
+
+def linha(c: dict, nomes: dict[str, str] | None = None) -> tuple | None:
+    """O que é preciso guardar de cada contrato para comparar os três últimos anos. `nomes`: os de quem só concorreu ou foi convidado."""
     adj, venc = _lista(c.get("adjudicante")), _lista(c.get("adjudicatarios"))
     dia = c.get("dataCelebracaoContrato") or c.get("dataPublicacao") or ""
     if not adj or not dia:
@@ -299,13 +370,19 @@ def linha(c: dict) -> tuple | None:
             atraso = (date.fromisoformat(pub[:10]) - date.fromisoformat(cel[:10])).days
         except ValueError:
             atraso = None
+    conc, conv = _participantes(c, nomes if nomes is not None else {})
+    vencedoras = tuple(sorted({x["nifEntContrato"].strip() for x in venc if nif_valido(x.get("nifEntContrato")) and _coletiva(x["nifEntContrato"].strip(), x.get("descEntContrato") or "")}))
+    prazo = c.get("prazoExecucao")
     return (chave(adj[0]), _nome(adj[0].get("descEntContrato")), empresa, nome_emp, _num(c.get("precoContratual")), efetivo, dia[:10],
             str(c.get("idprocedimento") or ""), str(c.get("idcontrato") or ""), grupo(c.get("tipoprocedimento") or ""), pelo_valor(c),
             ((_lista(c.get("CPV")) or [{}])[0].get("cpvID") or "")[:8], len(_lista(c.get("concorrentes"))) if "concurso público" in (c.get("tipoprocedimento") or "").lower() else 0,
-            _nome(c.get("objectoContrato"))[:140], atraso, "Empreitadas de obras públicas" in _lista(c.get("tipoContrato")), _nome(c.get("CausasAlteraPreco"))[:160])
+            _nome(c.get("objectoContrato"))[:140], atraso, "Empreitadas de obras públicas" in _lista(c.get("tipoContrato")), _nome(c.get("CausasAlteraPreco"))[:160],
+            pub[:10], cel[:10], prazo if isinstance(prazo, int) and 0 < prazo < PRAZO_MAXIMO else None, _num(c.get("precoBaseProcedimento")), razao(c.get("fundamentacao")) if grupo(c.get("tipoprocedimento") or "") == "a" else "",
+            len(_lista(c.get("concorrentes"))), conc, conv, vencedoras, len(_lista(c.get("entidadesConvidadas"))))
 
 
-ENT, NENT, EMP, NEMP, VAL, EFE, DIA, PROC, ID, GRU, PV, CPV, CONC, OBJ, ATR, OBRA, CAUSA = range(17)
+ENT, NENT, EMP, NEMP, VAL, EFE, DIA, PROC, ID, GRU, PV, CPV, CONC, OBJ, ATR, OBRA, CAUSA, PUB, CEL, PRZ, BASE, RAZ, NCON, CONCS, CONVS, VENCS, NCONV = range(27)
+PRAZO_MAXIMO = 7300  # dias: há registos com prazos de milhões de anos
 
 
 def sinais(linhas: list[tuple], ano: int) -> dict:
@@ -384,7 +461,7 @@ def sinais(linhas: list[tuple], ano: int) -> dict:
         juntos[(a, b)].extend(rs)
     lista_pares = [{"entidade": quem(a), "empresa": quem(b), "n": len(rs), "valor": round(sum(r[VAL] for r in rs)), "de": min(r[DIA] for r in rs), "ate": max(r[DIA] for r in rs),
                     "ids": [r[ID] for r in sorted(rs, key=lambda r: r[DIA])[-6:]]} for (a, b), rs in juntos.items()]
-    lista_pares.sort(key=lambda p: (-p["n"], -p["valor"]))
+    lista_pares.sort(key=lambda p: (-p["n"], -p["valor"], p["ids"]))
 
     # Seguidos: vários procedimentos em 30 dias, com o mesmo CPV, que juntos somam o limite
     por_cpv: dict[tuple, list[tuple]] = defaultdict(list)
@@ -393,7 +470,7 @@ def sinais(linhas: list[tuple], ano: int) -> dict:
             por_cpv[(r[ENT], r[EMP], r[CPV], r[PV])].append(r)
     seguidos = []
     for (a, b, cpv, pv), rs in por_cpv.items():
-        rs.sort(key=lambda r: r[DIA])
+        rs.sort(key=lambda r: (r[DIA], r[ID]))
         i = 0
         while i < len(rs):
             d0 = date.fromisoformat(rs[i][DIA])
@@ -403,25 +480,25 @@ def sinais(linhas: list[tuple], ano: int) -> dict:
             g = rs[i:j + 1]
             soma = sum(r[VAL] for r in g)
             lim = limite(pv, g[0][DIA])
-            if len({r[PROC] for r in g}) >= 2 and lim and soma >= lim:
+            if len({r[PROC] or r[ID] for r in g}) >= 2 and lim and soma >= lim:
                 seguidos.append({"entidade": quem(a), "empresa": quem(b), "valor": round(soma), "limite": lim, "contratos": [[r[DIA], round(r[VAL]), r[ID], r[OBJ]] for r in g]})
                 ent[a]["seg"] += 1
             i = j + 1
-    seguidos.sort(key=lambda s: (-len(s["contratos"]), -s["valor"]))
+    seguidos.sort(key=lambda s: (-len(s["contratos"]), -s["valor"], s["contratos"][0][2]))
 
-    acima = sorted((r for r in linhas if r[EFE] > 0 and r[VAL] > 0 and 1.0005 < r[EFE] / r[VAL] <= 3), key=lambda r: r[VAL] - r[EFE])[:20]
+    acima = sorted((r for r in linhas if r[EFE] > 0 and r[VAL] > 0 and 1.0005 < r[EFE] / r[VAL] <= 3 and r[OBJ]), key=lambda r: (r[VAL] - r[EFE], r[ID]))[:20]
     so_um = []
     for a, e in ent.items():
         q = len(e["conc"])
         if q >= 20:
             so_um.append({**quem(a), "um": sum(1 for x in e["conc"].values() if x == 1), "concursos": q})
-    so_um.sort(key=lambda x: (-x["um"] / x["concursos"], -x["concursos"]))
+    so_um.sort(key=lambda x: (-x["um"] / x["concursos"], -x["concursos"], x["nome"]))
     por_entidade = Counter(r[ENT] for r, _, _ in repetidos)
     entidades = {}
     for a, e in ent.items():
         if e["t"][0] < 15:
             continue
-        topo = sorted(e["emp"].items(), key=lambda x: -x[1][1])[:8]
+        topo = sorted(e["emp"].items(), key=lambda x: (-x[1][1], x[0]))[:8]
         soma_emp = sum(v for _, v in e["emp"].values())
         entidades[a] = {
             "n": nome[a], "t": [e["t"][0], round(e["t"][1])], "g": {k: [q, round(v)] for k, (q, v) in e["g"].items()},
@@ -429,7 +506,7 @@ def sinais(linhas: list[tuple], ano: int) -> dict:
             "d": statistics.median(e["atr"]) if e["atr"] else None, "f": e["fecho"], "v": round(soma_emp),
             "a": [[int(k), q, round(v), qa, round(va)] for k, (q, v, qa, va) in sorted(e["anos"].items())[-JANELA:]],
             "e": [[nome[b], b if b.isdigit() else None, q, round(v)] for b, (q, v) in topo],
-            "p": [[nome[b], b if b.isdigit() else None, q, round(v), ramo[b].most_common(1)[0][0]] for b, (q, v) in sorted(e["todas"].items(), key=lambda x: -x[1][1])[:8]], "q": len(e["todas"]),
+            "p": [[nome[b], b if b.isdigit() else None, q, round(v), ramo[b].most_common(1)[0][0]] for b, (q, v) in sorted(e["todas"].items(), key=lambda x: (-x[1][1], x[0]))[:8]], "q": len(e["todas"]),
         }
     emp: dict[str, dict] = {}
     for r in linhas:
@@ -443,25 +520,28 @@ def sinais(linhas: list[tuple], ano: int) -> dict:
     for b, x in emp.items():
         if x["t"][0] < 15 and x["t"][1] < 2_000_000:
             continue
-        topo = sorted(x["ent"].items(), key=lambda y: -y[1][1])[:6]
+        topo = sorted(x["ent"].items(), key=lambda y: (-y[1][1], y[0]))[:6]
         empresas[b] = {"n": nome[b], "t": [x["t"][0], round(x["t"][1])], "g": {k: [q, round(v)] for k, (q, v) in x["g"].items()}, "q": len(x["ent"]), "x": ramo[b].most_common(1)[0][0],
                        "a": [[int(k), q, round(v)] for k, (q, v) in sorted(x["anos"].items())[-JANELA:]], "e": [[nome[a], a if a.isdigit() else None, q, round(v)] for a, (q, v) in topo]}
     valor_ano = [r for r in linhas if r[PV] and r[DIA][:4] == str(ano)]
-    repetidos.sort(key=lambda x: x[0][DIA], reverse=True)
+    repetidos.sort(key=lambda x: (x[0][DIA], x[0][ID]), reverse=True)
     return {
         "janela": {
-            "ano": ano, "de": min(r[DIA] for r in linhas)[:4],
-            "pares": lista_pares[:140],
+            "ano": ano, "de": str(ano - JANELA + 1),
+            "pares": _da_entidade(lista_pares[:140]),
             "repetidos": {"n": len(repetidos), "de": len(valor_ano), "valor": round(sum(r[VAL] for r, _, _ in repetidos)),
-                          "entidades": [{**quem(a), "n": q, "de": ent[a]["perto"][1]} for a, q in por_entidade.most_common(12)],
-                          "lista": [{"entidade": quem(r[ENT]), "empresa": quem(r[EMP]), "dia": r[DIA], "valor": round(r[VAL]), "acumulado": round(ac), "limite": lim, "consulta": r[PV][0] == "CP", "id": r[ID], "objeto": r[OBJ]} for r, ac, lim in repetidos[:40]]},
-            "seguidos": {"n": len(seguidos), "lista": seguidos[:24]},
-            "acima": [{"entidade": quem(r[ENT]), "empresa": quem(r[EMP]) if r[EMP] else None, "contratado": round(r[VAL]), "efetivo": round(r[EFE]), "dia": r[DIA], "id": r[ID], "objeto": r[OBJ], "causa": r[CAUSA], "obra": r[OBRA]} for r in acima],
+                          "entidades": [{**quem(a), "n": q, "de": ent[a]["perto"][1]} for a, q in sorted(por_entidade.items(), key=lambda x: (-x[1], x[0]))[:12]],
+                          "lista": [{"entidade": quem(r[ENT]), "dia": r[DIA], "valor": round(r[VAL]), "acumulado": round(ac), "limite": lim, "consulta": r[PV][0] == "CP", "id": r[ID], "objeto": r[OBJ]} for r, ac, lim in repetidos[:40]]},
+            "seguidos": {"n": len(seguidos), "lista": _da_entidade(seguidos[:24])},
+            "acima": [{"entidade": quem(r[ENT]), "contratado": round(r[VAL]), "efetivo": round(r[EFE]), "dia": r[DIA], "id": r[ID], "objeto": r[OBJ], "causa": r[CAUSA], "obra": r[OBRA]} for r in acima],
             "so_um": so_um[:14],
         },
         "entidades": entidades,
         "empresas": empresas,
-        "rede": {"de": min(r[DIA] for r in linhas)[:4], "ate": max(r[DIA] for r in linhas), "todos": rede_de_contratos(linhas, nome, None), "sem": rede_de_contratos(linhas, nome, ("a", "c"))},
+        "nomes": nome,
+        "repetidos": repetidos,
+        "seguidos": seguidos,
+        "rede": {"de": str(ano - JANELA + 1), "ate": max(r[DIA] for r in linhas), "todos": rede_de_contratos(linhas, nome, None), "sem": rede_de_contratos(linhas, nome, ("a", "c"))},
     }
 
 
@@ -502,20 +582,21 @@ def rede_de_contratos(linhas: list[tuple], nome: dict[str, str], grupos: tuple[s
     }
 
 
-def ler_ano(caminho: Path, ano: int, com_linhas: bool, leitores: tuple = ()) -> tuple[dict, list[tuple]]:
-    """`leitores`: quem mais precisa de ver os contratos dos três últimos anos (os recentes, os concursos, as alterações)."""
-    contas, linhas = Ano(ano), []
+def ler_ano(caminho: Path, ano: int, leitores: tuple = (), estado: Estado | None = None) -> tuple[dict | None, int]:
+    """Lê um ficheiro anual. Com `estado` (os três últimos anos), os contratos guardam-se um a um e passam pelos `leitores` (os recentes, os
+    concursos, as alterações); as contas fazem-se depois, em `analisar`. Sem ele, devolve já as contas do ano. Devolve também quantos leu."""
+    contas, n = Ano(ano), 0
     with zipfile.ZipFile(caminho) as z:
-        nomes = [x for x in z.namelist() if x.lower().endswith(".json")]
-        with z.open(nomes[0]) as f:
+        with z.open(next(x for x in z.namelist() if x.lower().endswith(".json"))) as f:
             for c in contratos_do_json(f):
-                contas.juntar(c)
-                if com_linhas and (x := linha(c)):
-                    linhas.append(x)
-                if com_linhas:
-                    for x in leitores:
-                        x.juntar(c)
-    return contas.resumo(), linhas
+                n += 1
+                if estado is None:
+                    contas.juntar(c)
+                    continue
+                estado.juntar(ano, c)
+                for x in leitores:
+                    x.juntar(c)
+    return contas.resumo() if estado is None else None, n
 
 
 def _alteracoes_dos_antigos(alt: Alteracoes, cliente: Cliente, disponiveis: dict[int, dict], pasta: Path | None) -> None:
@@ -555,7 +636,7 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
     if not alvo:
         print("Contratos à lupa: sem alterações.")
         return False
-    linhas: list[tuple] = []
+    estado = Estado()
     recentes, ligacoes, alteracoes = Recentes(), Ligacoes(), None
     natal_antes = contratos_natal.ler_guardado(PASTA) or {}
     natal = contratos_natal.Natal(natal_antes, (*ultimos, mais_novo))
@@ -567,29 +648,26 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
         except Exception as e:  # noqa: BLE001
             print(f"  alterações a contratos: {str(e)[:160]}")
     for ano in sorted({*alvo, *([mais_novo] if mudou else [])}, reverse=True):
+        da_janela = mudou and (ano in ultimos or ano > ultimo)
         with tempfile.TemporaryDirectory() as tmp:
             destino = (pasta / f"{ano}.zip") if pasta else Path(tmp) / f"{ano}.zip"
             if not destino.exists():
                 destino.write_bytes(cliente.obter(disponiveis[ano]["url"], tamanho_maximo=TAMANHO_ZIP).conteudo or b"")
-            resumo, novas = ler_ano(destino, ano, mudou and (ano in ultimos or ano > ultimo), tuple(x for x in (recentes, ligacoes, natal, alteracoes) if x))
-        if ano > ultimo:
-            continue
-        if resumo["n"] < 1000:
-            raise ValueError(f"contratos de {ano}: só {resumo['n']}")
-        anos[ano] = resumo
-        linhas += novas
+            resumo, quantos = ler_ano(destino, ano, tuple(x for x in (recentes, ligacoes, natal, alteracoes) if x), estado if da_janela else None)
+        if ano <= ultimo and quantos < 1000:
+            raise ValueError(f"contratos de {ano}: só {quantos}")
+        if resumo:
+            anos[ano] = resumo
     agora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     base = {"fonte": "IMPIC, Portal BASE (dados.gov.pt)", "url": PAGINA, "atualizado": agora}
-    s = sinais(linhas, ultimo) if linhas else {"janela": antigo.get("janela")}
-    publicados_ate = antigo.get("publicados_ate")
-    if linhas:
-        _gravar(ENTIDADES, {**base, "entidades": dict(sorted(s["entidades"].items()))})
-        _gravar(EMPRESAS, {**base, "empresas": dict(sorted(s["empresas"].items()))})
-        _gravar(REDE, {**base, **s["rede"]})
+    comum = {k: antigo.get(k) for k in ("publicados_ate", "ficheiro_ate", "abertos")}
+    if mudou:
         # O dia em que o ficheiro foi feito pode lá estar a meio: esse lê-se no portal
         feito = (disponiveis[mais_novo]["atualizado"] or "")[:10]
         ficheiro_ate = min(recentes.ultimo, (date.fromisoformat(feito) - timedelta(days=1)).isoformat()) if feito else recentes.ultimo
-        publicados_ate = ficheiro_ate
+        comum = {"publicados_ate": ficheiro_ate, "ficheiro_ate": ficheiro_ate}
+        contratos_historico.fechar(PASTA, ultimos[0])
+        estado.gravar(PASTA, {a: ficheiro_ate for a in (*ultimos, mais_novo)}, [*ultimos, mais_novo])
         do_portal = (natal_antes.get("ate") or "") > ficheiro_ate
         natal.juntar_guardados(natal_antes, ficheiro_ate)
         _gravar(PASTA / "natal.json", {**base, "ate": natal_antes["ate"] if do_portal else ficheiro_ate, "ficheiro_ate": ficheiro_ate,
@@ -609,6 +687,71 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
             except Exception as e:  # noqa: BLE001
                 print(f"  contratos antigos com alterações: {str(e)[:160]}")
             contratos_alteracoes.gravar(alteracoes, PASTA, base)
-    _gravar(SAIDA, {**base, "publicados_ate": publicados_ate, "recursos": {str(a): disponiveis[a]["atualizado"] for a in ultimos}, "anos": [anos[a] for a in sorted(anos)], "janela": s["janela"]})
-    print(f"Contratos à lupa: {len(anos)} anos, {len(linhas)} contratos nos últimos {JANELA}.")
+    _gravar(SAIDA, {**base, **comum, "recursos": {str(a): disponiveis[a]["atualizado"] for a in ultimos}, "anos": [anos[a] for a in sorted(anos)], "janela": antigo.get("janela")})
+    if mudou:
+        analisar(PASTA)
+    print(f"Contratos à lupa: lidos os ficheiros de {len(alvo)} anos.")
+    return True
+
+
+def _ano_do_ficheiro(c: dict) -> int:
+    """O ano do ficheiro em que o IMPIC põe o contrato: o da assinatura e, sem ela, o da publicação."""
+    return int((c.get("dataCelebracaoContrato") or c["dataPublicacao"])[:4])
+
+
+def analisar(pasta: Path | None = None, forcar: bool = False) -> bool:
+    """Toda a análise dos três últimos anos, a partir dos contratos guardados um a um (contratos_estado.py) e dos que se publicaram depois,
+    lidos no Portal BASE (contratos_totais.Novos). Corre todos os dias: o resultado é o que daria um ficheiro com todos esses contratos."""
+    from . import contratos_fundo
+    from .contratos_totais import MINIMO, Novos, ler
+    from .parlamento import _gravar
+
+    pasta = pasta or PASTA
+    d, guardados = ler(pasta / SAIDA.name), contratos_estado.anos_guardados(pasta)
+    if not d or not guardados:
+        return False
+    anos = {a["ano"]: a for a in d["anos"]}
+    ficheiro_ate = d.get("ficheiro_ate") or d["publicados_ate"]
+    novos = Novos.abrir(pasta, ficheiro_ate)
+    ate = novos.analise_ate()
+    abertos = sum(not c.get("porAbrir") for v in novos.fichas.values() for c in v.values())  # os que já têm tudo o que se pode saber
+    if not forcar and [ate, abertos] == [d["publicados_ate"], d.get("abertos")]:
+        print("Contratos à lupa: sem contratos novos.")
+        return False
+    # Em janeiro, o ano novo só entra nas contas quando chega aos mil contratos
+    depois = [c for dia, v in sorted(novos.fichas.items()) if dia <= ate for c in v.values()]
+    quantos = Counter(_ano_do_ficheiro(c) for c in depois)
+    for a in guardados:
+        if a not in anos:
+            quantos[a] += sum(1 for _ in contratos_estado.ler(pasta, [a]))
+    ultimo = max(a for a in {*guardados, *quantos} if (a in anos and a in guardados) or quantos[a] >= MINIMO)
+    janela = list(range(ultimo - JANELA + 1, ultimo + 1))
+    contas, linhas, nomes, vistos, regiao = {a: Ano(a) for a in janela}, [], {}, set(), {}
+    for ano, _, c in contratos_estado.ler(pasta, janela):
+        contas[ano].juntar(c)
+        vistos.add(c["idcontrato"])
+        if x := linha(c, nomes):
+            linhas.append(x)
+            regiao[x[ENT]] = c["adjudicante"][0]["NUTsCod"]
+    for c in depois:
+        ano = _ano_do_ficheiro(c)
+        if ano not in contas or c["idcontrato"] in vistos or not c["adjudicante"]:
+            continue
+        # O portal não diz a região da entidade, e os Açores e a Madeira têm limites próprios: é a dos contratos anteriores dela
+        e = c["adjudicante"][0]
+        c = {**c, "adjudicante": [{**e, "NUTsCod": regiao.get(chave(e)) or e.get("NUTsCod") or ""}]}
+        contas[ano].juntar(c)
+        if x := linha(c, nomes):
+            linhas.append(x)
+    agora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    base = {"fonte": d["fonte"], "url": d["url"], "atualizado": agora}
+    s = sinais(linhas, ultimo)
+    contratos_historico.fechar(pasta, janela[0])
+    _gravar(pasta / ENTIDADES.name, {**base, "entidades": dict(sorted(s["entidades"].items()))})
+    _gravar(pasta / EMPRESAS.name, {**base, "empresas": dict(sorted(s["empresas"].items()))})
+    _gravar(pasta / REDE.name, {**base, **s["rede"]})
+    anos |= {a: x.resumo() for a, x in contas.items()}
+    _gravar(pasta / SAIDA.name, {**base, "publicados_ate": ate, "ficheiro_ate": ficheiro_ate, "abertos": abertos, "recursos": d["recursos"], "anos": [anos[a] for a in sorted(anos)], "janela": s["janela"]})
+    contratos_fundo.gravar(pasta, linhas, s, nomes, base)
+    print(f"Contratos à lupa: análise de {len(linhas)} contratos de {janela[0]} a {ultimo}, publicados até {ate}.")
     return True
