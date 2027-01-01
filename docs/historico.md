@@ -18,6 +18,12 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 1 de janeiro de 2027, noite: a nota de 100 € no poder de compra
+
+- **«Quanto valem 100 €»** (`components/simuladores/NotaCem.tsx`, prefixo `nt100-` em `notaCem.css`), no topo de `/simuladores/inflacao`: a linha do poder de compra atravessa a nota de 100 €, ano a ano, desde 2002 (o ano em que as notas entraram em circulação), e a parte perdida fica sem cor. Percorre os anos sozinha ao aparecer e depois arrasta-se na nota ou na régua.
+- **Dados**: os do simulador da mesma página, do INE (`dadosInflacao()` e `fatorInflacao()`), para os dois darem sempre o mesmo valor. Não há recolha nova: cada ano novo entra quando o INE publica a taxa média anual.
+- **Imagem da nota**: é a do BCE, de 72 pontos por polegada, já usada na História de Portugal. Não se mostra maior do que o ficheiro (417 pontos) e vê-se sempre inteira, para a palavra «specimen» ficar completa. O desenho da futura série não pode ser alterado sem autorização escrita do BCE.
+
 ## 1 de janeiro de 2027, noite: os contratos atualizam-se, corrigem-se e conferem-se sozinhos
 
 Até aqui, um erro nos contratos só se descobria quando alguém olhava para a página. E as correções que as entidades fazem a contratos já publicados só chegavam com o ficheiro semanal do IMPIC, que o GitHub não consegue descarregar

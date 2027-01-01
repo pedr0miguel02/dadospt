@@ -1,0 +1,41 @@
+/* A nota de 100 € cortada pelo poder de compra (NotaCem.tsx) */
+.nt100 { display: grid; gap: 18px; }
+.nt100 .titulo-seccao { margin: 0; font-size: 1.5rem; }
+.nt100-texto { display: grid; gap: 14px; align-content: center; }
+.nt100-valor { font-size: clamp(3.2rem, 15vw, 4.9rem); font-weight: 680; letter-spacing: -0.035em; line-height: 1; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.nt100-frase { color: var(--tinta-2); line-height: 1.5; max-width: 46ch; min-height: 6em; }
+.nt100-frase b { color: var(--tinta); font-weight: 640; }
+.nt100-grafico { width: 100%; max-width: 417px; justify-self: center; }
+.nt100-nota { position: relative; border-radius: 5px; background: #fff; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.nt100-nota img { display: block; width: 100%; height: auto; border-radius: 5px; pointer-events: none; }
+.nt100-nota .nt100-perdida { filter: grayscale(1); opacity: 0.32; }
+.nt100-nota .nt100-vale { position: absolute; inset: 0; }
+.nt100-nota svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.nt100-nota path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.nt100-halo { stroke: #fff; stroke-width: 6.5; }
+.nt100-linha { stroke: #1764f2; stroke-width: 3; }
+.nt100-resto { stroke: #1764f2; stroke-width: 2; stroke-dasharray: 1 6; }
+.nt100-perda { position: absolute; top: 9px; right: 10px; padding: 3px 9px; border-radius: 99px; background: rgb(255 255 255 / 0.86); color: #bf3027; font-size: 0.95rem; font-weight: 660; line-height: 1.3; font-variant-numeric: tabular-nums; pointer-events: none; }
+.nt100-regua { position: relative; margin-top: 10px; }
+.nt100-regua::before { content: ""; position: absolute; left: 0; right: 0; top: 15px; height: 4px; border-radius: 9px; background: linear-gradient(to right, var(--azulejo) calc(var(--k) * 100%), var(--superficie-2) 0); }
+.nt100-regua input { position: relative; display: block; width: calc(100% + 26px); height: 34px; margin: 0 -13px; appearance: none; -webkit-appearance: none; background: none; cursor: grab; }
+.nt100-regua input:active { cursor: grabbing; }
+.nt100-regua input::-webkit-slider-runnable-track { height: 4px; background: none; }
+.nt100-regua input::-moz-range-track { height: 4px; background: none; }
+.nt100-regua input::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 26px; height: 26px; margin-top: -11px; border-radius: 50%; border: 5px solid #fff; background: var(--azulejo); box-shadow: 0 1px 6px rgba(14, 34, 66, 0.35); transition: scale 0.2s var(--mola); }
+.nt100-regua input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; border: 5px solid #fff; background: var(--azulejo); box-shadow: 0 1px 6px rgba(14, 34, 66, 0.35); }
+.nt100-regua input:active::-webkit-slider-thumb { scale: 1.15; }
+.nt100-regua input:focus-visible { outline: none; }
+.nt100-regua input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--azulejo); outline-offset: 2px; }
+.nt100-regua input:focus-visible::-moz-range-thumb { outline: 3px solid var(--azulejo); outline-offset: 2px; }
+.nt100-regua > div { position: relative; height: 20px; font-size: 0.82rem; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.nt100-regua span { position: absolute; transform: translateX(-50%); }
+.nt100-regua span:first-child { transform: none; }
+.nt100-regua span:last-child { transform: translateX(-100%); }
+.nt100-fonte { font-size: 0.82rem; color: var(--tinta-3); line-height: 1.45; }
+@media (min-width: 820px) {
+  .nt100 { grid-template-columns: minmax(0, 1fr) 417px; column-gap: 56px; row-gap: 14px; align-items: center; }
+  .nt100 .titulo-seccao { font-size: 1.85rem; }
+  .nt100-frase { font-size: 1.08rem; min-height: 4.5em; }
+  .nt100-fonte { grid-column: 1 / -1; }
+}

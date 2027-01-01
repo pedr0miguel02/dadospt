@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { IconeTema } from "@/components/IconeTema";
 import { Pagina } from "@/components/Pagina";
 import { SimuladorInflacao } from "@/components/simuladores/Inflacao";
+import { NotaCem } from "@/components/simuladores/NotaCem";
 import { OutrosSimuladores } from "@/components/simuladores/Outros";
 import { dadosInflacao } from "@/lib/simuladores";
 import { SetaMetodo } from "@/components/simuladores/SetaMetodo";
@@ -39,6 +40,8 @@ export default function Inflacao() {
           <h1>Poder de compra</h1>
           <p className="tema-resumo">Valor necessário num ano para comprar o mesmo que uma quantia comprava noutro ano, entre {primeiro} e {ultimo}, com a inflação medida pelo INE.</p>
         </header>
+
+        <NotaCem anos={dados.anos} url={dados.fonte.url} />
 
         <ComPartilha simulador={cartao}><SimuladorInflacao anos={dados.anos} /></ComPartilha>
 
