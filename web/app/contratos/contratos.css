@@ -70,3 +70,4 @@
 .ct-cem-legenda { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px 28px; margin: 0; padding: 0; list-style: none; }
 .ct-cem-legenda li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 2px 11px; align-items: center; align-content: start; } .ct-cem-legenda i { width: 16px; height: 16px; border-radius: 5px; }
 .ct-cem-legenda b { font-size: 1.6rem; line-height: 1.05; letter-spacing: -0.035em; font-variation-settings: "ROND" 100; } .ct-cem-legenda span, .ct-cem-legenda small { grid-column: 2; } .ct-cem-legenda span { font-weight: 560; } .ct-cem-legenda small { font-size: 0.88rem; line-height: 1.35; color: var(--tinta-2); }
+.ct-mais { justify-self: start; margin-top: 16px; min-height: 44px; padding: 10px 20px; border: 1px solid var(--linha); border-radius: 999px; background: none; color: var(--tinta); font: inherit; font-weight: 570; cursor: pointer; } .ct-mais:hover { border-color: var(--tinta-2); }

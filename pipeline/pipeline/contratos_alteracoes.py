@@ -21,7 +21,7 @@ from collections import Counter, defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
-from .contratos import _lista, _num, conjunto
+from .contratos import _lista, _num, conjunto, nome_certo
 
 API = "https://dados.gov.pt/api/1/datasets/contratos-publicos-portal-base-impic-modificacoes-contratuais-de-2012-a-2026/"
 PAGINA = "https://dados.gov.pt/pt/datasets/contratos-publicos-portal-base-impic-modificacoes-contratuais-de-2012-a-2026/"
@@ -144,7 +144,7 @@ class Alteracoes:
         """Os contratos que já estão nos trimestres do site, para não voltar a ler os ficheiros dos anos antigos."""
         for f in sorted(pasta.glob("alteracoes-*-t*.json")):
             d = json.loads(f.read_text(encoding="utf-8"))
-            quem = lambda k: tuple(x or "" for x in d["nomes"][k]) if k >= 0 else k  # noqa: E731
+            quem = lambda k: (d["nomes"][k][0] or "", nome_certo(*d["nomes"][k]) or "") if k >= 0 else k  # noqa: E731
             for r in d["linhas"]:
                 self.fichas.setdefault(r[0], {"ent": quem(r[3]), "emp": quem(r[4]), "obj": r[5], "cpv": r[15], "v": r[6], "cel": d["celebrados"].get(r[0], ""),
                                               "pz": r[9], "onde": [d["locais"][x] for x in r[14]], "t": r[16]})
@@ -167,11 +167,13 @@ class Alteracoes:
                     antes = m["v"]
         return sorted(fora, key=lambda x: (x["p"], int(x["i"])), reverse=True)
 
-    def anos(self) -> list[dict]:
+    def anos(self, ate: str = "9999") -> list[dict]:
         """Quantas alterações se publicaram em cada ano, desde 2012 (contagem direta dos registos)."""
         n, contratos = Counter(), defaultdict(set)
         for i, ms in self.por_contrato.items():
             for m in ms:
+                if m["p"] > ate:
+                    continue
                 n[int(m["p"][:4])] += 1
                 contratos[int(m["p"][:4])].add(i)
         return [{"ano": a, "n": n[a], "contratos": len(contratos[a])} for a in sorted(n)]
@@ -261,19 +263,21 @@ def resumo(alt: Alteracoes, linhas: list[dict]) -> dict:
     for c in com:
         if c["ini"] >= 100 and c["fim"] != c["ini"]:
             grelha[(floor(log10(c["ini"]) * 5), max(-12, min(24, floor((c["fim"] / c["ini"] - 1) * 20))))] += 1
-    por_ent: dict[tuple, list] = defaultdict(lambda: [0, 0, 0.0])
-    for c in finais:
-        e = por_ent[c["x"]["ficha"]["ent"]]
+    # Pelo NIF: a mesma entidade pode ter dois nomes («E.P.E.» e «EPE»)
+    por_ent: dict[str, list] = defaultdict(lambda: [0, 0, 0.0])
+    chamadas = {x["ficha"]["ent"][0] or x["ficha"]["ent"][1]: x["ficha"]["ent"] for x in reversed(doze)}
+    for c in sorted(finais, key=lambda c: c["x"]["i"]):
+        e = por_ent[c["x"]["ficha"]["ent"][0] or c["x"]["ficha"]["ent"][1]]
         e[0] += 1
     for x in certas:
-        e = por_ent[x["ficha"]["ent"]]
+        e = por_ent[x["ficha"]["ent"][0] or x["ficha"]["ent"][1]]
         e[1] += 1
         e[2] += max(x["v"] - x["antes"], 0)
     linha_c = lambda c: [*_curta(c["x"], quem), c["fim"], c["n"], c["passos"]]  # noqa: E731
-    aumentos = sorted((c for c in com if c["fim"] > c["ini"]), key=lambda c: c["ini"] - c["fim"])
-    vezes = sorted((c for c in com if c["ini"] >= 20000 and c["fim"] / c["ini"] > 1.5), key=lambda c: -c["fim"] / c["ini"])
+    aumentos = sorted((c for c in com if c["fim"] > c["ini"]), key=lambda c: (c["ini"] - c["fim"], c["x"]["i"]))
+    vezes = sorted((c for c in com if c["ini"] >= 20000 and c["fim"] / c["ini"] > 1.5), key=lambda c: (-c["fim"] / c["ini"], c["x"]["i"]))
     return {
-        "ate": ate, "desde": desde, "anos": alt.anos(), "meses": [[m, v[0], round(v[1]), round(v[2])] for m, v in sorted(meses.items())],
+        "ate": ate, "desde": desde, "anos": alt.anos(ate), "meses": [[m, v[0], round(v[1]), round(v[2])] for m, v in sorted(meses.items())],
         "doze": {
             "n": len(doze), "contratos": len({x["i"] for x in doze}), "duvida": len(doze) - len(certas),
             "sobe": sum(x["v"] > x["antes"] for x in certas), "desce": sum(x["v"] < x["antes"] for x in certas), "igual": sum(x["v"] == x["antes"] for x in certas),
@@ -284,8 +288,8 @@ def resumo(alt: Alteracoes, linhas: list[dict]) -> dict:
         "grelha": [[a, b, q] for (a, b), q in sorted(grelha.items())],
         "maiores": [linha_c(c) for c in aumentos[:40]],
         "vezes": [linha_c(c) for c in vezes[:40]],
-        "seguidas": [linha_c(c) for c in sorted(finais, key=lambda c: (-c["n"], -c["fim"]))[:30]],
-        "entidades": [[quem(k), v[0], v[1], round(v[2])] for k, v in sorted(por_ent.items(), key=lambda kv: (-kv[1][2], -kv[1][0]))[:60]],
+        "seguidas": [linha_c(c) for c in sorted(finais, key=lambda c: (-c["n"], -c["fim"], c["x"]["i"]))[:30]],
+        "entidades": [[quem(chamadas[k]), v[0], v[1], round(v[2])] for k, v in sorted(por_ent.items(), key=lambda kv: (-kv[1][2], -kv[1][0], kv[0]))[:60]],
         "nomes": nomes,
     }
 
@@ -301,7 +305,9 @@ def ler(cliente, pasta: Path | None = None) -> list[dict]:
     return todos
 
 
-def gravar(alt: Alteracoes, pasta: Path, base: dict) -> None:
+def gravar(alt: Alteracoes, pasta: Path, base: dict, ate: str = "9999") -> None:
+    """`ate`: o último dia do ficheiro do IMPIC. A lista tem também as que se leram depois no portal, mas as contas não: o portal só mostra as
+    que mudaram o preço (contratos_alteracoes_base.py)."""
     from .parlamento import _gravar
 
     linhas = alt.linhas()
@@ -312,5 +318,5 @@ def gravar(alt: Alteracoes, pasta: Path, base: dict) -> None:
         if not f.exists() or json.loads(f.read_text(encoding="utf-8")) != d:
             _gravar(f, d)
     faltam = sum(alt.em_falta().values())
-    _gravar(pasta / "alteracoes.json", {**base, "url": PAGINA, "trimestres": [[t, len(por[t]["linhas"])] for t in sorted(por)], "sem_contrato": faltam, **resumo(alt, linhas)})
+    _gravar(pasta / "alteracoes.json", {**base, "url": PAGINA, "trimestres": [[t, len(por[t]["linhas"])] for t in sorted(por)], "sem_contrato": faltam, **resumo(alt, [x for x in linhas if x["p"] <= ate])})
     print(f"Alterações a contratos: {len(linhas)} em {len(por)} trimestres{f', {faltam} contratos por encontrar' if faltam else ''}.")

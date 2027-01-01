@@ -72,7 +72,7 @@ export function analiseRede(r: Rede): Achado[] {
   const t = r.todos.total;
   const [k, nome, q] = t.mais[0];
   fora.push({ destaque: n(q), texto: `A empresa com mais ligações é a **${nome}**: tem contratos com ${n(q)} das ${n(t.entidades)} entidades públicas com registos desde ${r.de}. Seguem-se ${t.mais[1][1]} (${n(t.mais[1][2])}) e ${t.mais[2][1]} (${n(t.mais[2][2])}).` });
-  fora.push({ destaque: percentagem((t.cem / t.valor) * 100), texto: `As **cem empresas** com maior valor contratado representam ${percentagem((t.cem / t.valor) * 100)} do valor dos contratos. No total foram contratadas ${n(t.empresas)} empresas.` });
+  fora.push({ destaque: percentagem((t.cem / t.valor) * 100), texto: `As **cem empresas** com maior valor contratado representam ${percentagem((t.cem / t.valor) * 100)} do valor destes contratos, que foram ganhos por ${n(t.empresas)} empresas.` });
   fora.push({ destaque: n(t.uma_so), texto: `**${n(t.uma_so)} das ${n(t.milhao)} empresas** que receberam um milhão de euros ou mais têm contratos com uma única entidade pública (${percentagem((t.uma_so / t.milhao) * 100)}).` });
   // Dentro da rede: a empresa que está entre as que mais recebem de mais entidades
   const liga = new Map<number, number>();
@@ -80,6 +80,6 @@ export function analiseRede(r: Rede): Achado[] {
   const [b, m] = [...liga].sort((x, y) => y[1] - x[1])[0];
   if (r.todos.m[b][0] !== k) fora.push({ destaque: `${m} em ${r.todos.e.length}`, texto: `**${r.todos.m[b][1]}** está entre as oito empresas com maior valor contratado em ${m} das ${r.todos.e.length} entidades da rede. É a mais frequente.` });
   const s = r.sem.total;
-  fora.push({ destaque: euros(s.valor), texto: `Os contratos sem concurso, por ajuste direto ou consulta prévia, somam **${euros(s.valor)}** desde ${r.de}: ${percentagem((s.valor / t.valor) * 100)} do valor, e ${percentagem((s.pares / t.pares) * 100)} dos pares de entidade e empresa usaram estes procedimentos pelo menos uma vez.` });
+  fora.push({ destaque: euros(s.valor), texto: `Dos ${euros(t.valor)} destes contratos, **${euros(s.valor)} não tiveram concurso** (ajuste direto ou consulta prévia): ${percentagem((s.valor / t.valor) * 100)} do valor. De cada 100 pares de entidade e empresa, ${Math.round((s.pares / t.pares) * 100)} contrataram assim pelo menos uma vez.` });
   return fora;
 }

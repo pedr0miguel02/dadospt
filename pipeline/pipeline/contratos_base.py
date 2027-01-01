@@ -35,7 +35,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import contratos_camaras, contratos_lupa, contratos_mandatos, contratos_totais
+from . import contratos_alteracoes_base, contratos_camaras, contratos_lupa, contratos_mandatos, contratos_rever, contratos_totais
+from . import registo as registo_das_recolhas
 from .contratos import _com_nomes_certos
 from .contratos_recentes import DIAS, Recentes, registo
 from .rede import Cliente, FonteIndisponivel, PedidoInvalido
@@ -611,11 +612,17 @@ def sessao() -> None:
     portal.maximo_de_pedidos = PEDIDOS_ANUNCIOS
     portal.registos += recolher_anuncios(portal)
     portal.maximo_de_pedidos = PEDIDOS
+    mudaram = 0
     try:
         recolher_natal(portal)
         recolher(portal)
+        # Se a última conferência falhou, esta sessão só traz os contratos novos: uma correção que estragasse as contas não pode parar tudo
+        if not registo_das_recolhas.a_falhar("contratos-conferir"):
+            contratos_alteracoes_base.recolher(portal, SAIDA.parent, MAXIMO)
+            # Com o que sobra, os contratos dos últimos três meses que mudaram depois de publicados
+            mudaram = contratos_rever.rever(portal, SAIDA.parent, MAXIMO)
     finally:
         contratos_totais.completar()
         contratos_camaras.completar(SAIDA.parent)
-        contratos_lupa.analisar(SAIDA.parent)
+        contratos_lupa.analisar(SAIDA.parent, forcar=bool(mudaram))
         contratos_mandatos.gravar(SAIDA.parent)

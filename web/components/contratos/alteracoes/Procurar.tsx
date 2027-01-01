@@ -110,7 +110,7 @@ export function Procurar({ trimestres, ate, concelhos }: { trimestres: [string, 
                 <time dateTime={l[1]}>{dia(l[1])}</time>
                 <div className="crc-texto">
                   <a className="crc-objeto" href={urlBase(l[0])} rel="noopener">{l[5] || "Sem descrição"}</a>
-                  <p className="al-quem">{e[3] && slugs.get(e[3]) ? <a href={`/concelhos/${slugs.get(e[3])}#contratos-da-camara`}>{e[1]}</a> : e[2] & 1 ? <a href={`/contratos/lupa?nif=${e[0]}`}>{e[1]}</a> : e[1]}, com {m ? (m[2] & 2 ? <a href={`/contratos/lupa?nif=${m[0]}&empresa=1`}>{m[1]}</a> : m[1]) : l[4] === -1 ? "pessoa singular" : l[4] === -3 ? "fornecedor de outro país" : "várias empresas"}</p>
+                  <p className="al-quem">{e[3] && slugs.get(e[3]) ? <a href={`/concelhos/${slugs.get(e[3])}#contratos-da-camara`}>{e[1]}</a> : e[2] & 1 ? <a href={`/contratos/entidades?nif=${e[0]}`}>{e[1]}</a> : e[1]}, com {m ? (m[2] & 2 ? <a href={`/contratos/entidades?nif=${m[0]}&empresa=1`}>{m[1]}</a> : m[1]) : l[4] === -1 ? "pessoa singular" : l[4] === -3 ? "fornecedor de outro país" : "várias empresas"}</p>
                   <p className="crc-notas">
                     <span title={p.fundamentos[l[12]][0]}><i className={`gc-ponto gc-${MOTIVOS[g].cor}`} />Motivo: {MOTIVOS[g].nome.replace(/^\p{Lu}(?=\p{Ll})/u, (x) => x.toLowerCase())}</span>
                     {prazo && <span className="al-prazo">Prazo: de {n(l[9]!)} para {n(l[10]!)} dias</span>}

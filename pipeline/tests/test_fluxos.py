@@ -9,7 +9,7 @@ def test_tudo_o_que_se_vigia_e_gravado():
     dados, resumo = ((FLUXOS / f"{n}.yml").read_text(encoding="utf-8") for n in ("recolha", "resumo-falhas"))
     ficheiros = re.findall(r'^\s+\("([a-z]+/[\w-]+\.json)", "', resumo, re.M)
     assert len(ficheiros) > 25
-    detetar = re.search(r"git status --porcelain -- ([^)]+)\)", dados)[1]
+    detetar = re.findall(r"git status --porcelain -- ([^)]+)\)", dados)[-1]
     gravar = re.search(r"git add -A (data/series[^\n]+)", dados)[1]
     aceitar = re.search(r"\\\./\(([a-z|]+)\)/\[a-z0-9\]", dados)[1].split("|")
     entregar = dados[dados.index("Entregar os dados ao passo seguinte"):dados.index("if-no-files-found: error")]
@@ -20,6 +20,12 @@ def test_tudo_o_que_se_vigia_e_gravado():
         assert pasta in aceitar, f"{pasta}: não se aceita"
         assert f"data/{pasta}/*.json" in entregar or f"data/{f}" in entregar, f"{f}: não se entrega"
         assert re.search(rf"^\s+data/{pasta}$", resumo, re.M), f"{pasta}: a vigilância não o lê"
+
+
+def test_os_contratos_que_nao_batem_certo_nao_sao_gravados():
+    dados = (FLUXOS / "recolha.yml").read_text(encoding="utf-8")
+    ler, conferir, repor, detetar = (dados.index(x) for x in ('wait "$PORTAL_BASE"', "pipeline contratos-conferir", "git checkout -q -- ../data/contratos && git clean -fdq -- ../data/contratos", 'echo "mudou=true"'))
+    assert ler < conferir < repor < detetar
 
 
 def test_as_organizacoes_entregam_so_o_que_a_recolha_escreve():

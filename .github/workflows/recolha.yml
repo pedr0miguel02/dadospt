@@ -113,6 +113,12 @@ jobs:
           fi
           wait "$PORTAL_BASE" || echo "::warning::A leitura dos últimos contratos no Portal BASE falhou; ficam os que já havia."
           cat "$RUNNER_TEMP/contratos-base.log"
+          # Os números dos contratos que o site mostra contam-se outra vez. Se algum não bater certo, nem depois de refazer as contas, esta
+          # atualização dos contratos não entra: fica a anterior, que estava certa, e a recolha seguinte tenta de novo.
+          if [ -n "$(git status --porcelain -- ../data/contratos)" ] && ! timeout -k 20 20m python -m pipeline contratos-conferir; then
+            git checkout -q -- ../data/contratos && git clean -fdq -- ../data/contratos
+            echo "Contratos: a atualização não entrou; ficam os dados anteriores."
+          fi
           # Listas que perderam muitos registos (uma fonte que passou a publicar só uma parte): ficam registadas para o «Resumo das falhas».
           python -m pipeline.encolhimentos || echo "::warning::Não foi possível comparar o tamanho das listas."
           # Sem ficheiros alterados (nenhuma fonte consultada nesta hora), o passo "gravar" nem

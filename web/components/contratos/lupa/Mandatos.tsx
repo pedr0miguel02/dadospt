@@ -74,7 +74,7 @@ export function Mandatos({ lista, desde, onAbrir }: { lista: MandatoCamara[]; de
               );
             })}
           </ul>
-          <p className="gv-nota"><a href="#lp-mudanca">Ver o que acontece no conjunto das câmaras</a></p>
+          <p className="gv-nota"><a href="/contratos/camaras#lp-mudanca">Ver o que acontece no conjunto das câmaras</a></p>
         </div>
       )}
     </section>

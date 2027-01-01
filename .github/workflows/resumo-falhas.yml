@@ -69,6 +69,9 @@ jobs:
                   continue
               tipo = "série principal" if s.get("slug") else "secundária"
               linhas.append(f"| `{s['id']}` | {s['nome']} | {tipo} | {s['fonte']} | {inicio:%Y-%m-%d} | {(s.get('mensagem_estado') or '').replace('|', '/')[:160]} |")
+          # Os contratos conferem-se e recuperam sozinhos (pipeline/pipeline/contratos_conferir.py), e as páginas dizem até que dia vão: só se
+          # avisa se estiverem parados há um mês
+          MAX_DIAS_CONTRATOS = 30
           # As outras recolhas: ficheiro, campo com a data da última leitura e quantos dias pode ter
           RECOLHAS = [
               ("parlamento/legislatura.json", "ultima_verificacao", 3, "Parlamento (deputados, iniciativas e votações)"),
@@ -84,15 +87,15 @@ jobs:
               ("organizacoes/nato.json", "lido", 7, "NATO (despesa em defesa)"),
               ("organizacoes/onu.json", "lido", 7, "ONU (Conselho de Segurança, missões de paz e quota)"),
               ("organizacoes/votacoes-onu.json", "lido", 7, "ONU (votações da Assembleia Geral e do Conselho de Segurança)"),
-              ("contratos/contratos.json", "atualizado", 21, "Contratos públicos (Portal BASE)"),
-              ("contratos/lupa.json", "atualizado", 21, "Contratos à lupa (Portal BASE)"),
+              ("contratos/contratos.json", "atualizado", MAX_DIAS_CONTRATOS, "Contratos públicos (Portal BASE)"),
+              ("contratos/lupa.json", "atualizado", MAX_DIAS_CONTRATOS, "Contratos à lupa (Portal BASE)"),
               # O último dia que os dados têm, e não a hora da leitura: em dez. 2026, o ficheiro do IMPIC ficou quatro dias atrasado sem
               # que nada avisasse. No Portal BASE publicam-se contratos todos os dias; no Diário da República, só nos dias úteis.
-              ("contratos/recentes.json", "ate", 2, "Contratos recentes (Portal BASE): faltam os dos últimos dias"),
-              ("contratos/contratos.json", "ate", 3, "Contratos públicos (totais do ano): faltam os dos últimos dias"),
-              ("contratos/natal.json", "ate", 3, "Contratos de Natal: faltam os dos últimos dias"),
-              ("contratos/concursos.json", "ate", 5, "Concursos abertos: faltam os dos últimos dias"),
-              ("contratos/alteracoes.json", "atualizado", 21, "Alterações a contratos (Portal BASE)"),
+              ("contratos/recentes.json", "ate", MAX_DIAS_CONTRATOS, "Contratos recentes (Portal BASE): faltam os dos últimos dias"),
+              ("contratos/contratos.json", "ate", MAX_DIAS_CONTRATOS, "Contratos públicos (totais do ano): faltam os dos últimos dias"),
+              ("contratos/natal.json", "ate", MAX_DIAS_CONTRATOS, "Contratos de Natal: faltam os dos últimos dias"),
+              ("contratos/concursos.json", "ate", MAX_DIAS_CONTRATOS, "Concursos abertos: faltam os dos últimos dias"),
+              ("contratos/alteracoes.json", "atualizado", MAX_DIAS_CONTRATOS, "Alterações a contratos (Portal BASE)"),
               ("imi/taxas.json", "ultima_verificacao", 4, "Taxas de IMI (Portal das Finanças)"),
               ("meteorologia/meteorologia.json", "atualizado", 2, "Meteorologia (IPMA)"),
               ("meteorologia/qualidade-ar.json", "lido", 3, "Qualidade do ar"),
@@ -168,8 +171,9 @@ jobs:
               paradas.append(f"| Lista com menos registos: {x['antes']} → {x['agora']} | `{x['ficheiro']}`, «{x['lista']}» | {x['dia']} | sai ao fim de 8 dias |")
           for nome, x in registo.items():
               ultimo = x.get("sucesso") or x.get("falha_desde") or ""
-              if not ultimo or agora - datetime.fromisoformat(ultimo.replace("Z", "+00:00")) > timedelta(days=MAX_DIAS_SEM_SUCESSO):
-                  paradas.append(f"| {x['descricao']} | recolha `{nome}`: {(x.get('erro') or 'interrompida').replace('|', '/')[:120]} | {ultimo[:10] or 'nunca'} | {MAX_DIAS_SEM_SUCESSO} dias |")
+              prazo = MAX_DIAS_CONTRATOS if nome.startswith("contratos") else MAX_DIAS_SEM_SUCESSO
+              if not ultimo or agora - datetime.fromisoformat(ultimo.replace("Z", "+00:00")) > timedelta(days=prazo):
+                  paradas.append(f"| {x['descricao']} | recolha `{nome}`: {(x.get('erro') or 'interrompida').replace('|', '/')[:120]} | {ultimo[:10] or 'nunca'} | {prazo} dias |")
           for ficheiro, campo, dias, nome in RECOLHAS:
               try:
                   lido = json.load(open(f"data/{ficheiro}", encoding="utf-8")).get(campo) or ""

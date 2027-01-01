@@ -5,7 +5,6 @@ import { Pagina } from "@/components/Pagina";
 import { PaginaContratos } from "@/components/contratos/PaginaContratos";
 import { dadosContratos } from "@/lib/contratos";
 import { numero } from "@/lib/formato";
-import { concelhos } from "@/lib/territorio";
 
 import "../../parlamento/parlamento.css";
 import "../../presidente/presidente.css";
@@ -31,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ ano: stri
     title: `Contratos públicos em ${ano}`,
     description: a && a.n > 0
       ? `Em ${ano}, ${numero(a.n, 0)} contratos públicos assinados e registados no Portal BASE, no valor de ${valor(a.valor)} sem IVA, ${numero((a.ajuste_n / a.n) * 100, 0)} % por ajuste direto.`
-      : `Os contratos públicos registados no Portal BASE em ${ano}: valor, ajuste direto, entidades, empresas, maiores contratos e câmaras municipais.`,
+      : `Os contratos públicos registados no Portal BASE em ${ano}: valor, ajuste direto, entidades, empresas e maiores contratos, em todo o país.`,
     alternates: { canonical: `/contratos/${ano}` },
   };
 }
@@ -43,7 +42,7 @@ export default async function ContratosAno({ params }: { params: Promise<{ ano: 
   if (!d || !a) notFound();
   return (
     <Pagina>
-      <PaginaContratos dados={d} a={a} concelhos={await concelhos()} />
+      <PaginaContratos dados={d} a={a} />
     </Pagina>
   );
 }

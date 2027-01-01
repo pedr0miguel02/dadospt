@@ -28,6 +28,7 @@ PASSOS = {
     "organizacoes": "NATO e ONU",
     "contratos": "Contratos públicos (Portal BASE)",
     "contratos-base": "Contratos dos últimos dias (Portal BASE)",
+    "contratos-conferir": "Conferência dos números dos contratos públicos",
     "fundos": "Fundos europeus: PRR e Portugal 2030 (dados.gov.pt)",
     "meteorologia": "Meteorologia (IPMA)",
     "financas-locais": "Finanças das câmaras (DGAL)",
@@ -43,6 +44,14 @@ def regista(nome: str, descricao: str, erro: str | None = None, ficheiro: Path |
     ficheiro = ficheiro or FICHEIRO
     with _um_de_cada_vez(ficheiro):
         _regista(nome, descricao, erro, ficheiro, agora)
+
+
+def a_falhar(nome: str, ficheiro: Path | None = None) -> bool:
+    """Se esse passo falhou da última vez que correu."""
+    try:
+        return "falha_desde" in json.loads((ficheiro or FICHEIRO).read_text(encoding="utf-8")).get(nome, {})
+    except (OSError, ValueError):
+        return False
 
 
 @contextmanager

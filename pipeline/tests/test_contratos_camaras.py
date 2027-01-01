@@ -115,3 +115,27 @@ def test_historico_le_se_aos_poucos(tmp_path, monkeypatch):
         ct.recolher(cliente=Cliente())
     assert sorted(pedidos) == list(range(2012, 2027))
     assert len(ler(tmp_path, "camara-501000909-antes.json")["contratos"]) == 3000
+
+
+def test_os_dias_lidos_no_portal_e_que_contam(tmp_path):
+    """Com o portal parado mais dias do que recentes.json tem, as câmaras ficavam sem os contratos do meio; e um contrato anulado ficava."""
+    from pipeline.contratos_totais import Novos
+
+    novos = Novos(None, "2026-12-26")
+    tudo = [contrato(10 + i, f"2026-12-{27 + i}", "2026-12-01") for i in range(4)] + [contrato(20 + i, f"2027-01-{15 + i}", "2027-01-02") for i in range(3)]
+    for c in tudo:
+        novos.juntar(c["dataPublicacao"], {**c, "fundamentacao": ""})
+    novos.gravar(tmp_path)
+    recentes(tmp_path, tudo[:4])
+    cm.completar(tmp_path)
+    recentes(tmp_path, tudo[5:])  # os de 27 de dezembro a 15 de janeiro já não estão nos recentes
+    cm.completar(tmp_path)
+    d = ler(tmp_path, "camaras-novos.json")
+    assert d["desde"] == "2026-12-27" and ids(d["camaras"][VILA[0]]) == ["22", "21", "20", "13", "12", "11", "10"]
+    assert d["camaras"][VILA[0]]["contratos"][2][4:] == [1000, "p", "Obra na escola", "45"]
+    del novos.dias["2026-12-28"]["11"], novos.fichas["2026-12-28"]["11"]
+    novos.dias["2026-12-28"]["99"] = [*novos.dias["2026-12-29"]["12"]]
+    novos.dias["2026-12-28"]["99"][0] = "99"
+    novos.gravar(tmp_path)
+    cm.completar(tmp_path)
+    assert ids(ler(tmp_path, "camaras-novos.json")["camaras"][VILA[0]]) == ["22", "21", "20", "13", "12", "99", "10"]

@@ -21,7 +21,7 @@ import tempfile
 import time
 import unicodedata
 import zipfile
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from .rede import Cliente, PedidoInvalido
@@ -34,6 +34,7 @@ URL_CONTRATO = "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id={id}
 TAMANHO_ZIP = 400 * 1024 * 1024
 TOPO = 15
 MINUTOS_HISTORICO = 8
+MENOS = 0.98  # um ficheiro com menos contratos do que isto, em relação ao anterior, veio incompleto
 
 
 def _num(v) -> float:
@@ -124,18 +125,54 @@ def _limpo(t: str | None) -> str:
     return re.sub(r"(?<=[^\W\d_]),(?=[^\W\d_])", ", ", t)
 
 
-MUNICIPIO = re.compile(r"^(?:c[aâ]mara\s+municipal|munic[ií]pio)\s+(?:d[aeo]s?\s+)?(.+)$", re.I)
+# Com o acento no sítio errado também («Munícipio de Fafe»): havia contratos de câmaras que por isso não contavam como delas
+MUNICIPIO = re.compile(r"^(?:c[aâ]mara\s+municipal|mun[ií]c[ií]pio)\s+(?:d[aeo]s?\s+)?(.+)$", re.I)
 
 
-# Nomes trocados na fonte: desde dezembro de 2026, os ficheiros do IMPIC dão ao NIF do Município das Velas o nome de uma empresa
-# (os contratos, os valores e os objetos são os mesmos que estavam com o nome do município)
-NOMES_CERTOS = {"512075506": "Município das Velas"}
+# Nomes trocados na fonte. Desde dezembro de 2026, os ficheiros do IMPIC dão a alguns NIF o nome de uma das unidades da entidade (ou, no
+# das Velas, o de uma empresa): os contratos, os valores e os objetos são os mesmos que estavam com o nome certo. Estes são os nomes com que
+# as entidades estão no Portal BASE, confirmados à mão. Os que aparecerem depois encontra-os contratos_nomes.py.
+NOMES_CERTOS = {
+    "512075506": "Município das Velas",
+    "506841561": "Município de Fafe",
+    "501442600": "Instituto do Emprego e da Formação Profissional, IP",
+    "600012662": "Ministério da Defesa Nacional - Marinha",
+    "501559094": "Universidade Nova de Lisboa",
+    "501413197": "Universidade do Porto",
+    "502618418": "Faculdade de Ciências da Universidade de Lisboa",
+    "510361242": "Instituto de Gestão Financeira e Equipamentos da Justiça, IP",
+    "600014665": "Secretaria-Geral do Ministério da Administração Interna",
+}
+
+
+_apurados: dict[str, str] | None = None
+
+
+def usar_nomes(certos: dict[str, str] | None) -> None:
+    """Os nomes trocados que contratos_nomes.py encontrou; None: voltar a lê-los do ficheiro."""
+    global _apurados
+    _apurados = certos
+
+
+def _certo(nif: str) -> str | None:
+    global _apurados
+    if nif in NOMES_CERTOS:
+        return NOMES_CERTOS[nif]
+    if _apurados is None:
+        f = SAIDA.parent / "nomes.json"
+        _apurados = {k: x[0] for k, x in json.loads(f.read_text(encoding="utf-8"))["certos"].items()} if f.exists() else {}
+    return _apurados.get(nif)
+
+
+def nome_certo(nif: str | None, nome: str) -> str:
+    """O nome da entidade com esse NIF, também nos contratos que já estavam guardados com um dos nomes trocados."""
+    return _certo((nif or "").strip()) or nome
 
 
 def _com_nomes_certos(c: dict) -> dict:
     for campo in ("adjudicante", "adjudicatarios"):
         for e in _lista(c.get(campo)):
-            certo = isinstance(e, dict) and NOMES_CERTOS.get((e.get("nifEntContrato") or "").strip())
+            certo = isinstance(e, dict) and _certo((e.get("nifEntContrato") or "").strip())
             if certo:
                 e["descEntContrato"] = certo
     return c
@@ -252,10 +289,11 @@ def _dias(antes: str | None, depois: str | None) -> int:
 def recolher(forcar: bool = False, cliente: Cliente | None = None, anos: list[int] | None = None) -> bool:
     """Atualiza data/contratos/contratos.json. Por omissão, só lê de novo o ano corrente e o anterior
     (os registos tardios entram aí); os anos mais antigos só se faltarem ou com forcar=True."""
-    from . import contratos_camaras, contratos_totais
+    from . import contratos_camaras, contratos_conferir, contratos_nomes, contratos_totais
     from .parlamento import _gravar
 
     cliente = cliente or Cliente(tempo_limite=900)
+    do_ficheiro = contratos_totais.ler(SAIDA.parent / contratos_totais.FICHEIRO) or {}
     antigo = json.loads(SAIDA.read_text(encoding="utf-8")) if SAIDA.exists() else {}
     por_ano = {a["ano"]: a for a in antigo.get("anos") or []}
     lidos = {int(k): v for k, v in (antigo.get("recursos") or {}).items()}
@@ -287,10 +325,20 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, anos: list[in
             destino = Path(tmp) / f"contratos{ano}.zip"
             resposta = cliente.obter(r["url"], tamanho_maximo=TAMANHO_ZIP)
             destino.write_bytes(resposta.conteudo or b"")
-            contas = somar_zip(destino, ano, (r["atualizado"] or "")[:10] if ano >= ultimo - 1 else "", (camaras,))
+            # O ficheiro conta-se duas vezes, por dois caminhos; antes, vê-se se traz nomes trocados
+            bruto = contratos_conferir.ler_bruto(destino, (r["atualizado"] or "")[:10])
+            tinha = ((do_ficheiro.get("anos") or {}).get(str(ano)) or {}).get("total", [0])[0]
+            if bruto.n < MENOS * tinha:
+                raise ValueError(f"contratos de {ano}: o ficheiro novo tem {bruto.n} contratos e o anterior tinha {tinha}")
+            contratos_nomes.apurar(SAIDA.parent, bruto.nomes)
+            contas = somar_zip(destino, ano, (r["atualizado"] or "")[:10], (camaras,))
+            contratos_conferir.ficheiro(bruto, contas, ano)
         resumo = contas.resumo()
-        if ano >= ultimo - 1 and contas.ultimo:
-            guardadas[ano] = {"ate": contas.ultimo, "ficheiro": r["atualizado"], **contas.guardar()}
+        if contas.ultimo:
+            # Um ano antigo pode não ter contratos publicados nos últimos dias: o ficheiro vai até à véspera do dia em que foi feito
+            feito = (r["atualizado"] or "")[:10]
+            inteiro = contas.ultimo if ano >= ultimo - 1 or not feito else (date.fromisoformat(feito) - timedelta(days=1)).isoformat()
+            guardadas[ano] = {"ate": inteiro, "ficheiro": r["atualizado"], **contas.guardar()}
         if resumo["n"] < 1000:
             print(f"Contratos {ano}: só {resumo['n']} contratos; fica a versão anterior.")
             continue
@@ -312,7 +360,7 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, anos: list[in
         "recursos": {str(a): v for a, v in sorted(lidos.items())},
         "atualizado": agora,
     })
-    # Os dois últimos anos continuam-se com os contratos publicados depois do ficheiro
+    # Cada ano continua-se com os contratos publicados depois do ficheiro dele
     if guardadas:
         contratos_totais.guardar_ficheiro(SAIDA.parent, guardadas, ultimo)
         contratos_totais.completar(SAIDA.parent)

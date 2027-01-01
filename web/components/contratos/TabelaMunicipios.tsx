@@ -9,8 +9,8 @@ import { useMemo, useState } from "react";
 import Link from "@/components/Ligacao";
 import { CampoEscolha, CampoProcura, PainelFiltros, type Escolhido } from "@/components/filtros/Filtros";
 import { limparTexto, useFiltros } from "@/components/filtros/useFiltros";
+import type { LinhaMunicipio } from "@/lib/camarasPorAnoTipos";
 
-export interface LinhaMunicipio { nome: string; slug: string | null; zona: string; n: number; valor: number; ajuste: number }
 const INICIO = { concelho: "", ordem: "valor", distrito: "", ajuste: "" };
 const ORDENS = [{ valor: "valor", rotulo: "Valor" }, { valor: "n", rotulo: "Número de contratos" }, { valor: "ajuste", rotulo: "Parte em ajuste direto" }, { valor: "nome", rotulo: "Nome" }];
 
@@ -59,7 +59,7 @@ export function TabelaMunicipios({ linhas }: { linhas: LinhaMunicipio[] }) {
       </ol>
       {lista.length === 0 && <p className="ct-vazio">Nenhuma câmara com estes filtros.</p>}
       {!todas && !procura && lista.length > 20 && (
-        <button type="button" className="oe-mais" onClick={() => setTodas(true)}>Mostrar os {lista.length} concelhos</button>
+        <button type="button" className="ct-mais" onClick={() => setTodas(true)}>Mostrar as {lista.length} câmaras</button>
       )}
     </div>
   );

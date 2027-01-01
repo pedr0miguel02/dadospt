@@ -17,7 +17,7 @@ import re
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 
-from .contratos import MUNICIPIO
+from .contratos import MUNICIPIO, nome_certo
 
 DIAS = 10
 POR_LOCAL = 25
@@ -102,10 +102,11 @@ class Recentes:
                 continue
             (heapq.heappush if len(q) < POR_LOCAL else heapq.heapreplace)(q, (pub, ident, r))
 
-    def juntar_guardados(self, d: dict, depois_de: str = "") -> None:
-        """Os contratos de um recentes.json já escrito (os que se leram no Portal BASE depois do último dia do ficheiro)."""
+    def juntar_guardados(self, d: dict, depois_de: str = "", antes_do_ano: int = 0) -> None:
+        """Os contratos de um recentes.json já escrito: os que se leram no Portal BASE depois do último dia do ficheiro e, mesmo que sejam de dias
+        anteriores, os assinados antes de `antes_do_ano`. Esses estão em ficheiros de anos mais antigos, que não se leem nesta passagem."""
         for r in registos_guardados(d):
-            if r[0] > depois_de:
+            if r[0] > depois_de or int((r[2] or r[0])[:4]) < antes_do_ano:
                 self.juntar_registo(r)
 
     def resumo(self) -> dict:
@@ -129,7 +130,7 @@ class Recentes:
             k = x[0]
             if k not in nomes:
                 nomes[k] = len(lista_nomes)
-                lista_nomes.append([k if k.isdigit() else None, max(usados[k].items(), key=lambda y: (y[1], len(y[0]), y[0]))[0]])
+                lista_nomes.append([k if k.isdigit() else None, nome_certo(k, max(usados[k].items(), key=lambda y: (y[1], len(y[0]), y[0]))[0])])
             return nomes[k]
 
         linhas = [[r[1], r[0], r[2], quem(r[3]), quem(r[4]), r[5], r[6], r[7], [sitios.setdefault(x, len(sitios)) for x in r[8]], r[9]]
@@ -143,6 +144,6 @@ def registos_guardados(d: dict) -> list[tuple]:
     from .contratos_lupa import _chave_nome
 
     def quem(i: int):
-        return i if i < 0 else (d["nomes"][i][0] or _chave_nome(d["nomes"][i][1]), d["nomes"][i][1])
+        return i if i < 0 else (d["nomes"][i][0] or _chave_nome(d["nomes"][i][1]), nome_certo(*d["nomes"][i]))
 
     return [(c[1], c[0], c[2], quem(c[3]), quem(c[4]), c[5], c[6], c[7], [d["locais"][k] for k in c[8]], c[9]) for c in d.get("contratos") or []]

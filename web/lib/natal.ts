@@ -29,7 +29,7 @@ export interface DadosNatal {
   /** Publicados no BASE só a partir do dia 25 de dezembro da época. */
   publicadosDepois: number;
 }
-const TOPO = 70, LINHAS = 12, PREFIXO = /^(?:munic[ií]pio|c[âa]mara municipal)\s+(?:d[aeo]s?\s+)?/i;
+const TOPO = 70, LINHAS = 12, PREFIXO = /^(?:mun[ií]c[ií]pio|c[âa]mara municipal)\s+(?:d[aeo]s?\s+)?/i;
 
 let cache: DadosNatal | null | undefined;
 export async function dadosNatal(): Promise<DadosNatal | null> {
@@ -88,7 +88,7 @@ export async function analiseNatal(d: DadosNatal): Promise<Achado[]> {
   r.push({ destaque: euros(va), texto: `Para o Natal de ${ano} estão registados no Portal BASE **${n(qa)} contratos**, no valor de ${euros(va)}. No de ${ano - 1} foram ${n(qb)}, no valor de ${euros(vb)}.` });
   const l = d.totais[u][0]; r.push({ destaque: percentagem((l[1] / va) * 100), texto: `As **luzes e a decoração** representam ${percentagem((l[1] / va) * 100)} do valor de ${ano}: ${euros(l[1])}, em ${n(l[0])} contratos.` });
   const e = d.pais.epocas[ano], [emp] = e.empresas, topo = Object.entries(e.mapa).sort((a, b) => b[1][1] - a[1][1]).slice(0, 3);
-  r.push({ destaque: euros(topo[0][1][1]), texto: `Os concelhos com mais despesa contratada para o Natal de ${ano} são **${topo.map(([k, x]) => `${nomes.get(k)} (${euros(x[1])})`).join("**, **").replace(/\*\*, \*\*([^,]*)$/, "** e **$1")}**.` });
+  r.push({ destaque: euros(topo[0][1][1]), texto: `Os concelhos com mais despesa contratada para o Natal de ${ano} são ${topo.map(([k, x]) => `**${nomes.get(k)}** (${euros(x[1])})`).reduce((t, x, i) => (i === 0 ? x : `${t}${i === topo.length - 1 ? " e " : ", "}${x}`))}.` });
   if (emp) r.push({ destaque: n(emp[2]), texto: `A empresa que mais vendeu para o Natal de ${ano} foi a **${emp[0].replace(/\.$/, "")}**, com ${n(emp[2])} contratos com ${n(emp[3] ?? 0)} entidades, no valor de ${euros(emp[1])}.` });
   const tarde = Object.entries(d.dias).reduce((s, [k, x]) => s + (k >= "12-25" || k <= "01-31" ? x[0] : 0), 0);
   r.push({ destaque: n(tarde), texto: `Desde 2012, **${n(tarde)} contratos** foram assinados entre 25 de dezembro e 31 de janeiro, depois do dia de Natal: ${percentagem((tarde / d.comDia) * 100)} dos que têm data.` });

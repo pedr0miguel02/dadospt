@@ -21,7 +21,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from .contratos import _coletiva, _lista, _num
+from .contratos import _coletiva, _lista, _num, nome_certo
 
 PREFIXO = "base-"
 OBJETO = 140
@@ -83,7 +83,7 @@ def compactar(c: dict, t: Tabelas) -> list:
 def contrato(r: list, nomes: list, textos: list) -> dict:
     """O contrário de `compactar`: o contrato com os nomes dos campos do ficheiro."""
     def gente(i: int) -> dict:
-        return {"nifEntContrato": nomes[i][0], "descEntContrato": nomes[i][1]} if i >= 0 else {"nifEntContrato": "", "descEntContrato": ""}
+        return {"nifEntContrato": nomes[i][0], "descEntContrato": nome_certo(*nomes[i])} if i >= 0 else {"nifEntContrato": "", "descEntContrato": ""}
 
     return {
         "idcontrato": r[0], "dataPublicacao": r[1], "dataCelebracaoContrato": r[2], "precoContratual": r[3], "tipoprocedimento": textos[r[4]], "tipoContrato": [x for x in textos[r[5]].split("|") if x],

@@ -1,23 +1,21 @@
 /**
- * Contratos públicos de um ano (Portal BASE): quanto, por que procedimento, quem contrata, quem é
- * contratado, os maiores contratos e as câmaras municipais. Com a evolução desde 2012.
+ * Contratos públicos de todo o país num ano (Portal BASE): quanto, por que procedimento, quem contrata, quem é contratado e os maiores
+ * contratos. Com a evolução desde 2012. Só as câmaras municipais: /contratos/camaras. Uma entidade ou empresa: /contratos/entidades.
  */
 import Link from "@/components/Ligacao";
 
 import { IconeTema } from "@/components/IconeTema";
 import { Info, Ler } from "@/components/Info";
-import { listasDasCamaras } from "@/lib/camaras";
-import { TabelaMunicipios, type LinhaMunicipio } from "@/components/contratos/TabelaMunicipios";
+import { Ambito, NiveisContratos } from "@/components/contratos/Nivel";
 import { AnoEmGrande, PortasContratos } from "@/components/contratos/Portada";
 import { QuemPagaAQuem } from "@/components/contratos/lupa/QuemPagaAQuem";
 import { ArvoreAnos } from "@/components/graficos/ArvoreAnos";
 import { Mosaico, type CorMosaico } from "@/components/graficos/Mosaico";
-import { dadosLupa } from "@/lib/lupa";
-import { DIVISOES } from "@/lib/lupaTipos";
+import { dadosLupa, fichasEmpresas, fichasEntidades } from "@/lib/lupa";
+import { DIVISOES, urlFicha } from "@/lib/lupaTipos";
 import { MESES } from "@/lib/calendario";
-import { encontrarConcelho, grupoDoProcedimento, GRUPOS_PROCEDIMENTO, urlContrato, type AnoContratos, type DadosContratos } from "@/lib/contratos";
+import { grupoDoProcedimento, GRUPOS_PROCEDIMENTO, urlContrato, type AnoContratos, type DadosContratos } from "@/lib/contratos";
 import { dataHora, dataLonga } from "@/lib/periodos";
-import { zonaDoConcelho, type Concelho } from "@/lib/territorio";
 
 import { cartaoContratos } from "@/lib/cartoes/politica";
 import { PartilharPagina } from "@/components/PartilharPagina";
@@ -43,23 +41,18 @@ const dataCurta = (iso: string) => {
   return `${d} ${MESES[m - 1].slice(0, 3)}. ${a}`;
 };
 
-export async function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos; a: AnoContratos; concelhos: Concelho[] }) {
+export function PaginaContratos({ dados, a }: { dados: DadosContratos; a: AnoContratos }) {
   const ultimo = dados.anos[dados.anos.length - 1].ano;
   const cartao = cartaoContratos(a.ano === ultimo ? undefined : a.ano);
   const grupos = GRUPOS_PROCEDIMENTO.map((g) => {
     const ps = a.procedimentos.filter((p) => grupoDoProcedimento(p.nome) === g.chave);
     return { ...g, n: ps.reduce((s, p) => s + p.n, 0), valor: ps.reduce((s, p) => s + p.valor, 0) };
   });
-  const lupa = dadosLupa(), listas = await listasDasCamaras();
-  const doAno = lupa?.anos.find((x) => x.ano === a.ano);
+  const lupa = dadosLupa(), entidades = fichasEntidades(), empresas = fichasEmpresas();
+  const doAno = lupa?.anos.find((x) => x.ano === a.ano), fluxosAte = (doAno?.ate ?? lupa?.fluxos_ate ?? lupa?.publicados_ate)?.slice(0, 10);
   const porDivisao = dados.anos.filter((x) => x.ano <= a.ano).flatMap((x) => { const v = x.cpv ?? lupa?.anos.find((y) => y.ano === x.ano)?.cpv; return v ? [{ ano: x.ano, valores: v }] : []; });
   const maxEnt = Math.max(...a.entidades.map((e) => e.valor), 1);
   const maxEmp = Math.max(...a.empresas.map((e) => e.valor), 1);
-  // Câmaras municipais, ligadas à página de cada concelho
-  const linhas: LinhaMunicipio[] = a.municipios.map((m) => {
-    const c = encontrarConcelho(m, concelhos);
-    return { nome: c?.nome ?? m.nome.replace(/(^|\s)\p{L}/gu, (l) => l.toUpperCase()), slug: c?.slug ?? null, zona: c ? zonaDoConcelho(c) : "", n: m.n, valor: m.valor, ajuste: pct(m.ajuste_valor, m.valor) };
-  });
   const totalCamaras = a.municipios.reduce((s, m) => s + m.valor, 0);
   return (
     <div className="pagina-parlamento pagina-contratos">
@@ -74,7 +67,7 @@ export async function PaginaContratos({ dados, a, concelhos }: { dados: DadosCon
         <IconeTema tema="contratos" tamanho={72} classe="tema-icone" />
         <h1>Contratos públicos<span className="sr-only"> em {a.ano}</span></h1>
         <p className="tema-resumo">
-          Contratos do Estado, das câmaras e das outras entidades públicas, por tipo de procedimento e empresa, desde {dados.anos[0].ano}.
+          Contratos de todas as entidades públicas do país, por tipo de procedimento, entidade e empresa, desde {dados.anos[0].ano}.
         </p>
         <p className="parlamento-nota">
           {a.ate
@@ -82,10 +75,9 @@ export async function PaginaContratos({ dados, a, concelhos }: { dados: DadosCon
             : <>Contratos assinados em {a.ano}. Valores sem IVA, como as entidades os registam. Dados do IMPIC, lidos a {dataHora(dados.atualizado)}.</>}
         </p>
       </header>
+      <NiveisContratos ativo="pais"><b>Estes números são de todo o país.</b> Juntam os contratos do Estado, dos hospitais, das escolas, das empresas públicas, das câmaras e das freguesias.</NiveisContratos>
 
       <AnoEmGrande dados={dados} a={a} camaras={totalCamaras} />
-      <PortasContratos />
-
       <section className="parlamento-seccao" aria-labelledby="ct-procedimentos">
         <TituloSeccao id="ct-procedimentos">
           Tipo de procedimento
@@ -93,6 +85,7 @@ export async function PaginaContratos({ dados, a, concelhos }: { dados: DadosCon
             algumas. O ajuste direto é legal abaixo de certos valores ou em casos previstos na lei, como a urgência ou a existência de uma só empresa capaz de prestar o serviço.
           </Info>
         </TituloSeccao>
+        <Ambito nivel="pais" />
         <div className="ct-cem">
           <p>Em cada 100 € contratados, {pct(grupos.find((g) => g.chave === "aberta")?.valor ?? 0, a.valor).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 0 })} passaram por concurso. Cada azulejo é 1 €.</p>
           <Mosaico
@@ -103,6 +96,7 @@ export async function PaginaContratos({ dados, a, concelhos }: { dados: DadosCon
             {grupos.filter((g) => g.valor > 0).map((g, i) => <li key={g.chave}><i style={{ background: `var(--mz-${CORES_CEM[i] ?? "cinza"})` }} /><b>{pctTxt(g.valor, a.valor)}</b><span>{g.nome}</span><small>{g.nota}; {n(g.n)} contratos</small></li>)}
           </ul>
         </div>
+        <details className="lp-detalhes"><summary>Ver todos os procedimentos, um a um</summary>
         <table className="ct-tabela">
           <thead><tr><th scope="col">Procedimento</th><th scope="col">Contratos</th><th scope="col">Valor</th></tr></thead>
           <tbody>
@@ -111,6 +105,7 @@ export async function PaginaContratos({ dados, a, concelhos }: { dados: DadosCon
             ))}
           </tbody>
         </table>
+        </details>
       </section>
 
       <section className="parlamento-seccao" aria-labelledby="ct-tipos">
@@ -118,6 +113,7 @@ export async function PaginaContratos({ dados, a, concelhos }: { dados: DadosCon
           Bens, serviços e obras contratados
           <Info sobre="os tipos de compra"><Ler>Cada retângulo é um tipo de compra e o seu tamanho é proporcional ao valor contratado. A percentagem é o peso no total do ano. Escolha «Número» para ver a quantidade de contratos.</Ler>Cada contrato tem um código do vocabulário comum da contratação pública (CPV), igual em toda a União Europeia. Os contratos estão agrupados pelas 45 divisões, com nomes abreviados. Quando um contrato tem vários códigos, conta o primeiro.</Info>
         </TituloSeccao>
+        <Ambito nivel="pais" />
         {porDivisao.length > 0 && <ArvoreAnos partes={DIVISOES_COR} anos={porDivisao} rotulo="Contratos pelo que se comprou" max={24} />}
         <p className="parlamento-nota">{a.tipos.filter((t) => t.n >= 10).slice(0, 4).map((t, i) => <span key={t.nome}>{i > 0 ? "; " : "Pelo tipo de contrato, os maiores são: "}{t.nome.toLowerCase()}, {porExtenso(eurosCurto(t.valor))}</span>)}. Fonte: IMPIC, Portal BASE.</p>
       </section>
@@ -126,10 +122,11 @@ export async function PaginaContratos({ dados, a, concelhos }: { dados: DadosCon
         <section className="parlamento-seccao" aria-labelledby="ct-fluxos">
           <TituloSeccao id="ct-fluxos">
             Principais entidades e empresas
-            <Info sobre="as fitas"><Ler>À esquerda estão as entidades com mais valor contratado e à direita as empresas a que mais contrataram. A largura de cada faixa é proporcional ao valor.</Ler>As oito entidades com mais valor contratado no ano e, em cada uma, as cinco empresas que mais receberam.  Um contrato com vários adjudicatários divide-se em partes iguais.</Info>
+            <Info sobre="as fitas"><Ler>À esquerda estão as entidades com mais valor contratado e à direita as empresas a que mais contrataram. A largura de cada faixa é proporcional ao valor.</Ler>As oito entidades com mais valor contratado no ano e, em cada uma, as cinco empresas que mais receberam. Um contrato com vários adjudicatários divide-se em partes iguais.</Info>
           </TituloSeccao>
+          <Ambito nivel="pais" />
           <QuemPagaAQuem fluxos={doAno.fluxos} ano={a.ano} />
-          <p className="parlamento-nota">{a.ate && lupa?.publicados_ate && lupa.publicados_ate.slice(0, 10) < a.ate && <>Contratos publicados até {dataLonga(lupa.publicados_ate.slice(0, 10))}. </>}Fonte: IMPIC, Portal BASE.</p>
+          <p className="parlamento-nota">{a.ate && fluxosAte && fluxosAte < a.ate && <>Contratos publicados até {dataLonga(fluxosAte)}. </>}Fonte: IMPIC, Portal BASE.</p>
         </section>
       )}
 
@@ -137,10 +134,11 @@ export async function PaginaContratos({ dados, a, concelhos }: { dados: DadosCon
       <div className="ct-duas">
         <section className="parlamento-seccao" aria-labelledby="ct-entidades">
           <TituloSeccao id="ct-entidades" ler={<>Quanto maior o círculo, maior o valor dos contratos. À direita está o valor e por baixo do nome o número de contratos.</>}>Entidades com mais valor contratado</TituloSeccao>
+          <Ambito nivel="pais">Todo o país, todas as entidades públicas</Ambito>
           <ol className="ct-ranking">
             {a.entidades.map((e) => (
               <li key={e.nif ?? e.nome}>
-                <span className="ct-ranking-nome">{e.nif && listas.has(e.nif) ? <Link href={listas.get(e.nif)!}>{e.nome}</Link> : e.nome}<small>{n(e.n)} {e.n === 1 ? "contrato" : "contratos"}, {pctTxt(e.ajuste_valor ?? 0, e.valor)} do valor em ajuste direto</small></span>
+                <span className="ct-ranking-nome">{e.nif && entidades[e.nif] ? <Link href={urlFicha(e.nif)}>{e.nome}</Link> : e.nome}<small>{n(e.n)} {e.n === 1 ? "contrato" : "contratos"}, {pctTxt(e.ajuste_valor ?? 0, e.valor)} do valor em ajuste direto</small></span>
                 <span className="ct-bola" aria-hidden="true"><i style={{ width: `${Math.sqrt(e.valor / maxEnt) * 100}%` }} /></span>
                 <span className="ct-ranking-valor">{eurosCurto(e.valor)}</span>
               </li>
@@ -155,10 +153,11 @@ export async function PaginaContratos({ dados, a, concelhos }: { dados: DadosCon
               {a.de_outro_pais && a.de_outro_pais.n > 0 ? <> Também não são identificados os fornecedores de outros países quando o nome registado não permite confirmar que são empresas: {n(a.de_outro_pais.n)} contratos, {euros(a.de_outro_pais.valor)}.</> : null}
             </Info>
           </TituloSeccao>
+          <Ambito nivel="pais">Todo o país, contratos de todas as entidades públicas</Ambito>
           <ol className="ct-ranking">
             {a.empresas.map((e) => (
               <li key={e.nif ?? e.nome}>
-                <span className="ct-ranking-nome">{e.nome}<small>{n(e.n)} {e.n === 1 ? "contrato" : "contratos"}</small></span>
+                <span className="ct-ranking-nome">{e.nif && empresas[e.nif] ? <Link href={urlFicha(e.nif, true)}>{e.nome}</Link> : e.nome}<small>{n(e.n)} {e.n === 1 ? "contrato" : "contratos"}</small></span>
                 <span className="ct-bola ct-bola-emp" aria-hidden="true"><i style={{ width: `${Math.sqrt(e.valor / maxEmp) * 100}%` }} /></span>
                 <span className="ct-ranking-valor">{eurosCurto(e.valor)}</span>
               </li>
@@ -169,6 +168,7 @@ export async function PaginaContratos({ dados, a, concelhos }: { dados: DadosCon
 
       <section className="parlamento-seccao" aria-labelledby="ct-maiores">
         <TituloSeccao id="ct-maiores">Maiores contratos do ano</TituloSeccao>
+        <Ambito nivel="pais" />
         <ol className="ct-maiores">
           {a.maiores.slice(0, 10).map((m) => (
             <li key={m.id}>
@@ -189,15 +189,7 @@ export async function PaginaContratos({ dados, a, concelhos }: { dados: DadosCon
         </ol>
       </section>
 
-      <section className="parlamento-seccao" aria-labelledby="ct-camaras">
-        <TituloSeccao id="ct-camaras">
-          Câmaras municipais
-          <Info sobre="as câmaras"><Ler>Cada barra é uma câmara e o comprimento é o valor dos contratos. A última coluna é a parte por ajuste direto. Pode ordenar por outra medida ou procurar um concelho.</Ler>Os contratos em que a entidade que contrata é o município. Não incluem as empresas municipais, os serviços municipalizados e
-            as freguesias, que registam os seus contratos em nome próprio. O nome de cada câmara abre a lista dos contratos dela.
-          </Info>
-        </TituloSeccao>
-        <TabelaMunicipios linhas={linhas} />
-      </section>
+      <PortasContratos />
 
       <p className="parlamento-fonte">
         <IconeTema tema="fontes" tamanho={18} />

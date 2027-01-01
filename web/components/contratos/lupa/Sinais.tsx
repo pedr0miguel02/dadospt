@@ -57,7 +57,7 @@ export function Sinais({ chave, f, grupos, desde, ano }: { chave: string; f: Fic
     <>
       <p>{s.mede}</p>
       <p><b>O que o pode explicar.</b> {s.explica}</p>
-      <p className="sn-base">{s.base && <>{/^Código|^Portaria/.test(s.base.texto) ? "A lei" : "Referência"}: {s.base.url ? <a href={s.base.url} rel="noopener">{s.base.texto}</a> : s.base.texto}. </>}{s.seccao && <a href={`#${s.seccao}`}>Ver o conjunto do país</a>}</p>
+      <p className="sn-base">{s.base && <>{/^Código|^Portaria/.test(s.base.texto) ? "A lei" : "Referência"}: {s.base.url ? <a href={s.base.url} rel="noopener">{s.base.texto}</a> : s.base.texto}. </>}{s.seccao && <a href={`/contratos/lupa#${s.seccao}`}>Ver o conjunto do país</a>}</p>
     </>
   );
   /** As alterações ao preço vêm com a ficha; os contratos dos outros sinais pedem-se ao abrir. */

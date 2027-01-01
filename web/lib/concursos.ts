@@ -53,8 +53,9 @@ export function analiseConcursos(d: DadosConcursos): Achado[] {
   if (maior) r.push({ destaque: euros(maior.v!), texto: `O de maior preço base é de **${maior.e[1]}**: «${maior.o.replace(/[.\s]+$/, "")}», até ${dia(maior.l)}.` });
   const por = new Map<string, number>();
   for (const c of cs) por.set(c.e[1], (por.get(c.e[1]) ?? 0) + 1);
-  const [quem, q] = [...por].sort((a, b) => b[1] - a[1])[0] ?? ["", 0];
-  if (q > 1) r.push({ destaque: n(q), texto: `A entidade com mais concursos abertos é **${quem}**, com ${n(q)}.` });
+  const q = Math.max(...por.values(), 0), primeiras = [...por].filter((x) => x[1] === q).map((x) => x[0]).sort((a, b) => a.localeCompare(b, "pt"));
+  if (q > 1) r.push({ destaque: n(q), texto: primeiras.length === 1 ? `A entidade com mais concursos abertos é **${primeiras[0]}**, com ${n(q)}.`
+    : primeiras.length === 2 ? `As entidades com mais concursos abertos são **${primeiras[0]}** e **${primeiras[1]}**, com ${n(q)} cada uma.` : `Há ${n(primeiras.length)} entidades com ${n(q)} concursos abertos, o número mais alto.` });
   const curtos = cs.filter((c) => diasAte(c.p, c.l) <= 10).length;
   r.push({ destaque: percentagem((curtos / cs.length) * 100), texto: `**${n(curtos)} têm um prazo de resposta de dez dias ou menos**, contado desde a publicação do anúncio.` });
   const alt = cs.filter((c) => c.a).length;

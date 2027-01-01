@@ -1,14 +1,16 @@
 "use client";
 
 /**
- * Os contratos dos últimos dias: uma fita com os dias, um mapa com os concelhos onde se executam e a lista, com filtros. Escolhe-se um
+ * Os contratos dos últimos dias: uma fita com os dias, um mapa com os concelhos onde se executam e, por baixo dele (ao lado, no computador),
+ * a lista, com filtros. Uma escolha nunca muda o sítio de nada: no telemóvel, a página desce até ao resultado. Escolhe-se um
  * município e se se querem ver todos os contratos no concelho ou só os da câmara; a lista completa da câmara está na página do município.
  * O endereço guarda as duas escolhas (?concelho=braga&quem=camara), para se poderem partilhar.
  */
 import { enderecoAtual, guardarEndereco } from "@/lib/endereco";
 import { deLugar, emLugar } from "@/lib/lugares";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { Ambito } from "@/components/contratos/Nivel";
 import { EscolherPais, type OpcaoPais } from "@/components/EscolherPais";
 import { MapaZoom } from "@/components/MapaZoom";
 import { CampoEscolha, CampoProcura, PainelFiltros, type Escolhido } from "@/components/filtros/Filtros";
@@ -63,7 +65,18 @@ export function Recentes({ inicial, dias, faltam, concelhos, historico }: {
     const c = s && concelhos.find((x) => x.slug === s);
     if (c) setCodigo(c.codigo);
   }, [concelhos, ler]);
+  // No telemóvel, o resultado fica por baixo do mapa: depois de uma escolha, a página desce só o preciso para se verem o título e o primeiro contrato
+  const resultado = useRef<HTMLDivElement>(null), mostrar = useRef(false);
+  useEffect(() => {
+    if (!mostrar.current) return;
+    mostrar.current = false;
+    const el = resultado.current, folga = Math.min(470, window.innerHeight - 90);
+    if (!el || !matchMedia("(max-width: 900px)").matches) return;
+    const falta = el.getBoundingClientRect().top + folga - window.innerHeight;
+    if (falta > 0) window.scrollBy({ top: falta, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [codigo]);
   const escolher = useCallback((c: string) => {
+    mostrar.current = true;
     setCodigo(c); setQuantos(12); setDia(null);
     const u = enderecoAtual();
     const slug = concelhos.find((x) => x.codigo === c)?.slug;
@@ -117,7 +130,7 @@ export function Recentes({ inicial, dias, faltam, concelhos, historico }: {
   const porLer = incompletos.length ? `Por acabar de ler: ${incompletos.join(", ").replace(/, ([^,]*)$/, " e $1")}.` : "";
   const escolhido = codigo ? mapaDe[codigo] : null;
   return (
-    <div className="rct" data-municipio={codigo ? "" : undefined}>
+    <div className="rct">
       <div className="crc-escolha" data-sem-imagem="">
         <EscolherPais key={codigo} opcoes={opcoes} valor={codigo} onEscolher={escolher} rotulo="Município" textos={TEXTOS} classe="escolher-coluna" />
         <div className="crc-quem-contrata" role="group" aria-labelledby="crc-quem-contrata">
@@ -128,12 +141,6 @@ export function Recentes({ inicial, dias, faltam, concelhos, historico }: {
           </div>
         </div>
       </div>
-      {escolhido && camaras && (
-        <a className="crc-todos" href={`/concelhos/${escolhido.slug}#contratos-da-camara`}>
-          <span>{historico ? `Ver todos os contratos da Câmara Municipal ${deLugar(escolhido.nome)} desde ${historico}` : `Contratos da Câmara Municipal ${deLugar(escolhido.nome)} na página do município`}<small>{historico ? "Na página do município, com pesquisa por ano, empresa e valor" : "Com os totais de cada ano desde 2012"}</small></span>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h13M11 4.5l5.5 5.5-5.5 5.5" /></svg>
-        </a>
-      )}
       <ol className="crc-dias" aria-label="Dias de publicação">
         {diasVistos.map(([d, q, v]) => (
           <li key={d}>
@@ -159,7 +166,18 @@ export function Recentes({ inicial, dias, faltam, concelhos, historico }: {
           <p className="crc-mapa-nota" aria-live="polite">{a && !tudo ? <b>{mapaDe[a]?.nome}</b> : a ? <><b>{mapaDe[a]?.nome}</b>: {n(porConcelho.get(a) ?? 0)} {porConcelho.get(a) === 1 ? "contrato" : "contratos"} {dia ? "nesse dia" : `em ${dias.length} dias`}</> : camaras ? "Toque num concelho para ver os contratos da câmara municipal." : "Toque num concelho para ver os contratos aí executados e os da câmara municipal."}</p>
         </div>
 
-        <div className="crc-lado">
+        <div className="crc-lado" ref={resultado}>
+          <div className="crc-ambito">
+            <h3>{escolhido ? (camaras ? `Câmara Municipal ${deLugar(escolhido.nome)}` : `Concelho ${deLugar(escolhido.nome)}`) : camaras ? "Todas as câmaras municipais" : "Todo o país"}</h3>
+            {codigo && <button type="button" onClick={() => escolher("")} data-sem-imagem="">Ver todo o país</button>}
+            <Ambito nivel={escolhido ? (camaras ? "camaras" : "concelho") : camaras ? "camaras" : "pais"}>{escolhido ? (camaras ? "Só os contratos desta câmara" : "Contratos de todas as entidades públicas neste concelho, e os da câmara") : camaras ? "Só as 308 câmaras municipais" : "Contratos de todas as entidades públicas"}</Ambito>
+          </div>
+          {escolhido && camaras && (
+            <a className="crc-todos" href={`/concelhos/${escolhido.slug}#contratos-da-camara`}>
+              <span>{historico ? `Ver todos os contratos da Câmara Municipal ${deLugar(escolhido.nome)} desde ${historico}` : `Contratos da Câmara Municipal ${deLugar(escolhido.nome)} na página do município`}<small>{historico ? "Na página do município, com pesquisa por ano, empresa e valor" : "Com os totais de cada ano desde 2012"}</small></span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h13M11 4.5l5.5 5.5-5.5 5.5" /></svg>
+            </a>
+          )}
           <PainelFiltros
             rotulo="Filtros dos contratos" escolhidos={escolhidos} aoLimpar={limparTudo}
             procura={<CampoProcura rotulo="Procurar" valor={texto} exemplo="Entidade, empresa, NIF ou o que foi comprado" aoMudar={(v) => { setTexto(v); recomecar(); }} />}

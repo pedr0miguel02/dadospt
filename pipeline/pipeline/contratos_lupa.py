@@ -40,8 +40,8 @@ from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 
-from . import contratos_alteracoes, contratos_anuncios, contratos_estado, contratos_historico, contratos_natal
-from .contratos import PAGINA, SAIDA as SAIDA_CONTRATOS, TAMANHO_ZIP, _coletiva, _lista, _num, contratos_do_json, recursos, sem_html
+from . import contratos_alteracoes, contratos_alteracoes_base, contratos_anuncios, contratos_estado, contratos_historico, contratos_natal
+from .contratos import PAGINA, SAIDA as SAIDA_CONTRATOS, TAMANHO_ZIP, _coletiva, _dias, _lista, _num, contratos_do_json, recursos, sem_html
 from .contratos_alteracoes import Alteracoes
 from .contratos_anuncios import Ligacoes
 from .contratos_estado import Estado
@@ -281,7 +281,11 @@ class Ano:
                 self.fecho["mais" if q > 1.0005 else "menos" if q < 0.9995 else "igual"] += 1
                 self.fecho_valor[0] += v
                 self.fecho_valor[1] += e
-        adj, venc = _lista(c.get("adjudicante")), _lista(c.get("adjudicatarios"))
+        self.juntar_par(c)
+
+    def juntar_par(self, c: dict) -> None:
+        """O valor de um contrato entre a entidade e quem o recebeu. Chega para isto o que se guarda para os totais (contratos_totais.linha)."""
+        adj, venc, v = _lista(c.get("adjudicante")), _lista(c.get("adjudicatarios")), _num(c.get("precoContratual"))
         if adj and venc and v > 0:
             a = chave(adj[0])
             self.nomes[a][_nome(adj[0].get("descEntContrato"))] += 1
@@ -633,6 +637,10 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
     ultimos = [a for a in sorted(disponiveis) if ultimo - JANELA < a <= ultimo]
     mudou = forcar or any(lidos.get(str(a)) != disponiveis[a]["atualizado"] for a in ultimos) or any(a not in anos for a in ultimos)
     alvo = [a for a in sorted(disponiveis) if a <= ultimo and (a not in anos or (mudou and a in ultimos) or forcar)]
+    if mudou and not forcar:
+        # Os anos antigos também recebem contratos publicados tarde: em cada ficheiro novo, relê-se um dos que se leram há mais de 30 dias
+        velhos = [a for a in disponiveis if a < ultimos[0] and a not in alvo and _dias(lidos.get(str(a)), disponiveis[a]["atualizado"]) > 30]
+        alvo += sorted(velhos, key=lambda a: lidos.get(str(a)) or "")[:1]
     if not alvo:
         print("Contratos à lupa: sem alterações.")
         return False
@@ -643,7 +651,8 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
     if mudou:
         # Se o ficheiro das alterações falhar, o resto segue e fica a versão anterior
         try:
-            alteracoes = Alteracoes(contratos_alteracoes.ler(cliente, pasta_alteracoes))
+            # As que se publicaram depois do ficheiro já foram lidas no Portal BASE (contratos_alteracoes_base.py)
+            alteracoes = Alteracoes(contratos_alteracoes_base.juntar_ao_ficheiro(PASTA, contratos_alteracoes.ler(cliente, pasta_alteracoes)))
             alteracoes.conhecidos(PASTA)
         except Exception as e:  # noqa: BLE001
             print(f"  alterações a contratos: {str(e)[:160]}")
@@ -657,10 +666,11 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
         if ano <= ultimo and quantos < 1000:
             raise ValueError(f"contratos de {ano}: só {quantos}")
         if resumo:
-            anos[ano] = resumo
+            feito_ano = (disponiveis[ano]["atualizado"] or "")[:10]
+            anos[ano] = {**resumo, **({"ate": (date.fromisoformat(feito_ano) - timedelta(days=1)).isoformat()} if feito_ano else {})}
     agora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     base = {"fonte": "IMPIC, Portal BASE (dados.gov.pt)", "url": PAGINA, "atualizado": agora}
-    comum = {k: antigo.get(k) for k in ("publicados_ate", "ficheiro_ate", "abertos")}
+    comum = {k: antigo.get(k) for k in ("publicados_ate", "ficheiro_ate", "abertos", "fluxos_ate")}
     if mudou:
         # O dia em que o ficheiro foi feito pode lá estar a meio: esse lê-se no portal
         feito = (disponiveis[mais_novo]["atualizado"] or "")[:10]
@@ -674,7 +684,7 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
                                        "base_vistos": natal_antes.get("base_vistos") or [], **natal.resumo()})
         # Os dias que o ficheiro ainda não tem, já lidos no Portal BASE (contratos_base.py), ficam
         guardado = json.loads(RECENTES.read_text(encoding="utf-8")) if RECENTES.exists() else {}
-        recentes.juntar_guardados(guardado, depois_de=ficheiro_ate)
+        recentes.juntar_guardados(guardado, depois_de=ficheiro_ate, antes_do_ano=ultimos[0])
         _gravar(RECENTES, {**base, "ficheiro_ate": ficheiro_ate, **({"base_lido": guardado["base_lido"]} if guardado.get("base_lido") else {}),
                            "faltam": {d: q for d, q in (guardado.get("faltam") or {}).items() if d > ficheiro_ate}, **recentes.resumo()})
         try:
@@ -686,8 +696,9 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
                 _alteracoes_dos_antigos(alteracoes, cliente, disponiveis, pasta)
             except Exception as e:  # noqa: BLE001
                 print(f"  contratos antigos com alterações: {str(e)[:160]}")
-            contratos_alteracoes.gravar(alteracoes, PASTA, base)
-    _gravar(SAIDA, {**base, **comum, "recursos": {str(a): disponiveis[a]["atualizado"] for a in ultimos}, "anos": [anos[a] for a in sorted(anos)], "janela": antigo.get("janela")})
+            registos = contratos_alteracoes_base._ler(PASTA / contratos_alteracoes_base.SAIDA)
+            contratos_alteracoes.gravar(alteracoes, PASTA, {**base, **({"preco_ate": registos["completo_ate"]} if registos else {})}, registos.get("ficheiro_ate") or "9999")
+    _gravar(SAIDA, {**base, **comum, "recursos": dict(sorted((lidos | {str(a): disponiveis[a]["atualizado"] for a in {*alvo, *ultimos} if a <= ultimo}).items())), "anos": [anos[a] for a in sorted(anos)], "janela": antigo.get("janela")})
     if mudou:
         analisar(PASTA)
     print(f"Contratos à lupa: lidos os ficheiros de {len(alvo)} anos.")
@@ -703,7 +714,7 @@ def analisar(pasta: Path | None = None, forcar: bool = False) -> bool:
     """Toda a análise dos três últimos anos, a partir dos contratos guardados um a um (contratos_estado.py) e dos que se publicaram depois,
     lidos no Portal BASE (contratos_totais.Novos). Corre todos os dias: o resultado é o que daria um ficheiro com todos esses contratos."""
     from . import contratos_fundo
-    from .contratos_totais import MINIMO, Novos, ler
+    from .contratos_totais import MINIMO, Novos, ano_de, contrato as de_linha, ler
     from .parlamento import _gravar
 
     pasta = pasta or PASTA
@@ -715,7 +726,9 @@ def analisar(pasta: Path | None = None, forcar: bool = False) -> bool:
     novos = Novos.abrir(pasta, ficheiro_ate)
     ate = novos.analise_ate()
     abertos = sum(not c.get("porAbrir") for v in novos.fichas.values() for c in v.values())  # os que já têm tudo o que se pode saber
-    if not forcar and [ate, abertos] == [d["publicados_ate"], d.get("abertos")]:
+    # Dos dias que já se contaram mas de que faltam pormenores, sabe-se quem contratou quem: chega para os maiores de cada ano
+    fluxos_ate = max(ate, novos.ate())
+    if not forcar and [ate, abertos, fluxos_ate] == [d["publicados_ate"], d.get("abertos"), d.get("fluxos_ate")]:
         print("Contratos à lupa: sem contratos novos.")
         return False
     # Em janeiro, o ano novo só entra nas contas quando chega aos mil contratos
@@ -743,6 +756,10 @@ def analisar(pasta: Path | None = None, forcar: bool = False) -> bool:
         contas[ano].juntar(c)
         if x := linha(c, nomes):
             linhas.append(x)
+    for dia, v in sorted(novos.dias.items()):
+        for r in v.values() if ate < dia <= fluxos_ate else []:
+            if ano_de(r) in contas and r[0] not in vistos:
+                contas[ano_de(r)].juntar_par(de_linha(r))
     agora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     base = {"fonte": d["fonte"], "url": d["url"], "atualizado": agora}
     s = sinais(linhas, ultimo)
@@ -751,7 +768,7 @@ def analisar(pasta: Path | None = None, forcar: bool = False) -> bool:
     _gravar(pasta / EMPRESAS.name, {**base, "empresas": dict(sorted(s["empresas"].items()))})
     _gravar(pasta / REDE.name, {**base, **s["rede"]})
     anos |= {a: x.resumo() for a, x in contas.items()}
-    _gravar(pasta / SAIDA.name, {**base, "publicados_ate": ate, "ficheiro_ate": ficheiro_ate, "abertos": abertos, "recursos": d["recursos"], "anos": [anos[a] for a in sorted(anos)], "janela": s["janela"]})
+    _gravar(pasta / SAIDA.name, {**base, "publicados_ate": ate, "ficheiro_ate": ficheiro_ate, "abertos": abertos, "fluxos_ate": fluxos_ate, "recursos": d["recursos"], "anos": [anos[a] for a in sorted(anos)], "janela": s["janela"]})
     contratos_fundo.gravar(pasta, linhas, s, nomes, base)
     print(f"Contratos à lupa: análise de {len(linhas)} contratos de {janela[0]} a {ultimo}, publicados até {ate}.")
     return True

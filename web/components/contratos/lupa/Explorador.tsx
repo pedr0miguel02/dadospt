@@ -92,7 +92,7 @@ export function Explorador({ desde, ano, ate }: { desde: string; ano: string; at
     const k = p.get("nif");
     if (k) abrir(p.get("empresa") ? "m" : "e", k, true);
   }, [abrir]);
-  // «Abrir a ficha» num ponto da rede do país
+  // Um nome na lista «Onde aparece cada sinal de alerta», mais abaixo na página
   useEffect(() => {
     const ouvir = (ev: Event) => { const { t, k } = (ev as CustomEvent<{ t: "e" | "m"; k: string }>).detail; abrir(t, k, true); };
     window.addEventListener("lupa:abrir", ouvir);

@@ -21,7 +21,7 @@ from collections import Counter, defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
-from .contratos import MUNICIPIO, _limpo, _lista
+from .contratos import MUNICIPIO, _limpo, _lista, nome_certo
 from .contratos_recentes import registo, registos_guardados
 
 INDICE = "camaras.json"
@@ -82,7 +82,7 @@ def guardados(d: dict | None) -> dict[str, tuple]:
     from .contratos_lupa import _chave_nome
 
     def quem(i: int):
-        return i if i < 0 else (d["nomes"][i][0] or _chave_nome(d["nomes"][i][1]), d["nomes"][i][1])
+        return i if i < 0 else (d["nomes"][i][0] or _chave_nome(d["nomes"][i][1]), nome_certo(*d["nomes"][i]))
 
     return {c[0]: (*c[:3], quem(c[3]), *c[4:]) for c in (d or {}).get("contratos") or []}
 
@@ -122,7 +122,8 @@ def gravar(pasta: Path, lidos: Camaras, feitos: dict[int, str]) -> None:
     for nif in indice["camaras"]:
         partes = [pasta / f"camara-{nif}.json", pasta / f"camara-{nif}-antes.json"]
         antes = [ler(f) for f in partes]
-        todos = {i: c for d in antes for i, c in guardados(d).items() if ano_de(c) not in lidos.anos}
+        # Sem data de assinatura não se sabe de que ficheiro veio o contrato: fica, e se vier num dos que se leram, troca-se por esse
+        todos = {i: c for d in antes for i, c in guardados(d).items() if ano_de(c) not in lidos.anos or not c[2]}
         for por_nif in lidos.anos.values():
             todos |= por_nif.get(nif) or {}
         for f, velho, quais in zip(partes, antes, (lambda a: a >= primeiro_recente, lambda a: a < primeiro_recente)):
@@ -131,6 +132,25 @@ def gravar(pasta: Path, lidos: Camaras, feitos: dict[int, str]) -> None:
                 _gravar(f, novo)
     _gravar(pasta / INDICE, indice)
     print(f"Câmaras: contratos de {len(indice['camaras'])} municípios, dos anos {', '.join(str(a) for a in sorted(lidos.anos))}.")
+
+
+def dos_dias(pasta: Path, camaras: set[str]) -> tuple[set[str], dict[str, dict[str, tuple]]]:
+    """Os dias lidos no portal (dia-*.json) e, de cada câmara, todos os contratos desses dias. É a lista que conta: recentes.json só tem os últimos
+    dias e, se o portal estivesse parado mais do que isso, as câmaras ficavam sem os do meio. Aqui os contratos vêm sem o texto completo."""
+    from .contratos_estado import contrato as da_ficha
+    from .contratos_totais import contrato as dos_totais
+
+    dias, r = set(), defaultdict(dict)
+    for f in sorted(pasta.glob("dia-20*.json")):
+        d = ler(f)
+        dias.add(d["dia"])
+        seus = {c[0]: c for c in d["totais"] if c[6] in camaras or MUNICIPIO.match(c[7])}
+        fichas = {c[0]: da_ficha(c, d["nomes"], d["textos"]) for c in d["fichas"] if c[0] in seus}
+        for i, c in seus.items():
+            x = registo({**fichas.get(i, dos_totais(c)), "dataPublicacao": d["dia"]})
+            if x and re.fullmatch(r"\d{9}", c[6]):
+                r[c[6]][i] = curto(x)
+    return dias, r
 
 
 def completar(pasta: Path) -> bool:
@@ -151,17 +171,22 @@ def completar(pasta: Path) -> bool:
             nomes[x[3][0]] = x[3][1]
     # O que já se tinha só se junta se ligar, sem dias pelo meio, com o que há agora
     seguido = bool(velho) and janela <= _dia_depois(velho["ate"])
+    indice = (ler(pasta / INDICE) or {}).get("camaras") or {}
+    lidos, dia_a_dia = dos_dias(pasta, set(indice))
     novas: dict[str, dict] = {}
-    for nif in sorted({*por_camara, *(velho.get("camaras") or {})}):
+    for nif in sorted({*por_camara, *(velho.get("camaras") or {}), *dia_a_dia}):
         todos = {c[0]: c for c in por_camara.get(nif) or [] if c[1] >= janela}
         antes = (velho.get("camaras") or {}).get(nif)
-        if antes and seguido:
-            todos = guardados(antes) | todos
+        if antes:
+            todos = {i: c for i, c in guardados(antes).items() if seguido or c[1] in lidos} | todos
+        # Dos dias lidos no portal, ficam os contratos que lá estão, nem mais nem menos
+        seus_dias = dia_a_dia.get(nif) or {}
+        todos = {i: c for i, c in todos.items() if c[1] not in lidos or i in seus_dias} | {i: c for i, c in seus_dias.items() if i not in todos and c[1] <= ate}
         # Sai o que já está no ficheiro do ano do contrato
         seus = [c for c in todos.values() if c[1] > anos.get(ano_de(c), "")]
         if seus:
-            novas[nif] = {"nome": nomes.get(nif) or (antes or {}).get("nome"), **escrever(seus)}
-    novo = {"desde": min(janela, velho["desde"]) if seguido else janela, "ate": ate, "camaras": novas}
+            novas[nif] = {"nome": nomes.get(nif) or (antes or {}).get("nome") or indice.get(nif), **escrever(seus)}
+    novo = {"desde": min([janela, *([velho["desde"]] if seguido else []), *lidos]), "ate": ate, "camaras": novas}
     if novo == velho:
         return False
     _gravar(pasta / NOVOS, novo)

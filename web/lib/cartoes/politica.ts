@@ -12,7 +12,8 @@ import { comPrazo, dadosConcursos } from "@/lib/concursos";
 import { diasAte, hojeLisboa } from "@/lib/concursosTipos";
 import "server-only";
 
-import { dadosLupa } from "../lupa";
+import { dadosLupa, fichasEmpresas, fichasEntidades } from "../lupa";
+import { anosDasCamaras, linhasDasCamaras } from "../camarasPorAno";
 
 import SIMBOLOS from "../simbolosPartidos.json";
 import { dadosAgendaAR } from "../agendaAR";
@@ -443,6 +444,48 @@ export function cartaoContratos(ano?: number): CartaoPartilha | null {
   };
 }
 
+/** Só as câmaras municipais: o total do último ano e as que mais contrataram. */
+export async function cartaoCamaras(): Promise<CartaoPartilha | null> {
+  const a = dadosContratos()?.anos.at(-1), t = anosDasCamaras().at(-1);
+  if (!a || !t) return null;
+  const maiores = linhasDasCamaras(a, await concelhos()).sort((x, y) => y.valor - x.valor).slice(0, 8);
+  return {
+    titulo: "Contratos das câmaras municipais",
+    subtitulo: `Contratos das ${t.camaras} câmaras, assinados em ${t.ano} e registados no Portal BASE.`,
+    fonte: "Fonte: IMPIC, Portal BASE (dados.gov.pt)",
+    endereco: "lusometro.pt/contratos/camaras",
+    ficheiro: `contratos-das-camaras-${t.ano}`,
+    visual: {
+      tipo: "compor",
+      partes: [
+        { tipo: "numeros", colunas: 3, itens: [
+          { rotulo: "Contratos", valor: n0(t.n), detalhe: `Assinados em ${t.ano}` },
+          { rotulo: "Valor", ...partesEuros(t.valor), detalhe: `${Math.round((100 * t.valor) / t.pais)}\u00a0% do valor de todo o país` },
+          { rotulo: "Por ajuste direto", valor: n0(t.ajusteN), detalhe: `Contratos, no valor de ${euros(t.ajusteValor)}` },
+        ] },
+        { tipo: "barras", coluna: "Câmaras com maior valor contratado", itens: maiores.map((m) => ({ nome: m.nome, valor: m.valor, texto: euros(m.valor), detalhe: `${n0(m.n)} contratos` })) },
+      ],
+    },
+  };
+}
+
+/** Uma entidade ou empresa de cada vez: quantas fichas há. */
+export function cartaoEntidades(): CartaoPartilha | null {
+  const d = dadosLupa();
+  if (!d) return null;
+  return {
+    titulo: "Contratos de uma entidade ou empresa",
+    subtitulo: "Uma ficha por entidade pública e por empresa, com os contratos registados no Portal BASE.",
+    fonte: `Fonte: ${d.fonte}`,
+    endereco: "lusometro.pt/contratos/entidades",
+    ficheiro: "contratos-entidades",
+    visual: { tipo: "numeros", colunas: 2, itens: [
+      { rotulo: "Entidades públicas", valor: n0(Object.keys(fichasEntidades()).length), detalhe: `Com 15 ou mais contratos desde ${d.janela.de}` },
+      { rotulo: "Empresas", valor: n0(Object.keys(fichasEmpresas()).length), detalhe: `Com 15 ou mais contratos, ou 2 milhões de euros, desde ${d.janela.de}` },
+    ] },
+  };
+}
+
 /** Contratos à lupa: os números dos sinais. */
 export function cartaoLupa(): CartaoPartilha | null {
   const d = dadosLupa();
@@ -453,8 +496,8 @@ export function cartaoLupa(): CartaoPartilha | null {
   const soma = (v: number[]) => v.reduce((t, x) => t + x, 0);
   const f = antes.fecho;
   return {
-    titulo: "Análise de contratos públicos",
-    subtitulo: "Situações identificadas nos contratos registados no Portal BASE. Não significam que exista uma irregularidade.",
+    titulo: "Análise dos contratos do país",
+    subtitulo: "Situações identificadas nos contratos de todas as entidades públicas, no Portal BASE. Não significam que exista uma irregularidade.",
     fonte: `Fonte: ${d.fonte}`,
     endereco: "lusometro.pt/contratos/lupa",
     ficheiro: "contratos-a-lupa",

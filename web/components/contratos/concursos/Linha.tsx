@@ -69,7 +69,7 @@ export function Linha({ c, hoje, esconder }: { c: Concurso; hoje: string; escond
           <p className="co-ligacoes">
             {c.d && <a href={c.d} rel="noopener">Anúncio no Diário da República</a>}
             {c.s && <a href={c.s} rel="noopener nofollow">Peças do procedimento</a>}
-            {c.h ? <a href={c.h}>Contratos desta câmara</a> : c.e[2] === 1 && <a href={`/contratos/lupa?nif=${c.e[0]}`}>Contratos desta entidade</a>}
+            {c.h ? <a href={c.h}>Contratos desta câmara</a> : c.e[2] === 1 && <a href={`/contratos/entidades?nif=${c.e[0]}`}>Contratos desta entidade</a>}
           </p>
         </div>
       </details>

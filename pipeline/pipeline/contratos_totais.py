@@ -27,7 +27,7 @@ from collections import Counter, defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
-from .contratos import MUNICIPIO, SAIDA as CONTRATOS, TOPO, _limpo, _lista, _nif_portugues, _num, _sem_acentos, fornecedor, sem_html
+from .contratos import MUNICIPIO, SAIDA as CONTRATOS, TOPO, _limpo, _lista, _nif_portugues, _num, _sem_acentos, fornecedor, nome_certo, sem_html
 
 FICHEIRO = "totais-ficheiro.json"
 NOVOS = "novos.json"
@@ -221,9 +221,9 @@ def linha(c: dict) -> list:
 def contrato(r: list) -> dict:
     """O contrário de `linha`: o contrato com os nomes dos campos do ficheiro."""
     venc = [{"nifEntContrato": "-", "descEntContrato": "", **({"codPaisEntContrato": "ZZZ"} if x == -3 else {})} if isinstance(x, int)
-            else {"nifEntContrato": x[0], "descEntContrato": x[1], **({"codPaisEntContrato": "ZZZ"} if len(x) > 2 else {})} for x in r[8]]
+            else {"nifEntContrato": x[0], "descEntContrato": nome_certo(x[0], x[1]), **({"codPaisEntContrato": "ZZZ"} if len(x) > 2 else {})} for x in r[8]]
     return {"idcontrato": r[0], "dataPublicacao": r[1], "dataCelebracaoContrato": r[2], "precoContratual": r[3], "tipoprocedimento": r[4], "tipoContrato": r[5],
-            "adjudicante": [{"nifEntContrato": r[6], "descEntContrato": r[7]}] if r[6] or r[7] else [], "adjudicatarios": venc, "CPV": [{"cpvID": r[9]}] if r[9] else [], "objectoContrato": r[10]}
+            "adjudicante": [{"nifEntContrato": r[6], "descEntContrato": nome_certo(r[6], r[7])}] if r[6] or r[7] else [], "adjudicatarios": venc, "CPV": [{"cpvID": r[9]}] if r[9] else [], "objectoContrato": r[10]}
 
 
 def ano_de(r: list) -> int:
@@ -324,19 +324,77 @@ def ler(caminho: Path) -> dict | None:
 
 
 def guardar_ficheiro(pasta: Path, anos: dict[int, dict], ultimo: int) -> None:
-    """As contas dos ficheiros dos dois últimos anos, cada um com o último dia que tem inteiro («ate»)."""
+    """As contas do último ficheiro de cada ano, com o último dia que tem inteiro («ate»). O «ate» de todos é o dos dois últimos anos: é a partir
+    daí que se leem os contratos novos no portal."""
     from .parlamento import _gravar
 
-    todos = {int(k): v for k, v in ((ler(pasta / FICHEIRO) or {}).get("anos") or {}).items()} | anos
-    todos = {k: dict(v) for k, v in todos.items() if k >= ultimo - 1}
+    todos = {int(k): dict(v) for k, v in ((ler(pasta / FICHEIRO) or {}).get("anos") or {}).items()} | {k: dict(v) for k, v in anos.items()}
+    dois = [v for k, v in todos.items() if k >= ultimo - 1]
     # O ficheiro do ano anterior pode não ter nenhum contrato publicado no último dia: se saiu no mesmo dia do outro, vai até onde ele vai
-    for v in todos.values():
-        v["ate"] = max(x["ate"] for x in todos.values() if x["ficheiro"][:10] == v["ficheiro"][:10])
-    _gravar(pasta / FICHEIRO, {"ate": min(v["ate"] for v in todos.values()), "anos": {str(k): todos[k] for k in sorted(todos)}})
+    for v in dois:
+        v["ate"] = max(x["ate"] for x in dois if x["ficheiro"][:10] == v["ficheiro"][:10])
+    _gravar(pasta / FICHEIRO, {"ate": min(v["ate"] for v in dois), "anos": {str(k): todos[k] for k in sorted(todos)}})
+
+
+def _tardios(f: dict, linhas: list[list]) -> bool:
+    """Os ficheiros dos anos antigos só se voltam a ler de mês a mês. Os contratos desses anos que se publicaram depois guardam-se com as contas
+    do ano, porque os dias lidos no portal apagam-se quando chega o ficheiro do ano corrente. Devolve se alguma coisa mudou."""
+    dois, mudou = sorted(int(a) for a in f["anos"])[-2:], False
+    for a, g in f["anos"].items():
+        if int(a) in dois:
+            continue
+        antes = g.get("tardios") or []
+        agora = {r[0]: r for r in [*antes, *(r for r in linhas if ano_de(r) == int(a))] if r[1] > g["ate"]}
+        novos = [agora[k] for k in sorted(agora)]
+        if novos != antes:
+            mudou = True
+            g["tardios"] = novos
+    return mudou
+
+
+def ajustar(g: dict, ano: int, sai: dict | None, entra: dict | None) -> None:
+    """Acerta as contas guardadas de um ano quando um contrato muda (sai um e entra outro), é anulado (só sai) ou aparece (só entra). É só a
+    diferença: as entidades e as empresas que não estão nas contas ficam por somar, e sobe o valor a que se sabe que elas não chegam."""
+    a, b = Totais(ano), Totais(ano)
+    for t, c in ((a, sai), (b, entra)):
+        if c:
+            t.juntar(c)
+    soma = lambda velho, x, y, campos: [round(v + y[k] - x[k], 6) if "valor" in k else v + y[k] - x[k] for v, k in zip(velho, campos)]  # noqa: E731
+    g["total"] = soma(g["total"], a.total, b.total, COM_AJUSTE)
+    g["singulares"], g["estrangeiros"] = soma(g["singulares"], a.singulares, b.singulares, EURO), soma(g["estrangeiros"], a.estrangeiros, b.estrangeiros, EURO)
+
+    def tabela(campo: str, campos, rotulo) -> None:
+        x, y = getattr(a, campo), getattr(b, campo)
+        for k in {*x, *y}:
+            velho = g[campo].get(k)
+            if velho is None and campo in ("entidades", "empresas") and g["corte"].get(campo):
+                g["corte"][campo] = round(g["corte"][campo] + max(0.0, y[k]["valor"] - x[k]["valor"]), 2)
+                continue
+            antes = rotulo(k, y if k in y else x) if velho is None else velho[: len(velho) - len(campos)]
+            novo = soma(velho[-len(campos):] if velho else [0] * len(campos), x[k], y[k], campos)
+            if novo[0] > 0:
+                g[campo][k] = [*antes, *novo]
+            else:
+                g[campo].pop(k, None)
+
+    for campo in ("procedimentos", "tipos", "cpv"):
+        tabela(campo, EURO, lambda k, _: [])
+    nome = lambda nomes: lambda k, _: [(getattr(b, nomes)[k] or getattr(a, nomes)[k]).most_common(1)[0][0]]  # noqa: E731
+    tabela("municipios", COM_AJUSTE, lambda k, _: [*(b.nomes_mun[k] or a.nomes_mun[k]).most_common(1)[0][0]])
+    tabela("entidades", COM_AJUSTE, nome("nomes_ent"))
+    tabela("empresas", EURO, nome("nomes_emp"))
+    ident = str((sai or entra or {}).get("idcontrato") or "")
+    fica = [m for m in g["maiores"] if m["id"] != ident]
+    tinha = next((m for m in g["maiores"] if m["id"] == ident), None)
+    for _, m in b.maiores:
+        # O texto do contrato que já lá estava é o do ficheiro, mais completo
+        fica.append({**m, **{k: tinha[k] for k in ("objeto", "entidade", "adjudicatarios", "outros_adjudicatarios", "de_outro_pais")}} if tinha else m)
+    menor = min((m["valor"] for m in g["maiores"]), default=0)
+    g["maiores"] = sorted((m for m in fica if m["id"] != ident or m["valor"] >= menor or len(fica) < MAIORES), key=lambda m: -m["valor"])[:MAIORES]
 
 
 def completar(pasta: Path | None = None) -> bool:
-    """Escreve em contratos.json os anos do último ficheiro com os contratos publicados depois dele."""
+    """Escreve em contratos.json cada ano do último ficheiro com os contratos publicados depois dele."""
     from .parlamento import _gravar
 
     pasta = pasta or CONTRATOS.parent
@@ -347,17 +405,20 @@ def completar(pasta: Path | None = None) -> bool:
     novos = Novos.abrir(pasta, f["ate"])
     ate = novos.ate()
     linhas = [r for dia, v in novos.dias.items() if dia <= ate for r in v.values()]
+    if _tardios(f, linhas):
+        _gravar(pasta / FICHEIRO, f)
     por_ano = {a["ano"]: a for a in d["anos"]}
     anos = sorted({int(a) for a in f["anos"]} | {ano_de(r) for r in linhas if ano_de(r) > max(int(a) for a in f["anos"])})
     for ano in anos:
         g = f["anos"].get(str(ano))
         t = Totais.de(ano, g) if g else Totais(ano)
-        for r in linhas:
-            if ano_de(r) == ano and r[1] > (g or f)["ate"]:
-                t.juntar(contrato(r))
+        do_portal = {r[0]: r for r in [*((g or {}).get("tardios") or []), *linhas] if ano_de(r) == ano and r[1] > (g or f)["ate"]}
+        for r in do_portal.values():
+            t.juntar(contrato(r))
         if t.total["n"] < MINIMO:
             continue
-        resumo = {**t.resumo(), "ate": max(ate, (g or f)["ate"])}
+        # Um ficheiro anterior ao dos dois últimos anos deixa dias por saber entre ele e o primeiro dia lido no portal
+        resumo = {**t.resumo(), "ate": max(ate, (g or f)["ate"]) if not g or g["ate"] >= f["ate"] else g["ate"]}
         duvidas = t.incertas("entidades") + t.incertas("empresas") if g else []
         if duvidas:
             do_ficheiro = Totais.de(ano, g).resumo()

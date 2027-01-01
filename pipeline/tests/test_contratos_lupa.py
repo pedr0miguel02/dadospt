@@ -6,7 +6,7 @@ from collections import Counter
 
 from pipeline import contratos_lupa as l
 
-ENTIDADE, EMPRESA = "500000000", "501442600"
+ENTIDADE, EMPRESA = "500000000", "509445551"
 
 
 def contrato(i: int, dia: str, valor: float, **outros) -> dict:
@@ -21,7 +21,7 @@ def contrato(i: int, dia: str, valor: float, **outros) -> dict:
 
 
 def test_nif_valido():
-    assert l.nif_valido("500000000") and l.nif_valido("501442600")
+    assert l.nif_valido("500000000") and l.nif_valido("509445551")
     assert not l.nif_valido("501442601") and not l.nif_valido("999999999") and not l.nif_valido("-") and not l.nif_valido(None)
 
 

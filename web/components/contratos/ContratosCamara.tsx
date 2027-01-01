@@ -2,6 +2,7 @@
  * Página de cada concelho: os contratos públicos da câmara municipal (Portal BASE), com o total de cada ano e a lista de todos, um a um.
  */
 import { BarrasPeriodos } from "@/components/GraficosPeriodo";
+import { Ambito } from "@/components/contratos/Nivel";
 import { Info, Ler } from "@/components/Info";
 import Link from "@/components/Ligacao";
 import { TituloSeccao } from "@/components/TituloSeccao";
@@ -35,6 +36,7 @@ export async function ContratosCamara({ concelho, ficha }: { concelho: { codigo:
         Contratos públicos da Câmara Municipal
         <Info sobre="os contratos da câmara"><Ler>Cada coluna é um ano e a altura é o valor dos contratos. A parte mais escura é a dos ajustes diretos, em que a câmara escolhe a empresa sem concurso público.</Ler>Os contratos em que a entidade que contrata é o município. Não incluem as empresas municipais, os serviços municipalizados e as freguesias, que registam os contratos em nome próprio. Quando o contrato é com uma pessoa singular, o nome não aparece.</Info>
       </TituloSeccao>
+      <Ambito nivel="camaras">Só a Câmara Municipal {deLugar(concelho.nome)}</Ambito>
       <p className="ele-nota">
         Assinados em {ultimo.ano}{ultimo.ate && <> e publicados até {dataLonga(ultimo.ate)}</>}: {n(ultimo.n)} {ultimo.n === 1 ? "contrato" : "contratos"}, {eur(ultimo.valor)} sem IVA, {Math.round((ultimo.ajuste_valor / Math.max(ultimo.valor, 1)) * 100)}&nbsp;% do valor em ajuste direto.
         A parte de baixo de cada barra é o ajuste direto.
@@ -73,7 +75,7 @@ export async function ContratosCamara({ concelho, ficha }: { concelho: { codigo:
         Fonte: IMPIC, Portal BASE. {d && <>Contratos publicados até {dataLonga(d.ate)}. </>}Valores sem IVA, tal como a câmara os registou.
       </p>
       <p className="ele-mais ldc-mais" data-sem-imagem="">
-        {ficha && <><Link href={`/contratos/lupa?nif=${ficha}`}>Análise dos contratos desta câmara</Link> </>}<Link href="/contratos">Contratos de todo o país</Link>
+        {ficha && <><Link href={`/contratos/entidades?nif=${ficha}`}>Ficha e sinais de alerta desta câmara</Link> </>}<Link href="/contratos/camaras">Comparar com as outras câmaras</Link> <Link href="/contratos">Contratos de todo o país</Link>
       </p>
     </section>
   );

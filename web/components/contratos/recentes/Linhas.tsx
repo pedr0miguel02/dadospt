@@ -7,7 +7,7 @@ const DIA = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "2-digit", 
 const DIA_ANO = new Intl.DateTimeFormat("pt-PT", { timeZone: "UTC", day: "2-digit", month: "2-digit", year: "numeric" });
 const dia = (d: string, ano = false) => (ano ? DIA_ANO : DIA).format(new Date(`${d}T12:00:00Z`));
 /** Os contratos das câmaras ligam à lista completa, na página do município; as outras entidades, à análise. */
-const ligacao = (e: NomeRecente, concelhos: Record<string, { slug: string }>) => (e[3] && concelhos[e[3]] ? `/concelhos/${concelhos[e[3]].slug}#contratos-da-camara` : e[2] & 1 ? `/contratos/lupa?nif=${e[0]}` : null);
+const ligacao = (e: NomeRecente, concelhos: Record<string, { slug: string }>) => (e[3] && concelhos[e[3]] ? `/concelhos/${concelhos[e[3]].slug}#contratos-da-camara` : e[2] & 1 ? `/contratos/entidades?nif=${e[0]}` : null);
 const valor = (v: number) => (v === 0 ? "sem preço" : v < 100_000 ? `${v.toLocaleString("pt-PT", { useGrouping: "always" })} €` : euros(v));
 
 export function Linhas({ contratos, nomes, concelhos, esconder, semEntidade, anoAtual }: {
@@ -36,7 +36,7 @@ export function Linhas({ contratos, nomes, concelhos, esconder, semEntidade, ano
                 {!semEntidade && (ligacao(ent, concelhos) ? <a href={ligacao(ent, concelhos)!}>{ent[1]}</a> : ent[1])}
                 <span className="crc-para">
                   {!semEntidade && <svg viewBox="0 0 16 10" width="16" height="10" role="img" aria-label="contratou"><path d="M0 5h13M9.5 1.5 13 5l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>}
-                  <span>{emp ? (emp[2] & 2 ? <a href={`/contratos/lupa?nif=${emp[0]}&empresa=1`}>{emp[1]}</a> : emp[1]) : m === -1 ? "Pessoa singular" : m === -3 ? "Fornecedor de outro país, sem NIF português" : "Várias empresas"}</span>
+                  <span>{emp ? (emp[2] & 2 ? <a href={`/contratos/entidades?nif=${emp[0]}&empresa=1`}>{emp[1]}</a> : emp[1]) : m === -1 ? "Pessoa singular" : m === -3 ? "Fornecedor de outro país, sem NIF português" : "Várias empresas"}</span>
                 </span>
               </p>
               <p className="crc-notas">

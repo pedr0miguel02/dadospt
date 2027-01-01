@@ -107,6 +107,7 @@ def main(argv: list[str] | None = None) -> int:
     ct = sub.add_parser("contratos", help="contratos públicos do Portal BASE (dados.gov.pt), em totais por ano")
     ct.add_argument("--forcar", action="store_true", help="lê de novo todos os anos, mesmo os que não mudaram")
     sub.add_parser("contratos-base", help="contratos publicados depois do último ficheiro do IMPIC, lidos no Portal BASE (só entre as 18h e as 9h)")
+    sub.add_parser("contratos-conferir", help="conta outra vez os números dos contratos que o site mostra; termina com 1 se algum não bater certo")
     fu = sub.add_parser("fundos", help="fundos europeus: PRR e Portugal 2030 (dados.gov.pt), em totais")
     fu.add_argument("--forcar", action="store_true", help="lê de novo os ficheiros, mesmo que não tenham mudado")
     sub.add_parser("meteorologia", help="IPMA: avisos, risco de incêndio, precipitação por concelho; Lua (USNO)")
@@ -185,6 +186,11 @@ def main(argv: list[str] | None = None) -> int:
         from .contratos_base import sessao as sessao_do_portal
         sessao_do_portal()
         return 0
+
+    if args.comando == "contratos-conferir":
+        from .contratos import SAIDA as SAIDA_CONTRATOS
+        from .contratos_conferir import conferir_e_reparar
+        return 0 if conferir_e_reparar(SAIDA_CONTRATOS.parent) else 1
 
     if args.comando == "fundos":
         from .fundos import recolher as recolher_fundos

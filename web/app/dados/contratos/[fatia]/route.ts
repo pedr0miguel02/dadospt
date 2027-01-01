@@ -1,6 +1,7 @@
 /** As fichas das entidades e das empresas de «Contratos à lupa», em partes, o índice da procura, os concursos e as alterações. */
 import { dadosAlteracoes, trimestreAlteracoes } from "@/lib/alteracoes";
 import { contratosAntigosDaCamara, contratosDaCamara, listasDasCamaras, primeiroAno } from "@/lib/camaras";
+import { camarasDeCadaAno } from "@/lib/camarasPorAno";
 import { dadosConcursos, lotesDosConcursos } from "@/lib/concursos";
 import { anosDaFicha, concorrentesDa, provasDaFicha } from "@/lib/fundo";
 import { camarasDaEmpresa, dadosPartidos, eleicoesCamaras, maisDaCamara } from "@/lib/mandatos";
@@ -14,7 +15,7 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return ["indice", "rede", "partidos", "eleicoes", "sinais", "recentes", "concursos", "concursos-lotes", ...(dadosAlteracoes()?.trimestres ?? []).map(([t]) => `alteracoes-${t}`), ...(await concelhos()).flatMap((c) => [`camara-${c.codigo}`, ...(primeiroAno() === null ? [] : [`camara-${c.codigo}-antes`])]), ...(["e", "m"] as const).flatMap((t) => Array.from({ length: FATIAS[t] }, (_, k) => [`${t}-${k}`, `mais-${t}-${k}`]).flat()), ...Array.from({ length: FATIAS.e }, (_, k) => `provas-${k}`)].map((x) => ({ fatia: `${x}.json` }));
+  return ["indice", "camaras-anos", "rede", "partidos", "eleicoes", "sinais", "recentes", "concursos", "concursos-lotes", ...(dadosAlteracoes()?.trimestres ?? []).map(([t]) => `alteracoes-${t}`), ...(await concelhos()).flatMap((c) => [`camara-${c.codigo}`, ...(primeiroAno() === null ? [] : [`camara-${c.codigo}-antes`])]), ...(["e", "m"] as const).flatMap((t) => Array.from({ length: FATIAS[t] }, (_, k) => [`${t}-${k}`, `mais-${t}-${k}`]).flat()), ...Array.from({ length: FATIAS.e }, (_, k) => `provas-${k}`)].map((x) => ({ fatia: `${x}.json` }));
 }
 
 function maisDaEmpresa(k: string) {
@@ -28,6 +29,7 @@ export async function GET(_pedido: Request, { params }: { params: Promise<{ fati
     const d = await dadosRecentes();
     return Response.json(d ? recorte(d, dosUltimosDias(d)) : { nomes: [], contratos: [] });
   }
+  if (nome === "camaras-anos") return Response.json(await camarasDeCadaAno());
   if (nome.startsWith("camara-")) return Response.json(nome.endsWith("-antes") ? await contratosAntigosDaCamara(nome.slice(7, 11)) : (await contratosDaCamara(nome.slice(7)))?.pacote ?? { nomes: [], contratos: [] });
   const listas = await listasDasCamaras();
   if (nome === "concursos") return Response.json((dadosConcursos()?.abertos ?? []).map((c) => (listas.has(c.e[0]) ? { ...c, h: listas.get(c.e[0]) } : c)));

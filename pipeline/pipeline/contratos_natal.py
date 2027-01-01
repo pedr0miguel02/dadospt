@@ -16,6 +16,7 @@ import json
 import re
 from pathlib import Path
 
+from .contratos import nome_certo
 from .contratos_recentes import locais
 
 DIA = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -67,8 +68,8 @@ class Natal:
         for c in (antes or {}).get("contratos") or []:
             if not quais(c):
                 continue
-            n = antes["nomes"]
-            self.linhas[c[0]] = (c[0], c[1], c[2], c[3], CATEGORIAS[c[4]], tuple(n[c[5]]), c[6] if c[6] < 0 else tuple(n[c[6]]), c[7], c[8], [antes["locais"][x] for x in c[9]], c[10])
+            quem = lambda i: (antes["nomes"][i][0], nome_certo(*antes["nomes"][i]))  # noqa: E731
+            self.linhas[c[0]] = (c[0], c[1], c[2], c[3], CATEGORIAS[c[4]], quem(c[5]), c[6] if c[6] < 0 else quem(c[6]), c[7], c[8], [antes["locais"][x] for x in c[9]], c[10])
 
     def juntar_guardados(self, antes: dict | None, depois_de: str) -> None:
         """Os contratos publicados depois do último dia do ficheiro, já lidos no Portal BASE (contratos_base.py)."""

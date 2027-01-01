@@ -8,7 +8,7 @@ export interface PacoteAlteracoes { nomes: NomeRecente[]; linhas: LinhaAlteracao
 /** [contrato, entidade, empresa, objeto, tipo, celebração, preço inicial, prazo inicial, preço de agora, n.º de alterações, [[data, preço, prazo]…]] */
 export type ContratoAlterado = [string, number, number, string, string, string, number, number | null, number, number, [string, number, number | null][]];
 export interface ResumoAlteracoes {
-  ate: string; desde: string; atualizado: string; url: string;
+  /** Até que dia a lista tem as alterações ao preço, lidas no Portal BASE depois do último ficheiro. */ preco_ate?: string; ate: string; desde: string; atualizado: string; url: string;
   trimestres: [string, number][];
   anos: { ano: number; n: number; contratos: number }[];
   /** [mês, alterações, euros a mais, euros a menos] */

@@ -45,6 +45,26 @@ def test_nome_trocado_na_fonte():
     assert ct.resumir_ano([lido], 2026)["municipios"][0]["nome"] == "velas"
 
 
+def test_nome_trocado_nos_contratos_ja_guardados():
+    """Os contratos guardados antes da correção também passam a ter o nome certo, em todos os ficheiros."""
+    from pipeline import contratos_camaras, contratos_estado, contratos_natal, contratos_recentes, contratos_totais
+
+    trocado, certo = ["600012662", "Direção Fictícia de Uma Unidade"], "Ministério da Defesa Nacional - Marinha"
+    assert ct.nome_certo(*trocado) == certo and ct.nome_certo(None, "Outra") == "Outra"
+    r = contratos_recentes.registos_guardados({"nomes": [trocado], "locais": [], "contratos": [["1", "2026-12-30", "2026-12-29", 0, -1, 5, "a", "x", [], "79"]]})
+    assert r[0][3] == ("600012662", certo)
+    assert contratos_camaras.guardados({"nomes": [trocado], "contratos": [["1", "2026-12-30", "2026-12-29", 0, 5, "a", "x", "79"]]})["1"][3] == ("600012662", certo)
+    t = contratos_totais.contrato(["1", "2026-12-30", "2026-12-29", 5.0, "Ajuste Direto", [], *trocado, [trocado], "79", ""])
+    assert t["adjudicante"][0]["descEntContrato"] == t["adjudicatarios"][0]["descEntContrato"] == certo
+    natal = contratos_natal.Natal({"nomes": [trocado], "locais": [], "contratos": [["1", "2026-12-30", "2026-12-29", 2026, 0, 0, -1, 5, "", [], 2026]]})
+    assert natal.resumo()["nomes"] == [["600012662", certo]]
+    tab = contratos_estado.Tabelas()
+    c = {**ct._com_nomes_certos(_c("1", 5.0, "Consulta Prévia", ("509000001", "Empresa Alfa, Lda."), []))}
+    linha = contratos_estado.compactar(c, tab)
+    nomes = [trocado for _ in tab.nomes]  # o NIF fictício não é válido e não se guarda
+    assert contratos_estado.contrato(linha, nomes, tab.textos)["adjudicante"][0]["descEntContrato"] == certo
+
+
 def test_coletiva():
     assert ct._coletiva("509000001", "Empresa Alfa")
     assert ct._coletiva("600000002", "Hospital")

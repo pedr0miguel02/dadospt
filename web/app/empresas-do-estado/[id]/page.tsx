@@ -70,7 +70,7 @@ export default async function FichaEmpresa({ params }: Params) {
           <TituloSeccao id="eef-contratos" fonte="Portal BASE (IMPIC)">Contratos públicos da empresa<Info sobre="estes contratos"><Ler>Cada número é o valor somado dos contratos de um ano. Por baixo está quantos foram.</Ler>São os contratos que a empresa celebrou como compradora e que estão no Portal BASE, de {c.anos[0].ano} a {c.anos.at(-1)!.ano}. O valor não inclui o IVA.</Info></TituloSeccao>
           <p className="ees-frase">De {c.anos[0].ano} a {c.anos.at(-1)!.ano}, {nome} celebrou <b>{num(c.n)} contratos</b>, no valor de <b>{eurosExtenso(c.valor)}</b>.</p>
           <ul className="eef-contratos">{c.anos.map((a) => <li key={a.ano}><span>{a.ano}</span><b>{euros(a.valor)}</b><small>{num(a.n)} contratos</small></li>)}</ul>
-          <p className="eef-ligacao"><Link href={`/contratos/lupa?nif=${e.nif}`}>Ver a análise dos contratos</Link></p>
+          <p className="eef-ligacao"><Link href={`/contratos/entidades?nif=${e.nif}`}>Ver a análise dos contratos</Link></p>
         </section>}
         {e.grupo.length > 0 && <section className="ees-seccao" aria-labelledby="eef-grupo">
           <TituloSeccao id="eef-grupo" fonte={CFP}>Empresas que lhe pertencem<Info sobre="o grupo"><Ler>A barra cheia é a parte da empresa que pertence ao grupo: a barra completa é 100 %.</Ler>Empresas em que {nome} tem a maioria do capital, no fim de {d.anos[u]}, e a percentagem que tem de cada uma.</Info></TituloSeccao>

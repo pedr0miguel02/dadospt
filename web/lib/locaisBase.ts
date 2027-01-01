@@ -37,7 +37,7 @@ export function codigoDoLocal(local: string, indice: Map<string, string>): strin
 }
 /** O concelho de uma câmara municipal, pelo nome e pelo NIF; null se a entidade não for uma câmara. */
 export function codigoDaCamara(nif: string | null, nome: string, indice: Map<string, string>): string | null {
-  const m = /^(?:c[aâ]mara\s+municipal|munic[ií]pio)\s+(?:[-–]\s+)?(?:d[aeo]s?\s+)?(.+)$/iu.exec(nome.normalize("NFC").trim());
+  const m = /^(?:c[aâ]mara\s+municipal|mun[ií]c[ií]pio)\s+(?:[-–]\s+)?(?:d[aeo]s?\s+)?(.+)$/iu.exec(nome.normalize("NFC").trim());
   if (!nif || !m) return null;
   return indice.get(chaveLocal(zonaDoNif(nif), m[1].replace(/\s+[-–]\s+.*$/, ""))) ?? indice.get(chaveLocal(zonaDoNif(nif), m[1])) ?? null;
 }

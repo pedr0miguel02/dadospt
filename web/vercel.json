@@ -47,6 +47,17 @@
       "permanent": true
     },
     {
+      "source": "/contratos/lupa",
+      "has": [
+        {
+          "type": "query",
+          "key": "nif"
+        }
+      ],
+      "destination": "/contratos/entidades",
+      "permanent": true
+    },
+    {
       "source": "/onu/votacoes",
       "destination": "/onu#votacoes",
       "permanent": true

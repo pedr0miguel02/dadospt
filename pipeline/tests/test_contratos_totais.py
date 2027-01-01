@@ -1,7 +1,9 @@
 """Os totais do ano: o ficheiro do IMPIC mais os contratos do portal. Nomes, NIF e valores são FICTÍCIOS."""
 
+import io
 import json
 import random
+import zipfile
 
 from pipeline import contratos as ct
 from pipeline import contratos_totais as tt
@@ -107,6 +109,37 @@ def test_completar(tmp_path):
     assert (b["n"], b["valor"], b["ate"]) == (a["n"], a["valor"], a["ate"])
 
 
+def test_os_contratos_tardios_de_anos_antigos_ficam_com_as_contas_do_ano(tmp_path):
+    rnd = random.Random(4)
+    antes = {a: [contrato(1000 * a + i, rnd, "2026-12-26", f"{a}-03-01") for i in range(1100)] for a in (2020, 2023, 2025, 2026)}
+    escrever(tmp_path, "contratos.json", {"anos": [ct.resumir_ano(v, k) for k, v in antes.items()]})
+    guardar = lambda anos, feito, ate: tt.guardar_ficheiro(tmp_path, {k: {"ate": ate, "ficheiro": f"{feito}T10:00:00", **ct.somar_ano(antes[k], k).guardar()} for k in anos}, 2026)  # noqa: E731
+    guardar((2023, 2025, 2026), "2026-12-27", "2026-12-26")
+    guardar((2020,), "2026-12-10", "2026-12-09")
+    f = ler(tmp_path, "totais-ficheiro.json")
+    assert f["ate"] == "2026-12-26" and sorted(f["anos"]) == ["2020", "2023", "2025", "2026"]  # o ficheiro mais velho de um ano antigo não faz recuar os outros
+    n = tt.Novos(None, "2026-12-26")
+    tardios = [contrato(i, rnd, "2026-12-28", f"{a}-06-01") for i, a in ((9_000_001, 2020), (9_000_002, 2023), (9_000_003, 2023))]
+    for c in tardios:
+        n.juntar("2026-12-28", c)
+    n.vistos |= {"2026-12-27", "2026-12-28"}
+    escrever(tmp_path, "novos.json", n.resumo())
+    tt.completar(tmp_path)
+    anos = {a["ano"]: a for a in ler(tmp_path, "contratos.json")["anos"]}
+    assert [anos[a]["n"] for a in antes] == [1101, 1102, 1100, 1100]
+    assert anos[2023]["ate"] == "2026-12-28" and anos[2020]["ate"] == "2026-12-09"  # entre o dia 10 e o dia 26 não se sabe o que falta a 2020
+    igual(anos[2023] | {"ate": 0, "maiores": []}, ct.resumir_ano([*antes[2023], *tardios[1:]], 2023) | {"ate": 0, "maiores": []})
+    # Chega o ficheiro novo do ano corrente e os dias do portal apagam-se: os contratos dos anos antigos ficam, e saem quando o ano se lê outra vez
+    guardar((2025, 2026), "2027-01-03", "2027-01-02")
+    escrever(tmp_path, "novos.json", tt.Novos(None, "2027-01-02").resumo())
+    tt.completar(tmp_path)
+    assert [a["n"] for a in ler(tmp_path, "contratos.json")["anos"]] == [1101, 1102, 1100, 1100]
+    antes[2023] += tardios[1:]
+    guardar((2023,), "2027-01-10", "2027-01-09")
+    tt.completar(tmp_path)
+    assert [a["n"] for a in ler(tmp_path, "contratos.json")["anos"]] == [1101, 1102, 1100, 1100] and "tardios" not in ler(tmp_path, "totais-ficheiro.json")["anos"]["2023"]
+
+
 def test_o_dia_em_que_o_ficheiro_foi_feito_le_se_no_portal():
     rnd = random.Random(5)
     t = ct.somar_ano([contrato(1, rnd, "2026-12-26"), contrato(2, rnd, "2026-12-27")], 2026, "2026-12-27")
@@ -136,9 +169,6 @@ def test_lista_dos_maiores_so_avanca_quando_ha_certeza(tmp_path):
 
 def preparar_ficheiros(tmp_path, monkeypatch, quantos: dict[int, int], feito: str):
     """Um dados.gov.pt de brincar, com um ZIP por ano."""
-    import io
-    import zipfile
-
     from pipeline import contratos_alteracoes, contratos_anuncios, contratos_lupa
 
     rnd, zips = random.Random(11), {}
@@ -173,7 +203,7 @@ def test_ficheiro_novo_e_ano_novo(tmp_path, monkeypatch):
     cliente, lupa = preparar_ficheiros(tmp_path, monkeypatch, {2023: 1000, 2024: 1100, 2025: 1200}, "2025-12-27")
     assert ct.recolher(cliente=cliente) and lupa.recolher(cliente)
     anos = ler(tmp_path, "contratos.json")["anos"]
-    assert [(a["ano"], a["n"], a.get("ate")) for a in anos] == [(2023, 1000, None), (2024, 1100, "2025-12-26"), (2025, 1200, "2025-12-26")]
+    assert [(a["ano"], a["n"], a.get("ate")) for a in anos] == [(2023, 1000, "2025-12-26"), (2024, 1100, "2025-12-26"), (2025, 1200, "2025-12-26")]
     natal = ler(tmp_path, "natal.json")
     assert ler(tmp_path, "recentes.json")["ficheiro_ate"] == natal["ate"] == ler(tmp_path, "lupa.json")["publicados_ate"] == "2025-12-26" and len(natal["contratos"]) == 1
     # Em janeiro aparece o ficheiro de 2026, com vinte contratos: não faz parar nada e não tem página própria
@@ -181,7 +211,7 @@ def test_ficheiro_novo_e_ano_novo(tmp_path, monkeypatch):
     assert ct.recolher(cliente=cliente) and lupa.recolher(cliente)
     d, f = ler(tmp_path, "contratos.json"), ler(tmp_path, "totais-ficheiro.json")
     assert [(a["ano"], a["n"]) for a in d["anos"]] == [(2023, 1000), (2024, 1100), (2025, 1300)] and d["ate"] == "2026-01-02"
-    assert f["anos"]["2026"]["total"][0] == 20 and set(f["anos"]) == {"2025", "2026"}
+    assert f["anos"]["2026"]["total"][0] == 20 and set(f["anos"]) == {"2023", "2024", "2025", "2026"}
     l, r = ler(tmp_path, "lupa.json"), ler(tmp_path, "recentes.json")
     assert [a["ano"] for a in l["anos"]] == [2023, 2024, 2025] and l["janela"]["ano"] == 2025 and l["publicados_ate"] == "2026-01-02"
     assert r["ficheiro_ate"] == "2026-01-02" and sum(c[2] == "2026-01-01" for c in r["contratos"]) >= 20
@@ -194,6 +224,41 @@ def test_ficheiro_novo_e_ano_novo(tmp_path, monkeypatch):
     assert tt.completar(tmp_path)
     a = ler(tmp_path, "contratos.json")["anos"][-1]
     assert (a["ano"], a["n"], a["ate"]) == (2026, 1010, "2026-01-03")
+
+
+def test_os_anos_antigos_da_analise_releem_se_um_de_cada_vez(tmp_path, monkeypatch):
+    quantos = {2020: 1000, 2021: 1000, 2023: 1000, 2024: 1100, 2025: 1200}
+    cliente, lupa = preparar_ficheiros(tmp_path, monkeypatch, quantos, "2025-12-27")
+    assert ct.recolher(cliente=cliente) and lupa.recolher(cliente)
+    d = ler(tmp_path, "lupa.json")
+    assert {a["ano"]: a.get("ate") for a in d["anos"]} == {2020: "2025-12-26", 2021: "2025-12-26", 2023: None, 2024: None, 2025: None} and set(d["recursos"]) == set(map(str, quantos))
+    # Uma semana depois não se volta a ler nenhum; mais de um mês depois, um em cada ficheiro novo
+    vezes = []
+    for feito in ("2026-01-03", "2026-02-10", "2026-02-17", "2026-02-24"):
+        cliente, lupa = preparar_ficheiros(tmp_path, monkeypatch, {k: v + 7 for k, v in quantos.items()}, feito)
+        assert ct.recolher(cliente=cliente) and lupa.recolher(cliente)
+        vezes.append([a["n"] for a in ler(tmp_path, "lupa.json")["anos"]][:2])
+    assert vezes == [[1000, 1000], [1007, 1000], [1007, 1007], [1007, 1007]]
+
+
+def test_os_maiores_da_analise_tem_os_mesmos_contratos_que_os_totais(tmp_path, monkeypatch):
+    """Dos últimos dias faltam pormenores (quem concorreu, os prazos): a análise para na véspera, mas o valor de cada entidade não."""
+    cliente, lupa = preparar_ficheiros(tmp_path, monkeypatch, {2023: 1000, 2024: 1100, 2025: 1200}, "2025-12-27")
+    assert ct.recolher(cliente=cliente) and lupa.recolher(cliente)
+    lido = {2025: list(ct.contratos_do_json(zipfile.ZipFile(io.BytesIO(cliente.obter("https://dados.gov.pt/2025").conteudo)).open("c.json")))}
+    rnd, n = random.Random(6), tt.Novos(None, "2025-12-26")
+    for i in range(60):
+        n.juntar("2025-12-27", contrato(2_000_000 + i, rnd, "2025-12-27", "2025-12-20"))
+    n.vistos.add("2025-12-27")
+    n.fichas.clear()
+    n.gravar(tmp_path)
+    assert tt.completar(tmp_path) and lupa.analisar(tmp_path) and not lupa.analisar(tmp_path)
+    l, c = ler(tmp_path, "lupa.json"), ler(tmp_path, "contratos.json")
+    assert (l["publicados_ate"], l["fluxos_ate"], c["ate"]) == ("2025-12-26", "2025-12-27", "2025-12-27") and l["anos"][-1]["n"] == 1201
+    # O contrato publicado no dia em que o ficheiro foi feito já lá está, e no portal ainda não: é a única diferença
+    extra = [x for x in lido[2025] if x["dataPublicacao"] == "2025-12-27"]
+    totais = {e["nome"]: e["valor"] + sum(x["precoContratual"] for x in extra if x["adjudicante"][0]["nifEntContrato"] == e["nif"]) for e in c["anos"][-1]["entidades"]}
+    assert all(abs(totais[e["nome"]] - e["valor"]) <= 1 for e in l["anos"][-1]["fluxos"][:5])
 
 
 def test_endereco_do_conjunto_muda_com_o_ano():

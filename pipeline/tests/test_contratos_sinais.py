@@ -12,7 +12,7 @@ CONTRATOS = Path(__file__).resolve().parents[2] / "data" / "contratos"
 
 def ficha(nome: str = "Município de A", n: int = 100, total: float = 1_000_000, sem: float = 300_000, um: tuple = (4, 40), perto: tuple = (5, 50), **outros) -> dict:
     return {"n": nome, "t": [n, total], "g": {"a": [60, sem], "p": [40, total - sem]}, "c": list(um), "l": list(perto), "r": 0, "s": 0, "d": 5, "f": [1, 40],
-            "p": [["Empresa", "501442600", 3, 200_000, "45"]], "e": [["Empresa", "501442600", 3, 100_000]], **outros}
+            "p": [["Empresa", "509445551", 3, 200_000, "45"]], "e": [["Empresa", "509445551", 3, 100_000]], **outros}
 
 
 def test_tipo_da_entidade():
@@ -64,7 +64,7 @@ def test_a_urgencia_so_conta_a_partir_de_um_vigesimo_do_valor():
 def test_alteracoes(tmp_path):
     # [contrato, publicação, ato, entidade, empresa, objeto, inicial, antes, novo, prazo inicial, prazo novo, ordem, fundamento, ato, locais, CPV, tipo, por confirmar]
     linha = lambda k, antes, novo, ordem=1, duvida=0, emp=1: [k, f"2026-0{ordem}-01", "", 0, emp, "Obra", 1000.0, antes, novo, 1, 1, ordem, 0, 0, [], "45", "o", duvida]  # noqa: E731
-    d = {"nomes": [["500000000", "Município de A"], ["501442600", "Empresa"]], "fundamentos": [["Trabalhos complementares", "complementares"]],
+    d = {"nomes": [["500000000", "Município de A"], ["509445551", "Empresa"]], "fundamentos": [["Trabalhos complementares", "complementares"]],
          "celebrados": {"1": "2025-01-01", "2": "2025-01-01", "3": "2025-01-01", "4": "2023-12-31", "5": "2025-01-01"},
          "linhas": [linha("1", 1000.0, 1200.0), linha("1", 1200.0, 1600.0, 2), linha("2", 1000.0, 1100.0), linha("3", 1000.0, 9000.0, duvida=1), linha("4", 1000.0, 9000.0), linha("5", 1000.0, 1700.0, emp=-1)]}
     (tmp_path / "alteracoes-2026-t1.json").write_text(json.dumps(d), encoding="utf-8")

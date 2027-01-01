@@ -1,3 +1,4 @@
+import { Ambito, NiveisContratos } from "@/components/contratos/Nivel";
 import { IconeTema } from "@/components/IconeTema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -48,11 +49,13 @@ export default async function ContratosNatal() {
           <p className="tema-resumo">Iluminações, pistas de gelo, animação, cabazes e almoços de Natal contratados pelo Estado e pelas autarquias desde 2012.</p>
           <p className="parlamento-nota">Contratos publicados no Portal BASE até {dataLonga(d.ate)}. Valores sem IVA.</p>
         </header>
+        <NiveisContratos ativo="pais"><b>Estes números são de todo o país</b>: câmaras, freguesias, empresas municipais e serviços do Estado. No mapa pode escolher um concelho.</NiveisContratos>
 
         <Natal epocas={d.epocas} totais={d.totais} inicial={d.pais.epocas[d.epocas[u]]} desde={d.pais.desde} nomes={nomes} dias={d.dias} comDia={d.comDia} ate={d.ate} />
 
         <section className="parlamento-seccao" aria-labelledby="nat-analise">
           <TituloSeccao id="nat-analise">Principais resultados<Info sobre="esta análise">Textos gerados automaticamente a partir dos registos do BASE, com regras fixas.</Info></TituloSeccao>
+          <Ambito nivel="pais" />
           <Analise itens={await analiseNatal(d)} />
           <p className="parlamento-nota">Fonte: IMPIC, Portal BASE.</p>
         </section>

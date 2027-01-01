@@ -48,6 +48,10 @@ def escrever(linhas):
     return "\ufeff" + f.getvalue()
 
 
+# O que o portal responde quando se pede um contrato que não existe
+VAZIA = {"id": 0, "publicationDate": None, "signingDate": None, "contracting": None, "contracted": None}
+
+
 class Falso:
     """Um portal de brincar: {dia: [ids]}, com o preço igual ao número do contrato. `recusar`: os pedidos a que a firewall responde com um aviso."""
 
@@ -66,7 +70,8 @@ class Falso:
             return type("R", (), {"texto": "<HTML><TITLE>Firewall Alert</TITLE></HTML>"})
         if pedido["type"] == "detail_contratos":
             i = int(pedido["id"])
-            r = self.ficha(i, next(d for d, l in self.dias.items() if i in l))
+            dia = next((d for d, l in self.dias.items() if i in l), None)
+            r = self.ficha(i, dia) if dia else VAZIA
         elif pedido["type"] == "csv_contratos":
             dia = pedido["desdedatapublicacao"]
             l = [i for i in self.dias.get(dia, []) if int(pedido["desdeprecocontrato"]) <= i + 0.5 <= int(pedido["ateprecocontrato"])]
@@ -199,7 +204,7 @@ def test_a_exportacao_so_serve_quando_e_certa():
 def test_contrato_com_varios_vencedores_le_se_na_ficha(tmp_path):
     s, portal, f, _ = preparar(tmp_path, {"2026-12-30": list(range(200, 240))})
     normal = f.ficha
-    f.ficha = lambda i, dia: {**normal(i, dia), **({"contracted": [{"nif": "508426936", "description": "Fictícia, Lda."}, {"nif": "501442600", "description": "Outra, S.A."}]} if i == 210 else {})}
+    f.ficha = lambda i, dia: {**normal(i, dia), **({"contracted": [{"nif": "508426936", "description": "Fictícia, Lda."}, {"nif": "509445551", "description": "Outra, S.A."}]} if i == 210 else {})}
     assert b.recolher(portal, s) and f.tipos.count("detail_contratos") == 1
     d = json.loads(s.read_text(encoding="utf-8"))
     assert {c[0]: c[4] for c in d["contratos"]}["210"] == -2 and d["faltam"] == {} and len(d["nomes"]) == 2
@@ -231,6 +236,17 @@ def test_os_contratos_do_portal_sobrevivem_a_um_ficheiro_novo():
     novo.juntar_registo(registo(b.como_no_ficheiro(ficha(2, "29-12-2026"))))
     novo.juntar_guardados(guardado.resumo(), depois_de=novo.ultimo)
     assert [c[0] for c in novo.resumo()["contratos"]] == ["3", "2"]
+
+
+def test_contrato_assinado_antes_dos_tres_anos_fica_nos_recentes():
+    # Publicado agora, mas assinado em 2022: está no ficheiro de 2022, que não se lê com os dos três últimos anos
+    guardado = Recentes()
+    for i, assinado in ((1, "05-05-2022"), (2, "20-12-2026")):
+        guardado.juntar_registo(registo(b.como_no_ficheiro(ficha(i, "29-12-2026", signingDate=assinado))))
+    novo = Recentes()
+    novo.juntar_registo(registo(b.como_no_ficheiro(ficha(3, "30-12-2026"))))
+    novo.juntar_guardados(guardado.resumo(), depois_de="2026-12-30", antes_do_ano=2024)
+    assert [c[0] for c in novo.resumo()["contratos"]] == ["3", "1"] and novo.resumo()["dias"][0][:2] == ["2026-12-29", 1]
 
 
 def test_camara_sem_concelho_no_local_e_nomes_cortados():

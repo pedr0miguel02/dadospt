@@ -2,6 +2,7 @@
 
 /** As épocas lado a lado, em luzes: cada luz é um milhão de euros, com a cor do tipo de despesa. */
 import { Info, Ler } from "@/components/Info";
+import { Ambito } from "@/components/contratos/Nivel";
 import { TituloSeccao } from "@/components/TituloSeccao";
 import { euros } from "@/lib/euros";
 import { CATEGORIAS_NATAL } from "@/lib/natalTipos";
@@ -18,6 +19,7 @@ export function Fachada({ epocas, totais, k, setK, cat, setCat }: { epocas: numb
         Valor dos contratos de Natal: {euros(soma(0))} em {epocas[0]} e {euros(soma(N - 1))} em {epocas[N - 1]}
         <Info sobre="os tipos de despesa"><Ler>Cada luz representa um milhão de euros e cada coluna é uma época de Natal. A cor indica o tipo de despesa.</Ler>O tipo é identificado pelas palavras do objeto do contrato, por esta ordem: luzes e decoração, cabazes e alimentos, prendas, almoços e jantares, festas e animação, publicidade. Um contrato que junta luzes e animação conta nas luzes. Só entram os contratos com a palavra Natal no objeto, pelo que não está incluída a despesa abrangida por contratos anuais de eventos. Os que juntam o Natal a outras festas, como o Carnaval ou o fim do ano, contam por inteiro.</Info>
       </TituloSeccao>
+      <Ambito nivel="pais" />
       <p className="parlamento-nota">Cada luz é um milhão de euros. A última de cada tipo pode não estar completa.</p>
       <div className="nat-noite nat-noite-fachada">
         <div ref={caixa}>

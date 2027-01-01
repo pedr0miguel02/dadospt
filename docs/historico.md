@@ -18,6 +18,41 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 1 de janeiro de 2027, noite: os contratos atualizam-se, corrigem-se e conferem-se sozinhos
+
+Até aqui, um erro nos contratos só se descobria quando alguém olhava para a página. E as correções que as entidades fazem a contratos já publicados só chegavam com o ficheiro semanal do IMPIC, que o GitHub não consegue descarregar
+desde 30 de dezembro (o dados.gov.pt não responde).
+
+- **Conferência** (`contratos_conferir.py`, comando `contratos-conferir`). No fim de cada recolha em que os contratos mudem, contam-se outra vez, a partir da lista dos contratos e com código próprio, mais de 37 mil números que o site mostra: totais, procedimentos, tipos,
+  entidades, empresas, câmaras (reconhecidas pelo NIF, e não pelo nome), dias, mandatos, fichas, Natal, concursos e alterações. Demora 20 segundos. Se algum não bater certo, refazem-se as contas; se continuar, a atualização não entra, o site fica com a anterior e a
+  recolha seguinte tenta de novo. Os ficheiros do IMPIC contam-se também no texto deles, antes de entrarem nas contas. O teste `test_contratos_conferir.py` faz a mesma conferência aos dados do repositório e estraga-os de vinte maneiras, para confirmar que dá por todas.
+- **Contratos corrigidos ou anulados** (`contratos_rever.py`). Com o que sobra dos 2000 registos de cada sessão no Portal BASE, lê-se a lista de contratos de alguns dos últimos 92 dias e compara-se com o que está guardado: preço, data e número. Só se mexe nos que
+  mudaram, em todos os sítios onde estão, e as contas do ano acertam-se pela diferença (`contratos_totais.ajustar`). Dá a volta aos três meses em cerca de um mês. `revisao.json` guarda os dias confirmados e as últimas mudanças.
+- **Alterações ao preço, todos os dias** (`contratos_alteracoes_base.py`). Vêm da pesquisa «Modificações contratuais» do Portal BASE. Ela só mostra as que mudaram o preço (faltam-lhe as que só mudam o prazo, cerca de três em cada dez), por isso entram na lista da página,
+  que o diz, e as contas continuam no último dia do ficheiro. `alteracoes-registos.json` tem todos os registos desde 2012. As entidades com dois nomes contavam duas vezes na lista dos maiores aumentos: contam-se agora pelo NIF.
+- **Nomes trocados** (`contratos_nomes.py`). Antes de um ficheiro entrar, compara-se o nome que dá a cada entidade com o do Portal BASE. Experimentado com o ficheiro de 27 de dezembro, encontrou sozinho os cinco que a auditoria tinha encontrado à mão.
+- **Câmaras.** Os contratos depois do último ficheiro partem dos dias lidos no portal: se este estivesse parado mais de dez dias, perdiam-se os do meio. Os contratos sem data de assinatura deixavam de aparecer na lista quando se relia um ano; agora ficam.
+- O «Resumo das falhas» só avisa dos contratos se estiverem parados há um mês.
+
+## 1 de janeiro de 2027, tarde: as páginas dos contratos por nível, e auditoria de todos os valores
+
+- **Três níveis, três páginas.** Não se percebia se um número era do país ou das câmaras. `/contratos` e `/contratos/lupa` passaram a ter só os contratos de todo o país; `/contratos/camaras` (nova), só os das 308 câmaras: o valor de cada
+  uma em cada ano (`?ano=`), eleições, empresas novas e partidos; `/contratos/entidades` (nova), uma entidade ou empresa de cada vez (`?nif=`), com os sinais de alerta. `components/contratos/Nivel.tsx`: `NiveisContratos` no topo de todas as páginas, com o nível em que se
+  está, e `Ambito` por baixo do título de cada secção, também nas páginas dos concelhos. As ligações antigas (`/contratos/lupa?nif=…` e as âncoras que mudaram) continuam a funcionar (`vercel.json`, `AncorasMudadas.tsx`).
+- **Mapa primeiro, resultado por baixo.** Nos contratos recentes, no telemóvel, a lista saltava para cima do mapa quando se escolhia um concelho. Agora nada muda de sítio: a lista está sempre por baixo do mapa, com o título a dizer de quem é, e a página desce só o
+  preciso para se ver. O mesmo na página do Natal, onde o valor e a árvore estavam por cima do mapa.
+- **Saiu** o gráfico «As empresas trabalham mais com câmaras de um partido?» (7 casos, 8 por acaso): ficou uma frase. A tabela com todos os procedimentos passou para um bloco que se abre. As portas para as outras páginas passaram para o fim de `/contratos`.
+- **Auditoria.** Todos os valores foram contados outra vez a partir dos ficheiros originais do IMPIC, com outro código (SQL): 2,3 milhões de contratos desde 2012, os 15 anos de totais, as 4620 somas por câmara e ano, as 2232 fichas de entidades com onze contagens cada, os
+  133 710 cruzamentos de empresa, câmara e mandato, as alterações, os concursos e o Natal. Erros encontrados e corrigidos:
+  - *Nomes trocados na fonte.* Desde dezembro, os ficheiros dão a alguns NIF o nome de uma das unidades: a Marinha aparecia como Direção-Geral da Autoridade Marítima, o IEFP como Centro de Reabilitação de Alcoitão, a Universidade Nova como Instituto de Higiene e Medicina
+    Tropical. `NOMES_CERTOS` (contratos.py), com os nomes do Portal BASE; `nome_certo` corrige também o que já estava guardado.
+  - *Fafe* tinha menos seis contratos em 2024, registados como «Munícipio».
+  - *Contratos tardios.* Os assinados em anos antigos e publicados depois do último ficheiro não entravam nos totais desses anos (12 em cinco dias; 9 milhões de euros em 2023). `totais-ficheiro.json` tem agora todos os anos, e `tardios` guarda-os até o ano se voltar a ler. Na
+    análise, os anos antigos também passam a reler-se, um em cada ficheiro novo.
+  - *Recentes.* Faltavam sete contratos assinados antes dos três anos em análise: estão em ficheiros que não se leem nessa passagem e ficam agora do que já estava guardado.
+  - *Dois números para a mesma coisa.* 986 concursos abertos num cartão e 942 na página (o cartão contava os sistemas de aquisição); e o valor de uma entidade até dia 29 num gráfico e até dia 31 na lista ao lado (`fluxos_ate`).
+  - *Empates.* Duas entidades tinham 20 concursos abertos e a frase dizia que era uma.
+
 ## 1 de janeiro de 2027: análise dos contratos por entidade e por empresa, refeita todos os dias
 
 - **O estado passou a estar no repositório.** Os contratos dos três anos em análise ficam um a um em `data/contratos/base-<ano>-<mês><a|b>.json` (uma quinzena de assinaturas por ficheiro, `pipeline/pipeline/contratos_estado.py`), sem nomes de pessoas singulares. Os que o ficheiro do IMPIC

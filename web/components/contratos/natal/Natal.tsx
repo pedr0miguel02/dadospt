@@ -5,8 +5,9 @@
  * de luz do lugar escolhido, com um foco por contrato. A fachada, os dias e as listas seguem a mesma época. O país vem época a época num
  * ficheiro à parte e cada concelho no seu, pedidos só quando fazem falta.
  */
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { Ambito } from "@/components/contratos/Nivel";
 import { Correr } from "@/components/graficos/Correr";
 import { Info, Ler } from "@/components/Info";
 import { MapaZoom } from "@/components/MapaZoom";
@@ -37,7 +38,15 @@ export function Natal({ epocas, totais, inicial, desde, nomes, dias, comDia, ate
   const nome = useMemo(() => new Map(nomes.map((x) => [x[0], x[1]])), [nomes]), slug = nomes.find((x) => x[0] === lugar)?.[2], ano = epocas[k], e = pais?.[ano] ?? (k === u ? inicial : null);
   useEffect(() => { let vivo = true; void geometria("concelho", null, false).then((g) => { if (vivo) setGeo(g); }); fetch("/dados/natal/pais.json").then((r) => r.json()).then((d: PaisNatal) => { if (vivo) setPais(d.epocas); }).catch(() => {}); return () => { vivo = false; }; }, []);
   useEffect(() => { if (lugar === "PT" || fichas[lugar]) return; let vivo = true; fetch(`/dados/natal/${lugar}.json`).then((r) => (r.ok ? r.json() : [])).then((d: ContratoNatal[]) => { if (vivo) setFichas((f) => ({ ...f, [lugar]: d })); }).catch(() => {}); return () => { vivo = false; }; }, [lugar, fichas]);
-  const escolher = useCallback((c: string) => { setLugar((l) => (l === c ? "PT" : c)); setEleito(null); setQuantos(6); }, []), epoca = useCallback((i: number) => { setK(i); setEleito(null); setQuantos(6); }, []);
+  // No telemóvel, o valor e a árvore ficam por baixo do mapa: depois de se tocar num concelho, a página desce o preciso para se verem
+  const resultado = useRef<HTMLDivElement>(null), mostrar = useRef(false);
+  useEffect(() => {
+    if (!mostrar.current) return;
+    mostrar.current = false;
+    const falta = (resultado.current?.getBoundingClientRect().bottom ?? 0) + 150 - window.innerHeight;
+    if (falta > 0 && matchMedia("(max-width: 860px)").matches) window.scrollBy({ top: falta, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [lugar]);
+  const escolher = useCallback((c: string) => { mostrar.current = true; setLugar((l) => (l === c ? "PT" : c)); setEleito(null); setQuantos(6); }, []), epoca = useCallback((i: number) => { setK(i); setEleito(null); setQuantos(6); }, []);
 
   const contratos = useMemo(() => (lugar === "PT" ? e?.maiores ?? NADA : (fichas[lugar] ?? NADA).filter((c) => c[2] === ano)), [lugar, e, fichas, ano]);
   const porCat = useMemo(() => (lugar === "PT" ? totais[k] : CATEGORIAS_NATAL.map((_, i) => contratos.reduce((s, c) => (c[3] === i ? [s[0] + 1, s[1] + c[4]] : s), [0, 0]) as [number, number])), [lugar, totais, k, contratos]);
@@ -53,9 +62,10 @@ export function Natal({ epocas, totais, inicial, desde, nomes, dias, comDia, ate
           Contratos de Natal de {ano}, por concelho
           <Info sobre="o mapa e as luzes"><Ler>No mapa, cada luz é um concelho: quanto maior, maior o valor. Na árvore, cada luz é um contrato e a cor indica o tipo de despesa. Mova a barra para ver outros anos.</Ler>No mapa, a área de cada luz é proporcional ao valor dos contratos de Natal executados no concelho, com a mesma escala em todas as épocas. No cone, cada foco é um contrato: a cor indica o tipo de despesa e a área é proporcional ao valor. Na vista do país mostram‑se os 70 maiores de cada época. O concelho é o do local de execução que a entidade registou ou, quando uma câmara não o registou, o dessa câmara. Os outros contratos sem concelho, ou com vários, só contam no país. Valores sem IVA.</Info>
         </TituloSeccao>
+        <Ambito nivel={lugar === "PT" ? "pais" : "concelho"}>{lugar === "PT" ? "Todo o país, todas as entidades públicas" : `Só o concelho ${deLugar(sitio)}, todas as entidades públicas`}</Ambito>
         <div className="nat-noite">
-          <div className="nat-numeros" aria-live="polite">
-            <label data-sem-imagem><span>Onde</span><ListaEscolha rotulo="Onde" valor={lugar} onEscolher={(v) => { setLugar(v); setEleito(null); setQuantos(6); }} opcoes={[{ valor: "PT", rotulo: "Todo o país" }, ...nomes.map(([valor, rotulo]) => ({ valor, rotulo }))]} /></label>
+          <label className="nat-onde" data-sem-imagem><span>Onde</span><ListaEscolha rotulo="Onde" valor={lugar} onEscolher={(v) => { setLugar(v); setEleito(null); setQuantos(6); }} opcoes={[{ valor: "PT", rotulo: "Todo o país" }, ...nomes.map(([valor, rotulo]) => ({ valor, rotulo }))]} /></label>
+          <div className="nat-numeros" aria-live="polite" ref={resultado}>
             <h3>{sitio}</h3>
             <p className="nat-valor"><b><Rolo texto={certo(vt)} sempre /></b><span>em {qs(qt)} para o Natal de {ano}{k === u ? `, publicados até ${dia(ate)}` : ""}</span></p>
           </div>
@@ -121,6 +131,7 @@ function Listas({ ano, e, desde }: { ano: number; e: EpocaNatal; desde: PaisNata
         Principais entidades e empresas, {tudo ? "desde 2012" : `em ${ano}`}
         <Info sobre="as listas"><Ler>À esquerda estão as entidades com mais despesa e à direita as empresas com mais valor contratado. O comprimento da barra é proporcional ao valor.</Ler>Soma do valor contratual de cada entidade e de cada empresa, sem IVA. Um contrato para vários anos conta inteiro no primeiro. Os contratos com pessoas singulares, com fornecedores de outros países e com várias empresas ao mesmo tempo não entram na lista das empresas.</Info>
       </TituloSeccao>
+      <Ambito nivel="pais" />
       <div className="nat-escolha" role="group" aria-label="Período" data-sem-imagem><button type="button" aria-pressed={!tudo} onClick={() => setTudo(false)}>Natal de {ano}</button><button type="button" aria-pressed={tudo} onClick={() => setTudo(true)}>Desde 2012</button></div>
       <div className="nat-listas">{coluna("Entidades com mais despesa", d.entidades, false)}{coluna("Empresas com mais valor contratado", d.empresas, true)}</div>
       <p className="parlamento-nota">Fonte: IMPIC, Portal BASE.</p>

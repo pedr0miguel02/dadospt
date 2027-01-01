@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { Pagina } from "@/components/Pagina";
 import { PaginaContratos } from "@/components/contratos/PaginaContratos";
 import { dadosContratos } from "@/lib/contratos";
-import { concelhos } from "@/lib/territorio";
 
 import "../parlamento/parlamento.css";
 import "../presidente/presidente.css";
@@ -17,17 +16,17 @@ export function generateMetadata(): Metadata {
   const ano = dadosContratos()?.anos.at(-1)?.ano;
   return {
     title: ano ? `Contratos públicos em ${ano}` : "Contratos públicos",
-    description: "Contratos públicos registados no Portal BASE desde 2012: valor, tipo de procedimento, entidades que mais contratam, empresas com mais contratos e contratos de cada câmara municipal.",
+    description: "Contratos públicos registados no Portal BASE desde 2012: valor, tipo de procedimento, entidades que mais contratam, empresas com mais contratos e maiores contratos de cada ano, em todo o país.",
     alternates: { canonical: "/contratos" },
   };
 }
 
-export default async function Contratos() {
+export default function Contratos() {
   const d = dadosContratos();
   if (!d) notFound();
   return (
     <Pagina>
-      <PaginaContratos dados={d} a={d.anos[d.anos.length - 1]} concelhos={await concelhos()} />
+      <PaginaContratos dados={d} a={d.anos[d.anos.length - 1]} />
     </Pagina>
   );
 }

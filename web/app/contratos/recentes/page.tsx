@@ -1,4 +1,5 @@
 import { primeiroAno } from "@/lib/camaras";
+import { Ambito, NiveisContratos } from "@/components/contratos/Nivel";
 import { IconeTema } from "@/components/IconeTema";
 import { deLugar } from "@/lib/lugares";
 import type { Metadata } from "next";
@@ -49,6 +50,7 @@ export default async function ContratosRecentes() {
           <p className="tema-resumo">Contratos publicados nos últimos dias por serviços do Estado, câmaras, hospitais e escolas, com o objeto, a empresa, o valor e o concelho de execução.</p>
           <p className="parlamento-nota">Contratos publicados no Portal BASE até {dataLonga(d.ate)}, lidos a {dataHora(d.atualizado)}. O site lê o portal ao fim da tarde e de manhã cedo, porque o IMPIC reserva o horário das 9h às 18h para as pesquisas das pessoas. Os contratos publicados entretanto estão no <a href="https://www.base.gov.pt/Base4/pt/pesquisa/?type=contratos" rel="noopener">Portal BASE</a>. Valores sem IVA.</p>
         </header>
+        <NiveisContratos ativo="pais"><b>A lista começa com todo o país e todas as entidades públicas.</b> Escolha um município no campo ou no mapa para ver só esse concelho.</NiveisContratos>
 
         <section className="parlamento-seccao" aria-labelledby="crc-lista">
           <TituloSeccao id="crc-lista">
@@ -60,6 +62,7 @@ export default async function ContratosRecentes() {
 
         <section className="parlamento-seccao" aria-labelledby="crc-analise">
           <TituloSeccao id="crc-analise">Principais resultados<Info sobre="esta análise">Textos gerados automaticamente a partir dos registos do BASE, com regras fixas. São atualizados todos os dias.</Info></TituloSeccao>
+          <Ambito nivel="pais" />
           <Analise itens={analiseRecentes(d, Object.fromEntries(lista.map((c) => [c.codigo, c.nome])))} />
           <p className="parlamento-nota">Fonte: IMPIC, Portal BASE.</p>
         </section>
@@ -67,7 +70,7 @@ export default async function ContratosRecentes() {
         <p className="parlamento-fonte">
           <span>
             Fonte: <a href="https://www.base.gov.pt" rel="noopener">IMPIC, Portal BASE</a>: o <a href={d.url} rel="noopener">ficheiro publicado em dados.gov.pt</a> e, para os dias que ainda não tem, o próprio portal. Cada linha abre o contrato no BASE; o
-            nome de uma entidade ou de uma empresa abre a sua ficha em <Link href="/contratos/lupa">Análise de contratos</Link>. Os totais de cada
+            nome de uma entidade ou de uma empresa abre a sua ficha em <Link href="/contratos/entidades">Contratos por entidade</Link>. Os totais de cada
             ano estão em <Link href="/contratos">Contratos públicos</Link>.
           </span>
         </p>

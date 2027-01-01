@@ -23,6 +23,8 @@ export interface AnoLupa {
   respostas: number[]; tarde: Par; fim: Par;
   cpv: Record<string, Par>;
   fecho: { igual: number; menos: number; mais: number; fora: number; contratado: number; efetivo: number };
+  /** Nos anos anteriores aos três da análise diária, o último dia do ficheiro de onde vieram as contas. */
+  ate?: string;
   fluxos: (Quem & { valor: number; empresas: (Quem & { valor: number })[]; outras: number })[];
 }
 /** Nos casos que passam um limite da lei fica só a entidade, que é quem decide: o nome da empresa está no contrato. */
@@ -32,6 +34,8 @@ export interface Seguido { entidade: Quem; valor: number; limite: number; contra
 export interface Acima { entidade: Quem; contratado: number; efetivo: number; dia: string; id: string; objeto: string; causa: string; obra: boolean }
 export interface Lupa {
   fonte: string; url: string; atualizado: string; publicados_ate: string | null;
+  /** Até que dia estão contadas as entidades e as empresas com mais valor de cada ano (`fluxos`): pode ser depois de `publicados_ate`. */
+  fluxos_ate?: string;
   anos: AnoLupa[];
   janela: {
     ano: number; de: string; pares: ParLupa[];
@@ -62,6 +66,8 @@ export interface FichaEntidade {
 }
 export interface FichaEmpresa { hi?: AnoFicha[]; n: string; t: Par; g: Record<string, Par>; q: number; /** A divisão do CPV em que mais recebeu. */ x: string; a: [number, number, number][]; e: [string, string | null, number, number][] }
 
+/** A ficha de uma entidade pública ou de uma empresa, em /contratos/entidades. */
+export const urlFicha = (chave: string, empresa = false) => `/contratos/entidades?nif=${encodeURIComponent(chave)}${empresa ? "&empresa=1" : ""}`;
 export const urlBase = (id: string) => `https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=${encodeURIComponent(id)}`;
 
 export const GRUPOS: { chave: string; nome: string; cor: number }[] = [

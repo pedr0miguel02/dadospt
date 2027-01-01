@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { Seletor } from "@/components/Seletor";
 import { euros, percentagem } from "@/lib/euros";
-import { RAMOS, ramoDe, type Rede as Dados } from "@/lib/lupaTipos";
+import { RAMOS, ramoDe, urlFicha, type Rede as Dados } from "@/lib/lupaTipos";
 import { pedirJson } from "@/lib/pedirJson";
 
 import { Rede, type Lig, type No } from "./Rede";
@@ -32,7 +32,6 @@ export function RedeContratos({ entidades, cada }: { entidades: number; cada: nu
   const foco = passa ?? fixo;
   const no = foco !== null ? nos[foco] : null;
   const suas = useMemo(() => (foco === null ? [] : ligs.filter((l) => l.a === foco || l.b === foco).map((l) => ({ i: l.a === foco ? l.b : l.a, n: l.n, v: l.v })).sort((a, b) => b.v - a.v)), [foco, ligs]);
-  const abrir = (x: No) => window.dispatchEvent(new CustomEvent("lupa:abrir", { detail: { t: x.t, k: x.k } }));
   const achar = (k: string | null) => { const i = nos.findIndex((x) => x.t === "m" && x.k === k); return i < 0 ? null : i; };
   return (
     <div className="rdc">
@@ -59,7 +58,7 @@ export function RedeContratos({ entidades, cada }: { entidades: number; cada: nu
                 {suas.slice(0, 8).map((s) => <li key={s.i}><button type="button" onClick={() => { setFixo(s.i); setPassa(null); }}><i className={nos[s.i].t === "e" ? "rd-entidade" : `rd-c${nos[s.i].cor}`} /><span>{nos[s.i].nome}</span><b>{euros(s.v)}</b></button></li>)}
               </ol>
               {suas.length > 8 && <p className="rd-mais">e mais {suas.length - 8} nesta rede</p>}
-              {no.k && fixo !== null && <button type="button" className="rd-abrir" onClick={() => abrir(no)} data-sem-imagem="">Abrir a ficha</button>}
+              {no.k && fixo !== null && <a className="rd-abrir" href={urlFicha(no.k, no.t === "m")} data-sem-imagem="">Abrir a ficha</a>}
             </>
           ) : m ? (
             <>

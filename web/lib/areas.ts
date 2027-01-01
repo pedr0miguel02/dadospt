@@ -240,8 +240,10 @@ export function areas(): Area[] {
           { href: "/beneficios-fiscais", nome: "Benefícios fiscais", icone: "beneficios-fiscais", resumo: "Imposto que empresas e associações deixam de pagar, por beneficiário e tipo de benefício." },
         ] },
         { titulo: "Contratos públicos", itens: [
-          { href: "/contratos", nome: "Contratos públicos", icone: "contratos", resumo: "Contratos do Estado e das autarquias desde 2012, por entidade, empresa e concelho." },
-          { href: "/contratos/lupa", nome: "Análise de contratos", icone: "lupa", resumo: "Ajustes diretos com valor próximo do limite legal, contratos repetidos com a mesma empresa e concursos com um só concorrente." },
+          { href: "/contratos", nome: "Contratos públicos", icone: "contratos", resumo: "Contratos de todas as entidades públicas do país desde 2012, por procedimento, entidade e empresa." },
+          { href: "/contratos/camaras", nome: "Contratos das câmaras", icone: "contratos-camaras", resumo: "Contratos de cada câmara municipal desde 2012, antes e depois das eleições e por partido." },
+          { href: "/contratos/entidades", nome: "Contratos por entidade", icone: "contratos-entidades", resumo: "Ficha de cada entidade pública e de cada empresa, com os contratos, os sinais de alerta e a evolução desde 2012." },
+          { href: "/contratos/lupa", nome: "Análise dos contratos do país", icone: "lupa", resumo: "Ajustes diretos com valor próximo do limite legal, contratos repetidos com a mesma empresa e concursos com um só concorrente." },
           { href: "/contratos/recentes", nome: "Contratos recentes", icone: "recentes", resumo: "Contratos publicados nos últimos dias, no país e em cada concelho." },
           { href: "/contratos/concursos", nome: "Concursos abertos", icone: "concursos", resumo: "Concursos públicos que ainda aceitam propostas, com prazo, preço base e lotes." },
           { href: "/contratos/alteracoes", nome: "Alterações a contratos", icone: "alteracoes", resumo: "Contratos com preço ou prazo alterado depois da assinatura e motivo da alteração." },

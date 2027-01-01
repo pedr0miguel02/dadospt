@@ -1,0 +1,11 @@
+/* De quem são os contratos: todo o país, só as câmaras ou uma entidade de cada vez (Nivel.tsx). Cada nível tem a sua cor e o seu sinal. */
+[data-nivel] { --nvc: var(--azulejo); --nvc-sobre: #fff; } [data-nivel="camaras"] { --nvc: #ffc72e; --nvc-sobre: #3a2a00; } [data-nivel="uma"] { --nvc: #0b8a6a; --nvc-sobre: #fff; } [data-nivel="concelho"] { --nvc: #d9432a; --nvc-sobre: #fff; }
+.nvc-sinal { flex: none; width: 30px; height: 30px; padding: 5px; border-radius: 10px; background: var(--nvc); fill: var(--nvc-sobre); } .nvc-traco { fill: var(--nvc-sobre); stroke: var(--nvc-sobre); stroke-width: 1.3; stroke-linejoin: round; }
+.nvc { display: grid; gap: 12px; margin: clamp(20px, 2.4vw, 30px) 0 clamp(26px, 3vw, 38px); }
+.nvc nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; max-width: 760px; padding: 5px; border-radius: 24px; background: var(--superficie-2); }
+.nvc nav a { display: flex; align-items: center; justify-content: center; gap: 11px; min-height: 56px; padding: 8px 14px; border-radius: 19px; color: var(--tinta-2); font-size: 0.98rem; font-weight: 570; line-height: 1.2; text-decoration: none; transition: background-color 0.2s var(--curva), color 0.2s var(--curva), scale 0.16s var(--saida); }
+.nvc nav a:hover { color: var(--tinta); background: color-mix(in srgb, var(--pedra) 55%, transparent); } .nvc nav a:active { scale: 0.98; } .nvc nav a[aria-current] { background: var(--pedra); color: var(--tinta); box-shadow: 0 1px 3px rgb(9 20 45 / 0.14); }
+.nvc nav a:not([aria-current]) .nvc-sinal { opacity: 0.55; }
+.nvc > p { max-width: 74ch; margin: 0; font-size: 0.99rem; line-height: 1.5; color: var(--tinta-2); } .nvc > p b { color: var(--tinta); font-weight: 620; }
+.titulo-seccao + .nvc-ambito { margin-top: -6px; } .nvc-ambito { display: flex; align-items: center; gap: 9px; margin: 8px 0 16px; font-size: 0.93rem; font-weight: 570; line-height: 1.3; color: var(--tinta-2); } .nvc-ambito .nvc-sinal { width: 23px; height: 23px; padding: 4px; border-radius: 8px; }
+@media (max-width: 640px) { .nvc nav a { flex-direction: column; gap: 6px; min-height: 84px; padding: 10px 6px; font-size: 0.88rem; text-align: center; } }
