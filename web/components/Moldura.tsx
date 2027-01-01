@@ -16,12 +16,10 @@ import { Procurar } from "./Procurar";
 import { TrocaTema } from "./TrocaTema";
 import { FONTES_DOS_INDICADORES, FONTES_OFICIAIS } from "@/lib/fontesOficiais";
 
-/** Época do Natal, em Lisboa: de 1 de dezembro ao Dia de Reis (6 de janeiro). Conta a data da compilação,
- *  que corre todos os dias com a recolha dos dados. */
+/** Época do Natal, em Lisboa: o mês de dezembro. Conta a data da compilação, que corre todos os dias com a recolha
+ *  dos dados. */
 function epocaNatal(): boolean {
-  const [mes, dia] = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon", month: "2-digit", day: "2-digit" })
-    .format(new Date()).split("-").map(Number);
-  return mes === 12 || (mes === 1 && dia <= 6);
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon", month: "numeric" }).format(new Date()) === "12";
 }
 
 /** Gorro de Pai Natal no último «O» do nome, só na barra de cima e só na época do Natal. */
