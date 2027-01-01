@@ -75,11 +75,20 @@ def test_as_novas_entram_na_lista_e_as_contas_ficam_no_dia_do_ficheiro(tmp_path)
 
 def test_o_que_nao_coube_fica_para_a_sessao_seguinte(tmp_path):
     mundo(tmp_path)
-    sessao(tmp_path, NO_PORTAL, pedidos=2)  # a lista e uma ficha
+    sessao(tmp_path, NO_PORTAL, pedidos=4)  # a lista, uma alteração e os dois que ficam para contratos por conhecer
     d = ler(tmp_path, ab.SAIDA)
     assert [x[0] for x in d["por_ler"]] == [902, 903] and d["completo_ate"] == "2026-12-28"
     sessao(tmp_path, NO_PORTAL, dia=31)
     assert ler(tmp_path, ab.SAIDA)["por_ler"] == [] and ler(tmp_path, "alteracoes.json")["preco_ate"] == "2026-12-30"
+
+
+def test_ficam_pedidos_para_abrir_os_contratos_que_o_site_nao_conhece(tmp_path):
+    mundo(tmp_path)
+    muitas = [alteracao(1000 + i, 500 + i, "28-12-2026" if i < 3 else "29-12-2026", "45.000,00 €") for i in range(40)]
+    _, falso = sessao(tmp_path, muitas, pedidos=12)
+    # Nunca gasta todos os pedidos nas alterações: a lista avança à medida que se abrem os contratos delas
+    assert falso.tipos.count("detail_incrementos") == 5 and falso.tipos.count("detail_contratos") == 3
+    assert ler(tmp_path, ab.SAIDA)["completo_ate"] == "2026-12-28" and ler(tmp_path, "alteracoes.json")["preco_ate"] == "2026-12-28"
 
 
 def test_uma_lista_lida_a_meio_nao_deixa_um_buraco(tmp_path):
@@ -88,7 +97,7 @@ def test_uma_lista_lida_a_meio_nao_deixa_um_buraco(tmp_path):
     sessao(tmp_path, muitas, pedidos=2)  # duas páginas da lista, que tem três e acaba numa vazia
     d = ler(tmp_path, ab.SAIDA)
     assert d["por_ler"] == [] and d["vistos"] == [] and d["completo_ate"] == "2026-12-26"
-    sessao(tmp_path, muitas, pedidos=10)
+    sessao(tmp_path, muitas, pedidos=25)
     assert ab.atrasadas(tmp_path) == 114 and ler(tmp_path, ab.SAIDA)["completo_ate"] == "2026-12-27"
     _, falso = sessao(tmp_path, muitas)
     assert falso.tipos.count("search_incrementos") == 1 and ab.atrasadas(tmp_path) == 0 and ler(tmp_path, ab.SAIDA)["completo_ate"] == "2026-12-29"

@@ -105,6 +105,14 @@ def _guardados_um_a_um(pasta: Path, ids: set[str]) -> dict[str, dict]:
     return r
 
 
+def _por_conhecer(pasta: Path, d: dict) -> set[str]:
+    """Os contratos das alterações já lidas de que ainda falta saber quem contratou e o quê."""
+    alt = Alteracoes(como_no_ficheiro({**d, "completo_ate": "9999"}))
+    alt.conhecidos(pasta)
+    faltam = {i for i in alt.precisos if i not in alt.fichas}
+    return faltam - set(_guardados_um_a_um(pasta, faltam))
+
+
 def atrasadas(pasta: Path) -> int:
     """Quantas alterações já se sabe que existem e ainda não se leram."""
     return len(_ler(pasta / SAIDA).get("por_ler") or [])
@@ -141,8 +149,10 @@ def recolher(portal, pasta: Path, maximo: int) -> int:
                 chegou = True
                 por_ler |= achadas
                 break
+        # Uma em cada quinze é de um contrato que o site não conhece, e sem a ficha dele a lista não avança: ficam pedidos para essas fichas
+        folga = len(_por_conhecer(pasta, d)) + max(2, len(por_ler) // 8)
         for ident, _dia_ in sorted(por_ler.items(), key=lambda x: (x[1], x[0])):
-            if not cabe():
+            if not cabe() or portal.pedidos >= portal.maximo_de_pedidos - folga:
                 break
             f = portal.perguntar(type="detail_incrementos", version="177.0", id=str(ident))
             portal.registos += 1
