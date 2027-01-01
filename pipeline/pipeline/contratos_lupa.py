@@ -32,11 +32,11 @@ import tempfile
 import unicodedata
 import zipfile
 from collections import Counter, defaultdict
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from . import contratos_alteracoes, contratos_anuncios, contratos_natal
-from .contratos import PAGINA, SAIDA as SAIDA_CONTRATOS, TAMANHO_ZIP, _coletiva, _lista, _num, contratos_do_json, recursos
+from .contratos import PAGINA, SAIDA as SAIDA_CONTRATOS, TAMANHO_ZIP, _coletiva, _lista, _num, contratos_do_json, recursos, sem_html
 from .contratos_alteracoes import Alteracoes
 from .contratos_anuncios import Ligacoes
 from .contratos_recentes import Recentes
@@ -119,7 +119,7 @@ _CONTROLO = {**{i: " " for i in (*range(32), *range(127, 160))}, **_WINDOWS}
 
 def _nome(t: str | None) -> str:
     # «LuxStar,Iluminações,Unipessoal,Lda»: falta o espaço depois da vírgula
-    return re.sub(r"(?<=[^\W\d_]),(?=[^\W\d_])", ", ", re.sub(r"\s+", " ", (t or "").translate(_CONTROLO)).strip())
+    return re.sub(r"(?<=[^\W\d_]),(?=[^\W\d_])", ", ", re.sub(r"\s+", " ", sem_html(t).translate(_CONTROLO)).strip())
 
 
 def _chave_nome(t: str) -> str:
@@ -132,7 +132,7 @@ def nome_da_entidade(nomes: Counter) -> str:
     Faculdade de Engenharia", "Universidade do Porto - Reitoria"), fica o nome da entidade."""
     mais = nomes.most_common(1)[0][0]
     raiz = re.split(r"\s+[-–]\s+", mais)[0]
-    if raiz != mais and len(raiz) > 8:
+    if raiz != mais and len(raiz) > 8 and _chave_nome(raiz) not in ("MUNICIPIO", "CAMARA MUNICIPAL"):  # «MUNICÍPIO - HORTA»
         outras = [n for n in nomes if n != mais and _chave_nome(n).startswith(_chave_nome(raiz))]
         if outras and _chave_nome(mais) not in {_chave_nome(n) for n in outras}:
             return raiz
@@ -542,16 +542,23 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
     cliente = cliente or Cliente(tempo_limite=900)
     disponiveis = recursos(cliente)
     ultimo = max(disponiveis)
+    # Em janeiro, o ficheiro do ano novo tem poucos contratos: enquanto não chegar aos mil, não entra nas contas dos três anos,
+    # mas os contratos dele contam para os recentes, os concursos, as alterações e os de Natal
+    com_contas = {a["ano"] for a in (json.loads(SAIDA_CONTRATOS.read_text(encoding="utf-8")) if SAIDA_CONTRATOS.exists() else {}).get("anos") or []}
+    mais_novo = ultimo
+    if com_contas and ultimo not in com_contas and ultimo - 1 in disponiveis:
+        ultimo -= 1
     lidos = antigo.get("recursos") or {}
-    ultimos = [a for a in sorted(disponiveis) if a > ultimo - JANELA]
+    ultimos = [a for a in sorted(disponiveis) if ultimo - JANELA < a <= ultimo]
     mudou = forcar or any(lidos.get(str(a)) != disponiveis[a]["atualizado"] for a in ultimos) or any(a not in anos for a in ultimos)
-    alvo = [a for a in sorted(disponiveis) if a not in anos or (mudou and a in ultimos) or forcar]
+    alvo = [a for a in sorted(disponiveis) if a <= ultimo and (a not in anos or (mudou and a in ultimos) or forcar)]
     if not alvo:
         print("Contratos à lupa: sem alterações.")
         return False
     linhas: list[tuple] = []
     recentes, ligacoes, alteracoes = Recentes(), Ligacoes(), None
-    natal = contratos_natal.Natal(contratos_natal.ler_guardado(PASTA), tuple(ultimos))
+    natal_antes = contratos_natal.ler_guardado(PASTA) or {}
+    natal = contratos_natal.Natal(natal_antes, (*ultimos, mais_novo))
     if mudou:
         # Se o ficheiro das alterações falhar, o resto segue e fica a versão anterior
         try:
@@ -559,12 +566,14 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
             alteracoes.conhecidos(PASTA)
         except Exception as e:  # noqa: BLE001
             print(f"  alterações a contratos: {str(e)[:160]}")
-    for ano in sorted(alvo, reverse=True):
+    for ano in sorted({*alvo, *([mais_novo] if mudou else [])}, reverse=True):
         with tempfile.TemporaryDirectory() as tmp:
             destino = (pasta / f"{ano}.zip") if pasta else Path(tmp) / f"{ano}.zip"
             if not destino.exists():
                 destino.write_bytes(cliente.obter(disponiveis[ano]["url"], tamanho_maximo=TAMANHO_ZIP).conteudo or b"")
-            resumo, novas = ler_ano(destino, ano, mudou and ano in ultimos, tuple(x for x in (recentes, ligacoes, natal, alteracoes) if x))
+            resumo, novas = ler_ano(destino, ano, mudou and (ano in ultimos or ano > ultimo), tuple(x for x in (recentes, ligacoes, natal, alteracoes) if x))
+        if ano > ultimo:
+            continue
         if resumo["n"] < 1000:
             raise ValueError(f"contratos de {ano}: só {resumo['n']}")
         anos[ano] = resumo
@@ -572,12 +581,19 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
     agora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     base = {"fonte": "IMPIC, Portal BASE (dados.gov.pt)", "url": PAGINA, "atualizado": agora}
     s = sinais(linhas, ultimo) if linhas else {"janela": antigo.get("janela")}
+    publicados_ate = antigo.get("publicados_ate")
     if linhas:
         _gravar(ENTIDADES, {**base, "entidades": dict(sorted(s["entidades"].items()))})
         _gravar(EMPRESAS, {**base, "empresas": dict(sorted(s["empresas"].items()))})
         _gravar(REDE, {**base, **s["rede"]})
-        ficheiro_ate = recentes.ultimo
-        _gravar(PASTA / "natal.json", {**base, "ate": ficheiro_ate, **natal.resumo()})
+        # O dia em que o ficheiro foi feito pode lá estar a meio: esse lê-se no portal
+        feito = (disponiveis[mais_novo]["atualizado"] or "")[:10]
+        ficheiro_ate = min(recentes.ultimo, (date.fromisoformat(feito) - timedelta(days=1)).isoformat()) if feito else recentes.ultimo
+        publicados_ate = ficheiro_ate
+        do_portal = (natal_antes.get("ate") or "") > ficheiro_ate
+        natal.juntar_guardados(natal_antes, ficheiro_ate)
+        _gravar(PASTA / "natal.json", {**base, "ate": natal_antes["ate"] if do_portal else ficheiro_ate, "ficheiro_ate": ficheiro_ate,
+                                       "base_vistos": natal_antes.get("base_vistos") or [], **natal.resumo()})
         # Os dias que o ficheiro ainda não tem, já lidos no Portal BASE (contratos_base.py), ficam
         guardado = json.loads(RECENTES.read_text(encoding="utf-8")) if RECENTES.exists() else {}
         recentes.juntar_guardados(guardado, depois_de=ficheiro_ate)
@@ -593,6 +609,6 @@ def recolher(cliente: Cliente | None = None, forcar: bool = False, pasta: Path |
             except Exception as e:  # noqa: BLE001
                 print(f"  contratos antigos com alterações: {str(e)[:160]}")
             contratos_alteracoes.gravar(alteracoes, PASTA, base)
-    _gravar(SAIDA, {**base, "publicados_ate": disponiveis[ultimo]["atualizado"], "recursos": {str(a): disponiveis[a]["atualizado"] for a in ultimos}, "anos": [anos[a] for a in sorted(anos)], "janela": s["janela"]})
+    _gravar(SAIDA, {**base, "publicados_ate": publicados_ate, "recursos": {str(a): disponiveis[a]["atualizado"] for a in ultimos}, "anos": [anos[a] for a in sorted(anos)], "janela": s["janela"]})
     print(f"Contratos à lupa: {len(anos)} anos, {len(linhas)} contratos nos últimos {JANELA}.")
     return True

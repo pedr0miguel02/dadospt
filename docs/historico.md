@@ -24,6 +24,26 @@ Contacto do projeto: lusometropt@outlook.pt (em
 - Não aparece durante a abertura, com outra janela aberta nem enquanto se escreve. No telemóvel, quem chega de um motor de pesquisa só a vê na página seguinte. As duas imagens (42 kB) só se pedem quando vai aparecer.
 - A indicação de que já apareceu fica em `sessionStorage`; os separadores abertos avisam-se por `BroadcastChannel`. A política de privacidade refere-o. O estilo está em `globals.css` para não juntar um pedido a cada página.
 
+## 31 de dezembro de 2026: totais do ano e contratos de Natal também em dia
+
+- **O problema.** Os contratos recentes e os concursos já se liam todos os dias no Portal BASE, mas os totais do ano (`/contratos`, `/concelhos/…`) e os contratos de Natal só mudavam com o ficheiro do IMPIC, que sai cerca de uma vez por semana.
+  Além disso, `/contratos` não dizia até que dia tinha dados: a página lia `recursos[ano].atualizado`, e `recursos` passou a guardar só o texto da data.
+- **Como se completam** (`pipeline/pipeline/contratos_totais.py`). Os ficheiros anuais do IMPIC são por ano de **assinatura** (confirmado nos 10 479 contratos de Natal), e não de publicação. Cada leitura de um ficheiro guarda as contas em
+  `totais-ficheiro.json`; os contratos publicados depois dele ficam em `novos.json`, sem nomes de pessoas singulares; `completar` soma as duas partes e escreve `contratos.json`, com o último dia incluído em `ate`. O total só avança quando um
+  dia fica lido até ao fim. Um teste confirma que o resultado é o de um ficheiro com todos os contratos, ao cêntimo.
+- **As quinze maiores.** Para estas listas são precisas as contas de todas as entidades. Guardam-se as que passam de um décimo da 15.ª; se uma das outras puder ter entrado, a lista fica com a data do ficheiro (`topo_ate`), e a página diz isso.
+- **As contas do ficheiro de 27 de dezembro** foram refeitas a partir do que o site guardou dele, porque o dados.gov.pt não responde. Sem contratos novos dão exatamente o que estava publicado. As duas empresas mais próximas da 15.ª foram
+  somadas contrato a contrato no portal. O próximo ficheiro substitui-as.
+- **Natal.** `contratos-base` pergunta ao portal pelos contratos com a palavra «Natal» e abre a ficha dos que faltam. Na semana de 20 a 26 de dezembro, o portal dá os mesmos 111 que o ficheiro.
+- **Erro corrigido: contratos com vários vencedores.** A exportação do portal separa os nomes por vírgulas, que os nomes também têm. Três contratos ficaram no site, durante duas horas, com os vencedores juntos num só nome e cinco do SUCH («SUCH | Serviço de Utilização
+  Comum dos Hospitais») sem NIF. Agora a exportação só serve quando a entidade e o vencedor têm exatamente o nome da lista; nos outros abre-se a ficha.
+- **Textos com sinais em HTML.** O BASE guarda «Pinto &amp; Cruz» e acrescenta um ponto e vírgula a «Hot&Cold;». `sem_html` limpa-os; os textos já guardados foram corrigidos.
+- **Passagem de ano.** O primeiro ficheiro de 2027 terá poucos contratos. Até aos mil, não entra nas análises, mas também não as para (antes parava todas). Se o endereço do conjunto mudar de «2012-a-2026» para «2012-a-2027», a recolha procura o novo.
+- **Conferência.** Os 5334 contratos publicados de 27 a 31 de dezembro (o mesmo número do BASE em cada dia) foram lidos em cinco sessões, sem recusas. Os totais de 2026 sobem exatamente a soma dos 5288 assinados nesse ano, 332 833 863,02 €.
+  Nas entidades comparadas, o número de contratos é o do portal. O total do ano fica 0,3 % acima da pesquisa por data de assinatura, que não mostra os contratos registados sem essa data.
+- **Continuam semanais** a análise de contratos (compara três anos e precisa dos concorrentes e do número do procedimento) e as alterações (ficheiro próprio do IMPIC). As duas páginas dizem-no, com a data.
+- O «Resumo das falhas» avisa se os totais ou o Natal ficarem três dias para trás.
+
 ## 31 de dezembro de 2026: contratos públicos em dia e concelhos que faltavam no mapa
 
 - **O que falhou.** «Contratos recentes» só lia o ficheiro que o IMPIC publica em dados.gov.pt. O último ia até 26 de dezembro, e desde as 11h35 de dia 30 o dados.gov.pt não respondia. Faltavam mais de cinco mil contratos, de 27 a 31 de dezembro. O «Resumo das falhas»

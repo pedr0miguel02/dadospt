@@ -425,7 +425,7 @@ export function cartaoContratos(ano?: number): CartaoPartilha | null {
   const top: ItemBarra[] = [...a.entidades].sort((x, y) => y.valor - x.valor).slice(0, 8).map((e) => ({ nome: e.nome, valor: e.valor, texto: euros(e.valor), detalhe: `${n0(e.n)} contratos` }));
   return {
     titulo: `Contratos públicos de ${a.ano}${emCurso ? ", até agora" : ""}`,
-    subtitulo: `Contratos publicados no Portal BASE${emCurso ? " desde 1 de janeiro" : ""}, valor total e entidades públicas com maior valor contratado.`,
+    subtitulo: `Contratos assinados em ${a.ano} e publicados no Portal BASE${a.ate ? ` até ${dataLonga(a.ate)}` : ""}: valor total e entidades públicas com maior valor contratado.`,
     fonte: `Fonte: ${d.fonte}`,
     endereco: ano ? `lusometro.pt/contratos/${ano}` : "lusometro.pt/contratos",
     ficheiro: `contratos-${a.ano}`,
@@ -433,7 +433,7 @@ export function cartaoContratos(ano?: number): CartaoPartilha | null {
       tipo: "compor",
       partes: [
         { tipo: "numeros", colunas: 3, itens: [
-          { rotulo: "Contratos", valor: n0(a.n), detalhe: "Publicados no Portal BASE" },
+          { rotulo: "Contratos", valor: n0(a.n), detalhe: `Assinados em ${a.ano}` },
           { rotulo: "Valor", ...partesEuros(a.valor), detalhe: "Soma do preço contratual" },
           { rotulo: "Por ajuste direto", valor: n0(a.ajuste_n), detalhe: `Contratos, no valor de ${euros(a.ajuste_valor)}` },
         ] },

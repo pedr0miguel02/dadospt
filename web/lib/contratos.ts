@@ -36,8 +36,14 @@ export interface AnoContratos extends Soma {
   de_outro_pais?: Soma;
   municipios: (Soma & { nome: string; nuts: string; ajuste_n: number; ajuste_valor: number })[];
   maiores: Contrato[];
+  /** Divisão do CPV → contratos e valor (só nos anos lidos desde dezembro de 2026; os outros estão em lupa.json). */
+  cpv?: Record<string, [number, number]>;
+  /** O último dia de publicação incluído, nos anos que se completam com o Portal BASE (pipeline/contratos_totais.py). */
+  ate?: string;
+  /** Quando as listas das entidades e das empresas são de um dia anterior a `ate`. */
+  topo_ate?: string;
 }
-export interface DadosContratos { fonte: string; url: string; anos: AnoContratos[]; recursos: Record<string, { url: string; atualizado: string | null }>; atualizado: string }
+export interface DadosContratos { fonte: string; url: string; anos: AnoContratos[]; recursos: Record<string, string | null>; atualizado: string }
 
 export const urlContrato = (id: string) => `https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=${encodeURIComponent(id)}`;
 
@@ -120,13 +126,13 @@ export function encontrarConcelho<T extends { nome: string; distrito: string }>(
 }
 
 /** Os contratos da câmara municipal de um concelho, ano a ano. */
-export function contratosDoConcelho(c: { nome: string; distrito: string }): { ano: number; n: number; valor: number; ajuste_valor: number }[] {
+export function contratosDoConcelho(c: { nome: string; distrito: string }): { ano: number; n: number; valor: number; ajuste_valor: number; ate?: string }[] {
   const d = dadosContratos();
   if (!d) return [];
   const k = chaveNome(c.nome);
   return d.anos.flatMap((a) => {
     const m = a.municipios.find((x) => compativel(c, x.nuts) && chavesDoMunicipio(x.nome)[0] === k)
       ?? a.municipios.find((x) => compativel(c, x.nuts) && chavesDoMunicipio(x.nome).includes(k));
-    return m ? [{ ano: a.ano, n: m.n, valor: m.valor, ajuste_valor: m.ajuste_valor }] : [];
+    return m ? [{ ano: a.ano, n: m.n, valor: m.valor, ajuste_valor: m.ajuste_valor, ate: a.ate }] : [];
   });
 }

@@ -5,6 +5,7 @@ import Link from "@/components/Ligacao";
 
 import { BarrasPeriodos } from "@/components/GraficosPeriodo";
 import { contratosDoConcelho } from "@/lib/contratos";
+import { dataLonga } from "@/lib/periodos";
 import { TituloSeccao } from "@/components/TituloSeccao";
 
 const eur = (v: number) => (v >= 999_950 ? `${(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1 })}\u00a0M€` : `${Math.round(v / 1e3).toLocaleString("pt-PT", { useGrouping: "always" }).replace(/\s/g, "\u00a0")}\u00a0mil\u00a0€`);
@@ -18,7 +19,7 @@ export function ContratosCamara({ concelho, ficha }: { concelho: { nome: string;
     <section className="ct-camara" aria-labelledby="ct-camara-titulo">
       <TituloSeccao base="" id="ct-camara-titulo" ler={<>Cada coluna é um ano e a altura é o valor dos contratos. A parte mais escura é a dos ajustes diretos, em que a câmara escolhe a empresa sem concurso público.</>}>Contratos públicos da Câmara Municipal</TituloSeccao>
       <p className="ele-nota">
-        Em {ultimo.ano}, {n(ultimo.n)} contratos, {eur(ultimo.valor)} sem IVA, {Math.round((ultimo.ajuste_valor / Math.max(ultimo.valor, 1)) * 100)}&nbsp;% do valor em ajuste direto.
+        Assinados em {ultimo.ano}{ultimo.ate && <> e publicados até {dataLonga(ultimo.ate)}</>}: {n(ultimo.n)} {ultimo.n === 1 ? "contrato" : "contratos"}, {eur(ultimo.valor)} sem IVA, {Math.round((ultimo.ajuste_valor / Math.max(ultimo.valor, 1)) * 100)}&nbsp;% do valor em ajuste direto.
         A parte mais escura de cada barra é o ajuste direto.
       </p>
       <BarrasPeriodos

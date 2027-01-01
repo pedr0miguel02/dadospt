@@ -22,21 +22,23 @@ const pc = (a: number, b: number) => `${(b ? (a / b) * 100 : 0).toLocaleString("
 const partes = (v: number): [string, string] => (v >= 1e9 ? [(v / 1e9).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 }), "mil milhões de euros"] : [(v / 1e6).toLocaleString("pt-PT", { useGrouping: "always", maximumFractionDigits: v < 1e8 ? 1 : 0 }), "milhões de euros"]);
 const curto = (v: number) => { const [a, u] = partes(v); return `${a}${NB}${u.startsWith("mil ") ? `mil${NB}M€` : "M€"}`; };
 const GRUPOS = [
-  { chaves: ["p"], nome: "Concurso", cor: "var(--mz-azul)" },
-  { chaves: ["a", "c"], nome: "Ajuste direto e consulta prévia", cor: "var(--mz-amarelo)" },
-  { chaves: ["q"], nome: "Acordo-quadro", cor: "var(--mz-verde)" },
-  { chaves: ["o"], nome: "Outros", cor: "var(--mz-cinza)" },
+  { chave: "p", nome: "Concurso", cor: "var(--mz-azul)" },
+  { chave: "a", nome: "Ajuste direto e consulta prévia", cor: "var(--mz-amarelo)" },
+  { chave: "q", nome: "Acordo-quadro", cor: "var(--mz-verde)" },
+  { chave: "o", nome: "Outros", cor: "var(--mz-cinza)" },
 ];
+/** A mesma arrumação da análise dos contratos (pipeline/contratos_lupa.py, `grupo`). */
+const chaveDoGrupo = (nome: string) => { const t = nome.toLowerCase(); return t.includes("ajuste direto") || t.includes("consulta pr") ? "a" : t.includes("concurso") ? "p" : t.includes("acordo-quadro") ? "q" : "o"; };
 const css = (v: Record<string, string | number>) => v as React.CSSProperties;
 const DIA = ["D", "S", "T", "Q", "Q", "S", "S"];
 const dia = (iso: string) => Number(iso.slice(8));
 const MES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 
 export function AnoEmGrande({ dados, a, camaras }: { dados: DadosContratos; a: AnoContratos; camaras: number }) {
-  const lupa = dadosLupa(), i = dados.anos.findIndex((x) => x.ano === a.ano), ultimo = dados.anos[dados.anos.length - 1].ano;
+  const i = dados.anos.findIndex((x) => x.ano === a.ano), ultimo = dados.anos[dados.anos.length - 1].ano;
   const href = (ano: number) => (ano === ultimo ? "/contratos" : `/contratos/${ano}`);
   const max = Math.max(...dados.anos.map((x) => x.valor)), [num, unid] = partes(a.valor);
-  const doAno = (ano: number) => { const g = lupa?.anos.find((x) => x.ano === ano)?.grupos; return GRUPOS.map((q) => q.chaves.reduce((s, k) => s + (g?.[k]?.[1] ?? 0), 0)); };
+  const doAno = (ano: number) => { const p = dados.anos.find((x) => x.ano === ano)?.procedimentos ?? []; return GRUPOS.map((q) => p.filter((x) => q.chave === chaveDoGrupo(x.nome)).reduce((s, x) => s + x.valor, 0)); };
   const g = doAno(a.ano), total = g.reduce((s, v) => s + v, 0);
   const antes = dados.anos[i - 1]?.ano, depois = dados.anos[i + 1]?.ano;
   return (

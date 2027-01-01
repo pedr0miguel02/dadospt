@@ -95,6 +95,10 @@ def test_nome_da_entidade():
     assert l.nome_da_entidade(Counter({"ISCTE - Instituto Universitário": 5})) == "ISCTE - Instituto Universitário"
 
 
+def test_municipio_com_traco_no_nome():
+    assert l.nome_da_entidade(Counter({"MUNICÍPIO - HORTA": 5, "MUNICÍPIO  - HORTA (FAIAL)": 1})) == "MUNICÍPIO - HORTA"
+
+
 def test_rede():
     linhas = [x for c in (contrato(1, "2026-02-01", 9000), contrato(2, "2026-02-10", 7000, tipoprocedimento="Concurso público"),
                           contrato(3, "2026-03-01", 5000, adjudicatarios=[{"nifEntContrato": "211111110", "descEntContrato": "Maria Fictícia"}])) if (x := l.linha(c))]

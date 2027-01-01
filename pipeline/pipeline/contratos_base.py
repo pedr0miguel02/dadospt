@@ -15,7 +15,7 @@ regras, na secção «Uso responsável» da política de privacidade do portal. 
 Como se lê um dia: a lista da pesquisa (50 contratos por pedido) dá o número de cada contrato; o resto (NIF, local, CPV) vem do botão
 «Exportar resultados» do portal, um CSV com até 250 contratos por pedido. O CSV não tem páginas nem o número do contrato: pede-se por
 intervalos de preço com menos de 250 contratos e liga-se à lista pela ordem, que é a mesma, confirmando objeto, preço, data e entidade.
-Quando só faltam uns poucos, abre-se a ficha de cada um.
+Quando só faltam uns poucos, ou a exportação não diz com certeza quem ganhou o contrato (vários vencedores), abre-se a ficha.
 
 Lê primeiro os dias mais recentes. O que não couber numa sessão fica para a seguinte; em «faltam» fica quantos contratos de cada dia
 estão por ler, e o site diz isso mesmo.
@@ -34,6 +34,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from . import contratos_totais
 from .contratos import _com_nomes_certos
 from .contratos_recentes import DIAS, Recentes, registo
 from .rede import Cliente, FonteIndisponivel, PedidoInvalido
@@ -49,7 +50,7 @@ PAUSA = 1.5
 ESPERA = 180.0
 POR_PAGINA = 50
 POR_EXPORTACAO = 250
-FICHAS = 12
+FICHAS = 36  # até este número de contratos em falta num dia, sai mais barato abrir a ficha de cada um
 
 
 class SessaoTerminada(RuntimeError):
@@ -97,7 +98,8 @@ def como_no_ficheiro(d: dict) -> dict:
         "idcontrato": str(d.get("id") or ""), "dataPublicacao": _data(d.get("publicationDate")), "dataCelebracaoContrato": _data(d.get("signingDate")),
         "adjudicante": gente(d.get("contracting")), "adjudicatarios": gente(d.get("contracted"), vencedor=True),
         "precoContratual": _preco(d.get("initialContractualPrice")), "tipoprocedimento": d.get("contractingProcedureType"),
-        "objectoContrato": d.get("objectBriefDescription"), "CPV": [{"cpvID": cpv, "cpvdescricao": nome}] if cpv else [],
+        "tipoContrato": [x.strip() for x in re.split(r"<br\s*/?>|;|\s\|\s", d.get("contractTypes") or "", flags=re.I) if x.strip()],
+        "objectoContrato": d.get("objectBriefDescription"), "descContrato": d.get("description"), "CPV": [{"cpvID": cpv, "cpvdescricao": nome}] if cpv else [],
         "localExecucao": re.split(r"\s*<br\s*/?>\s*", d.get("executionPlace") or "", flags=re.I),
     })
 
@@ -113,8 +115,8 @@ def como_na_ficha(x: dict, ident: str) -> dict:
     """Uma linha da exportação com os nomes dos campos da ficha do contrato."""
     def gente(t: str) -> list[dict]:
         r = []
-        for e in re.split(r"\s*<br\s*/?>\s*|\s+\|\s+", t or "", flags=re.I):
-            m = re.fullmatch(r"(.*\S)\s*\(([A-Za-z]{0,3}[\d][\w .\-]{3,24})\)", e.strip(), flags=re.S)
+        for e in re.split(r"\s*<br\s*/?>\s*", t or "", flags=re.I):
+            m = re.fullmatch(r"(.*\S)\s*\(\s*([A-Za-z]{0,3}[ \-]?\d[\w .\-]{3,24})\s*\)", e.strip(), flags=re.S)
             if e.strip():
                 r.append({"nif": m[2] if m else "-", "description": m[1] if m else e.strip()})  # às pessoas singulares, o portal esconde o NIF
         return r
@@ -123,7 +125,7 @@ def como_na_ficha(x: dict, ident: str) -> dict:
         "id": ident, "publicationDate": x["Data de Publicação"], "signingDate": x["Data de Celebração do Contrato"], "executionPlace": x["Local de Execução"],
         "contracting": gente(x["Entidade(s) Adjudicante(s)"]), "contracted": gente(x["Entidade(s) Adjudicatária(s)"]), "cpvs": x["CPV"],
         "cpvsDesignation": x["CPV Designação"], "cpvsType": x.get("CPV Tipo ") or x.get("CPV Tipo"), "initialContractualPrice": x["Preço Contratual"],
-        "contractingProcedureType": x["Tipo de Procedimento"], "objectBriefDescription": x["Objeto do Contrato"],
+        "contractingProcedureType": x["Tipo de Procedimento"], "contractTypes": x.get("Tipo(s) de Contrato"), "objectBriefDescription": x["Objeto do Contrato"],
     }
 
 
@@ -151,6 +153,20 @@ def ligar(linhas: list[dict], exportados: list[dict]) -> dict[str, dict]:
     return {str(a["id"]): b for m, v in na_lista.items() if len(v) == len(no_csv.get(m, [])) for a, b in zip(v, no_csv[m])}
 
 
+def confere(linha: dict, ficha: dict) -> bool:
+    """Se a exportação diz com certeza quem contratou e quem ganhou. Separa os nomes por vírgulas, que os nomes também têm: só serve quando
+    há uma entidade e um vencedor, com o mesmo nome da lista, e o NIF de ambos (às pessoas singulares, o portal esconde-o)."""
+    from .contratos import fornecedor, sem_html
+
+    for campo in ("contracting", "contracted"):
+        gente, na_lista = ficha[campo], _plano(sem_html(linha.get(campo)))
+        if "; ".join(_plano(sem_html(e["description"])) for e in gente) != na_lista or ";" in na_lista:
+            return False
+        if any(e["nif"] == "-" and (campo == "contracting" or fornecedor({"nifEntContrato": "", "descEntContrato": e["description"]}) == "empresa") for e in gente):
+            return False
+    return True
+
+
 def intervalos(precos: list[float], em_falta: list[float], maximo: int = POR_EXPORTACAO) -> list[tuple[int, int]]:
     """Os intervalos de preço, em euros inteiros, que apanham todos os contratos em falta sem passar de `maximo` contratos cada um."""
     quantos = lambda de, ate: sum(de <= p <= ate for p in precos)  # noqa: E731
@@ -176,6 +192,7 @@ class Portal:
         self.pedidos = self.recusas = self.registos = 0
         self.maximo_de_pedidos = PEDIDOS
         self._ultimo: datetime | None = None
+        self._listas: dict[str, tuple[int, list[dict]]] = {}
 
     def _pedir(self, quem: str, ler, **pedido):
         agora = self.relogio()
@@ -221,6 +238,21 @@ class Portal:
                            sort="-publicationDate", page=str(n), size=str(POR_PAGINA))
         return int(r.get("total") or 0), r.get("items") or []
 
+    def lista(self, dia: str, toda: bool = False) -> tuple[int, list[dict]]:
+        """Quantos contratos há no dia e a lista deles (só a primeira página, se não for pedida toda)."""
+        total, linhas = self._listas.get(dia) or self.pagina(dia, 0)
+        n = 1
+        while toda and len(linhas) < total and n <= total // POR_PAGINA:
+            linhas = list({x["id"]: x for x in [*linhas, *self.pagina(dia, n)[1]]}.values())
+            n += 1
+        self._listas[dia] = total, linhas
+        return total, linhas
+
+    def de_natal(self, dia: str, n: int) -> tuple[int, list[dict]]:
+        r = self.perguntar(type="search_contratos", version="177.0", query=f"texto=natal&tipo=0&tipocontrato=0&desdedatapublicacao={dia}&atedatapublicacao={dia}",
+                           sort="-publicationDate", page=str(n), size=str(POR_PAGINA))
+        return int(r.get("total") or 0), r.get("items") or []
+
     def ficha(self, ident: int) -> dict:
         self.registos += 1
         return self.perguntar(type="detail_contratos", version="177.0", id=str(ident))
@@ -234,47 +266,44 @@ class Portal:
         return self.perguntar(type="detail_anuncios", version="177.0", id=str(ident))
 
 
-def ler_dia(portal: Portal, dia: str, r: Recentes, resta: int, guardar=lambda: None) -> tuple[int, int]:
-    """Junta os contratos do dia que ainda não se tinham. Devolve (lidos agora, quantos ficaram por ler)."""
-    total, linhas = portal.pagina(dia, 0)
-    antes, sem_registo = len(r.dias.get(dia) or {}), 0
-    tem = lambda x: str(x.get("id")) in (r.dias.get(dia) or {})  # noqa: E731
-    por_ler = lambda: max(0, total - len(r.dias.get(dia) or {}) - sem_registo)  # noqa: E731
-    lidos = lambda: len(r.dias.get(dia) or {}) - antes + sem_registo  # noqa: E731
+def ler_dia(portal: Portal, dia: str, quais, receber, resta: int, guardar=lambda: None) -> tuple[int, int]:
+    """Lê os contratos do dia que ainda não se têm. `quais()` devolve os números dos que já se têm e `receber(ficha)` guarda um contrato
+    e diz se ele ficou guardado. Devolve (lidos agora, quantos ficaram por ler)."""
+    total, linhas = portal.lista(dia)
+    antes, sem_registo, inicio = len(quais()), 0, portal.registos
+    por_ler = lambda: max(0, total - len(quais()) - sem_registo)  # noqa: E731
+    lidos = lambda: len(quais()) - antes + sem_registo  # noqa: E731
     ha_lugar = lambda n: portal.registos + n <= inicio + resta  # noqa: E731
-    inicio = portal.registos
 
     def juntar(ficha: dict) -> None:
         nonlocal sem_registo
-        c = registo(como_no_ficheiro(ficha))
-        if c and c[0] == dia:
-            r.juntar_registo(c)
-        else:
-            sem_registo += 1
+        sem_registo += not receber(ficha)
+
+    def em_falta() -> list[dict]:
+        tem = quais()
+        return [x for x in linhas if str(x.get("id")) not in tem]
 
     try:
         if por_ler():
             # A lista completa do dia: dá o número e o preço de todos
-            n = 1
-            while len(linhas) < total:
-                mais = portal.pagina(dia, n)[1]
-                if not mais:
-                    break
-                linhas += mais
-                n += 1
-            linhas = list({x["id"]: x for x in linhas}.values())
-        falta = [x for x in linhas if not tem(x)] if por_ler() else []
+            total, linhas = portal.lista(dia, toda=True)
+        falta, exportados_ja = em_falta() if por_ler() else [], set()
         if len(falta) > FICHAS:
             precos = [_preco(x.get("initialContractualPrice")) for x in linhas]
             for de, ate in intervalos(precos, [_preco(x.get("initialContractualPrice")) for x in falta]):
                 dentro = [x for x, p in zip(linhas, precos) if de <= p <= ate]
                 if not ha_lugar(len(dentro)):
                     continue
-                for ident, x in ligar(dentro, portal.exportar(dia, de, ate)).items():
-                    if ident not in (r.dias.get(dia) or {}):
-                        juntar(como_na_ficha(x, ident))
+                exportados = portal.exportar(dia, de, ate)
+                tem, na_lista = quais(), {str(x["id"]): x for x in dentro}
+                exportados_ja |= set(na_lista)
+                for ident, x in ligar(dentro, exportados).items():
+                    f = como_na_ficha(x, ident)
+                    if ident not in tem and confere(na_lista[ident], f):
+                        juntar(f)
                 guardar()
-            falta = [x for x in linhas if not tem(x)] if por_ler() else []
+            # Os que a exportação não disse com certeza. Os dos intervalos que não couberam ficam para a sessão seguinte
+            falta = [x for x in em_falta() if str(x["id"]) in exportados_ja] if por_ler() else []
         for x in falta[: 2 * FICHAS]:
             if not ha_lugar(1):
                 break
@@ -286,6 +315,7 @@ def ler_dia(portal: Portal, dia: str, r: Recentes, resta: int, guardar=lambda: N
 
 
 def recolher(portal: Portal | None = None, saida: Path | None = None, maximo: int = MAXIMO) -> bool:
+    from . import contratos_totais as totais
     from .parlamento import _gravar
 
     saida = saida or SAIDA
@@ -307,32 +337,60 @@ def recolher(portal: Portal | None = None, saida: Path | None = None, maximo: in
     # Até um dia ficar lido, conta como incompleto (-1: ainda não se sabe quantos faltam)
     faltam: dict[str, int] = {d: (antigo.get("faltam") or {}).get(d, -1) for d in dias if d in (antigo.get("faltam") or {}) or not r.dias.get(d)}
     base = {k: antigo[k] for k in ("fonte", "url", "atualizado") if k in antigo}
-    novos, motivo = 0, ""
+    # Os mesmos contratos, com o que os totais do ano precisam de saber (contratos_totais.py)
+    contas = totais.ler(saida.parent / totais.FICHEIRO)
+    novos = totais.Novos(totais.ler(saida.parent / totais.NOVOS), contas["ate"]) if contas else None
+    lidos_agora, motivo = 0, ""
 
-    def guardar() -> dict:
+    def guardar() -> None:
         lido = portal.relogio().astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        novo = {**base, "ficheiro_ate": ficheiro_ate, "base_lido": lido, "faltam": dict(sorted(faltam.items())), **r.resumo()}
-        _gravar(saida, novo)
-        return novo
+        _gravar(saida, {**base, "ficheiro_ate": ficheiro_ate, "base_lido": lido, "faltam": dict(sorted(faltam.items())), **r.resumo()})
+        if novos:
+            _gravar(saida.parent / totais.NOVOS, novos.resumo())
 
-    for dia in dias:
-        if dia not in faltam:
-            faltam[dia] = 0
+    def receber(dia: str, ficha: dict) -> bool:
+        c = como_no_ficheiro(ficha)
+        if novos and dia > novos.depois_de:
+            novos.juntar(dia, c)
+        x = registo(c)
+        if not x or x[0] != dia:
+            return False
+        if x[1] not in (r.dias.get(dia) or {}):
+            r.juntar_registo(x)
+        return True
+
+    def ler(dia: str, quais, receber, em_falta: dict[str, int]) -> None:
+        nonlocal lidos_agora, motivo
         try:
-            lidos, por_ler = ler_dia(portal, dia, r, maximo - portal.registos, guardar)
+            lidos, por_ler = ler_dia(portal, dia, quais, receber, maximo - portal.registos, guardar)
         except (SessaoTerminada, FonteIndisponivel) as e:
             motivo = str(e)
-            lidos, por_ler = getattr(e, "dia", (0, faltam[dia]))
-        novos += lidos
-        faltam[dia] = por_ler
+            lidos, por_ler = getattr(e, "dia", (0, em_falta.get(dia, -1)))
+        lidos_agora += lidos
+        em_falta[dia] = por_ler
         if not por_ler:
-            del faltam[dia]
+            del em_falta[dia]
+
+    # Primeiro os contratos recentes, do dia mais novo para o mais antigo
+    for dia in dias:
+        faltam.setdefault(dia, 0)
+        ler(dia, lambda: r.dias.get(dia) or {}, lambda f: receber(dia, f), faltam)
         if motivo:
             break
-    print(f"Portal BASE: {novos} contratos novos em {portal.pedidos} pedidos ({portal.recusas} recusados){'; ' + motivo if motivo else ''}. Por ler: {faltam or 'nenhum'}.")
-    if motivo and portal.recusas and not novos:
+    # Depois, os que ainda faltam às contas do ano, do dia mais antigo para o mais novo: o total só avança quando um dia fica inteiro
+    antes = json.dumps(novos.resumo()["faltam"]) + novos.ate() if novos else ""
+    for dia in novos.por_ler(hoje.isoformat()) if novos and not motivo else []:
+        ler(dia, lambda: novos.dias.get(dia) or {}, lambda f: receber(dia, f) or True, novos.faltam)
+        if motivo:
+            break
+        if dia < hoje.isoformat() or novos.dias.get(dia):  # o dia de hoje só conta quando já tem contratos
+            novos.vistos.add(dia)
+    print(f"Portal BASE: {lidos_agora} contratos novos em {portal.pedidos} pedidos ({portal.recusas} recusados){'; ' + motivo if motivo else ''}. Por ler: {faltam or 'nenhum'}.")
+    if novos:
+        print(f"Portal BASE: contas do ano com os contratos publicados até {novos.ate()}. Por ler: {novos.resumo()['faltam'] or 'nenhum'}.")
+    if motivo and portal.recusas and not lidos_agora:
         raise RuntimeError(f"Portal BASE: {motivo}")
-    if not novos and faltam == (antigo.get("faltam") or {}):
+    if not lidos_agora and faltam == (antigo.get("faltam") or {}) and (not novos or json.dumps(novos.resumo()["faltam"]) + novos.ate() == antes):
         print("Portal BASE: sem contratos novos.")
         return False
     guardar()
@@ -434,8 +492,51 @@ def recolher_anuncios(portal: Portal, saida: Path | None = None, maximo: int = M
     return lidos
 
 
+# ---- Os contratos de Natal ----
+
+def recolher_natal(portal: Portal, saida: Path | None = None) -> int:
+    """Junta a natal.json os contratos de Natal publicados depois do último dia do ficheiro. O portal procura a palavra no texto do contrato."""
+    from .contratos_natal import _NATAL, Natal, e_de_natal
+    from .parlamento import _gravar
+
+    saida = saida or SAIDA.parent / "natal.json"
+    if not saida.exists():
+        return 0
+    d = json.loads(saida.read_text(encoding="utf-8"))
+    ficheiro_ate, hoje = d.get("ficheiro_ate") or d["ate"], portal.relogio().astimezone(LISBOA).date()
+    natal, vistos = Natal(d), set(d.get("base_vistos") or [])
+    # O último dia lido volta a ver-se: pode ter ficado a meio
+    dia, ate, lidos, erro = max(date.fromisoformat(ficheiro_ate) + timedelta(days=1), date.fromisoformat(d["ate"])), d["ate"], 0, None
+    try:
+        while dia <= hoje:
+            total, linhas = portal.de_natal(dia.isoformat(), 0)
+            n = 1
+            while len(linhas) < total and n <= total // POR_PAGINA:
+                linhas += portal.de_natal(dia.isoformat(), n)[1]
+                n += 1
+            for x in linhas:
+                ident, objeto = str(x["id"]), x.get("objectBriefDescription") or ""
+                if ident in natal.linhas or ident in vistos:
+                    continue
+                if e_de_natal(objeto) or not _NATAL.search(objeto):
+                    natal.juntar(como_no_ficheiro(portal.ficha(int(ident))))
+                    lidos += 1
+                vistos.add(ident)
+            if dia < hoje or linhas:
+                ate = dia.isoformat()
+            dia += timedelta(days=1)
+    except (SessaoTerminada, FonteIndisponivel) as e:
+        erro = e
+    print(f"Portal BASE: {lidos} contratos de Natal vistos{'; ' + str(erro) if erro else ''}. Até {ate}.")
+    if lidos or ate != d["ate"]:
+        _gravar(saida, {**{k: d[k] for k in ("fonte", "url", "atualizado") if k in d}, "ate": ate, "ficheiro_ate": ficheiro_ate, "base_vistos": sorted(vistos), **natal.resumo()})
+    if isinstance(erro, SessaoTerminada) and portal.recusas > 1:
+        raise erro
+    return lidos
+
+
 def sessao() -> None:
-    """Uma sessão completa: primeiro os concursos, que são poucos e têm prazos a correr, e depois os contratos."""
+    """Uma sessão completa: primeiro os concursos, que são poucos e têm prazos a correr, depois os contratos de Natal e todos os outros."""
     if not permitido(datetime.now(timezone.utc)):
         print("Portal BASE: entre as 9h e as 18h não se lê (regras do IMPIC).")
         return
@@ -443,4 +544,8 @@ def sessao() -> None:
     portal.maximo_de_pedidos = PEDIDOS_ANUNCIOS
     portal.registos += recolher_anuncios(portal)
     portal.maximo_de_pedidos = PEDIDOS
-    recolher(portal)
+    try:
+        recolher_natal(portal)
+        recolher(portal)
+    finally:
+        contratos_totais.completar()

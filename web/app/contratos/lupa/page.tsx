@@ -72,7 +72,7 @@ export default function Lupa() {
           <h1>Análise de contratos públicos</h1>
           <p className="tema-resumo">Quatro situações nos contratos públicos: valores próximos do limite legal do ajuste direto, contratos repetidos entre a mesma entidade e a mesma empresa, concursos com um só concorrente e contratos com custo superior ao previsto.</p>
           <p className="lp-aviso"><strong>Constar desta página não significa que exista uma irregularidade.</strong> O ajuste direto é legal abaixo de certos valores e nos casos que a lei prevê, e os registos do BASE podem ter erros. Cada caso tem uma ligação para o contrato.</p>
-          <p className="parlamento-nota">{d.publicados_ate && <>Contratos publicados no Portal BASE até {dataLonga(d.publicados_ate.slice(0, 10))}. </>}Valores sem IVA. Lidos a {dataHora(d.atualizado)}.</p>
+          <p className="parlamento-nota">{d.publicados_ate && <>Contratos publicados no Portal BASE até {dataLonga(d.publicados_ate.slice(0, 10))}. </>}Esta análise compara três anos de contratos e usa os ficheiros completos do IMPIC, publicados cerca de uma vez por semana. Valores sem IVA. Lidos a {dataHora(d.atualizado)}.</p>
         </header>
 
         <Explorador

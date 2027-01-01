@@ -20,11 +20,10 @@ import re
 import tempfile
 import unicodedata
 import zipfile
-from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .rede import Cliente
+from .rede import Cliente, PedidoInvalido
 
 RAIZ = Path(__file__).resolve().parents[2]
 SAIDA = RAIZ / "data" / "contratos" / "contratos.json"
@@ -102,9 +101,24 @@ def _sem_acentos(t: str) -> str:
     return "".join(c for c in t if not unicodedata.combining(c)).lower()
 
 
+_SINAIS = {"amp": "&", "quot": '"', "apos": "'", "lt": "<", "gt": ">", "nbsp": " "}
+
+
+def sem_html(t: str | None) -> str:
+    """O BASE guarda alguns textos com os sinais escritos em HTML («Pinto &amp; Cruz») e acrescenta um ponto e vírgula às palavras coladas
+    ao «&» («Hot&Cold;»)."""
+    t = t or ""
+    if "&" not in t:
+        return t
+    for _ in range(2):  # «&amp;#8211;»
+        t = re.sub(r"&#(\d{2,6});", lambda m: chr(int(m[1])) if int(m[1]) < 0x110000 else m[0], t)
+        t = re.sub(r"&(amp|quot|apos|lt|gt|nbsp);", lambda m: _SINAIS[m[1]], t)
+    return re.sub(r"&([^\W\d_]+);", r"&\1", t)
+
+
 def _limpo(t: str | None) -> str:
     """Espaços repetidos fora, sem pontuação solta no fim e com espaço depois da vírgula («Farmacêuticos,Lda.»)."""
-    t = re.sub(r"\s+", " ", t or "").strip().rstrip(" ,;")
+    t = re.sub(r"\s+", " ", sem_html(t)).strip().rstrip(" ,;")
     return re.sub(r"(?<=[^\W\d_]),(?=[^\W\d_])", ", ", t)
 
 
@@ -171,122 +185,37 @@ def contratos_do_json(fluxo: io.BufferedIOBase, tamanho_bloco: int = 4 * 1024 * 
 
 def resumir_ano(contratos, ano: int) -> dict:
     """Totais de um ano de contratos."""
-    total = Counter()
-    procedimentos: dict[str, Counter] = defaultdict(Counter)
-    tipos: dict[str, Counter] = defaultdict(Counter)
-    entidades: dict[str, Counter] = defaultdict(Counter)
-    nomes_ent: dict[str, Counter] = defaultdict(Counter)
-    empresas: dict[str, Counter] = defaultdict(Counter)
-    nomes_emp: dict[str, Counter] = defaultdict(Counter)
-    municipios: dict[str, Counter] = defaultdict(Counter)
-    nomes_mun: dict[str, Counter] = defaultdict(Counter)
-    maiores: list[tuple[float, dict]] = []
-    singulares, estrangeiros = Counter(), Counter()
+    return somar_ano(contratos, ano).resumo()
+
+
+def somar_ano(contratos, ano: int, antes_de: str = ""):
+    """`antes_de`: o dia em que o ficheiro foi feito, que pode lá estar a meio; os contratos desse dia lêem-se depois no portal."""
+    from .contratos_totais import Totais
+
+    t = Totais(ano)
     for c in contratos:
-        valor = _num(c.get("precoContratual"))
-        proc = (c.get("tipoprocedimento") or "Sem indicação").strip()
-        ajuste = "ajuste direto" in proc.lower()
-        total["n"] += 1
-        total["valor"] += valor
-        procedimentos[proc]["n"] += 1
-        procedimentos[proc]["valor"] += valor
-        for t in _lista(c.get("tipoContrato")) or ["Sem indicação"]:
-            tipos[t.strip()]["n"] += 1
-            tipos[t.strip()]["valor"] += valor / max(1, len(_lista(c.get("tipoContrato"))))
-        adj = _lista(c.get("adjudicante"))
-        for e in adj[:1]:
-            nif = re.sub(r"\D", "", e.get("nifEntContrato") or "") or (e.get("descEntContrato") or "").strip()
-            nome = _limpo(e.get("descEntContrato"))
-            entidades[nif]["n"] += 1
-            entidades[nif]["valor"] += valor
-            if ajuste:
-                entidades[nif]["ajuste_n"] += 1
-                entidades[nif]["ajuste_valor"] += valor
-            nomes_ent[nif][nome] += 1
-            m = MUNICIPIO.match(nome)
-            if m:
-                # Um município por NIF (há dois concelhos chamados Lagoa e dois chamados Calheta): o
-                # nome sem acentos e a região (NUTS II) servem para o encontrar no site
-                chave = nif
-                nomes_mun[chave][(_sem_acentos(m.group(1)).strip(), (e.get("NUTsCod") or "")[:4])] += 1
-                municipios[chave]["n"] += 1
-                municipios[chave]["valor"] += valor
-                if ajuste:
-                    municipios[chave]["ajuste_n"] += 1
-                    municipios[chave]["ajuste_valor"] += valor
-        vencedores = _lista(c.get("adjudicatarios"))
-        empresa_nomes = []
-        for e in vencedores:
-            nif = _nif_portugues(e.get("nifEntContrato"))
-            parte = valor / max(1, len(vencedores))
-            quem = fornecedor(e)
-            if quem != "empresa":
-                conta = estrangeiros if quem == "estrangeiro" else singulares
-                conta["n"] += 1
-                conta["valor"] += parte
-                empresa_nomes.append(-3 if quem == "estrangeiro" else -1)
-                continue
-            chave = nif or re.sub(r"\s+", " ", e.get("descEntContrato") or "").strip()
-            nome = _limpo(e.get("descEntContrato"))
-            empresas[chave]["n"] += 1
-            empresas[chave]["valor"] += parte
-            nomes_emp[chave][nome] += 1
-            empresa_nomes.append(nome)
-        if ajuste:
-            total["ajuste_n"] += 1
-            total["ajuste_valor"] += valor
-        if valor > 0 and (len(maiores) < 40 or valor > maiores[-1][0]):
-            maiores.append((valor, {
-                "id": str(c.get("idcontrato") or ""),
-                "objeto": re.sub(r"\s+", " ", c.get("objectoContrato") or "").strip()[:200],
-                "entidade": _limpo(adj[0].get("descEntContrato") if adj else ""),
-                "adjudicatarios": [n for n in empresa_nomes if isinstance(n, str) and n],
-                "outros_adjudicatarios": empresa_nomes.count(-1),
-                "de_outro_pais": empresa_nomes.count(-3),
-                "valor": round(valor, 2),
-                "procedimento": proc,
-                "data": c.get("dataCelebracaoContrato") or c.get("dataPublicacao") or None,
-            }))
-            maiores.sort(key=lambda x: -x[0])
-            del maiores[40:]
+        pub = (c.get("dataPublicacao") or "")[:10]
+        if antes_de and pub >= antes_de:
+            continue
+        t.juntar(c)
+        t.ultimo = max(t.ultimo, pub)
+    return t
 
-    def topo(tabela, nomes, extra=()):
-        res = []
-        for k, c in sorted(tabela.items(), key=lambda kv: -kv[1]["valor"])[:TOPO]:
-            res.append({"nif": k if k.isdigit() else None, "nome": nomes[k].most_common(1)[0][0], "n": c["n"], "valor": round(c["valor"], 2),
-                        **{e: round(c[e], 2) if "valor" in e else c[e] for e in extra}})
-        return res
 
-    vistos = set()
-    lista_maiores = []
-    for _, m in maiores:
-        if m["id"] not in vistos:
-            vistos.add(m["id"])
-            lista_maiores.append(m)
-    return {
-        "ano": ano,
-        "n": total["n"],
-        "valor": round(total["valor"], 2),
-        "ajuste_n": total["ajuste_n"],
-        "ajuste_valor": round(total["ajuste_valor"], 2),
-        "procedimentos": [{"nome": k, "n": c["n"], "valor": round(c["valor"], 2)} for k, c in sorted(procedimentos.items(), key=lambda kv: -kv[1]["valor"])],
-        "tipos": [{"nome": k, "n": c["n"], "valor": round(c["valor"], 2)} for k, c in sorted(tipos.items(), key=lambda kv: -kv[1]["valor"])],
-        "entidades": topo(entidades, nomes_ent, ("ajuste_n", "ajuste_valor")),
-        "empresas": topo(empresas, nomes_emp),
-        "outros_adjudicatarios": {"n": singulares["n"], "valor": round(singulares["valor"], 2)},
-        "de_outro_pais": {"n": estrangeiros["n"], "valor": round(estrangeiros["valor"], 2)},
-        "municipios": [
-            {"nome": nomes_mun[k].most_common(1)[0][0][0], "nuts": nomes_mun[k].most_common(1)[0][0][1], "n": c["n"], "valor": round(c["valor"], 2),
-             "ajuste_n": c["ajuste_n"], "ajuste_valor": round(c["ajuste_valor"], 2)}
-            for k, c in sorted(municipios.items(), key=lambda kv: -kv[1]["valor"])
-        ],
-        "maiores": lista_maiores[:15],
-    }
+def conjunto(cliente: Cliente, api: str, ano: int | None = None) -> dict:
+    """O conjunto de dados no dados.gov.pt. O endereço tem o último ano («…-de-2012-a-2026») e pode mudar com ele."""
+    seguinte = api.replace("-a-2026/", f"-a-{ano or datetime.now(timezone.utc).year}/")
+    try:
+        return json.loads(cliente.obter(api).texto)
+    except PedidoInvalido:
+        if seguinte == api:
+            raise
+        return json.loads(cliente.obter(seguinte).texto)
 
 
 def recursos(cliente: Cliente) -> dict[int, dict]:
     """O ZIP de cada ano no dados.gov.pt: {ano: {url, atualizado}}."""
-    d = json.loads(cliente.obter(API).texto)
+    d = conjunto(cliente, API)
     res = {}
     for r in d.get("resources") or []:
         m = re.fullmatch(r"contratos(\d{4})\.zip", (r.get("title") or "").strip().lower())
@@ -295,13 +224,17 @@ def recursos(cliente: Cliente) -> dict[int, dict]:
     return res
 
 
-def resumir_zip(caminho: Path, ano: int) -> dict:
+def somar_zip(caminho: Path, ano: int, antes_de: str = ""):
     with zipfile.ZipFile(caminho) as z:
         nomes = [n for n in z.namelist() if n.lower().endswith(".json")]
         if len(nomes) != 1:
             raise ValueError(f"{caminho.name}: esperava um JSON, há {len(nomes)}")
         with z.open(nomes[0]) as f:
-            return resumir_ano(contratos_do_json(f), ano)
+            return somar_ano(contratos_do_json(f), ano, antes_de)
+
+
+def resumir_zip(caminho: Path, ano: int) -> dict:
+    return somar_zip(caminho, ano).resumo()
 
 
 def _dias(antes: str | None, depois: str | None) -> int:
@@ -314,6 +247,7 @@ def _dias(antes: str | None, depois: str | None) -> int:
 def recolher(forcar: bool = False, cliente: Cliente | None = None, anos: list[int] | None = None) -> bool:
     """Atualiza data/contratos/contratos.json. Por omissão, só lê de novo o ano corrente e o anterior
     (os registos tardios entram aí); os anos mais antigos só se faltarem ou com forcar=True."""
+    from . import contratos_totais
     from .parlamento import _gravar
 
     cliente = cliente or Cliente(tempo_limite=900)
@@ -330,6 +264,7 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, anos: list[in
         velhos = [a for a in disponiveis if a not in alvo and _dias(lidos.get(a), disponiveis[a]["atualizado"]) > 30]
         alvo += sorted(velhos, key=lambda a: lidos.get(a) or "")[:1]
     mudou = False
+    guardadas: dict[int, dict] = {}
     for ano in alvo:
         r = disponiveis.get(ano)
         if not r or (not forcar and lidos.get(ano) == r["atualizado"] and ano in por_ano):
@@ -338,7 +273,10 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, anos: list[in
             destino = Path(tmp) / f"contratos{ano}.zip"
             resposta = cliente.obter(r["url"], tamanho_maximo=TAMANHO_ZIP)
             destino.write_bytes(resposta.conteudo or b"")
-            resumo = resumir_zip(destino, ano)
+            contas = somar_zip(destino, ano, (r["atualizado"] or "")[:10] if ano >= ultimo - 1 else "")
+        resumo = contas.resumo()
+        if ano >= ultimo - 1 and contas.ultimo:
+            guardadas[ano] = {"ate": contas.ultimo, "ficheiro": r["atualizado"], **contas.guardar()}
         if resumo["n"] < 1000:
             print(f"Contratos {ano}: só {resumo['n']} contratos; fica a versão anterior.")
             continue
@@ -359,4 +297,8 @@ def recolher(forcar: bool = False, cliente: Cliente | None = None, anos: list[in
         "recursos": {str(a): v for a, v in sorted(lidos.items())},
         "atualizado": agora,
     })
+    # Os dois últimos anos continuam-se com os contratos publicados depois do ficheiro
+    if guardadas:
+        contratos_totais.guardar_ficheiro(SAIDA.parent, guardadas, ultimo)
+        contratos_totais.completar(SAIDA.parent)
     return True

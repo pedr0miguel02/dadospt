@@ -89,6 +89,8 @@ jobs:
               # O último dia que os dados têm, e não a hora da leitura: em dez. 2026, o ficheiro do IMPIC ficou quatro dias atrasado sem
               # que nada avisasse. No Portal BASE publicam-se contratos todos os dias; no Diário da República, só nos dias úteis.
               ("contratos/recentes.json", "ate", 2, "Contratos recentes (Portal BASE): faltam os dos últimos dias"),
+              ("contratos/contratos.json", "ate", 3, "Contratos públicos (totais do ano): faltam os dos últimos dias"),
+              ("contratos/natal.json", "ate", 3, "Contratos de Natal: faltam os dos últimos dias"),
               ("contratos/concursos.json", "ate", 5, "Concursos abertos: faltam os dos últimos dias"),
               ("contratos/alteracoes.json", "atualizado", 21, "Alterações a contratos (Portal BASE)"),
               ("imi/taxas.json", "ultima_verificacao", 4, "Taxas de IMI (Portal das Finanças)"),

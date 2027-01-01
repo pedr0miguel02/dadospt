@@ -21,7 +21,7 @@ from collections import Counter, defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
-from .contratos import _lista, _num
+from .contratos import _lista, _num, conjunto
 
 API = "https://dados.gov.pt/api/1/datasets/contratos-publicos-portal-base-impic-modificacoes-contratuais-de-2012-a-2026/"
 PAGINA = "https://dados.gov.pt/pt/datasets/contratos-publicos-portal-base-impic-modificacoes-contratuais-de-2012-a-2026/"
@@ -102,7 +102,7 @@ def ficha(c: dict) -> dict | None:
 
 
 def recursos(cliente) -> dict[int, str]:
-    d = json.loads(cliente.obter(API).texto)
+    d = conjunto(cliente, API)
     res = {}
     for r in d.get("resources") or []:
         m = re.fullmatch(r"modcontrats?a?(\d{4})\.json", (r.get("title") or "").strip().lower())

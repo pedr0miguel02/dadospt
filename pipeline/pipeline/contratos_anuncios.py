@@ -17,7 +17,7 @@ from pathlib import Path
 from statistics import median
 from zoneinfo import ZoneInfo
 
-from .contratos import NOMES_CERTOS, _lista
+from .contratos import NOMES_CERTOS, _lista, conjunto
 
 API = "https://dados.gov.pt/api/1/datasets/contratos-publicos-portal-base-impic-anuncios-de-2012-a-2026/"
 PAGINA = "https://dados.gov.pt/pt/datasets/contratos-publicos-portal-base-impic-anuncios-de-2012-a-2026/"
@@ -38,13 +38,13 @@ SUBREGIOES = frozenset((
 ))
 
 
-def recursos(cliente) -> dict[int, str]:
-    d = json.loads(cliente.obter(API).texto)
+def recursos(cliente) -> dict[int, dict]:
+    d = conjunto(cliente, API)
     res = {}
     for r in d.get("resources") or []:
         m = re.fullmatch(r"anuncios(\d{4})\.json", (r.get("title") or "").strip().lower())
         if m and (r.get("url") or "").startswith("https://dados.gov.pt/"):
-            res[int(m.group(1))] = r["url"]
+            res[int(m.group(1))] = {"url": r["url"], "feito": (r.get("last_modified") or "")[:10]}
     return res
 
 
@@ -237,12 +237,16 @@ def recolher(cliente, pasta: Path, base: dict, lig: Ligacoes | None = None, loca
     substituidos = set()
     ate = ""
     for ano in alvo:
-        d = json.loads((locais / f"anuncios{ano}.json").read_text(encoding="utf-8") if locais else cliente.obter(disponiveis[ano], tamanho_maximo=TAMANHO).texto)
+        d = json.loads((locais / f"anuncios{ano}.json").read_text(encoding="utf-8") if locais else cliente.obter(disponiveis[ano]["url"], tamanho_maximo=TAMANHO).texto)
         # O mesmo anúncio pode vir repetido no ficheiro: conta uma vez
         d = list({x["nAnuncio"]: x for x in d if x.get("nAnuncio")}.values())
-        if len(d) < 100:
+        # O dia em que o ficheiro foi feito pode lá estar a meio: esse lê-se no portal
+        if ano == ultimo and not locais and disponiveis[ano]["feito"]:
+            d = [x for x in d if _dia(x.get("dataPublicacao")) < disponiveis[ano]["feito"]]
+        if len(d) >= 100:
+            anos[ano] = do_ano(d, ano)
+        elif ano < ultimo:  # em janeiro, o ano novo ainda tem poucos: contam para os abertos, mas não têm coluna nos anos
             raise ValueError(f"anúncios de {ano}: só {len(d)}")
-        anos[ano] = do_ano(d, ano)
         for x in d:
             ate = max(ate, _dia(x.get("dataPublicacao")) if _dia(x.get("dataPublicacao")) <= hoje else "")
             if a := anterior(x):

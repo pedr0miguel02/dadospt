@@ -54,7 +54,7 @@ export default async function PaginaAlteracoes() {
           <IconeTema tema="alteracoes" tamanho={72} classe="tema-icone" />
           <h1>Alterações a contratos públicos</h1>
           <p className="tema-resumo">Contratos públicos com preço ou prazo alterado depois da assinatura, com o valor inicial, o valor atual e o motivo registado pela entidade.</p>
-          <p className="parlamento-nota">Alterações publicadas no Portal BASE até {dataLonga(d.ate)}. Valores sem IVA, lidos a {dataHora(d.atualizado)}. Uma alteração não é uma irregularidade: a lei prevê-as e fixa os respetivos limites.</p>
+          <p className="parlamento-nota">Alterações publicadas no Portal BASE até {dataLonga(d.ate)}. O IMPIC divulga-as num ficheiro próprio, cerca de uma vez por semana. Valores sem IVA, lidos a {dataHora(d.atualizado)}. Uma alteração não é uma irregularidade: a lei prevê-as e fixa os respetivos limites.</p>
         </header>
 
         <section className="parlamento-seccao" aria-labelledby="al-analise">

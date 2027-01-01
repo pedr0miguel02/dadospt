@@ -15,7 +15,7 @@ import { dadosLupa } from "@/lib/lupa";
 import { DIVISOES } from "@/lib/lupaTipos";
 import { MESES } from "@/lib/calendario";
 import { encontrarConcelho, grupoDoProcedimento, GRUPOS_PROCEDIMENTO, urlContrato, type AnoContratos, type DadosContratos } from "@/lib/contratos";
-import { dataHora } from "@/lib/periodos";
+import { dataHora, dataLonga } from "@/lib/periodos";
 import { zonaDoConcelho, type Concelho } from "@/lib/territorio";
 
 import { cartaoContratos } from "@/lib/cartoes/politica";
@@ -45,14 +45,13 @@ const dataCurta = (iso: string) => {
 export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos; a: AnoContratos; concelhos: Concelho[] }) {
   const ultimo = dados.anos[dados.anos.length - 1].ano;
   const cartao = cartaoContratos(a.ano === ultimo ? undefined : a.ano);
-  const emCurso = a.ano === ultimo && a.ano >= new Date(dados.atualizado).getUTCFullYear();
-  const atualizadoFonte = dados.recursos?.[String(a.ano)]?.atualizado ?? null;
   const grupos = GRUPOS_PROCEDIMENTO.map((g) => {
     const ps = a.procedimentos.filter((p) => grupoDoProcedimento(p.nome) === g.chave);
     return { ...g, n: ps.reduce((s, p) => s + p.n, 0), valor: ps.reduce((s, p) => s + p.valor, 0) };
   });
   const lupa = dadosLupa();
   const doAno = lupa?.anos.find((x) => x.ano === a.ano);
+  const porDivisao = dados.anos.filter((x) => x.ano <= a.ano).flatMap((x) => { const v = x.cpv ?? lupa?.anos.find((y) => y.ano === x.ano)?.cpv; return v ? [{ ano: x.ano, valores: v }] : []; });
   const maxEnt = Math.max(...a.entidades.map((e) => e.valor), 1);
   const maxEmp = Math.max(...a.empresas.map((e) => e.valor), 1);
   // Câmaras municipais, ligadas à página de cada concelho
@@ -77,8 +76,9 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
           Contratos do Estado, das câmaras e das outras entidades públicas, por tipo de procedimento e empresa, desde {dados.anos[0].ano}.
         </p>
         <p className="parlamento-nota">
-          {emCurso && atualizadoFonte ? <>Ano em curso, com os contratos publicados até {dataCurta(atualizadoFonte)}. </> : null}
-          Valores sem IVA, como as entidades os registam. Dados do IMPIC, lidos a {dataHora(dados.atualizado)}.
+          {a.ate
+            ? <>Contratos assinados em {a.ano} e publicados no Portal BASE até {dataLonga(a.ate)}. Muitos só são publicados semanas depois da assinatura, por isso o total do ano ainda pode aumentar. Valores sem IVA, como as entidades os registam.</>
+            : <>Contratos assinados em {a.ano}. Valores sem IVA, como as entidades os registam. Dados do IMPIC, lidos a {dataHora(dados.atualizado)}.</>}
         </p>
       </header>
 
@@ -117,7 +117,7 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
           Bens, serviços e obras contratados
           <Info sobre="os tipos de compra"><Ler>Cada retângulo é um tipo de compra e o seu tamanho é proporcional ao valor contratado. A percentagem é o peso no total do ano. Escolha «Número» para ver a quantidade de contratos.</Ler>Cada contrato tem um código do vocabulário comum da contratação pública (CPV), igual em toda a União Europeia. Os contratos estão agrupados pelas 45 divisões, com nomes abreviados. Quando um contrato tem vários códigos, conta o primeiro.</Info>
         </TituloSeccao>
-        {lupa && <ArvoreAnos partes={DIVISOES_COR} anos={lupa.anos.filter((x) => x.ano <= a.ano).map((x) => ({ ano: x.ano, valores: x.cpv }))} rotulo="Contratos pelo que se comprou" max={24} />}
+        {porDivisao.length > 0 && <ArvoreAnos partes={DIVISOES_COR} anos={porDivisao} rotulo="Contratos pelo que se comprou" max={24} />}
         <p className="parlamento-nota">{a.tipos.filter((t) => t.n >= 10).slice(0, 4).map((t, i) => <span key={t.nome}>{i > 0 ? "; " : "Pelo tipo de contrato, os maiores são: "}{t.nome.toLowerCase()}, {porExtenso(eurosCurto(t.valor))}</span>)}. Fonte: IMPIC, Portal BASE.</p>
       </section>
 
@@ -128,10 +128,11 @@ export function PaginaContratos({ dados, a, concelhos }: { dados: DadosContratos
             <Info sobre="as fitas"><Ler>À esquerda estão as entidades com mais valor contratado e à direita as empresas a que mais contrataram. A largura de cada faixa é proporcional ao valor.</Ler>As oito entidades com mais valor contratado no ano e, em cada uma, as cinco empresas que mais receberam.  Um contrato com vários adjudicatários divide-se em partes iguais.</Info>
           </TituloSeccao>
           <QuemPagaAQuem fluxos={doAno.fluxos} ano={a.ano} />
-          <p className="parlamento-nota">Fonte: IMPIC, Portal BASE.</p>
+          <p className="parlamento-nota">{a.ate && lupa?.publicados_ate && lupa.publicados_ate.slice(0, 10) < a.ate && <>Contratos publicados até {dataLonga(lupa.publicados_ate.slice(0, 10))}. </>}Fonte: IMPIC, Portal BASE.</p>
         </section>
       )}
 
+      {a.topo_ate && <p className="parlamento-nota">As duas listas seguintes têm os contratos publicados até {dataLonga(a.topo_ate)}.</p>}
       <div className="ct-duas">
         <section className="parlamento-seccao" aria-labelledby="ct-entidades">
           <TituloSeccao id="ct-entidades" ler={<>Quanto maior o círculo, maior o valor dos contratos. À direita está o valor e por baixo do nome o número de contratos.</>}>Entidades com mais valor contratado</TituloSeccao>

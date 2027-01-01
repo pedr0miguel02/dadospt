@@ -61,11 +61,18 @@ class Natal:
 
     def __init__(self, antes: dict | None = None, reler: tuple[int, ...] = ()) -> None:
         self.linhas: dict[str, tuple] = {}
+        self._repor(antes, lambda c: c[10] not in reler)
+
+    def _repor(self, antes: dict | None, quais) -> None:
         for c in (antes or {}).get("contratos") or []:
-            if c[10] in reler:
+            if not quais(c):
                 continue
             n = antes["nomes"]
             self.linhas[c[0]] = (c[0], c[1], c[2], c[3], CATEGORIAS[c[4]], tuple(n[c[5]]), c[6] if c[6] < 0 else tuple(n[c[6]]), c[7], c[8], [antes["locais"][x] for x in c[9]], c[10])
+
+    def juntar_guardados(self, antes: dict | None, depois_de: str) -> None:
+        """Os contratos publicados depois do último dia do ficheiro, já lidos no Portal BASE (contratos_base.py)."""
+        self._repor(antes, lambda c: c[1] > depois_de and c[0] not in self.linhas)
 
     def juntar(self, c: dict) -> None:
         from .contratos_lupa import _coletiva, _lista, _nome, _num, chave, nif_valido
