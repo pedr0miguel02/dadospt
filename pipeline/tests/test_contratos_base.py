@@ -375,3 +375,17 @@ def test_contratos_de_natal(tmp_path):
     novo = Natal(d, (2026,))
     novo.juntar_guardados(d, "2026-12-28")
     assert sorted(novo.linhas) == ["2", "4"]
+
+
+def test_os_concursos_por_abrir_nao_gastam_os_pedidos_das_alteracoes(tmp_path):
+    """Na primeira noite em que correu, abrir concursos gastou os 200 pedidos e não sobrou nenhum para as alterações."""
+    from pipeline import contratos_totais as t
+
+    s, portal, f, _ = preparar(tmp_path, {"2026-12-30": list(range(200, 290))})
+    (tmp_path / t.FICHEIRO).write_text(json.dumps({"ate": "2026-12-29", "anos": {}}), encoding="utf-8")
+    normal = f.ficha
+    f.ficha = lambda i, dia: {**normal(i, dia), "contractingProcedureType": "Concurso público", "contestants": [], "invitees": []}
+    portal.maximo_de_pedidos = 60
+    b.recolher(portal, s, reserva=40)
+    assert portal.pedidos == 20 and portal.maximo_de_pedidos == 60 and f.tipos.count("csv_contratos") == 1
+    assert t.Novos.abrir(tmp_path, "2026-12-29").por_abrir()

@@ -105,6 +105,11 @@ def _guardados_um_a_um(pasta: Path, ids: set[str]) -> dict[str, dict]:
     return r
 
 
+def atrasadas(pasta: Path) -> int:
+    """Quantas alterações já se sabe que existem e ainda não se leram."""
+    return len(_ler(pasta / SAIDA).get("por_ler") or [])
+
+
 def recolher(portal, pasta: Path, maximo: int) -> int:
     """Lê as alterações publicadas depois do que já se tem e refaz a página. Devolve quantas entraram."""
     from .contratos_base import LISBOA, POR_PAGINA, SessaoTerminada, _data
@@ -119,6 +124,8 @@ def recolher(portal, pasta: Path, maximo: int) -> int:
     cabe = lambda n=1: portal.registos + n <= maximo and portal.pedidos < portal.maximo_de_pedidos  # noqa: E731
     novos: list[dict] = []
     onde: dict[str, list[str]] = {}
+    # Só se juntam às por ler quando a lista chega ao que já se conhecia: uma lista a meio deixava um buraco sem se dar por ele
+    achadas: dict[int, str] = {}
     motivo, chegou = "", False
     try:
         for n in range(PAGINAS):
@@ -128,10 +135,11 @@ def recolher(portal, pasta: Path, maximo: int) -> int:
             linhas = r.get("items") or []
             portal.registos += len(linhas)
             dias = [_data(x.get("publicationDate")) for x in linhas]
-            por_ler |= {x["id"]: dia for x, dia in zip(linhas, dias) if dia > d["ficheiro_ate"] and x["id"] not in vistos}
+            achadas |= {x["id"]: dia for x, dia in zip(linhas, dias) if dia > d["ficheiro_ate"] and x["id"] not in vistos}
             # As do próprio dia do fim do ficheiro já lá estão; para trás do que já se viu não há nada novo
-            if not linhas or min(dias) <= d["ficheiro_ate"] or all(x["id"] in vistos for x in linhas):
+            if not linhas or min(dias) <= d["ficheiro_ate"] or all(x["id"] in vistos or x["id"] in por_ler for x in linhas):
                 chegou = True
+                por_ler |= achadas
                 break
         for ident, _dia_ in sorted(por_ler.items(), key=lambda x: (x[1], x[0])):
             if not cabe():

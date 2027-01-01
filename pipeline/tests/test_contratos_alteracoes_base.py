@@ -82,6 +82,18 @@ def test_o_que_nao_coube_fica_para_a_sessao_seguinte(tmp_path):
     assert ler(tmp_path, ab.SAIDA)["por_ler"] == [] and ler(tmp_path, "alteracoes.json")["preco_ate"] == "2026-12-30"
 
 
+def test_uma_lista_lida_a_meio_nao_deixa_um_buraco(tmp_path):
+    mundo(tmp_path)
+    muitas = [alteracao(1000 + i, 1, "28-12-2026" if i < 60 else "29-12-2026", "45.000,00 €") for i in range(120)]
+    sessao(tmp_path, muitas, pedidos=2)  # duas páginas da lista, que tem três e acaba numa vazia
+    d = ler(tmp_path, ab.SAIDA)
+    assert d["por_ler"] == [] and d["vistos"] == [] and d["completo_ate"] == "2026-12-26"
+    sessao(tmp_path, muitas, pedidos=10)
+    assert ab.atrasadas(tmp_path) == 114 and ler(tmp_path, ab.SAIDA)["completo_ate"] == "2026-12-27"
+    _, falso = sessao(tmp_path, muitas)
+    assert falso.tipos.count("search_incrementos") == 1 and ab.atrasadas(tmp_path) == 0 and ler(tmp_path, ab.SAIDA)["completo_ate"] == "2026-12-29"
+
+
 def test_um_ficheiro_novo_fica_com_as_que_ele_ainda_nao_tem(tmp_path):
     mundo(tmp_path)
     sessao(tmp_path, NO_PORTAL, dia=31)

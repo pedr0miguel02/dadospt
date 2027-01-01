@@ -48,6 +48,11 @@ MAXIMO = 1900
 MINUTOS = 55
 PEDIDOS = 200
 PEDIDOS_ANUNCIOS = 120
+# Dos pedidos de cada sessão, os que ficam para as alterações aos contratos e para confirmar os já publicados. Sem isto, abrir os concursos de
+# que ainda não se sabe quem concorreu, que são centenas, gastava-os todos
+RESERVA = 80
+RESERVA_REVER = 25
+RESERVA_MAXIMA = 150
 PAUSA = 1.5
 ESPERA = 180.0
 POR_PAGINA = 50
@@ -340,7 +345,7 @@ def ler_dia(portal: Portal, dia: str, quais, receber, resta: int, guardar=lambda
     return lidos(), por_ler()
 
 
-def recolher(portal: Portal | None = None, saida: Path | None = None, maximo: int = MAXIMO) -> bool:
+def recolher(portal: Portal | None = None, saida: Path | None = None, maximo: int = MAXIMO, reserva: int = 0) -> bool:
     from . import contratos_totais as totais
     from .parlamento import _gravar
 
@@ -420,10 +425,12 @@ def recolher(portal: Portal | None = None, saida: Path | None = None, maximo: in
     completos = (sum(map(len, novos.fichas.values())) if novos else 0) - completos
     abertos = 0
     if novos and not motivo:
+        limite, portal.maximo_de_pedidos = portal.maximo_de_pedidos, max(portal.pedidos, portal.maximo_de_pedidos - reserva)
         try:
             abertos = abrir_concursos(portal, novos, maximo, guardar)
         except (SessaoTerminada, FonteIndisponivel) as e:
             motivo, abertos = str(e), getattr(e, "abertos", 0)
+        portal.maximo_de_pedidos = limite
     print(f"Portal BASE: {lidos_agora} contratos novos em {portal.pedidos} pedidos ({portal.recusas} recusados){'; ' + motivo if motivo else ''}. Por ler: {faltam or 'nenhum'}.")
     if novos:
         print(f"Portal BASE: contas do ano com os contratos publicados até {novos.ate()}. Por ler: {novos.resumo()['faltam'] or 'nenhum'}.")
@@ -615,10 +622,13 @@ def sessao() -> None:
     mudaram = 0
     try:
         recolher_natal(portal)
-        recolher(portal)
+        # Com muitas alterações em atraso, ficam-lhes mais pedidos até se porem em dia
+        recolher(portal, reserva=min(RESERVA_MAXIMA, max(RESERVA, RESERVA_REVER + 15 + contratos_alteracoes_base.atrasadas(SAIDA.parent))))
         # Se a última conferência falhou, esta sessão só traz os contratos novos: uma correção que estragasse as contas não pode parar tudo
         if not registo_das_recolhas.a_falhar("contratos-conferir"):
+            portal.maximo_de_pedidos = PEDIDOS - RESERVA_REVER
             contratos_alteracoes_base.recolher(portal, SAIDA.parent, MAXIMO)
+            portal.maximo_de_pedidos = PEDIDOS
             # Com o que sobra, os contratos dos últimos três meses que mudaram depois de publicados
             mudaram = contratos_rever.rever(portal, SAIDA.parent, MAXIMO)
     finally:

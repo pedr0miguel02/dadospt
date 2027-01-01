@@ -33,6 +33,8 @@ desde 30 de dezembro (o dados.gov.pt não responde).
 - **Nomes trocados** (`contratos_nomes.py`). Antes de um ficheiro entrar, compara-se o nome que dá a cada entidade com o do Portal BASE. Experimentado com o ficheiro de 27 de dezembro, encontrou sozinho os cinco que a auditoria tinha encontrado à mão.
 - **Câmaras.** Os contratos depois do último ficheiro partem dos dias lidos no portal: se este estivesse parado mais de dez dias, perdiam-se os do meio. Os contratos sem data de assinatura deixavam de aparecer na lista quando se relia um ano; agora ficam.
 - O «Resumo das falhas» só avisa dos contratos se estiverem parados há um mês.
+- Nas duas primeiras execuções, abrir os concursos de que ainda não se sabe quem concorreu (centenas) gastou os 200 pedidos da sessão, e as alterações e a confirmação dos contratos não correram. Cada parte tem agora os seus pedidos reservados (`RESERVA`, em
+  contratos_base.py), com mais para as alterações enquanto estiverem em atraso.
 
 ## 1 de janeiro de 2027, tarde: as páginas dos contratos por nível, e auditoria de todos os valores
 
