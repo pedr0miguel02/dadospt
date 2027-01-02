@@ -43,7 +43,7 @@ DIAS = 30
 FASE_PRINCIPAL = {"New Moon": "nova", "First Quarter": "quarto-crescente", "Full Moon": "cheia", "Last Quarter": "quarto-minguante"}
 FASE_DO_DIA = {
     "New Moon": "nova", "Waxing Crescent": "crescente", "First Quarter": "quarto-crescente", "Waxing Gibbous": "crescente-gibosa",
-    "Full Moon": "cheia", "Waning Gibbous": "minguante-gibosa", "Last Quarter": "quarto-minguante", "Waning Crescent": "minguante",
+    "Full Moon": "cheia", "Waning Gibbous": "minguante-gibosa", "Last Quarter": "quarto-minguante", "Third Quarter": "quarto-minguante", "Waning Crescent": "minguante",
 }
 # Os acontecimentos do Sol que o site guarda (crepúsculo civil: o Sol a menos de 6 graus abaixo do horizonte)
 SOL = {"Begin Civil Twilight": "crepusculo_inicio", "Rise": "sol_nasce", "Set": "sol_poe", "End Civil Twilight": "crepusculo_fim"}

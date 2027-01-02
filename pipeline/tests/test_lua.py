@@ -50,6 +50,11 @@ def test_um_dia():
         lua.um_dia(_dia(2026, 12, 12, "New Moon", "?", []))
 
 
+def test_o_dia_do_quarto_minguante_vem_com_dois_nomes():
+    # a API usa «Last Quarter» nas fases principais e «Third Quarter» na fase do dia
+    assert {lua.um_dia(_dia(2027, 1, 29, nome, "50%", []))["fase"] for nome in ("Third Quarter", "Last Quarter")} == {"quarto-minguante"}
+
+
 def test_juntar_dias_hora_de_verao():
     # Em julho (UTC+1), o nascer às 23:30 UTC de dia 9 é à 00:30 de dia 10 em Lisboa
     lidos = [

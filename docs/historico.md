@@ -18,6 +18,11 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 2 de janeiro de 2027, manhã: a Lua voltou a atualizar-se
+
+- A recolha da Lua falhava desde 31 de dezembro: a fonte (USNO) chama «Last Quarter» ao quarto minguante na lista das fases e «Third Quarter» na fase do dia, e só se conhecia o primeiro nome. Bastava esse dia estar nos 30 que se leem para a
+  atualização parar. Agora aceitam-se os dois (`pipeline/lua.py`), com um teste.
+
 ## 1 de janeiro de 2027, noite: os exames nacionais
 
 - **Página nova, `/exames-nacionais`** (`components/exames/`, prefixo `exn-`), com uma escolha entre secundário e 9.º ano que vale para todos os desenhos: a nota de quem lê entre as dos outros alunos (lápis em cima de uma régua), a pauta do
