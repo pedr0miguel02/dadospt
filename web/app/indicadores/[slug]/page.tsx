@@ -36,7 +36,7 @@ import { ListaResumos } from "@/components/Resumos";
 import { curvaRendimentos, dataDosValores, dispersaoRiquezaDesigualdade, europeusDe, lerDistritos, lerMapa, modeloPagina, naFonte, paginas, piramide, resumo, vizinhos } from "@/lib/dados";
 import { EVENTOS } from "@/lib/eventos";
 import { textoComNumeros, unidadeCurta, valorComUnidade } from "@/lib/formato";
-import { licencaDe } from "@/lib/licencas";
+import { licencaDe, PAGINA_LICENCAS } from "@/lib/licencas";
 import { FORMAS_NUTS2_2013 } from "@/lib/mapaNuts";
 import { MEDIDA_EUROPA } from "@/lib/medidasEuropa";
 import { dataCurta, dePeriodoA, frequenciasPossiveis, modoEm, NOMES_FREQ, NOMES_FREQ_PLURAL, periodoLongo } from "@/lib/periodos";
@@ -185,7 +185,7 @@ export default async function PaginaIndicador({ params }: Params) {
     variableMeasured: { "@type": "PropertyValue", name: f.nome, unitText: f.unidade },
     creator: { "@type": "Organization", name: f.fonte.entidade, ...(urlFonte ? { url: urlFonte } : {}) },
     publisher: { "@type": "Organization", name: "Lusómetro", url: URL_SITE },
-    ...(licenca?.url ? { license: licenca.url } : {}),
+    license: licenca?.url ?? PAGINA_LICENCAS,
     ...(urlFonte ? { isBasedOn: urlFonte } : {}),
     ...(f.datas.recolhido_em ? { dateModified: f.datas.recolhido_em } : {}),
     includedInDataCatalog: { "@type": "DataCatalog", name: "Lusómetro", url: URL_SITE },

@@ -9,6 +9,7 @@ import { Aeroportos, Autoestradas, Comboios, Metro, TodasAsEstradas } from "@/co
 import { Redes } from "@/components/transportes/Redes";
 import { cartaoTransportes } from "@/lib/cartoes/territorio";
 import { dataLonga } from "@/lib/periodos";
+import { PAGINA_LICENCAS } from "@/lib/licencas";
 import { URL_SITE } from "@/lib/site";
 import { aeroportos, autoestradas, extensoesOficiais, greves, haTransportes, horarioComboios, linhasMetroDireitas, mapaEstradas, portagens, radaresGuardados, resumoComboios, trafego } from "@/lib/transportes";
 
@@ -30,6 +31,7 @@ export default function PaginaTransportes() {
     url: `${URL_SITE}/transportes`, inLanguage: "pt-PT", isAccessibleForFree: true, spatialCoverage: { "@type": "Country", name: "Portugal" },
     creator: ["Infraestruturas de Portugal", "CP – Comboios de Portugal", "Fertagus", "Metropolitano de Lisboa", "Metro do Porto", "Instituto da Mobilidade e dos Transportes", "Eurostat"].map((name) => ({ "@type": "Organization", name })),
     publisher: { "@type": "Organization", name: "Lusómetro", url: URL_SITE },
+    license: PAGINA_LICENCAS,
   };
   return (
     <Pagina>

@@ -18,6 +18,11 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 2 de janeiro de 2027: a licença dos dados, para o Google
+
+- A Search Console avisou que faltava o campo `license` em alguns conjuntos de dados. Eram 16 páginas em que a fonte não indica uma licença própria ou há várias: 14 indicadores do SNS, do IEFP e da ENIPSSA, as albufeiras e o mapa dos transportes.
+  Passam a apontar para «Licenças e reutilização» (`PAGINA_LICENCAS`, em `web/lib/licencas.ts`), que diz as condições de cada fonte; a da ENIPSSA faltava lá e foi acrescentada. O teste `licencas.test.mjs` não deixa publicar um conjunto de dados sem licença.
+
 ## 2 de janeiro de 2027, manhã: a Lua voltou a atualizar-se
 
 - A recolha da Lua falhava desde 31 de dezembro: a fonte (USNO) chama «Last Quarter» ao quarto minguante na lista das fases e «Third Quarter» na fase do dia, e só se conhecia o primeiro nome. Bastava esse dia estar nos 30 que se leem para a

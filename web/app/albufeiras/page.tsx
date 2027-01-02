@@ -15,6 +15,7 @@ import { Classes } from "@/components/albufeiras/Classes";
 import { boletimHaUmAno, dadosAlbufeiras } from "@/lib/albufeiras";
 import { numero, numeroComSinal } from "@/lib/formato";
 import { dataHora, dataLonga } from "@/lib/periodos";
+import { PAGINA_LICENCAS } from "@/lib/licencas";
 import { URL_SITE } from "@/lib/site";
 
 import "../parlamento/parlamento.css";
@@ -63,6 +64,7 @@ export default function Albufeiras() {
     variableMeasured: { "@type": "PropertyValue", name: "Volume armazenado", unitText: "%" },
     creator: { "@type": "Organization", name: "Agência Portuguesa do Ambiente", url: "https://apambiente.pt/" },
     publisher: { "@type": "Organization", name: "Lusómetro", url: URL_SITE },
+    license: PAGINA_LICENCAS,
     isBasedOn: d.pagina,
     dateModified: d.atualizado,
   };

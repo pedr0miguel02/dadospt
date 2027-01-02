@@ -7,6 +7,8 @@
  * entidade e têm uma nota própria.
  */
 
+import { URL_SITE } from "./site";
+
 export type Licenca = { texto: string; url: string | null };
 
 const CC_BY = "https://creativecommons.org/licenses/by/4.0/deed.pt";
@@ -35,6 +37,12 @@ const POR_SERIE: { prefixo: string; licenca: Licenca }[] = [
     },
   },
 ];
+
+/**
+ * Para os motores de busca, que pedem sempre uma página com as condições de reutilização dos dados: quando a fonte não indica uma licença
+ * própria, ou há várias, é o capítulo «Licenças e reutilização», que diz as condições de cada fonte.
+ */
+export const PAGINA_LICENCAS = `${URL_SITE}/fontes#licencas`;
 
 export function licencaDe(id: string, entidade: string): Licenca | null {
   const serie = POR_SERIE.find((s) => id.startsWith(s.prefixo));
