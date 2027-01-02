@@ -74,6 +74,7 @@ RECOLHAS = {
     "emergencia": "Chamadas para o INEM: ocorrências, meios e motivos (Portal da Transparência do SNS)",
     "internamentos": "Internamentos por motivo, idade, mês e hospital (Portal da Transparência do SNS)",
     "escolas": "Escolas do Continente: conclusão no tempo esperado (DGEEC, InfoEscolas)",
+    "exames": "Exames nacionais: médias, concelhos e escolas (Júri Nacional de Exames)",
     "cursos": "Cursos superiores: notas de entrada, conclusão e desemprego (DGEEC, InfoCursos)",
     "precos_europa": "Nível de preços em cada país da Europa, por produto (Eurostat)",
     "pesca": "Pesca: portos, espécies, zonas, barcos e aquicultura (INE e Eurostat)",

@@ -130,6 +130,7 @@ export function areas(): Area[] {
           { href: "/medicamentos", nome: "Medicamentos", icone: "medicamentos", resumo: "Despesa do SNS e dos utentes, grupos de medicamentos, genéricos e reações adversas." },
           { href: "/ensaios-clinicos", nome: "Ensaios clínicos", icone: "ensaios-clinicos", resumo: "Pedidos e autorizações em cada ano, fases, doenças e tempo de decisão." },
           { href: "/pisa", nome: "Resultados do PISA", icone: "pisa", resumo: "Resultados dos alunos de 15 anos em leitura, matemática e ciências, desde 2000, em cada país." },
+          { href: "/exames-nacionais", nome: "Exames nacionais", icone: "exames", resumo: "Médias por disciplina, concelho e escola desde 2008, e a comparação da nota do exame com a da escola." },
           { href: "/escolas", nome: "Escolas", icone: "escolas", resumo: "Alunos que concluem cada ciclo no tempo esperado, por escola, e comparação com escolas semelhantes." },
           { href: "/cursos-superiores", nome: "Cursos superiores", icone: "cursos-superiores", resumo: "Notas de entrada, abandono, conclusão no tempo previsto e desemprego, por curso." },
         ] },

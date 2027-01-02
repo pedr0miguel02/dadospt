@@ -10,6 +10,7 @@ import type { CartaoPartilha } from "@/lib/cartaoPartilha";
 import { pontos } from "@/lib/cursos";
 import type { DadosCursos } from "@/lib/cursosTipos";
 import { type DadosEscolas, NIVEIS_ESCOLA, type NivelEscola } from "@/lib/escolasTipos";
+import type { Exames } from "@/lib/examesTipos";
 import { type DadosDesporto, soma } from "@/lib/desportoTipos";
 import { extenso } from "@/lib/dias";
 import { type CrimeNoConcelho, CRIMES } from "@/lib/crimeTipos";
@@ -44,6 +45,18 @@ export function cartaoEscolas(d: DadosEscolas): CartaoPartilha {
     endereco: "lusometro.pt/escolas",
     ficheiro: "escolas-conclusao-no-tempo-esperado",
     visual: { tipo: "barras", itens: NIVEIS_ESCOLA.map((n) => ({ nome: n.nome, valor: u(n.id), texto: `${n1(u(n.id))} %` })) },
+  };
+}
+
+export function cartaoExames(d: Exames): CartaoPartilha {
+  const { ano, provas, nomes } = d.s, l = Object.entries(provas).filter(([, p]) => p.n >= 9000).sort((a, b) => b[1].media - a[1].media);
+  return {
+    titulo: `Exames nacionais de ${ano}`,
+    subtitulo: `Média dos exames do secundário na 1.ª fase, de 0 a 20 valores. Exames com 9000 provas ou mais.`,
+    fonte: "Fonte: Júri Nacional de Exames",
+    endereco: "lusometro.pt/exames-nacionais",
+    ficheiro: `exames-nacionais-${ano}`,
+    visual: { tipo: "barras", itens: l.map(([c, p]) => ({ nome: nomes[c], valor: p.media, texto: n1(p.media) })) },
   };
 }
 

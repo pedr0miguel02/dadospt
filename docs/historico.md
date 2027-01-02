@@ -18,6 +18,20 @@ Contacto do projeto: lusometropt@outlook.pt (em
 `web/lib/site.ts`); por decisão do autor, o site não indica o nome do autor.
 
 
+## 1 de janeiro de 2027, noite: os exames nacionais
+
+- **Página nova, `/exames-nacionais`** (`components/exames/`, prefixo `exn-`), com uma escolha entre secundário e 9.º ano que vale para todos os desenhos: a nota de quem lê entre as dos outros alunos (lápis em cima de uma régua), a pauta do
+  último ano, a evolução desde 2008 (folha quadriculada), a nota da escola e a do exame (uma sala com 100 carteiras), o mapa por concelho com as escolas de cada um, e raparigas e rapazes.
+- **Dados** (`pipeline/exames.py` → `data/temas/exames.json` e `exames-escolas.json`): as 33 bases de dados Access do Júri Nacional de Exames que a Direção-Geral da Educação publica (9.º ano de 2008 a 2025, secundário de 2008 a 2024, uma linha por
+  prova, sem nomes) e os resumos homologados em PDF de 2025 e 2026, que trazem a média, as negativas e a distribuição. Só contam provas nacionais da 1.ª fase (até 2014, no 9.º ano, a 1.ª chamada), que é a população dos resumos oficiais.
+- **Atualização**: está nas recolhas extra. Uma vez por semana procura ficheiros novos na página da Direção-Geral da Educação e na do Instituto de Educação, Qualidade e Avaliação; o mdbtools, que lê ficheiros Access, só se instala quando há uma base nova.
+  Um PDF só entra se as classes da distribuição somarem as provas do cabeçalho e se as negativas baterem certo com ela. O resumo de 2025 do secundário veio do portal do Governo e foi lido à mão uma vez; sai quando a base de 2025 for publicada.
+- **Conferido**: todos os resumos oficiais de 2011, 2012 e 2015 a 2026 contra as bases (o número de provas difere no máximo em algumas dezenas e a média numa décima, porque as bases são fechadas depois), e as médias de todos os concelhos e escolas de
+  quatro anos refeitas à parte com SQL, sem diferenças.
+- **Regras**: 5 provas no mínimo para haver média num concelho ou numa escola; escolas por ordem alfabética, sem lugares; a escola identifica-se pelo código das estatísticas da educação (o da página `/escolas`), e os anos antes de 2015, que só têm o
+  código dos exames, juntam-se por esse código. Os centros da Casa Pia aparecem na fonte como privados e são públicos. As provas de Português Língua Não Materna do 9.º ano só usam o resumo: nas bases, a pontuação está noutra escala desde 2022.
+- As línguas do secundário não têm distribuição nem negativas de 2025 em diante: o PDF só tem as da parte escrita.
+
 ## 1 de janeiro de 2027, noite: a nota de 100 € no poder de compra
 
 - **«Quanto valem 100 €»** (`components/simuladores/NotaCem.tsx`, prefixo `nt100-` em `notaCem.css`), no topo de `/simuladores/inflacao`: a linha do poder de compra atravessa a nota de 100 €, ano a ano, desde 2002 (o ano em que as notas entraram em circulação), e a parte perdida fica sem cor. Percorre os anos sozinha ao aparecer e depois arrasta-se na nota ou na régua.
